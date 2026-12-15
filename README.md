@@ -1,1 +1,200 @@
-# brewers-codex
+# Brewer's Codex
+
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 2, Milestone C3, spec v2.2-codex-bridge-cli.
+Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
+
+On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
+
+## Publish in 2 minutes
+
+You need a free GitHub account. On a free account, GitHub Pages only works with a public repository. That is fine here: prices, popularity ranks and your Owned column are not in these files.
+
+1. **Create the repository.** On github.com press **+**, then **New repository**. Name it `brewers-codex`, choose **Public**, leave the rest as it is, press **Create repository**.
+2. **Upload the files in two drags.** GitHub takes up to 100 files at a time, and this folder has a few more.
+   - On the new page click **uploading an existing file**. Drag the folder `data` into the window, wait until the list is complete, press **Commit changes**.
+   - Press **Add file**, then **Upload files**. Drag everything else from this folder into the window, press **Commit changes**.
+3. **Switch the page on.** Open **Settings**, then **Pages** on the left. Under **Build and deployment** keep **Deploy from a branch**, choose the branch **main** and the folder **/ (root)**, press **Save**.
+4. **Open it.** A minute or two later your Codex is at `https://<github-user>.github.io/brewers-codex/codex.html`, with your GitHub name in place of `<github-user>`.
+5. **Link your Google Sheet.** Press **Sheet Link** at the top of the online page, then **Copy Standard_Cards!S1 formula**. In the tab `Standard_Cards`, right-click the letter **R** above the last column, choose **Insert 1 column right**, click the new cell **S1** and paste. Every row now has a link to its page. More about it: `sheets/google_sheets_setup.md`.
+
+`.nojekyll` is an empty file that tells GitHub to publish everything as it is. Computers like to hide it: on a Mac press Cmd + Shift + . in the Finder. If it did not arrive, press **Add file**, **Create new file**, type `.nojekyll` as the name and commit. The page also works without it.
+
+If you use git, this does the same as steps 1 and 2, once the empty repository exists:
+
+```
+git init -b main
+git add -A
+git commit -m "Brewer's Codex"
+git remote add origin https://github.com/<github-user>/brewers-codex.git
+git push -u origin main
+```
+
+## Add hand-written sheets, set by set
+
+Star Trek #001 to #090 is done: white and blue. These are the next stops. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
+
+| Star Trek | Cards | Start with |
+| --- | --- | --- |
+| Black | #091 to #136 | `node curate_codex.js scan TRK 091-136` |
+| Red | #137 to #181 | `node curate_codex.js scan TRK 137-181` |
+| Green | #182 to #225 | `node curate_codex.js scan TRK 182-225` |
+| Multicolor | #226 to #258 | `node curate_codex.js scan TRK 226-258` |
+| Spacecraft and artifacts | #259 to #274 | `node curate_codex.js scan TRK 259-274` |
+| Lands | #275 to #306 | `node curate_codex.js scan TRK 275-306` |
+
+**1. Scan.** The list shows each card with its text, ceiling tier, seats and best partners. Build-arounds of tier 2 and 3 come first, then cards whose wording may hide a rules trick. The rest are one-time effects and plain bodies: leave those, their automatic sheets are enough. To keep the list, add `> black.txt` at the end.
+
+**2. Write.** Put the new sheets into one file, for example `black.json`. Every card in the list ends with a `patch:` line, and that is how its entry begins. You can also give the list and this chapter to Claude or Gemini and ask for the file. A complete entry looks like this:
+
+```json
+{
+  "cards": {
+    "TRK-106": {
+      "name": "Elim Garak, Simple Tailor",
+      "oracleHash": "5b9dc677",
+      "telemetry": {
+        "ceilingReason": "Every choice of modes drains for 2. A card that asks you to choose each turn makes him a clock.",
+        "turnPlan": [
+          { "step": "Turn 3", "play": "Cast him. Test of Loyalty on turn 4 already drains for 2." },
+          { "step": "Every turn after", "play": "One modal card a turn. Keep two back for the last 4 life." }
+        ]
+      },
+      "clauses": [
+        { "abIndex": 2, "strategicRole": "The engine. It triggers as you choose, not as the spell resolves." }
+      ],
+      "techAndTraps": [
+        { "kind": "loophole", "title": "A countered spell still drains", "explanation": "You choose the mode while you cast. The drain happens even if the spell is countered.", "rules": ["601.2b", "700.17"] },
+        { "kind": "nonbo_trap", "title": "Two modes, one dilemma", "explanation": "Choosing two modes of one spell is still a single dilemma.", "rules": ["700.17"] }
+      ],
+      "partners": {
+        "pin": [
+          { "channel": "fuel_timing", "direction": "feeds_me", "name": "Test of Loyalty", "score": 91, "reason": "One black mana for a card and 2 life from each opponent.", "rules": ["700.17"] },
+          { "channel": "fuel_timing", "direction": "feeds_me", "name": "Tal Shiar Operative", "score": 86, "reason": "A common that asks you to choose in every attack.", "rules": ["700.17"] }
+        ],
+        "avoid": [
+          { "name": "Highly Illogical", "title": "Kicker is not a mode", "reason": "Paying kicker chooses nothing from a list, so he stays silent.", "rules": ["702.33a"] }
+        ]
+      }
+    }
+  }
+}
+```
+
+**3. Check.** `node curate_codex.js merge black.json --dry-run` writes nothing. Every mistake gets its own line: a card name that does not exist, a wrong channel or seat, a rule number that is not in the rulebook, a card listed as its own partner, a card text that has changed since.
+
+**4. Add.** `node curate_codex.js merge black.json` puts the sheets into `data/curated/TRK_overrides.json`, builds again, and names the files that changed. If anything is wrong, nothing is written at all.
+
+**5. Look.** `node curate_codex.js status TRK` shows a map of the set and what is still open. Reload `codex.html` to read the new sheets.
+
+**6. Put it online.** On GitHub press **Add file**, **Upload files**, drag the folder `data` in again and commit. GitHub keeps only what changed. If you still see the old sheets, press Ctrl + F5 (Mac: Cmd + Shift + R). The browser may keep old files for ten minutes.
+
+Other sets work the same way: `node curate_codex.js scan BLB`. A single card: `node curate_codex.js scan TRK Scotty`. All sets at a glance: `node curate_codex.js status`.
+
+### What an entry can hold
+
+| Field | Meaning |
+| --- | --- |
+| `name`, `oracleHash` | Always needed. The second is a fingerprint of the printed text. The scan prints both |
+| `telemetry` | `ceilingTier` 0 to 3 with its `ceilingReason`. `archetypeLanes` with `laneId` and `seat`: hero, enabler, amplifier, interaction or finisher. `turnPlan` with `step` and `play` |
+| `clauses` | A note on one line of the text. `abIndex` is the number of the line |
+| `techAndTraps` | `kind` is loophole, hidden_mode or nonbo_trap |
+| `bottlenecks` | `survivalRisks`, `combatBlockers`, `tempoLag`, `resourceTaxes` and `extraHazards`, each with `flag`, `severity` 1 to 3 and `note` |
+| `partners.pin` | `channel` and `direction`: fuel_timing (feeds_me, i_feed_it), bottleneck_rescue (fixes_me, i_fix_it), loophole_key (key_to_me, i_am_the_key) or shared_fuel_squad (co_pilot). `score` goes from 1 to 99. `flaw` names the bottleneck that a rescue fixes |
+| `partners.avoid` | Near-miss traps: they look right and are not |
+| `signals` | What the matcher reads on the card. `gate` names the special kind of card that an ability waits for. Change signals only when the automatic reading is wrong |
+
+- Write only what you want to change. Everything else stays automatic.
+- A patch adds and changes. It never drops a note that it does not name.
+- Lists are matched item by item: clauses by `abIndex`, bottlenecks by `flag`, rules notes by `title`, seats by `laneId`, turn steps by `step`, partners by `name` and `channel`, signals by `kind` and `src`.
+- `"remove": true` takes an item out. `"replaces": "<id>"` puts your rules note in the place of an automatic one. The scan lists the ids as "automatic notes".
+- A card of tier 0 or 1 can't be a hero.
+
+## Using the page
+
+Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-edge` when the collector number is not in the data. The set and the printed name work too, like `codex.html#BLB-Artist%27s%20Talent`. Back and Forward work.
+
+| On the page | What it does |
+| --- | --- |
+| Search box, or press `/` | Finds cards by name, creature type, keyword, set code or number. Words combine: `trk officer` |
+| Sheet Link | The two formulas that open any card from your Google Sheet, ready to paste |
+| Set explorer | Any set, with filters for tier 2 and 3, commons and uncommons, curated cards and colors |
+| Left and right arrow keys | The previous and next card of the set |
+| A bottleneck with rescues | Click it and channel 2 shows only the cards that fix it |
+| Giant-Killer low-rarity mode | On from the start. Commons and uncommons fill the lists, the two best rares or mythics of each channel stand apart |
+| + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
+| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. A card that lives on a subtype your pins do not bring, such as a Shrine payoff, never joins |
+
+| Channel | Question it answers |
+| --- | --- |
+| `fuel_timing` | Who feeds this card, in a window where it can use the fuel? And whom does it feed? |
+| `bottleneck_rescue` | Who cures its printed weakness cheaply? And whose weakness does it cure? |
+| `loophole_key` | Which card turns one of its rules quirks into an advantage? |
+| `shared_fuel_squad` | Which second threat runs on the same engine? |
+
+Some abilities wait for a special kind of card: "Whenever another Shrine you control enters", or a bonus that only reaches Angels. They count as an engine when the card on the page is such a card, makes one or asks for them. Otherwise only the part that always works is scored, and the sentence says what the rest waits for.
+
+## After you sync new cards
+
+1. In the Google Sheet, download the Standard_Cards tab and the Card_Abilities tab as CSV.
+2. Run `node build_codex_signals.js --cards path/to/Standard_Cards.csv --abilities path/to/Card_Abilities.csv`.
+3. Upload the folder `data` again, as in step 6 above. If it has more than 100 files by then, open the folder `data` on GitHub first and drag in `sets` alone, then `source`, `curated` and the single files.
+
+This copies both tabs into `data/source` and rebuilds everything. The columns USD, Popularity Rank and Owned are left out of the copy: the Codex never uses them, and your collection should not end up in a public repository. Later rebuilds need only `node build_codex_signals.js`.
+
+Your notes survive. If a card you wrote about got a new text or left Standard, the build tells you and keeps the note. If the sync rewrites the whole Standard_Cards tab, paste the formula into S1 again.
+
+## What is in here
+
+| File | What it is |
+| --- | --- |
+| `codex.html`, `codex_fonts.css` | The page and its two typefaces |
+| `index.html`, `.nojekyll` | For GitHub: the first passes visitors on to `codex.html`, the second says "publish as it is" |
+| `sheets/google_sheets_setup.md` | The two formulas for your Google Sheet, step by step |
+| `curate_codex.js` | Scan, merge and status, for adding hand-written sheets |
+| `build_codex_signals.js` | Compiles the cards and adds your notes |
+| `codex_match.js` | The four channels and the near-miss traps. The page and the build use the same file |
+| `codex_shell.js` | Completes a sketchpad to 60 cards and writes the list for MTG Arena |
+| `event_ledger_v06_2.js` | The frozen v0.6.2 engine, unchanged. It prices cards and picks for the 60-card list |
+| `codex_schema.json` | The exact shape of the set files and the notes |
+| `data/curated/*.json` | Hand-written notes. `curate_codex.js merge` adds to them. Your set files win over `seed_overrides.json` |
+| `data/source/*.csv` | Your Standard_Cards and Card_Abilities tabs, without the price, popularity and Owned columns |
+| `data/sets/<SET>.json` | Generated, without the notes. Never edit, safe to delete |
+| `data/sets/<SET>.js` | Generated, with the notes merged in. The page loads one when you open a card of that set |
+| `data/codex_manifest.js` | Generated. One line of facts for each card: enough for search, the set explorer and all four channels |
+| `data/engine_pool.js` | Generated. The card pool for the engine. It loads only when you complete a list |
+| `data/collector_numbers.json` | Collector numbers, because the sheet has no column for them |
+| `data/rules_index.json` | Every rule number of the Comprehensive Rules of November 6, 2026, to check citations. Numbers only, no text |
+| `tests/` | The three audits. `sheets_links.json` holds what a real Google Sheet made of the formulas |
+
+## Look something up without the page
+
+```
+node build_codex_signals.js --partners "Mai, Jaded Edge"
+node build_codex_signals.js --partners "Mai, Jaded Edge" --low-rarity
+node build_codex_signals.js --partners "Brad Boimler" --colors WU
+node build_codex_signals.js --card "Conquest Mission"
+node build_codex_signals.js --check
+```
+
+In a page of your own, two script tags are enough, and they also work from your disk:
+
+```html
+<meta charset="utf-8">
+<script src="codex_match.js"></script>
+<script src="data/codex_manifest.js"></script>
+<script>
+  const pool = CodexMatch.unpack(CODEX_MANIFEST), card = CodexMatch.findKey(pool, "TRK-005");
+  const result = CodexMatch.findCardPartners(card, pool, { giantKillerRarity: true, colors: "WG", views: true });
+</script>
+```
+
+## Check everything
+
+`node tests/audit_c3.js` runs all three audits in about ten minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about three minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
+
+## Good to know
+
+- Cards are keyed `<SET>-<number>` or `<SET>-<name>`, never by STD number. Those are row numbers and shift with every sync.
+- The automatic layer reads printed text and is not perfect. In the last hand check 38 of 40 random suggestions were right, and the two wrong ones are fixed now. Cards with a star are checked line by line.
+- The sketchpad lives in your browser, not in the repository. Another browser starts with an empty one. The same goes for the address you typed into Sheet Link.
+- The typefaces are Montserrat and Roboto, both under the SIL Open Font License 1.1.

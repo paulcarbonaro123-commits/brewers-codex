@@ -1063,7 +1063,7 @@
          },
          "filter": {
           "type": "object",
-          "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+          "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, token, nontoken, legendary, kw, other (not the card itself). either: one of the types or one of sub is enough. both: the types have to be on one card, such as an artifact creature. any: each of the types qualifies on its own, such as artifacts and creatures."
          },
          "effect": {
           "type": "string",
@@ -1086,6 +1086,71 @@
          "tag": {
           "type": "string",
           "minLength": 1
+         },
+         "gate": {
+          "$ref": "#/$defs/gate"
+         },
+         "per": {
+          "$ref": "#/$defs/per"
+         },
+         "reach": {
+          "type": "object",
+          "properties": {
+           "sub": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "types": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "all": {
+            "type": "boolean",
+            "description": "It has to be all of these types at once, such as an artifact creature."
+           },
+           "either": {
+            "type": "boolean",
+            "description": "One of sub or one of types is enough."
+           },
+           "token": {
+            "type": "boolean"
+           },
+           "nontoken": {
+            "type": "boolean"
+           },
+           "legendary": {
+            "type": "boolean"
+           },
+           "faceDown": {
+            "type": "boolean"
+           },
+           "kw": {
+            "type": "string"
+           },
+           "other": {
+            "type": "boolean",
+            "description": "The card that has the ability does not count itself."
+           }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "description": "On a want: everything this ability does goes to this special kind of card, as in put a +1/+1 counter on target Goblin. Without one there is no point in feeding it."
+         },
+         "after": {
+          "type": "string",
+          "description": "On counters: the counter that sets the bonus off. The card is sacrificed then, so it happens once, such as fourth plan counter."
+         },
+         "when": {
+          "type": "string",
+          "description": "The trigger in plain words, set when the bonus only reaches a special kind of creature or permanent (see filter), such as you gain life."
+         },
+         "base": {
+          "type": "boolean",
+          "description": "On subtype_bodies: the count starts above zero, so the card also works without any such card."
          },
          "remove": {
           "const": true,
@@ -1215,7 +1280,7 @@
          },
          "filter": {
           "type": "object",
-          "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+          "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, token, nontoken, legendary, kw, other (not the card itself). either: one of the types or one of sub is enough. both: the types have to be on one card, such as an artifact creature. any: each of the types qualifies on its own, such as artifacts and creatures."
          },
          "effect": {
           "type": "string",
@@ -1238,6 +1303,71 @@
          "tag": {
           "type": "string",
           "minLength": 1
+         },
+         "gate": {
+          "$ref": "#/$defs/gate"
+         },
+         "per": {
+          "$ref": "#/$defs/per"
+         },
+         "reach": {
+          "type": "object",
+          "properties": {
+           "sub": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "types": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "all": {
+            "type": "boolean",
+            "description": "It has to be all of these types at once, such as an artifact creature."
+           },
+           "either": {
+            "type": "boolean",
+            "description": "One of sub or one of types is enough."
+           },
+           "token": {
+            "type": "boolean"
+           },
+           "nontoken": {
+            "type": "boolean"
+           },
+           "legendary": {
+            "type": "boolean"
+           },
+           "faceDown": {
+            "type": "boolean"
+           },
+           "kw": {
+            "type": "string"
+           },
+           "other": {
+            "type": "boolean",
+            "description": "The card that has the ability does not count itself."
+           }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "description": "On a want: everything this ability does goes to this special kind of card, as in put a +1/+1 counter on target Goblin. Without one there is no point in feeding it."
+         },
+         "after": {
+          "type": "string",
+          "description": "On counters: the counter that sets the bonus off. The card is sacrificed then, so it happens once, such as fourth plan counter."
+         },
+         "when": {
+          "type": "string",
+          "description": "The trigger in plain words, set when the bonus only reaches a special kind of creature or permanent (see filter), such as you gain life."
+         },
+         "base": {
+          "type": "boolean",
+          "description": "On subtype_bodies: the count starts above zero, so the card also works without any such card."
          },
          "remove": {
           "const": true,
@@ -2220,7 +2350,7 @@
        },
        "filter": {
         "type": "object",
-        "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+        "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, token, nontoken, legendary, kw, other (not the card itself). either: one of the types or one of sub is enough. both: the types have to be on one card, such as an artifact creature. any: each of the types qualifies on its own, such as artifacts and creatures."
        },
        "effect": {
         "type": "string"
@@ -2242,6 +2372,71 @@
        },
        "tag": {
         "type": "string"
+       },
+       "gate": {
+        "$ref": "#/$defs/gate"
+       },
+       "per": {
+        "$ref": "#/$defs/per"
+       },
+       "reach": {
+        "type": "object",
+        "properties": {
+         "sub": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "types": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "all": {
+          "type": "boolean",
+          "description": "It has to be all of these types at once, such as an artifact creature."
+         },
+         "either": {
+          "type": "boolean",
+          "description": "One of sub or one of types is enough."
+         },
+         "token": {
+          "type": "boolean"
+         },
+         "nontoken": {
+          "type": "boolean"
+         },
+         "legendary": {
+          "type": "boolean"
+         },
+         "faceDown": {
+          "type": "boolean"
+         },
+         "kw": {
+          "type": "string"
+         },
+         "other": {
+          "type": "boolean",
+          "description": "The card that has the ability does not count itself."
+         }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "On a want: everything this ability does goes to this special kind of card, as in put a +1/+1 counter on target Goblin. Without one there is no point in feeding it."
+       },
+       "after": {
+        "type": "string",
+        "description": "On counters: the counter that sets the bonus off. The card is sacrificed then, so it happens once, such as fourth plan counter."
+       },
+       "when": {
+        "type": "string",
+        "description": "The trigger in plain words, set when the bonus only reaches a special kind of creature or permanent (see filter), such as you gain life."
+       },
+       "base": {
+        "type": "boolean",
+        "description": "On subtype_bodies: the count starts above zero, so the card also works without any such card."
        }
       },
       "required": [
@@ -2367,7 +2562,7 @@
        },
        "filter": {
         "type": "object",
-        "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+        "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, token, nontoken, legendary, kw, other (not the card itself). either: one of the types or one of sub is enough. both: the types have to be on one card, such as an artifact creature. any: each of the types qualifies on its own, such as artifacts and creatures."
        },
        "effect": {
         "type": "string"
@@ -2389,6 +2584,71 @@
        },
        "tag": {
         "type": "string"
+       },
+       "gate": {
+        "$ref": "#/$defs/gate"
+       },
+       "per": {
+        "$ref": "#/$defs/per"
+       },
+       "reach": {
+        "type": "object",
+        "properties": {
+         "sub": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "types": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "all": {
+          "type": "boolean",
+          "description": "It has to be all of these types at once, such as an artifact creature."
+         },
+         "either": {
+          "type": "boolean",
+          "description": "One of sub or one of types is enough."
+         },
+         "token": {
+          "type": "boolean"
+         },
+         "nontoken": {
+          "type": "boolean"
+         },
+         "legendary": {
+          "type": "boolean"
+         },
+         "faceDown": {
+          "type": "boolean"
+         },
+         "kw": {
+          "type": "string"
+         },
+         "other": {
+          "type": "boolean",
+          "description": "The card that has the ability does not count itself."
+         }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "On a want: everything this ability does goes to this special kind of card, as in put a +1/+1 counter on target Goblin. Without one there is no point in feeding it."
+       },
+       "after": {
+        "type": "string",
+        "description": "On counters: the counter that sets the bonus off. The card is sacrificed then, so it happens once, such as fourth plan counter."
+       },
+       "when": {
+        "type": "string",
+        "description": "The trigger in plain words, set when the bonus only reaches a special kind of creature or permanent (see filter), such as you gain life."
+       },
+       "base": {
+        "type": "boolean",
+        "description": "On subtype_bodies: the count starts above zero, so the card also works without any such card."
        }
       },
       "required": [
@@ -2474,6 +2734,162 @@
    ],
    "additionalProperties": false,
    "description": "Block 5. Objects, not strings: two cards shake hands only when window, size, type and side of the table fit."
+  },
+  "gate": {
+   "type": "object",
+   "properties": {
+    "on": {
+     "enum": [
+      "enters",
+      "cast",
+      "attacks",
+      "connects",
+      "dies",
+      "leaves",
+      "sacrifice",
+      "tapped",
+      "turned_up",
+      "counter",
+      "event",
+      "tap",
+      "control",
+      "have",
+      "is",
+      "graveyard",
+      "hand"
+     ],
+     "description": "What has to happen with such a card. enters to event are triggers (connects: it deals combat damage to a player), tap and sacrifice are also costs, and control to hand are conditions."
+    },
+    "sub": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "all": {
+     "type": "boolean",
+     "description": "It has to be all of these types at once, such as an artifact creature."
+    },
+    "either": {
+     "type": "boolean",
+     "description": "One of sub or one of types is enough."
+    },
+    "token": {
+     "type": "boolean"
+    },
+    "nontoken": {
+     "type": "boolean"
+    },
+    "legendary": {
+     "type": "boolean"
+    },
+    "faceDown": {
+     "type": "boolean"
+    },
+    "kw": {
+     "type": "string"
+    },
+    "other": {
+     "type": "boolean",
+     "description": "The card that has the ability does not count itself."
+    },
+    "self": {
+     "type": "boolean",
+     "description": "The card meets this by itself: as it enters, leaves or attacks, or with a token that it brings along."
+    },
+    "theirs": {
+     "type": "boolean",
+     "description": "It is about a card that an opponent controls, so no card of yours brings it about."
+    },
+    "n": {
+     "type": "integer",
+     "description": "How many of them, when it takes more than one."
+    },
+    "when": {
+     "type": "string",
+     "description": "The condition in plain words, such as another Shrine you control enters."
+    },
+    "also": {
+     "type": "array",
+     "description": "More conditions that have to be met at the same time.",
+     "items": {
+      "$ref": "#/$defs/gate"
+     }
+    }
+   },
+   "required": [
+    "on",
+    "when"
+   ],
+   "additionalProperties": false,
+   "description": "The special kind of card that an ability waits for: a subtype, a rare card type, a token, a legend. Creatures, lands, instants, sorceries and your own steps are no gate, because every deck has them. On a want it is what the payoff takes besides its fuel."
+  },
+  "per": {
+   "type": "object",
+   "properties": {
+    "on": {
+     "enum": [
+      "control",
+      "graveyard",
+      "hand"
+     ]
+    },
+    "sub": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "all": {
+     "type": "boolean",
+     "description": "It has to be all of these types at once, such as an artifact creature."
+    },
+    "either": {
+     "type": "boolean",
+     "description": "One of sub or one of types is enough."
+    },
+    "token": {
+     "type": "boolean"
+    },
+    "nontoken": {
+     "type": "boolean"
+    },
+    "legendary": {
+     "type": "boolean"
+    },
+    "faceDown": {
+     "type": "boolean"
+    },
+    "kw": {
+     "type": "string"
+    },
+    "other": {
+     "type": "boolean",
+     "description": "The card that has the ability does not count itself."
+    },
+    "each": {
+     "type": "string",
+     "description": "What is counted, in plain words, such as Shrines you control."
+    }
+   },
+   "required": [
+    "on",
+    "each"
+   ],
+   "additionalProperties": false,
+   "description": "The amount counts this special kind of card, so one copy alone does very little."
   },
   "partners": {
    "type": "object",

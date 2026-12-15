@@ -7,22 +7,22 @@ Node v22.23.5, HeadlessChrome/158.0.8127.107 headless, Intel(R) Xeon(R) Processo
 ====================================================================================================
 PASS 1   The page in headless Chrome, from disk and over http
 ====================================================================================================
-  PASS  data/codex_manifest.js is smaller than 2.5 MB  (1,423 KB. The one-file index of Milestone C1
+  PASS  data/codex_manifest.js is smaller than 2.5 MB  (1,529 KB. The one-file index of Milestone C1
         was 12.0 MB)
-  PASS  and smaller than 400 KB compressed  (222 KB)
+  PASS  and smaller than 400 KB compressed  (235 KB)
   PASS  every set has its on-demand script next to its .json file  (44 sets. The largest is TRK.js,
-        851 KB, 125 KB compressed)
-  PASS  codex.html from disk: five blocks and four channels in less than 400 ms  (all best 256,
-        median 309, slowest 329 ms; the five blocks alone best 130, median 137, slowest 151 ms; 9
+        853 KB, 125 KB compressed)
+  PASS  codex.html from disk: five blocks and four channels in less than 400 ms  (all best 228,
+        median 269, slowest 285 ms; the five blocks alone best 100, median 115, slowest 128 ms; 9
         loads, each in a fresh browser profile)
   PASS  codex.html#TRK-005 from disk: five blocks and four channels in less than 400 ms  (all best
-        243, median 308, slowest 352 ms; the five blocks alone best 123, median 138, slowest 164 ms;
+        244, median 261, slowest 288 ms; the five blocks alone best 105, median 114, slowest 138 ms;
         9 loads, each in a fresh browser profile)
-  PASS  codex.html over http: five blocks and four channels in less than 400 ms  (all best 260,
-        median 315, slowest 355 ms; the five blocks alone best 129, median 149, slowest 197 ms; 9
+  PASS  codex.html over http: five blocks and four channels in less than 400 ms  (all best 259,
+        median 271, slowest 334 ms; the five blocks alone best 117, median 131, slowest 187 ms; 9
         loads, each in a fresh browser profile)
   PASS  codex.html#TRK-005 over http: five blocks and four channels in less than 400 ms  (all best
-        266, median 271, slowest 344 ms; the five blocks alone best 126, median 138, slowest 176 ms;
+        246, median 267, slowest 302 ms; the five blocks alone best 110, median 128, slowest 139 ms;
         9 loads, each in a fresh browser profile)
         Times run from the start of the navigation and include reading the files. The first search of a visit takes about 100 to 150 ms because the browser still has to compile the matcher.
   PASS  no console message and no page error in any of these 36 loads
@@ -54,14 +54,14 @@ PASS 1   The page in headless Chrome, from disk and over http
   PASS  Enter in the search box opens the first hit
   PASS  the arrow keys step through the set, and / jumps to the search box
   PASS  Next walks through all 306 Star Trek cards in collector order without a miss  (each step
-        best 10, median 25, slowest 94 ms)
-  PASS  607 cards from all sets open correctly  (median 25 ms each, the set script included)
+        best 10, median 25, slowest 116 ms)
+  PASS  607 cards from all sets open correctly  (median 22 ms each, the set script included)
   PASS  no card shows a raw symbol or a missing value
-  PASS  another set's script loads on demand in less than 30 ms  (best 1, median 5, slowest 27 ms
+  PASS  another set's script loads on demand in less than 30 ms  (best 1, median 4, slowest 34 ms
         for 43 sets)
   PASS  the long visit (933 cards) leaves no console message and no page error
   PASS  pictures are asked for one at a time: six quick steps make 3 requests, and the last card
-        wins  (221 ms, 173 ms, 151 ms apart. A stand-in answered, not Scryfall itself)
+        wins  (219 ms, 170 ms, 170 ms apart. A stand-in answered, not Scryfall itself)
   PASS  without a connection nothing is requested, and the card is drawn from its own text instead
   PASS  if Scryfall can't be reached the page asks once, then pauses, and the drawn card stays  (the
         browser itself logs that one failed request; nothing else)
@@ -69,28 +69,28 @@ PASS 1   The page in headless Chrome, from disk and over http
 ====================================================================================================
 PASS 2   Sub-views, Low-Rarity mode, colors, traps, sketchpad
 ====================================================================================================
-  PASS  channel 1 opens on Feeds me, and both sub-tabs carry live counts  (Feeds me 467, What I feed
+  PASS  channel 1 opens on Feeds me, and both sub-tabs carry live counts  (Feeds me 427, What I feed
         107)
   PASS  channel 2 opens on Fixes my flaws, with Flaws I fix second  (Fixes my flaws 61, Flaws I fix
         62)
   PASS  a click on the other sub-tab shows the other list, and the directions are never mixed
   PASS  a card that nothing feeds opens on What I feed by itself  (Peace in Our Time: Feeds me 0,
-        What I feed 36)
+        What I feed 34)
   PASS  the page shows exactly what the full records say, for 36 cards  (four channels, spotlight
         and traps, name by name)
   PASS  Giant-Killer mode is on from the start: only commons and uncommons in the main lists, two
         rares or mythics apart for each channel  (8 + 2, 8 + 2, 8 + 2, 8 + 2)
-  PASS  switched off, every rarity shares one list  (14 rares and mythics in the four lists)
+  PASS  switched off, every rarity shares one list  (15 rares and mythics in the four lists)
   PASS  Card's colors keeps every shelf to cards that white mana alone can cast  (Boimler: 40 cards,
-        none outside white. With All colors there were 5)
-  PASS  +1 splash with the green bubble adds green cards and nothing else  (40 cards, 18 of them
+        none outside white. With All colors there were 7)
+  PASS  +1 splash with the green bubble adds green cards and nothing else  (40 cards, 19 of them
         green)
   PASS  All colors opens the whole pool again
   PASS  the handoff's own examples are one click away  (green bubble: I'm a Doctor, Not a . . . and
         Mossborn Hydra; blue bubble: Geordi La Forge and Zefram Cochrane)
   PASS  a near-miss trap is a link: Moonshadow opens its own sheet  (ECL-moonshadow)
   PASS  a click on a bottleneck scrolls to channel 2 and lists only its rescues  (Tactical Officer,
-        chump blocked: 93 rescues)
+        chump blocked: 92 rescues)
   PASS  Show more opens the longer list  (8 rows, then 60)
   PASS  the set explorer opens on Star Trek, #001 to #306 in collector order, with all 44 sets to
         choose from
@@ -114,10 +114,10 @@ PASS 2   Sub-views, Low-Rarity mode, colors, traps, sketchpad
   PASS  no console message and no page error in all of pass 2
   PASS  on a phone (390 pixels) nothing sticks out sideways  (4 cards)
   PASS  120 random sets of pins all end at 60 cards, 4 rares and 4 mythics at most, pins untouched,
-        and nothing rare added  (best 50, median 198, slowest 771 ms)
+        and nothing rare added  (best 58, median 214, slowest 729 ms)
   PASS  a completed list starts with the pins' own partners and never holds one of their traps  (4
-        Oberth-Class Starship, 4 Class-F Shuttlecraft, 2 Southern Air Temple, 4 Conquest Mission, 4
-        Test of Conviction, 2 Wedgelight Rammer)
+        Oberth-Class Starship, 4 Class-F Shuttlecraft, 4 Test of Conviction, 4 Ajani's Pridemate, 4
+        Conquest Mission)
   PASS  the deck engine event_ledger_v06_2.js is the frozen file, byte for byte
 
 ====================================================================================================
@@ -136,7 +136,7 @@ PASS 3   Milestone C1 again, the hand-written layer, and the slim manifest
   PASS  its rule references are exact section numbers  (101 different sections, cited 449 times)
   PASS  the files in data are exactly what the build writes now  (90 files)
   PASS  no price, popularity rank or collection count is in any public file
-  PASS  every one of the 5460 cards can be looked up  (136,915 rows, 18 ms per search)
+  PASS  every one of the 5460 cards can be looked up  (136,811 rows, 22 ms per search)
   PASS  and every one of those rows is a complete sentence
   PASS  eight rules that read only the printed text find no suggestion a card can't keep  (357 rows
         tested, for example: nothing but legendary spells for a card that counts legendary spells)
@@ -410,9 +410,6 @@ W. Commons and uncommons 58, rares 0, mythics 2, lands 23. Plan: Go Wide.
    3 Brad Boimler, Eager Ensign  [pin]
    4 Oberth-Class Starship  [pin]
    2 Captain Jean-Luc Picard  [pin]
-   4 Conquest Mission  [partner]
-       Conquest Mission gets its bigger effect at 6 quest counters. With Brad Boimler active each
-       trigger places two instead of one, so it gets there in 3 triggers, not 6.
    2 U.S.S. Cerritos, Following Up  [partner]
        Stationing U.S.S. Cerritos taps Brad Boimler as a cost, so Brad Boimler's trigger goes on the
        stack above it and resolves first: the charge counters then arrive with one extra, and so
@@ -423,20 +420,21 @@ W. Commons and uncommons 58, rares 0, mythics 2, lands 23. Plan: Go Wide.
    4 Wanderbrine Trapper  [partner]
        Wanderbrine Trapper's cost taps Brad Boimler, so Brad Boimler's trigger goes on the stack
        above it and resolves first: every counter after that gets one extra this turn.
-   3 Summon: Primal Garuda  [engine]
-       Removal on a 3/3 flying body for 4 mana.
+   4 Descendant of Storms  [partner]
+       Descendant of Storms puts a +1/+1 counter on itself again and again. With Brad Boimler 1
+       becomes 2. Attacking taps Brad Boimler, and you stack the triggers so its bonus comes first.
    4 Bovine Intervention  [engine]
        Removal: one of the best-priced answers in these colors.
    4 Harsh Annotation  [engine]
        Removal: one of the best-priced answers in these colors.
-   2 Southern Air Temple  [engine]
-       Southern Air Temple puts a +1/+1 counter on your whole team again and again. With Brad
-       Boimler every one of them gets an extra counter.
-   1 Dawnwing Marshal  [engine]
-       Feeds Captain Jean-Luc Picard, which makes a creature token whenever you cast a spell; this
-       card makes that happen.
+   4 Glorifier of Suffering  [engine]
+       Captain Jean-Luc Picard supplies tokens to sacrifice to Glorifier of Suffering.
+   2 S.H.I.E.L.D. Helicarrier  [engine]
+       Crewing S.H.I.E.L.D. Helicarrier taps Brad Boimler at instant speed as a cost, so Brad
+       Boimler's trigger goes on the stack above it and resolves first: every counter after that
+       gets one extra this turn.
   23 Plains  [land]
-       Plains: 35 of the deck's 35 colored mana symbols are W.
+       Plains: 33 of the deck's 33 colored mana symbols are W.
 
 Pins: 3 Mai, Jaded Edge
 R. Commons and uncommons 60, rares 0, mythics 0, lands 23. Plan: Spells Matter. 
@@ -491,10 +489,10 @@ WR. Commons and uncommons 56, rares 4, mythics 0, lands 23. Plan: Go Wide.
        Removal: one of the best-priced answers in these colors.
    4 Bovine Intervention  [engine]
        Removal: one of the best-priced answers in these colors.
-   2 Southern Air Temple  [engine]
-       Makes your creatures better, and the deck has plenty of them.
    4 Brimstone Roundup  [engine]
        Brimstone Roundup keeps making bodies, and Impact Tremors triggers for each.
+   2 Felidar Savior  [engine]
+       Makes your creatures better, and the deck has plenty of them.
    4 Dedicated Commons  [land]
        Dual land for R/W, usually untapped.
    4 Raucous Carnival  [land]
@@ -510,15 +508,14 @@ The list copied from the page in pass 2, as MTG Arena reads it:
   3 Brad Boimler, Eager Ensign
   2 Captain Jean-Luc Picard
   2 Adagia, Windswept Bastion
-  4 Conquest Mission
   2 U.S.S. Cerritos, Following Up
   4 Tactical Officer
   4 Wanderbrine Trapper
-  3 Summon: Primal Garuda
+  4 Descendant of Storms
   4 Bovine Intervention
   4 Harsh Annotation
-  2 Southern Air Temple
-  1 Dawnwing Marshal
+  4 Glorifier of Suffering
+  2 S.H.I.E.L.D. Helicarrier
   21 Plains
 
 ====================================================================================================

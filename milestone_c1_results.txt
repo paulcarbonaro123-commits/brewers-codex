@@ -8,11 +8,11 @@ Node v22.23.5 on Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
 PASS 1   Whole pool: speed, schema, hero seats
 ====================================================================================================
   PASS  all 5,460 cards compile  (5460 records)
-  PASS  a cold compile in a fresh Node process takes less than 2.5 s  (best of seven 1.76 s, median 1.85 s, slowest 1.94 s)
+  PASS  a cold compile in a fresh Node process takes less than 2.5 s  (best of seven 1.98 s, median 2.04 s, slowest 2.21 s)
         The best run is the cost of the program. Slower runs are other work on the same machine.
   PASS  every card and every curated file fits codex_schema.json  (5460 cards, 3 files)
   PASS  no card with ceilingTier 0 or 1 sits in a hero seat  (0 found)
-        Tiers: 0 flat 286 | 1 one-shot or answer 2960 | 2 multiplier 1952 | 3 compounding 262.  Cards with a hero seat: 1188.
+        Tiers: 0 flat 286 | 1 one-shot or answer 2962 | 2 multiplier 1950 | 3 compounding 262.  Cards with a hero seat: 1188.
   PASS  every tier example in the handoff comes out right without any curated help  (13 of 13)
         Hunted Bonebrute: tier 1, station_spacecraft as enabler, tribal:Skeleton as enabler
         Callous Sell-Sword // Burn Together: tier 1, venom_fight as interaction, control_sweep as interaction, aristocrats as enabler, counters_scale as enabler, raid_burn as enabler
@@ -40,8 +40,8 @@ Checks from the handoff
   PASS  the automatic layer alone finds the same core  (curated layer switched off)
  Brad Boimler, Eager Ensign
   PASS  Station cards are in loophole_key  (Oberth-Class Starship, Adagia, Windswept Bastion)
-  PASS  untappers are in loophole_key  (I'm a Doctor, Not a . . ., Tezzeret, Cruel Captain)
-  PASS  permanents that place or count counters are there  (21 of them)
+  PASS  untappers are in loophole_key  (I'm a Doctor, Not a . . ., Thistledown Players)
+  PASS  permanents that place or count counters are there  (20 of them)
   PASS  Moonshadow is flagged as a trap with and without the curated layer
  Andromedan Automatons
   PASS  free discard and looting outlets are in fuel_timing, Bloodthorn Flail among them  (Liliana the Faultless, Bloodthorn Flail, Gristle Glutton, Kitsa, Otterball Elite, Professor Zei, Anthropologist, Matzalantli, the Great Door // The Core)
@@ -170,7 +170,7 @@ BLOCK 5  signals
   squad   cheap_noncreature_spells(3)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (1516 cards in the pool qualify)
+  fuel_timing   (1510 cards in the pool qualify)
     95  Firebending Student [TLA rare {1}{R}] *  feeds_me
         The two-drop that pays for her. It attacks beside her and adds {R} equal to its own power,
         and prowess grows that power with every spell you cast first. Two cheap spells before combat
@@ -195,7 +195,7 @@ PARTNERS  All-Rarity mode
         3 of 3.
     67  Torgal, A Fine Hound [FIN uncommon {1}{G}]  i_feed_it
         Mai is a Human for 2 mana, which is what Torgal rewards.
-  bottleneck_rescue   (225 cards in the pool qualify)
+  bottleneck_rescue   (222 cards in the pool qualify)
     96  Demonic Ruckus [OTJ uncommon {1}{R}] *  fixes_me
         Plot it for {R} on an idle turn and cast it for nothing later. She gets trample, menace and
         +1/+1 for good, the free cast is a prowess trigger, and it draws a card if she dies. That
@@ -253,7 +253,7 @@ PARTNERS  All-Rarity mode
         Two threats on one fuel, so one removal spell doesn't end the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (1516 cards in the pool qualify)
+  fuel_timing   (1510 cards in the pool qualify)
     88  Zuko, Exiled Prince [TLA uncommon {3}{R}] *  feeds_me
         Firebending 3 is exactly her exhaust cost. Attack with both, pay after blocks, and all your
         lands are free for tricks. [702.189a]
@@ -284,7 +284,7 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         mean three red mana: the whole exhaust.
      spotlight  End-Blaze Epiphany [ECL rare {X}{R}]
         End-Blaze Epiphany is a 1-mana (X can be 0) instant: one more trigger for Mai.
-  bottleneck_rescue   (225 cards in the pool qualify)
+  bottleneck_rescue   (222 cards in the pool qualify)
     96  Demonic Ruckus [OTJ uncommon {1}{R}] *  fixes_me
         Plot it for {R} on an idle turn and cast it for nothing later. She gets trample, menace and
         +1/+1 for good, the free cast is a prowess trigger, and it draws a card if she dies. That
@@ -457,7 +457,7 @@ BLOCK 5  signals
   squad   counters(3), tapping_creatures(1)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (888 cards in the pool qualify)
+  fuel_timing   (814 cards in the pool qualify)
     86  Test of Conviction [TRK uncommon {1}{W}] *  feeds_me
         A +1/+1 counter on each creature for two mana. Tap him first and everyone gets two. [614.16]
     84  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  feeds_me
@@ -470,14 +470,13 @@ PARTNERS  All-Rarity mode
     82  Ajani Resolute [FRA mythic {1}{W}]  feeds_me
         Ajani Resolute puts a loyalty counter on itself again and again. With Brad Boimler 1 becomes
         2. Brad Boimler attacks with lifelink, so one swing does both jobs. [603.3b, 614.16]
-    82  Lyra, Archangel of Dawn [FRA rare {2}{W}]  feeds_me
-        Lyra puts a +1/+1 counter on each Angel you control again and again. With Brad Boimler every
-        one of them gets an extra counter. Brad Boimler attacks with lifelink, so one swing does
-        both jobs. [603.3b, 614.16]
     82  Sally Pride, Lioness Leader [TMT rare {3}{W}{W}]  feeds_me
         Sally Pride puts a +1/+1 counter on your whole team again and again. With Brad Boimler every
         one of them gets an extra counter. Attacking taps Brad Boimler, and you stack the triggers
         so its bonus comes first. [603.3b, 614.16]
+    81  Ajani's Pridemate [FDN uncommon {1}{W}]  feeds_me
+        Ajani's Pridemate puts a +1/+1 counter on itself again and again. With Brad Boimler 1
+        becomes 2. Brad Boimler attacks with lifelink, so one swing does both jobs. [603.3b, 614.16]
     75  Captain Jean-Luc Picard [TRK mythic {2}{W}]  i_feed_it
         Brad Boimler is a 2-mana Officer: one of the 7 bodies Captain Jean-Luc Picard wants to tap,
         summoning sick or not. [302.6]
@@ -501,7 +500,7 @@ PARTNERS  All-Rarity mode
         Take Up the Shield answers their removal spell for 2 mana (indestructible). [702.12b]
     61  Unidentified Hovership [DSK rare {1}{W}{W}]  i_fix_it
         Brad Boimler crews alone: 2 power for 2 mana.
-  loophole_key   (400 cards in the pool qualify)
+  loophole_key   (395 cards in the pool qualify)
     94  Oberth-Class Starship [TRK common {1}{W}] *  key_to_me
         A two-mana ship that fetches its own land. He stations it for three, and the next 2-power
         creature makes it six: online. [603.3, 702.184a]
@@ -520,17 +519,16 @@ PARTNERS  All-Rarity mode
         Airbender Ascension gets its bigger effect at 4 quest counters. With Brad Boimler active
         each trigger places two instead of one, so it gets there in 2 triggers, not 4. [614.16,
         616.1]
-    79  Tezzeret, Cruel Captain [EOE mythic {3}]  key_to_me
-        Tezzeret untaps Brad Boimler every turn so it can be tapped a second time. Each time the
-        trigger resolves the bonus goes up by one more, and Tezzeret places a counter itself.
-        [603.2, 701.26]
+    75  Thistledown Players [BLB common {2}{W}]  key_to_me
+        Thistledown Players untaps Brad Boimler every turn so it can be tapped a second time. Each
+        time the trigger resolves the bonus goes up by one more. [603.2, 701.26]
     72  Delney, Streetwise Lookout [MKM mythic {2}{W}]  i_am_the_key
         Delney makes Brad Boimler's trigger happen an additional time. [603.2d]
     72  Lt. Cmdr. Geordi La Forge [TRK rare {2}{U}]  key_to_me
         Two counter effects on one permanent: you choose the order. Take Brad Boimler's extra one
         first, then double it with Lt. Cmdr. Geordi La Forge, so a single counter becomes four.
         [616.1, 616.1f]
-  shared_fuel_squad   (213 cards in the pool qualify)
+  shared_fuel_squad   (170 cards in the pool qualify)
     89  Mossborn Hydra [FDN rare {2}{G}] *  co_pilot
         Counters are the shared fuel. Tap him before your land drop: each time the Hydra doubles, it
         gets one more on top, and the next doubling builds on that. [614.16]
@@ -540,45 +538,47 @@ PARTNERS  All-Rarity mode
     70  Yoshimaru, Beloved Companion [FRA uncommon {2}{W}]  co_pilot
         Counters feed both: Brad Boimler (one extra each time) and Yoshimaru (one extra each time).
         Two threats on one fuel, so one removal spell doesn't end the plan.
-    66  Belladonna Took [HOB rare {1}{W}]  co_pilot
-        Counters feed both Brad Boimler and Belladonna Took. Two threats on one fuel, so one removal
-        spell doesn't end the plan.
     65  Agent Maria Hill [MSH uncommon {W}]  co_pilot
         Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
         turn) and Agent Maria Hill (draws cards). Two threats on one fuel, so one removal spell
         doesn't end the plan.
+    65  Guiding Hydra [FRA rare {X}{W}]  co_pilot
+        Counters feed both Brad Boimler and Guiding Hydra. Two threats on one fuel, so one removal
+        spell doesn't end the plan.
     65  Sunstar Chaplain [EOE rare {1}{W}]  co_pilot
         Counters feed both Brad Boimler and Sunstar Chaplain. Two threats on one fuel, so one
         removal spell doesn't end the plan.
-    64  Sulu, Space Swashbuckler [TRK rare {1}{W}]  co_pilot
+    60  Sulu, Space Swashbuckler [TRK rare {1}{W}]  co_pilot
         Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
         turn) and Sulu (draws cards). Two threats on one fuel, so one removal spell doesn't end the
         plan.
-    61  Tributary Vaulter [ECL common {2}{W}]  co_pilot
+    57  Tributary Vaulter [ECL common {2}{W}]  co_pilot
         Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
         turn) and Tributary Vaulter (adds power). Two threats on one fuel, so one removal spell
         doesn't end the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (888 cards in the pool qualify)
+  fuel_timing   (814 cards in the pool qualify)
     86  Test of Conviction [TRK uncommon {1}{W}] *  feeds_me
         A +1/+1 counter on each creature for two mana. Tap him first and everyone gets two. [614.16]
     84  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  feeds_me
         Attack with him first, then cast a ship in your second main phase. It enters with three
         charge counters instead of two, and a ship that needs 6 is already halfway there. [122.6,
         616.1]
-    81  Political Triumph [MSH uncommon {W}]  feeds_me
-        Political Triumph puts a +1/+1 counter on your whole team again and again. With Brad Boimler
-        every one of them gets an extra counter. [603.3b, 614.16]
     81  Ajani's Pridemate [FDN uncommon {1}{W}]  feeds_me
         Ajani's Pridemate puts a +1/+1 counter on itself again and again. With Brad Boimler 1
         becomes 2. Brad Boimler attacks with lifelink, so one swing does both jobs. [603.3b, 614.16]
     81  Unflinching Hortimancer [FRA common {1}{W}]  feeds_me
         Unflinching Hortimancer puts a +1/+1 counter on itself again and again. With Brad Boimler 1
         becomes 2. Brad Boimler attacks with lifelink, so one swing does both jobs. [603.3b, 614.16]
-    81  Southern Air Temple [TLA uncommon {3}{W}]  feeds_me
-        Southern Air Temple puts a +1/+1 counter on your whole team again and again. With Brad
-        Boimler every one of them gets an extra counter. [603.3b, 614.16]
+    78  Descendant of Storms [TDM uncommon {W}]  feeds_me
+        Descendant of Storms puts a +1/+1 counter on itself again and again. With Brad Boimler 1
+        becomes 2. Attacking taps Brad Boimler, and you stack the triggers so its bonus comes first.
+        [603.3b, 614.16]
+    77  Tactical Officer [TRK common {1}{W}]  feeds_me
+        Tactical Officer puts a +1/+1 counter on itself again and again. With Brad Boimler 1 becomes
+        2. Attacking taps Brad Boimler, and you stack the triggers so its bonus comes first.
+        [603.3b, 614.16]
     68  Torgal, A Fine Hound [FIN uncommon {1}{G}]  i_feed_it
         Brad Boimler is a Human for 2 mana, which is what Torgal rewards.
     63  Cat Collector [FDN uncommon {2}{W}]  i_feed_it
@@ -611,7 +611,7 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         Hardlight Containment gives Brad Boimler ward that stays for 1 mana.
      spotlight  Unidentified Hovership [DSK rare {1}{W}{W}]
         Brad Boimler crews alone: 2 power for 2 mana.
-  loophole_key   (400 cards in the pool qualify)
+  loophole_key   (395 cards in the pool qualify)
     94  Oberth-Class Starship [TRK common {1}{W}] *  key_to_me
         A two-mana ship that fetches its own land. He stations it for three, and the next 2-power
         creature makes it six: online. [603.3, 702.184a]
@@ -626,13 +626,13 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         Stationing Wedgelight Rammer taps Brad Boimler as a cost, so Brad Boimler's trigger goes on
         the stack above it and resolves first: the charge counters then arrive with one extra, and
         so does every later station this turn. [302.6, 603.3]
-    80  Conquest Mission [TRK uncommon {2}{W}]  i_am_the_key
+    76  Conquest Mission [TRK uncommon {2}{W}]  i_am_the_key
         Conquest Mission gets its bigger effect at 6 quest counters. With Brad Boimler active each
-        trigger places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
-    79  Contested Game Ball [LCI uncommon {2}]  i_am_the_key
-        Contested Game Ball gets its bigger effect at 5 point counters. With Brad Boimler active
-        each trigger places two instead of one, so it gets there in 3 triggers, not 5. [614.16,
-        616.1]
+        trigger places two instead of one, so it gets there in 3 triggers, not 6. That works each
+        time a nontoken artifact you control enters. [614.16, 616.1]
+    75  Support Mission [TRK uncommon {2}{G}]  i_am_the_key
+        Support Mission gets its bigger effect at 5 quest counters. With Brad Boimler active each
+        trigger places two instead of one, so it gets there in 3 triggers, not 5. [614.16, 616.1]
     75  Thistledown Players [BLB common {2}{W}]  key_to_me
         Thistledown Players untaps Brad Boimler every turn so it can be tapped a second time. Each
         time the trigger resolves the bonus goes up by one more. [603.2, 701.26]
@@ -647,7 +647,7 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         Stationing Adagia taps Brad Boimler as a cost, so Brad Boimler's trigger goes on the stack
         above it and resolves first: the charge counters then arrive with one extra, and so does
         every later station this turn.
-  shared_fuel_squad   (213 cards in the pool qualify)
+  shared_fuel_squad   (170 cards in the pool qualify)
     76  Prairie Dog [OTJ uncommon {1}{W}]  co_pilot
         Counters feed both: Brad Boimler (one extra each time) and Prairie Dog (one extra each
         time). Two threats on one fuel, so one removal spell doesn't end the plan.
@@ -658,13 +658,13 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
         turn) and Agent Maria Hill (draws cards). Two threats on one fuel, so one removal spell
         doesn't end the plan.
-    65  Aunt May [MSC uncommon {W}]  co_pilot
-        Counters feed both Brad Boimler and Aunt May. Two threats on one fuel, so one removal spell
-        doesn't end the plan.
-    64  Optimistic Scavenger [DSK uncommon {W}]  co_pilot
-        Counters feed both Brad Boimler and Optimistic Scavenger. Two threats on one fuel, so one
+    61  Wildwood Scourge [FDN uncommon {X}{G}]  co_pilot
+        Counters feed both: Brad Boimler (one extra each time) and Wildwood Scourge (adds counters).
+        Two threats on one fuel, so one removal spell doesn't end the plan.
+    61  Hologram Janeway [TRK uncommon {2}{W}]  co_pilot
+        Counters feed both Brad Boimler and Hologram Janeway. Two threats on one fuel, so one
         removal spell doesn't end the plan.
-    61  Tributary Vaulter [ECL common {2}{W}]  co_pilot
+    57  Tributary Vaulter [ECL common {2}{W}]  co_pilot
         Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
         turn) and Tributary Vaulter (adds power). Two threats on one fuel, so one removal spell
         doesn't end the plan.
@@ -679,9 +679,9 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
      spotlight  Mossborn Hydra [FDN rare {2}{G}]
         Counters are the shared fuel. Tap him before your land drop: each time the Hydra doubles, it
         gets one more on top, and the next doubling builds on that.
-     spotlight  Belladonna Took [HOB rare {1}{W}]
-        Counters feed both Brad Boimler and Belladonna Took. Two threats on one fuel, so one removal
-        spell doesn't end the plan.
+     spotlight  Sunstar Chaplain [EOE rare {1}{W}]
+        Counters feed both Brad Boimler and Sunstar Chaplain. Two threats on one fuel, so one
+        removal spell doesn't end the plan.
 
 NEAR-MISS TRAPS
   Moonshadow [ECL] *: It dies on arrival
@@ -768,7 +768,7 @@ BLOCK 5  signals
   squad   discarding(2)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (515 cards in the pool qualify)
+  fuel_timing   (514 cards in the pool qualify)
     96  Bloodthorn Flail [LCI uncommon {B}] *  feeds_me
         Its equip cost can be paid by discarding a card. Each spare Automaton is a free +2/+1 on
         whichever creature needs it, as often as you like in your main phase. [702.6a]
@@ -793,7 +793,7 @@ PARTNERS  All-Rarity mode
     67  Technodrome [TMT mythic {2}]  i_feed_it
         Andromedan Automatons supplies an artifact creature with three more behind it to sacrifice
         to Technodrome.
-  bottleneck_rescue   (257 cards in the pool qualify)
+  bottleneck_rescue   (256 cards in the pool qualify)
     86  Oberth-Class Starship [TRK common {1}{W}] *  i_fix_it
         The ship needs six charge counters. Two Automatons tap for exactly six, and the second can
         do it on the turn it lands. [702.184a, 302.6]
@@ -851,7 +851,7 @@ PARTNERS  All-Rarity mode
         (gains life). Two threats on one fuel, so one removal spell doesn't end the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (515 cards in the pool qualify)
+  fuel_timing   (514 cards in the pool qualify)
     96  Bloodthorn Flail [LCI uncommon {B}] *  feeds_me
         Its equip cost can be paid by discarding a card. Each spare Automaton is a free +2/+1 on
         whichever creature needs it, as often as you like in your main phase. [702.6a]
@@ -882,7 +882,7 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
      spotlight  Liliana the Faultless [FRA rare {W}]
         Liliana the Faultless lets you discard for 1 mana, turn after turn. One Andromedan
         Automatons fetches up to three more: those are the cards to throw away.
-  bottleneck_rescue   (257 cards in the pool qualify)
+  bottleneck_rescue   (256 cards in the pool qualify)
     86  Oberth-Class Starship [TRK common {1}{W}] *  i_fix_it
         The ship needs six charge counters. Two Automatons tap for exactly six, and the second can
         do it on the turn it lands. [702.184a, 302.6]
@@ -1046,7 +1046,7 @@ BLOCK 5  signals
   squad   modal_choices(3), tribe:Officer(3)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (770 cards in the pool qualify)
+  fuel_timing   (762 cards in the pool qualify)
     96  Set Phasers to . . . [TRK common {W}] *  feeds_me
         One mana, always useful, and a dilemma. It is an instant, so you can cast it with his
         trigger already on the stack. [700.17, 608.2h]
@@ -1139,7 +1139,7 @@ PARTNERS  All-Rarity mode
         cards). Two threats on one fuel, so one removal spell doesn't end the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (770 cards in the pool qualify)
+  fuel_timing   (762 cards in the pool qualify)
     96  Set Phasers to . . . [TRK common {W}] *  feeds_me
         One mana, always useful, and a dilemma. It is an instant, so you can cast it with his
         trigger already on the stack. [700.17, 608.2h]
@@ -1157,8 +1157,8 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
     78  Momo, Playful Pet [TLA uncommon {W}]  feeds_me
         Momo makes you choose as it enters. That is one dilemma, so one more body from Captain
         Benjamin Sisko, even if it is countered. [700.17]
-    77  Aunt May [MSC uncommon {W}]  i_feed_it
-        Captain Benjamin Sisko keeps making bodies, and Aunt May triggers for each.
+    77  Kinsbaile Aspirant [ECL uncommon {W}]  i_feed_it
+        Captain Benjamin Sisko keeps making bodies, and Kinsbaile Aspirant triggers for each.
     77  Edgar, Ancient Bloodlord [FRA uncommon {W}{B}]  i_feed_it
         Captain Benjamin Sisko supplies tokens to sacrifice to Edgar.
      spotlight  Kobayashi Maru Scenario [TRK mythic {1}{U}{U}]
@@ -1333,17 +1333,20 @@ BLOCK 5  signals
           filter:{"types":["creature"],"other":true}}; tokens{n:1, power:1, toughness:1,
           types:["creature"], sub:["Officer"], repeat:repeatable, window:instant_any};
           cheat_into_play{what:a spacecraft card, filter:{"sub":["Spacecraft"]}, from:library,
-          repeat:repeatable}; sac_fodder{what:tokens, n:1, repeat:repeatable, types:["creature"]}
+          repeat:repeatable, gate:{"on":"tap","sub":["Officer"],"when":"you tap seven untapped
+          Officers you control","n":7}}; sac_fodder{what:tokens, n:1, repeat:repeatable,
+          types:["creature"]}
   wants   creature_spell{effect:makes creatures, weight:3, also:Spacecraft}; tappers{form:tap_n,
           n:7, filter:{"sub":["Officer"]}, weight:3, effect:puts cards straight into play};
           creature_bodies{weight:2, effect:adds power, lord:true, other:true};
           big_target{filter:{"sub":["Spacecraft"]}, counters:7, weight:2, effect:put straight into
-          play}
+          play, gate:{"on":"tap","sub":["Officer"],"when":"you tap seven untapped Officers you
+          control","n":7}}
   flaws   dies_to_bolt_3dmg(2), no_innate_protection(3)
   squad   creature_spells(3), tribe:Officer(2)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (2411 cards in the pool qualify)
+  fuel_timing   (2392 cards in the pool qualify)
     95  Deep Space 9 [TRK mythic {9}] *  feeds_me
         The best thing he can fetch. You skip nine mana, its enters trigger puts up to four
         permanents into play, and it starts two counters short of its +3/+3. [122.6]
@@ -1353,8 +1356,8 @@ PARTNERS  All-Rarity mode
     85  Captain Benjamin Sisko [TRK rare {1}{W}]  feeds_me
         Captain Benjamin Sisko makes Officers turn after turn, and tokens can be tapped for Captain
         Jean-Luc Picard's cost the turn they arrive. [302.6]
-    80  Aunt May [MSC uncommon {W}]  i_feed_it
-        Captain Jean-Luc Picard keeps making bodies, and Aunt May triggers for each.
+    80  Kinsbaile Aspirant [ECL uncommon {W}]  i_feed_it
+        Captain Jean-Luc Picard keeps making bodies, and Kinsbaile Aspirant triggers for each.
     80  Belladonna Took [HOB rare {1}{W}]  i_feed_it
         Captain Jean-Luc Picard makes tokens turn after turn for Belladonna Took to count.
     78  Cosmogrand Zenith [EOE mythic {2}{W}]  feeds_me
@@ -1383,7 +1386,7 @@ PARTNERS  All-Rarity mode
         Captain Jean-Luc Picard supplies tokens to sacrifice to Fountainport.
     63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
         Captain Jean-Luc Picard supplies tokens to sacrifice to Vanguard of the Rose.
-  loophole_key   (47 cards in the pool qualify)
+  loophole_key   (44 cards in the pool qualify)
     93  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  key_to_me
         Spacecraft enter with two more charge counters. Seven becomes nine, which is exactly where
         Deep Space 9 gives everyone +3/+3. [122.6]
@@ -1398,7 +1401,7 @@ PARTNERS  All-Rarity mode
     71  Feisty Spikeling [ECL common {1}{R/W}]  key_to_me
         Feisty Spikeling is every creature type, so it counts as an Officer for Captain Jean-Luc
         Picard. [702.73a]
-    70  Command Subadjunct [TRK uncommon {W}]  i_am_the_key
+    68  Vigorbloom Vanguard // Seed Suture [FRA uncommon {1}{G/W}]  i_am_the_key
         With vigilance the team attacks and stays untapped, so the same creatures can pay Captain
         Jean-Luc Picard's tap cost after combat. Every body works twice a turn. [702.20b, 302.6]
     56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
@@ -1436,12 +1439,12 @@ PARTNERS  All-Rarity mode
         creatures). Two threats on one fuel, so one removal spell doesn't end the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (2411 cards in the pool qualify)
+  fuel_timing   (2392 cards in the pool qualify)
     87  U.S.S. Cerritos, Following Up [TRK uncommon {5}] *  feeds_me
         Three Officers from one card: his trigger makes one as you cast it, and the ship brings two.
         [603.3]
-    80  Aunt May [MSC uncommon {W}]  i_feed_it
-        Captain Jean-Luc Picard keeps making bodies, and Aunt May triggers for each.
+    80  Kinsbaile Aspirant [ECL uncommon {W}]  i_feed_it
+        Captain Jean-Luc Picard keeps making bodies, and Kinsbaile Aspirant triggers for each.
     78  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}]  feeds_me
         Brad Boimler is a 2-mana Officer: one of the 7 bodies Captain Jean-Luc Picard wants to tap,
         summoning sick or not. [302.6]
@@ -1486,7 +1489,7 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         Hardlight Containment gives Captain Jean-Luc Picard ward that stays for 1 mana.
      spotlight  Fountainport [BLB rare land]
         Captain Jean-Luc Picard supplies tokens to sacrifice to Fountainport.
-  loophole_key   (47 cards in the pool qualify)
+  loophole_key   (44 cards in the pool qualify)
     93  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  key_to_me
         Spacecraft enter with two more charge counters. Seven becomes nine, which is exactly where
         Deep Space 9 gives everyone +3/+3. [122.6]
@@ -1499,12 +1502,12 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
     71  Doc Samson, Super Psychiatrist [MSH uncommon {4}{G}]  key_to_me
         The Spacecraft Captain Jean-Luc Picard fetches enters with its counters, and that counts as
         putting them on: 7 becomes 8. [122.6, 616.1]
-    70  Command Subadjunct [TRK uncommon {W}]  i_am_the_key
-        With vigilance the team attacks and stays untapped, so the same creatures can pay Captain
-        Jean-Luc Picard's tap cost after combat. Every body works twice a turn. [702.20b, 302.6]
     70  Three Tree Mascot [FDN common {2}]  key_to_me
         Three Tree Mascot is every creature type, so it counts as an Officer for Captain Jean-Luc
         Picard. [702.73a]
+    68  Vigorbloom Vanguard // Seed Suture [FRA uncommon {1}{G/W}]  i_am_the_key
+        With vigilance the team attacks and stays untapped, so the same creatures can pay Captain
+        Jean-Luc Picard's tap cost after combat. Every body works twice a turn. [702.20b, 302.6]
     56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
         In a pinch Bovine Intervention can hit one of Captain Jean-Luc Picard's spare tokens, and
         the compensation is yours. [115.1]
@@ -1595,17 +1598,22 @@ BLOCK 4  tech and traps
 
 BLOCK 5  signals
   offers  noncreature_spell{mv:3, window:precombat_main}; tokens{n:1, power:1, toughness:1,
-          types:["creature","artifact"], sub:["Borg"], repeat:repeatable, window:instant_any};
-          counters{counter:quest, n:1, on:self, repeat:repeatable, window:instant_any,
-          on_event:enters}; sac_fodder{what:tokens, n:1, repeat:repeatable,
-          types:["creature","artifact"]}
+          types:["creature","artifact"], sub:["Borg"], repeat:repeatable, window:instant_any,
+          gate:{"on":"enters","types":["artifact"],"nontoken":true,"when":"a nontoken artifact you
+          control enters"}}; counters{counter:quest, n:1, on:self, repeat:repeatable,
+          window:instant_any, on_event:enters,
+          gate:{"on":"enters","types":["artifact"],"nontoken":true,"when":"a nontoken artifact you
+          control enters"}}; sac_fodder{what:tokens, n:1, repeat:repeatable,
+          types:["creature","artifact"],
+          gate:{"on":"enters","types":["artifact"],"nontoken":true,"when":"a nontoken artifact you
+          control enters"}}
   wants   artifact_enters{effect:makes a Borg, later two, weight:3, nontoken:true};
           counter_threshold{counter:quest, n:6, weight:3, effect:makes creatures}
   flaws   none
   squad   artifacts_entering(3)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (1033 cards in the pool qualify)
+  fuel_timing   (1032 cards in the pool qualify)
     93  Andromedan Automatons [TRK common {2}{W}] *  feeds_me
         One draw, four nontoken artifacts. Cast them over a few turns for four counters and four
         Borg.
@@ -1627,23 +1635,32 @@ PARTNERS  All-Rarity mode
         enters: one trigger of Conquest Mission each time.
     82  Antagonist Incorporator [TRK rare {1}{W}]  i_feed_it
         Conquest Mission makes artifact creatures, and Antagonist Incorporator improves each one.
+        That works each time a nontoken artifact you control enters.
   bottleneck_rescue   (136 cards in the pool qualify)
     64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Dusk Rose Reliquary.
+        Conquest Mission supplies tokens to sacrifice to Dusk Rose Reliquary. That works each time a
+        nontoken artifact you control enters.
     64  Technodrome [TMT mythic {2}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Technodrome.
+        Conquest Mission supplies tokens to sacrifice to Technodrome. That works each time a
+        nontoken artifact you control enters.
     63  Castle Doom [MSH rare land]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Castle Doom.
+        Conquest Mission supplies tokens to sacrifice to Castle Doom. That works each time a
+        nontoken artifact you control enters.
     63  Fountainport [BLB rare land]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Fountainport.
+        Conquest Mission supplies tokens to sacrifice to Fountainport. That works each time a
+        nontoken artifact you control enters.
     63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Vanguard of the Rose.
+        Conquest Mission supplies tokens to sacrifice to Vanguard of the Rose. That works each time
+        a nontoken artifact you control enters.
     62  Duty Beyond Death [TDM uncommon {1}{W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Duty Beyond Death.
+        Conquest Mission supplies tokens to sacrifice to Duty Beyond Death. That works each time a
+        nontoken artifact you control enters.
     59  Ravenous Amulet [FDN uncommon {2}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Ravenous Amulet.
+        Conquest Mission supplies tokens to sacrifice to Ravenous Amulet. That works each time a
+        nontoken artifact you control enters.
     59  The Needs of the Many [TRK rare {1}{W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to The Needs of the Many.
+        Conquest Mission supplies tokens to sacrifice to The Needs of the Many. That works each time
+        a nontoken artifact you control enters.
   loophole_key   (22 cards in the pool qualify)
     94  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}] *  key_to_me
         With his bonus on, each artifact places two quest counters. Three artifacts do the work of
@@ -1653,20 +1670,22 @@ PARTNERS  All-Rarity mode
         card at the end step. [400.7]
     75  Innkeeper's Talent [BLB rare {1}{G}]  key_to_me
         Conquest Mission gets its bigger effect at 6 quest counters. With Innkeeper's Talent each
-        trigger places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
+        trigger places two instead of one, so it gets there in 3 triggers, not 6. That works each
+        time a nontoken artifact you control enters. [614.16, 616.1]
     71  Doc Samson, Super Psychiatrist [MSH uncommon {4}{G}]  key_to_me
         Conquest Mission gets its bigger effect at 6 quest counters. With Doc Samson each trigger
-        places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
+        places two instead of one, so it gets there in 3 triggers, not 6. That works each time a
+        nontoken artifact you control enters. [614.16, 616.1]
     64  Starfield Vocalist [EOE rare {3}{U}]  i_am_the_key
         Starfield Vocalist makes Conquest Mission's trigger happen an additional time. [603.2d]
     62  Virtue of Knowledge // Vantress Visions [WOE mythic {4}{U}]  i_am_the_key
         Virtue of Knowledge makes Conquest Mission's trigger happen an additional time. [603.2d]
     56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
         In a pinch Bovine Intervention can hit one of Conquest Mission's spare tokens, and the
-        compensation is yours. [115.1]
+        compensation is yours. That works each time a nontoken artifact you control enters. [115.1]
     56  Harsh Annotation [SOS uncommon {1}{W}]  i_am_the_key
         In a pinch Harsh Annotation can hit one of Conquest Mission's spare tokens, and the
-        compensation is yours. [115.1]
+        compensation is yours. That works each time a nontoken artifact you control enters. [115.1]
   shared_fuel_squad   (24 cards in the pool qualify)
     75  Ultron, Artificial Malevolence [MSH mythic {3}]  co_pilot
         Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Ultron (copies
@@ -1697,7 +1716,7 @@ PARTNERS  All-Rarity mode
         the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (1033 cards in the pool qualify)
+  fuel_timing   (1032 cards in the pool qualify)
     93  Andromedan Automatons [TRK common {2}{W}] *  feeds_me
         One draw, four nontoken artifacts. Cast them over a few turns for four counters and four
         Borg.
@@ -1717,65 +1736,80 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
     84  Well-Worn Spatula [HOB common {1}]  feeds_me
         Well-Worn Spatula is a nontoken artifact for 1 mana that already pays for itself when it
         enters: one trigger of Conquest Mission each time.
-    77  Aunt May [MSC uncommon {W}]  i_feed_it
-        Conquest Mission keeps making bodies, and Aunt May triggers for each.
+    77  Kinsbaile Aspirant [ECL uncommon {W}]  i_feed_it
+        Conquest Mission makes a body each time a nontoken artifact you control enters, and
+        Kinsbaile Aspirant triggers for each.
      spotlight  Antagonist Incorporator [TRK rare {1}{W}]
         Conquest Mission makes artifact creatures, and Antagonist Incorporator improves each one.
+        That works each time a nontoken artifact you control enters.
      spotlight  Voyager Glidecar [DFT rare {W}]
         Voyager Glidecar is a nontoken artifact for 1 mana: one trigger of Conquest Mission each
         time.
   bottleneck_rescue   (136 cards in the pool qualify)
     64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Dusk Rose Reliquary.
+        Conquest Mission supplies tokens to sacrifice to Dusk Rose Reliquary. That works each time a
+        nontoken artifact you control enters.
     63  The Gold Saucer [FIN uncommon land]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to The Gold Saucer.
+        Conquest Mission supplies tokens to sacrifice to The Gold Saucer. That works each time a
+        nontoken artifact you control enters.
     63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Vanguard of the Rose.
+        Conquest Mission supplies tokens to sacrifice to Vanguard of the Rose. That works each time
+        a nontoken artifact you control enters.
     62  Duty Beyond Death [TDM uncommon {1}{W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Duty Beyond Death.
+        Conquest Mission supplies tokens to sacrifice to Duty Beyond Death. That works each time a
+        nontoken artifact you control enters.
     59  Ravenous Amulet [FDN uncommon {2}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Ravenous Amulet.
+        Conquest Mission supplies tokens to sacrifice to Ravenous Amulet. That works each time a
+        nontoken artifact you control enters.
     58  Sidequest: Catch a Fish // Cooking Campsite [FIN uncommon {2}{W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Sidequest: Catch a Fish.
+        Conquest Mission supplies tokens to sacrifice to Sidequest: Catch a Fish. That works each
+        time a nontoken artifact you control enters.
     58  Prosperity Tycoon [OTJ uncommon {3}{W}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Prosperity Tycoon.
+        Conquest Mission supplies tokens to sacrifice to Prosperity Tycoon. That works each time a
+        nontoken artifact you control enters.
     57  Hellish Sideswipe [DFT uncommon {B}]  i_fix_it
-        Conquest Mission supplies tokens to sacrifice to Hellish Sideswipe.
+        Conquest Mission supplies tokens to sacrifice to Hellish Sideswipe. That works each time a
+        nontoken artifact you control enters.
      spotlight  Technodrome [TMT mythic {2}]
-        Conquest Mission supplies tokens to sacrifice to Technodrome.
+        Conquest Mission supplies tokens to sacrifice to Technodrome. That works each time a
+        nontoken artifact you control enters.
      spotlight  Castle Doom [MSH rare land]
-        Conquest Mission supplies tokens to sacrifice to Castle Doom.
+        Conquest Mission supplies tokens to sacrifice to Castle Doom. That works each time a
+        nontoken artifact you control enters.
   loophole_key   (22 cards in the pool qualify)
     94  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}] *  key_to_me
         With his bonus on, each artifact places two quest counters. Three artifacts do the work of
         six. [614.16]
     71  Doc Samson, Super Psychiatrist [MSH uncommon {4}{G}]  key_to_me
         Conquest Mission gets its bigger effect at 6 quest counters. With Doc Samson each trigger
-        places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
+        places two instead of one, so it gets there in 3 triggers, not 6. That works each time a
+        nontoken artifact you control enters. [614.16, 616.1]
     56  70,000 Light-Years from Home [TRK uncommon {1}{W}]  i_am_the_key
         In a pinch 70,000 Light-Years from Home can hit one of Conquest Mission's spare tokens, and
-        the compensation is yours. [115.1]
+        the compensation is yours. That works each time a nontoken artifact you control enters.
+        [115.1]
     56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
         In a pinch Bovine Intervention can hit one of Conquest Mission's spare tokens, and the
-        compensation is yours. [115.1]
+        compensation is yours. That works each time a nontoken artifact you control enters. [115.1]
     56  Harsh Annotation [SOS uncommon {1}{W}]  i_am_the_key
         In a pinch Harsh Annotation can hit one of Conquest Mission's spare tokens, and the
-        compensation is yours. [115.1]
+        compensation is yours. That works each time a nontoken artifact you control enters. [115.1]
     55  Crib Swap [ECL uncommon {2}{W}]  i_am_the_key
         In a pinch Crib Swap can hit one of Conquest Mission's spare tokens, and the compensation is
-        yours. [115.1]
+        yours. That works each time a nontoken artifact you control enters. [115.1]
     55  Stroke of Midnight [FRC uncommon {2}{W}]  i_am_the_key
         In a pinch Stroke of Midnight can hit one of Conquest Mission's spare tokens, and the
-        compensation is yours. [115.1]
+        compensation is yours. That works each time a nontoken artifact you control enters. [115.1]
     54  Emergency Eject [EOE uncommon {2}{W}]  i_am_the_key
         In a pinch Emergency Eject can hit one of Conquest Mission's spare tokens, and the
-        compensation is yours. [115.1]
+        compensation is yours. That works each time a nontoken artifact you control enters. [115.1]
      spotlight  Miles O'Brien, Transporter Ops [TRK rare {2}{W}]
         Return a cheap artifact to your hand, cast it again for another trigger, and he draws you a
         card at the end step.
      spotlight  Innkeeper's Talent [BLB rare {1}{G}]
         Conquest Mission gets its bigger effect at 6 quest counters. With Innkeeper's Talent each
-        trigger places two instead of one, so it gets there in 3 triggers, not 6.
+        trigger places two instead of one, so it gets there in 3 triggers, not 6. That works each
+        time a nontoken artifact you control enters.
   shared_fuel_squad   (24 cards in the pool qualify)
     71  HYDRA Assault Robot [MSH common {1}{R}]  co_pilot
         Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and HYDRA Assault

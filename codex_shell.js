@@ -7,13 +7,15 @@
  * 3. The frozen deck engine (event_ledger_v06_2.js, used exactly as it is) fills the rest: removal, card flow and the curve. Its allocateLands() deals the lands.
  *
  * Always true for the result: 60 cards, at most 4 rare and 4 mythic copies (lands included), at most 4 copies of a card, and every card that
- * you did not pin yourself is a common or an uncommon. Near-miss traps of your pins are never added. No randomness, no network.
+ * you did not pin yourself is a common or an uncommon. Near-miss traps of your pins are never added, and neither is a card that lives on a
+ * subtype your pins do not bring (a Shrine payoff without Shrines). No randomness, no network.
  * The same file runs in Node, in a page and in Apps Script.
  */
 (function (root) {
   "use strict";
   const SIZE = 60, LANDS = 23, FEWEST_LANDS = 20, CAP = { rare: 4, mythic: 4 }, WUBRG = "WUBRG";
   const PARTNER_SLOTS = 20, KEEP_FOR_ENGINE = 14, ANSWERS = 8;     // most copies that partners may take, what stays free for the engine, and the least removal a deck should hold
+  const ENOUGH = 6;                                                // so many artifacts, enchantments or token makers have to be in the list before a card that lives on them may join
   const WORTH = { "fuel_timing.feeds_me": 1, "fuel_timing.i_feed_it": 0.8, "bottleneck_rescue.fixes_me": 0.75, "bottleneck_rescue.i_fix_it": 0.45, loophole_key: 1, shared_fuel_squad: 0.9 };
   const sum = (list, f) => list.reduce((a, x) => a + f(x), 0), isLand = c => c.types.indexOf("land") >= 0, low = c => c.rarity === "common" || c.rarity === "uncommon";
   const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s"), NAMES = { W: "white", U: "blue", B: "black", R: "red", G: "green" };
@@ -50,7 +52,11 @@
       const best = Object.keys(per).map(k => per[k]).sort((a, b) => b.s - a.s || (a.pin < b.pin ? -1 : 1)); f.best = best[0]; f.value = best.reduce((a, l, i) => a + l.s * Math.pow(0.5, i), 0); f.pins = best.length; return f;
     }).sort((a, b) => b.value - a.value || (a.name < b.name ? -1 : 1));
   }
-  function choosePartners(list, lib, colors, traps, room, spells) {
+  // a partner that lives on artifacts, enchantments or tokens is judged by the finished list: if that holds too few of them, the list is made again without it
+  function choosePartners(list, lib, colors, traps, room, spells, deal) {
+    for (const out = {}; ;) { const L = partnerList(list.filter(f => !out[f.name] && !deal.never(f.name)), lib, colors, traps, room, spells), lost = L.find(x => !deal.joins(x.card, spells.concat(L))); if (!lost) return L; out[lost.card.name] = true; }
+  }
+  function partnerList(list, lib, colors, traps, room, spells) {
     const out = [], kinds = {}; let slots = 0, shields = 0, dear = sum(spells.filter(p => p.card.mv >= 4), p => p.copies);
     const fits = c => c && low(c) && !isLand(c) && c.standard !== false && c.mv <= 5 && !traps[c.name] && c.colors.split("").every(x => colors.indexOf(x) >= 0), pool = list.filter(f => fits(lib.byName[f.name]));
     while (slots < room && pool.length) {
@@ -79,18 +85,24 @@
 
     // colors: yours plus those of the pins. With pins of one color and no choice of yours, the color that brings the best partners joins in
     const has = {}; String(o.colors || "").split("").forEach(x => { if (WUBRG.indexOf(x) >= 0) has[x] = true; }); spells.forEach(p => p.card.colors.split("").forEach(x => { has[x] = true; }));
+    // "Whenever another Shrine you control enters" does nothing in a deck without Shrines, however well the engine prices it. A card that lives on a subtype joins
+    // only when a pin has, makes or asks for that subtype. One that lives on artifacts, enchantments or tokens joins when the list holds enough of them.
+    const core = pins.map(p => p.record), leans = {}, kindOf = name => leans[name] !== undefined ? leans[name] : (leans[name] = recOf[name] && !/Land/.test(recOf[name].typeLine) ? o.match.leansOn(recOf[name], core) : null);
+    const deal = { never: name => { const g = kindOf(name); return !!g && !!g.sub && !g.either; },
+      joins: (c, rows) => { const g = kindOf(c.name); return !g || !deal.never(c.name) && sum(rows.filter(x => x.card.name !== c.name && recOf[x.card.name] && o.match.isKind(g, recOf[x.card.name])), x => x.copies) >= ENOUGH; } };
     const traps = {}, reach = spells.length ? reachOut(o, spells, traps) : [], value = {}; reach.forEach(f => { value[f.name] = f.value; }); const link = {}; reach.forEach(f => { link[f.name] = f.best; });
-    let colors = WUBRG.split("").filter(x => has[x]), partners = choosePartners(reach, lib, colors, traps, room, spells);
+    let colors = WUBRG.split("").filter(x => has[x]), partners = choosePartners(reach, lib, colors, traps, room, spells, deal);
     if (colors.length === 1 && !o.colors) {
       const strength = P => sum(P, x => x.copies * value[x.card.name]), mono = strength(partners); let best = null;
-      WUBRG.split("").forEach(x => { if (has[x]) return; const cols = WUBRG.split("").filter(y => y === x || has[y]), P = choosePartners(reach, lib, cols, traps, room, spells), s = strength(P); if (!best || s > best.s) best = { x: x, s: s, cols: cols, partners: P }; });
+      WUBRG.split("").forEach(x => { if (has[x]) return; const cols = WUBRG.split("").filter(y => y === x || has[y]), P = choosePartners(reach, lib, cols, traps, room, spells, deal), s = strength(P); if (!best || s > best.s) best = { x: x, s: s, cols: cols, partners: P }; });
       if (best && best.s > mono * 1.04) { notes.push("Added " + NAMES[best.x] + ", the color with the best partners for your pins. Choose the deck colors yourself to change that."); colors = best.cols; partners = best.partners; }
     }
     if (colors.length >= 4) notes.push("These pins need " + colors.length + " colors. With mostly basic lands the deck will often be short of one.");
 
-    // what the engine may pick from: Standard commons and uncommons without the traps. Pins and partners are handed over as the cards to build around.
+    // what the engine may pick from: Standard commons and uncommons without the traps and without cards that would find nothing to live on. Pins and partners are
+    // handed over as the cards to build around.
     const pinned = {}, joined = {}; pins.forEach(p => { pinned[p.name] = p; }); partners.forEach(p => { joined[p.card.name] = p; });
-    const sub = lib.pool.filter(c => pinned[c.name] || c.standard !== false && (low(c) || c.basic) && !traps[c.name]);
+    const base = spells.concat(partners), sub = lib.pool.filter(c => pinned[c.name] || joined[c.name] || c.standard !== false && (low(c) || c.basic) && !traps[c.name] && deal.joins(c, base));
     // the strongest pin leads. Only as many pins are handed over as fill the same number of slots, because the engine deals its own playsets
     const order = spells.slice().sort((a, b) => b.tier - a.tier || b.copies - a.copies || a.at - b.at), seeds = []; let slots = 0;
     order.forEach(p => { const n = seedCopies(p.card); if (!seeds.length || slots + n <= nSpells) { seeds.push(p.name); slots += n; } }); partners.forEach(p => seeds.push(p.card.name));
@@ -101,7 +113,7 @@
     if (lanes.length && (!D.primary || D.primary.id !== lanes[0])) { const next = lanes.find(id => D.lanes.some(l => l.id === id)); D = build(next); }
 
     // the copy counts of pins and partners go back in, and the engine's picks fill what is left: first enough removal, then the rest of its list, best first
-    const fill = [], used = {}, usable = c => !used[c.name] && !pinned[c.name] && !joined[c.name] && low(c) && !narrow(recOf[c.name]); let left = need - sum(partners, p => p.copies);
+    const fill = [], used = {}, usable = c => !used[c.name] && !pinned[c.name] && !joined[c.name] && low(c) && !narrow(recOf[c.name]) && deal.joins(c, base); let left = need - sum(partners, p => p.copies);
     const add = (c, n, why) => { n = Math.min(n, left); if (n <= 0 || !usable(c)) return 0; used[c.name] = true; fill.push({ card: c, copies: n, why: why }); left -= n; return n; };
     const bodies = sum(spells.concat(partners).filter(p => p.card.types.indexOf("creature") >= 0), p => p.copies), answer = c => c.score && c.score.role === "interaction" && !(c.score.sweepOwn > 0 && bodies >= 6);
     let answers = sum(spells.concat(partners).filter(p => answer(p.card)), p => p.copies);

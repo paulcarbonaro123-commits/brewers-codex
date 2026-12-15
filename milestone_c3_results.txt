@@ -9,8 +9,8 @@ PASS 1   Everything from before, and the Sheet Link window
 ====================================================================================================
   PASS  all 74 checks of Milestone C2 pass, the 49 of Milestone C1 among them  (RESULT 74 of 74
         checks pass. Details: milestone_c2_results.txt and milestone_c1_results.txt)
-  PASS  the whole page stands in less than 400 ms, also with the new window in it  (from disk 309
-        ms, from disk #TRK-005 308 ms, over http 315 ms, over http #TRK-005 271 ms)
+  PASS  the whole page stands in less than 400 ms, also with the new window in it  (from disk 269
+        ms, from disk #TRK-005 261 ms, over http 271 ms, over http #TRK-005 267 ms)
   PASS  no console message and no page error in any of those visits
   PASS  opened from disk, "Sheet Link" shows the example address with <github-user> already selected
         (a real mouse click on the button in the top bar)
@@ -30,8 +30,8 @@ PASS 1   Everything from before, and the Sheet Link window
         press
   PASS  opened from https://example.github.io the address is filled in, and one click copies the
         finished formula  (the browser was given these files under that address; the window opened
-        in 16 ms)
-  PASS  the window opens in less than 400 ms  (16 ms)
+        in 19 ms)
+  PASS  the window opens in less than 400 ms  (19 ms)
   PASS  the folder address that GitHub's "Visit site" opens leads on to codex.html and keeps the
         card  (https://example.github.io/brewers-codex/#TRK-079)
   PASS  on any other web server it takes that server's address
@@ -60,7 +60,7 @@ PASS 2   Every row of Standard_Cards finds its card
         a Doctor, Not a . . .: #TRK-I%27m%20a%20Doctor%2C%20Not%20a%20.%20.%20.; Set Phasers to . .
         .: #TRK-Set%20Phasers%20to%20.%20.%20.)
   PASS  every link was opened in headless Chrome, and the right page came up each time  (5,460
-        addresses for the 5,720 rows, because a front and its back share one. Median 36 ms)
+        addresses for the 5,720 rows, because a front and its back share one. Median 41 ms)
   PASS  without a console message or a page error
   PASS  a link still works when another program has encoded it a second time, changed its case, or
         left some characters as they are  (all 5,720 rows in three spellings, and three of them in
@@ -110,7 +110,7 @@ PASS 3   curate_codex.js, and every hand-written value
         nothing, a removal of something that is not there, an unfinished sentence, a symbol that is
         no mana, an empty reason, a field that only the build sets, a patch for another set, an
         empty patch, broken JSON, the same card twice, a good sheet next to a bad one)
-  PASS  none of them changed a single file, not even the one with a good sheet in it  (124 files
+  PASS  none of them changed a single file, not even the one with a good sheet in it  (125 files
         compared)
   PASS  with all 90 generated files deleted, one build brings them back byte for byte
   PASS  and 100% of the hand-written values are in the rebuilt page data  (C1: 803 values on 11
@@ -125,7 +125,7 @@ PASS 3   curate_codex.js, and every hand-written value
   PASS  most pinned partners of the new sheets are commons and uncommons  (71 of 90)
   PASS  and so does every rule number that the program itself can print  (72 rules)
   PASS  the folder fits GitHub's upload page in two drags, with .nojekyll and index.html in place 
-        (data: 97 files, the rest: 23. The limits are 100 files a drag and 25 MB a file; the largest
+        (data: 97 files, the rest: 24. The limits are 100 files a drag and 25 MB a file; the largest
         is data/engine_pool.js, 4.3 MB)
   PASS  the README has the five publishing steps and the scan, merge and status commands for #091 to
         #306, and every file it names exists
@@ -133,6 +133,65 @@ PASS 3   curate_codex.js, and every hand-written value
   PASS  no price, popularity rank or collection count is in any public file
   PASS  the deck engine event_ledger_v06_2.js is the frozen file, byte for byte
   PASS  and all these tests left the project itself untouched
+
+====================================================================================================
+PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
+====================================================================================================
+  PASS  Southern Air Temple is no engine for Brad Boimler: far below Test of Conviction, and its
+        line names what it needs, a Shrine  (score 64, before 81; place 125 of 660; Test of
+        Conviction leads with 86. "Southern Air Temple puts a +1/+1 counter on your whole team. With
+        Brad Boimler every one of them gets an extra counter. It only repeats when another Shrine
+        you control enters.")
+  PASS  Way of the Mentor is no engine for Brad Boimler: far below Test of Conviction, and its line
+        names what it needs, a planeswalker  (score 63, before 77; place 132 of 660; Test of
+        Conviction leads with 86. "Way of the Mentor puts a loyalty counter on each planeswalker you
+        control each time you gain life. With Brad Boimler 1 becomes 2. Of these two cards only Way
+        of the Mentor makes a planeswalker. Brad Boimler attacks with lifelink, so one swing does
+        both jobs.")
+  PASS  Lyra, Archangel of Dawn is no engine for Brad Boimler: far below Test of Conviction, and its
+        line names what it needs, an Angel  (score 66, before 80; place 101 of 660; Test of
+        Conviction leads with 86. "Lyra puts a +1/+1 counter on each Angel you control each time you
+        gain life. With Brad Boimler 1 becomes 2. Of these two cards only Lyra is an Angel. Brad
+        Boimler attacks with lifelink, so one swing does both jobs.")
+  PASS  the conditions stand on the offers themselves, in the set files and in the page data  (the
+        Temple: another Shrine as the trigger, and an entry that counts Shrines; the other two:
+        counters for planeswalkers and for Angels only)
+  PASS  on the Temple's own page, where the deck has Shrines, it is an engine again, and the line
+        names the Shrine  (76. "Southern Air Temple puts a +1/+1 counter on your whole team each
+        time another Shrine you control enters. With Brad Boimler every one of them gets an extra
+        counter.")
+  PASS  read a second time by other rules: every trigger that waits for a special kind of card hands
+        that condition to all its offers  (143 such triggers on 140 cards, 162 offers)
+  PASS  and every bonus that only reaches a special kind of card says so  (135 such lines on 131
+        cards)
+  PASS  where a bonus names two kinds it is read right: "artifact creature and/or Vehicle" is
+        special, "creature or Vehicle" is anybody  (29 lines)
+  PASS  and a card that goes away when it pays out pays once, not again and again  (9 cards, The
+        Millennium Calendar, Mazemind Tome, Claim the Kingdom and so on)
+  PASS  all the kinds that the report names are covered  (Shrine 6, Cave 2, Room 16, Town 2, Mount
+        8, Lesson 11, Spacecraft 3 cards)
+  PASS  where neither card brings the special kind, an engine that waits for it counts for no more
+        than a one-time effect  (48,064 pairs of 237 cards from the whole pool and 230 partners:
+        1,361 handshakes, 617 of them lower than without the condition)
+  PASS  and nobody is told to feed an ability that has nothing to work on  (8,933 pairs with the 45
+        cards whose payoff needs a special kind besides its fuel)
+  PASS  where it does, nothing is lost: a Shrine card next to a Shrine scores as if there were no
+        condition  (4,140 pairs, 505 handshakes)
+  PASS  every line that rests on such an ability names the kind of card it needs  (443 of 10,950
+        handshakes rest on one)
+  PASS  the Sketchpad completes Boimler, Troi and Tribbles without a Shrine, and without any other
+        card that lives on a subtype the pins do not bring  (4 Brad Boimler: 4 Oberth-Class
+        Starship, 4 Ajani's Pridemate, 4 Class-F Shuttlecraft; 4 Deanna Troi: 4 Dalkovan Packbeasts,
+        3 Release the Dogs, 4 Envoy of Okinec Ahau; 4 Troubling Tribbles: 4 Kinsbaile Aspirant, 4
+        Vanguard of the Rose, 4 Reroute Systems; 2 Deanna Troi + 2 Troubling Tribbles: 4 Kinsbaile
+        Aspirant, 2 Okoye, Dora Milaje Leader, 4 Reroute Systems)
+  PASS  80 lists around random pins hold no such card either  (cards that live on artifacts,
+        enchantments or tokens join only when the list holds at least six of those)
+  PASS  with a Shrine among the pins Southern Air Temple may join  (Boimler and The Spirit Oasis: 4
+        The Spirit Oasis, 2 Southern Air Temple)
+  PASS  in Chrome, Boimler's page shows none of the three, in Giant-Killer mode or without it, and
+        its 60-card list has no Shrine  (first in the list: Test of Conviction, Zefram Cochrane,
+        Warp Pioneer, Ajani's Pridemate, Unflinching Hortimancer)
 
 ====================================================================================================
 WHAT WAS TESTED WHERE
@@ -178,6 +237,37 @@ CHANGED SINCE MILESTONE C2, besides the new files
     draw into two.
   Page: a link is decoded up to three times, and a second face can be named alone when only one
     card of the set has it.
+
+====================================================================================================
+CHANGED AFTER MILESTONE C3, on December 15, 2026
+====================================================================================================
+  The report: Southern Air Temple stood near the top of Brad Boimler's list as a counter engine,
+    and the Sketchpad put two of them into decks without a single other Shrine. Its trigger needs
+    another Shrine, and the list did not know that.
+  Build: an offer now carries its condition. gate is the special kind of card that a trigger, a
+    cost or an "if" asks for, per is the kind that an amount counts, and when is the trigger of a
+    bonus whose filter only reaches a special kind. On a want, reach names the kind that the payoff
+    goes to, and gate what the payoff takes besides its fuel. codex_schema.json explains all of
+    them. 447 cards have at least one of them.
+  Matcher: a condition counts as met when the card on the page is such a card, makes one or asks
+    for them, or when the partner sees to it by itself. Otherwise the steady part is worth nothing,
+    only what always works is scored, and the line names the kind of card that is needed. The same
+    goes for mana and other fuel: nobody pays for an ability that could only help a Goblin when
+    there is no Goblin.
+  Sketchpad: a card that lives on a subtype joins only when a pin brings that subtype. One that
+    lives on artifacts, enchantments or tokens joins when the list holds at least six of them.
+  Receivers corrected on the way: Iron Spider, Stark Upgrade improves artifact creatures and
+    Vehicles, not every creature. Finneas, Ace Archer improves only tokens and Rabbits, Baxter
+    Stockman only artifact creatures, Yuna, Hope of Spira only enchantment creatures. Thorin
+    Oakenshield gives ward to all your artifacts and all your creatures, not just to artifact
+    creatures. Oviya, Automech Artisan puts her counters on the artifact she brings along, not on
+    herself. Reptilian Recruiter gives haste to the creature it borrows, not to your team.
+  Two more wrong promises: a card that is sacrificed or exiled when it pays out pays once, not
+    again and again (Political Triumph and eight others, which go once enough counters lie on them).
+    And a trigger at the beginning of a draw step is no reward for drawing cards (Dictate of
+    Kruphix, Mornsong Aria, Bandit's Talent, Lord Skitter's Blessing). Inspired Tethermage counts
+    loyalty counters and shares nothing with a +1/+1 counter deck, and Hare Apparent counts only
+    other copies of itself.
 
 ====================================================================================================
 THE TRIAGE   Star Trek #046 to #090, the blue cards
@@ -591,5 +681,5 @@ STATUS   TRK, spec v2.2-codex-bridge-cli
   #275-306  Land: 32 cards, 0 curated, 1 of tier 2 or 3, automatic so far: 297
 
 ====================================================================================================
-RESULT   56 of 56 checks pass.
+RESULT   74 of 74 checks pass.
 ====================================================================================================
