@@ -1,0 +1,2580 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "codex_schema.json",
+ "title": "Brewer's Codex, spec v2.0-codex-signals",
+ "description": "One file, three shapes. Generated set files (data/sets/<SET>.json) and the merged manifest hold full cards. Curated files (data/curated/*_overrides.json) and the patches for node curate_codex.js merge hold partial cards that are merged over them.",
+ "oneOf": [
+  {
+   "$ref": "#/$defs/setFile"
+  },
+  {
+   "$ref": "#/$defs/overrideFile"
+  }
+ ],
+ "$defs": {
+  "setFile": {
+   "type": "object",
+   "properties": {
+    "spec": {
+     "const": "v2.0-codex-signals"
+    },
+    "layer": {
+     "const": "generated"
+    },
+    "set": {
+     "type": "string"
+    },
+    "count": {
+     "type": "integer"
+    },
+    "cards": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/card"
+     }
+    }
+   },
+   "required": [
+    "spec",
+    "layer",
+    "set",
+    "count",
+    "cards"
+   ],
+   "additionalProperties": false
+  },
+  "overrideFile": {
+   "type": "object",
+   "properties": {
+    "spec": {
+     "const": "v2.0-codex-signals"
+    },
+    "layer": {
+     "const": "curated"
+    },
+    "set": {
+     "type": "string"
+    },
+    "about": {
+     "type": "string"
+    },
+    "author": {
+     "type": "string"
+    },
+    "authoredOn": {
+     "type": "string"
+    },
+    "cards": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/curatedCard"
+     }
+    }
+   },
+   "required": [
+    "spec",
+    "layer",
+    "cards"
+   ],
+   "additionalProperties": false
+  },
+  "card": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[A-Z0-9]+-[a-z0-9-]+$"
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "cardId": {
+     "type": "string",
+     "pattern": "^STD-[0-9]+$",
+     "description": "Row id of the Standard_Cards tab. It changes when a set is added, so nothing is keyed on it."
+    },
+    "name": {
+     "type": "string"
+    },
+    "set": {
+     "type": "string"
+    },
+    "number": {
+     "type": "integer"
+    },
+    "rarity": {
+     "enum": [
+      "common",
+      "uncommon",
+      "rare",
+      "mythic"
+     ]
+    },
+    "cost": {
+     "type": "string"
+    },
+    "mv": {
+     "type": "number"
+    },
+    "colors": {
+     "type": "string"
+    },
+    "identity": {
+     "type": "string"
+    },
+    "typeLine": {
+     "type": "string"
+    },
+    "types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "sub": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "legendary": {
+     "type": "boolean"
+    },
+    "changeling": {
+     "type": "boolean"
+    },
+    "pt": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ptEnters": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "The size it really arrives with when it enters with counters."
+    },
+    "ptVaries": {
+     "type": "boolean"
+    },
+    "loyalty": {
+     "type": [
+      "number",
+      "string"
+     ]
+    },
+    "kw": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "oracle": {
+     "type": "string"
+    },
+    "back": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "typeLine": {
+       "type": "string"
+      },
+      "cost": {
+       "type": "string"
+      },
+      "pt": {
+       "type": "string"
+      },
+      "oracle": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "typeLine",
+      "oracle"
+     ],
+     "additionalProperties": false
+    },
+    "telemetry": {
+     "$ref": "#/$defs/block1_telemetry"
+    },
+    "clauses": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/block2_clause"
+     }
+    },
+    "bottlenecks": {
+     "$ref": "#/$defs/block3_bottlenecks"
+    },
+    "techAndTraps": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/block4_techAndTrap"
+     }
+    },
+    "signals": {
+     "$ref": "#/$defs/block5_signals"
+    },
+    "partners": {
+     "$ref": "#/$defs/partners"
+    },
+    "curated": {
+     "type": "boolean"
+    },
+    "curatedFields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "curatedStale": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "key",
+    "cardId",
+    "name",
+    "set",
+    "rarity",
+    "cost",
+    "mv",
+    "typeLine",
+    "types",
+    "telemetry",
+    "clauses",
+    "bottlenecks",
+    "techAndTraps",
+    "signals"
+   ],
+   "additionalProperties": false
+  },
+  "curatedCard": {
+   "type": "object",
+   "description": "A hand-written entry. Write only what you add or change; everything else stays automatic.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "oracleHash": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{8}$",
+     "description": "Fingerprint of the printed text. node curate_codex.js scan prints it. The build warns when the text has changed since."
+    },
+    "telemetry": {
+     "type": "object",
+     "properties": {
+      "castMv": {
+       "type": "number"
+      },
+      "pips": {
+       "type": "object",
+       "properties": {
+        "W": {
+         "type": "integer"
+        },
+        "U": {
+         "type": "integer"
+        },
+        "B": {
+         "type": "integer"
+        },
+        "R": {
+         "type": "integer"
+        },
+        "G": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "W",
+        "U",
+        "B",
+        "R",
+        "G"
+       ],
+       "additionalProperties": false
+      },
+      "activationMana": {
+       "type": "number"
+      },
+      "manaHungry": {
+       "type": "boolean"
+      },
+      "primaryWindow": {
+       "enum": [
+        "instant_any",
+        "combat",
+        "precombat_main",
+        "etb_immediate",
+        "end_step",
+        "upkeep_delayed"
+       ]
+      },
+      "ceilingTier": {
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "ceilingReason": {
+       "type": "string",
+       "minLength": 1
+      },
+      "hiddenCastCost": {
+       "type": "number"
+      },
+      "archetypeLanes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "laneId": {
+          "type": "string",
+          "minLength": 1
+         },
+         "seat": {
+          "enum": [
+           "hero",
+           "enabler",
+           "amplifier",
+           "interaction",
+           "finisher"
+          ]
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "laneId"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+         {
+          "required": [
+           "seat"
+          ]
+         },
+         {
+          "required": [
+           "remove"
+          ]
+         }
+        ]
+       }
+      },
+      "turnPlan": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "step": {
+          "type": "string",
+          "minLength": 1
+         },
+         "play": {
+          "type": "string",
+          "minLength": 1
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "step"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+         {
+          "required": [
+           "play"
+          ]
+         },
+         {
+          "required": [
+           "remove"
+          ]
+         }
+        ]
+       }
+      },
+      "modes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "src": {
+          "type": "integer"
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1
+         },
+         "mana": {
+          "type": "number"
+         },
+         "window": {
+          "enum": [
+           "instant_any",
+           "combat",
+           "precombat_main",
+           "etb_immediate",
+           "end_step",
+           "upkeep_delayed",
+           "static"
+          ]
+         },
+         "once": {
+          "type": "boolean"
+         },
+         "replacesCast": {
+          "type": "boolean"
+         },
+         "x": {
+          "type": "boolean"
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "label"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+         {
+          "required": [
+           "mana"
+          ]
+         },
+         {
+          "required": [
+           "remove"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "additionalProperties": false,
+     "description": "popOffMana is always castMv + activationMana, so it is not set here."
+    },
+    "clauses": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "abIndex": {
+        "type": "integer"
+       },
+       "kind": {
+        "enum": [
+         "triggered",
+         "activated",
+         "static",
+         "keyword",
+         "spell",
+         "mode",
+         "chapter",
+         "loyalty",
+         "alt_cast",
+         "extra_cost"
+        ]
+       },
+       "face": {
+        "const": "back"
+       },
+       "modeOf": {
+        "type": "integer"
+       },
+       "worksFrom": {
+        "type": "string",
+        "minLength": 1
+       },
+       "costLeftOfColon": {
+        "type": "object",
+        "properties": {
+         "mana": {
+          "type": "string"
+         },
+         "mv": {
+          "type": "number"
+         },
+         "text": {
+          "type": "string"
+         },
+         "x": {
+          "type": "boolean"
+         },
+         "tapSelf": {
+          "type": "boolean"
+         },
+         "sacSelf": {
+          "type": "boolean"
+         },
+         "discardSelf": {
+          "type": "boolean"
+         },
+         "exileSelf": {
+          "type": "boolean"
+         },
+         "exileSelfFromGraveyard": {
+          "type": "boolean"
+         },
+         "exileFromGraveyard": {
+          "type": "boolean"
+         },
+         "returnToHand": {
+          "type": "boolean"
+         },
+         "waterbend": {
+          "type": "boolean"
+         },
+         "powerUp": {
+          "type": "boolean"
+         },
+         "life": {
+          "type": [
+           "number",
+           "string"
+          ]
+         },
+         "blight": {
+          "type": [
+           "number",
+           "string"
+          ]
+         },
+         "loyalty": {
+          "type": "string"
+         },
+         "crew": {
+          "type": "integer"
+         },
+         "saddle": {
+          "type": "integer"
+         },
+         "addCounter": {
+          "type": "string"
+         },
+         "tapOthers": {
+          "type": "object"
+         },
+         "sacrifice": {
+          "type": "object"
+         },
+         "discard": {
+          "type": "object"
+         },
+         "removeCounter": {
+          "type": "object"
+         },
+         "orElse": {
+          "type": "object",
+          "description": "The other half of an either/or cost, such as Equip-Pay {3} or discard a card."
+         }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "Everything left of the colon (rule 602.1a)."
+       },
+       "triggerWhen": {
+        "type": "string",
+        "minLength": 1
+       },
+       "conditionIf": {
+        "type": "string",
+        "minLength": 1
+       },
+       "effectRightOfColon": {
+        "type": "string",
+        "minLength": 1
+       },
+       "replacement": {
+        "type": "boolean"
+       },
+       "limitsAndTiming": {
+        "type": "object",
+        "properties": {
+         "sorcerySpeedOnly": {
+          "type": "boolean"
+         },
+         "oncePerTurn": {
+          "type": "boolean"
+         },
+         "onceEver": {
+          "enum": [
+           "exhaust",
+           "power-up",
+           "once"
+          ]
+         },
+         "yourTurnOnly": {
+          "type": "boolean"
+         },
+         "level": {
+          "type": "integer"
+         },
+         "stationThreshold": {
+          "type": "integer"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
+       },
+       "window": {
+        "enum": [
+         "instant_any",
+         "combat",
+         "precombat_main",
+         "etb_immediate",
+         "end_step",
+         "upkeep_delayed",
+         "static"
+        ]
+       },
+       "repeat": {
+        "enum": [
+         "static",
+         "repeatable",
+         "once_per_turn",
+         "one_shot",
+         "once_ever"
+        ]
+       },
+       "strategicRole": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "abIndex"
+      ],
+      "additionalProperties": false,
+      "description": "abIndex must be a line the card has. Most notes only add strategicRole."
+     }
+    },
+    "bottlenecks": {
+     "type": "object",
+     "properties": {
+      "survivalRisks": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "flag": {
+          "enum": [
+           "dies_to_1dmg_ping",
+           "dies_to_shock_2dmg",
+           "dies_to_bolt_3dmg",
+           "no_innate_protection",
+           "aura_2for1_risk"
+          ]
+         },
+         "severity": {
+          "enum": [
+           1,
+           2,
+           3
+          ]
+         },
+         "note": {
+          "type": "string",
+          "minLength": 1
+         },
+         "src": {
+          "type": "integer"
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "flag"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "combatBlockers": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "flag": {
+          "enum": [
+           "chump_blocked_no_evasion",
+           "low_base_power",
+           "defender_cant_attack",
+           "combat_damage_player_gate"
+          ]
+         },
+         "severity": {
+          "enum": [
+           1,
+           2,
+           3
+          ]
+         },
+         "note": {
+          "type": "string",
+          "minLength": 1
+         },
+         "src": {
+          "type": "integer"
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "flag"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "tempoLag": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "flag": {
+          "enum": [
+           "summoning_sick_tap_delay",
+           "sorcery_speed_only",
+           "enters_tapped_lag",
+           "once_ever_exhaust_cap",
+           "mana_sink_3plus_tax",
+           "delayed_upkeep_or_end_step"
+          ]
+         },
+         "severity": {
+          "enum": [
+           1,
+           2,
+           3
+          ]
+         },
+         "note": {
+          "type": "string",
+          "minLength": 1
+         },
+         "src": {
+          "type": "integer"
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "flag"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "resourceTaxes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "flag": {
+          "anyOf": [
+           {
+            "enum": [
+             "requires_creature_host",
+             "requires_discard_fodder",
+             "requires_sac_fodder",
+             "requires_stocked_graveyard",
+             "legendary_duplicate_friction",
+             "amplifies_own_drawback_counters"
+            ]
+           },
+           {
+            "type": "string",
+            "pattern": "^requires_pilot_power_[0-9]+$"
+           }
+          ]
+         },
+         "severity": {
+          "enum": [
+           1,
+           2,
+           3
+          ]
+         },
+         "note": {
+          "type": "string",
+          "minLength": 1
+         },
+         "src": {
+          "type": "integer"
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "flag"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "extraHazards": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "flag": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+         },
+         "severity": {
+          "enum": [
+           1,
+           2,
+           3
+          ]
+         },
+         "note": {
+          "type": "string",
+          "minLength": 1
+         },
+         "src": {
+          "type": "integer"
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "flag"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "techAndTraps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "enum": [
+         "loophole",
+         "hidden_mode",
+         "nonbo_trap"
+        ]
+       },
+       "title": {
+        "type": "string",
+        "minLength": 1
+       },
+       "explanation": {
+        "type": "string",
+        "minLength": 1
+       },
+       "rules": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[1-9][0-9][0-9]\\.[1-9][0-9]*([a-km-np-z]|aa)?$",
+         "description": "A section of the Comprehensive Rules, such as 702.184a. The letters l and o are never used there."
+        }
+       },
+       "remove": {
+        "const": true,
+        "description": "Drops this item, the automatic one as well as a hand-written one."
+       },
+       "replaces": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The id of an automatic note that this one takes the place of."
+       }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "anyOf": [
+       {
+        "required": [
+         "kind",
+         "title",
+         "explanation"
+        ]
+       },
+       {
+        "required": [
+         "replaces"
+        ]
+       },
+       {
+        "required": [
+         "title",
+         "remove"
+        ]
+       }
+      ]
+     }
+    },
+    "signals": {
+     "type": "object",
+     "properties": {
+      "offers": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "enum": [
+           "noncreature_spell",
+           "grant",
+           "land_enters",
+           "draw",
+           "enters_value",
+           "removal",
+           "mana",
+           "pump",
+           "tokens",
+           "sac_fodder",
+           "discard_fodder",
+           "life_gain",
+           "recursion",
+           "tutor",
+           "discard_outlet",
+           "counters",
+           "trigger_multiplier",
+           "modal_choice",
+           "token_multiplier",
+           "counter_multiplier",
+           "face_damage",
+           "free_cast",
+           "optional_extra_cost",
+           "sac_outlet",
+           "graveyard_fill",
+           "land_card",
+           "cheat_into_play",
+           "enters_with_counters",
+           "tap_outlet",
+           "token_copy",
+           "cost_reducer",
+           "counter_doubler",
+           "damage_multiplier",
+           "untap",
+           "extra_combat",
+           "copies_spells",
+           "flicker",
+           "becomes_copy",
+           "pick_up",
+           "tempo",
+           "copy_from_graveyard",
+           "graveyard_exiler",
+           "mana_keep",
+           "undefend",
+           "shrink_or_stun",
+           "exhaust_support",
+           "no_legend_rule",
+           "cast_elsewhere",
+           "spell_tax"
+          ]
+         },
+         "src": {
+          "type": "integer"
+         },
+         "face": {
+          "const": "back"
+         },
+         "window": {
+          "enum": [
+           "instant_any",
+           "combat",
+           "precombat_main",
+           "etb_immediate",
+           "end_step",
+           "upkeep_delayed",
+           "static",
+           "always",
+           "main_only",
+           "instant_or_combat"
+          ]
+         },
+         "repeat": {
+          "enum": [
+           "static",
+           "repeatable",
+           "once_per_turn",
+           "one_shot",
+           "once_ever"
+          ]
+         },
+         "weight": {
+          "enum": [
+           1,
+           2,
+           3
+          ]
+         },
+         "mana": {
+          "type": "number"
+         },
+         "mv": {
+          "type": "number"
+         },
+         "n": {
+          "type": [
+           "number",
+           "string"
+          ]
+         },
+         "colors": {
+          "type": "array",
+          "items": {
+           "enum": [
+            "W",
+            "U",
+            "B",
+            "R",
+            "G"
+           ]
+          }
+         },
+         "filter": {
+          "type": "object",
+          "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+         },
+         "effect": {
+          "type": "string",
+          "minLength": 1
+         },
+         "speed": {
+          "type": "string",
+          "minLength": 1
+         },
+         "atLevel": {
+          "type": "integer"
+         },
+         "atCharge": {
+          "type": "integer"
+         },
+         "loyalty": {
+          "type": "string",
+          "minLength": 1
+         },
+         "tag": {
+          "type": "string",
+          "minLength": 1
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "kind"
+        ],
+        "additionalProperties": true
+       }
+      },
+      "wants": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "enum": [
+           "host",
+           "mana_sink",
+           "subtype_bodies",
+           "noncreature_spell",
+           "evasion",
+           "creature_to_pick_up",
+           "discard_outlet",
+           "artifact_bodies",
+           "connect",
+           "counter_threshold",
+           "discard_fodder",
+           "creature_enters",
+           "creature_bodies",
+           "counters_placed",
+           "tokens_made",
+           "attackers",
+           "free_spells",
+           "land_enters",
+           "instant_or_sorcery",
+           "sac_fodder",
+           "creature_dies",
+           "tappers",
+           "graveyard_fuel",
+           "token_enters",
+           "life_gain",
+           "big_target",
+           "artifact_enters",
+           "enchantment_enters",
+           "permanents_to_graveyard",
+           "any_spell",
+           "enters_value",
+           "leaves_graveyard",
+           "draw",
+           "creature_spell",
+           "legendary_bodies",
+           "scry_or_surveil",
+           "land_names",
+           "targeted_by_you",
+           "be_tapped",
+           "counters_removed",
+           "exhaust_activation",
+           "modal_choice",
+           "creature_types",
+           "bounced_permanent",
+           "recursion_enters",
+           "recursion_enters"
+          ]
+         },
+         "src": {
+          "type": "integer"
+         },
+         "face": {
+          "const": "back"
+         },
+         "window": {
+          "enum": [
+           "instant_any",
+           "combat",
+           "precombat_main",
+           "etb_immediate",
+           "end_step",
+           "upkeep_delayed",
+           "static",
+           "always",
+           "main_only",
+           "instant_or_combat"
+          ]
+         },
+         "repeat": {
+          "enum": [
+           "static",
+           "repeatable",
+           "once_per_turn",
+           "one_shot",
+           "once_ever"
+          ]
+         },
+         "weight": {
+          "enum": [
+           1,
+           2,
+           3
+          ]
+         },
+         "mana": {
+          "type": "number"
+         },
+         "mv": {
+          "type": "number"
+         },
+         "n": {
+          "type": [
+           "number",
+           "string"
+          ]
+         },
+         "colors": {
+          "type": "array",
+          "items": {
+           "enum": [
+            "W",
+            "U",
+            "B",
+            "R",
+            "G"
+           ]
+          }
+         },
+         "filter": {
+          "type": "object",
+          "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+         },
+         "effect": {
+          "type": "string",
+          "minLength": 1
+         },
+         "speed": {
+          "type": "string",
+          "minLength": 1
+         },
+         "atLevel": {
+          "type": "integer"
+         },
+         "atCharge": {
+          "type": "integer"
+         },
+         "loyalty": {
+          "type": "string",
+          "minLength": 1
+         },
+         "tag": {
+          "type": "string",
+          "minLength": 1
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "kind"
+        ],
+        "additionalProperties": true
+       }
+      },
+      "squad": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "threat": {
+           "type": "boolean"
+          },
+          "engines": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1
+             },
+             "weight": {
+              "type": "number"
+             },
+             "remove": {
+              "const": true,
+              "description": "Drops this item, the automatic one as well as a hand-written one."
+             }
+            },
+            "required": [
+             "id"
+            ],
+            "additionalProperties": false,
+            "anyOf": [
+             {
+              "required": [
+               "weight"
+              ]
+             },
+             {
+              "required": [
+               "remove"
+              ]
+             }
+            ]
+           }
+          }
+         },
+         "additionalProperties": false
+        }
+       ]
+      }
+     },
+     "additionalProperties": false,
+     "description": "flaws is not set here: the build reads it from the bottlenecks of severity 2 and 3."
+    },
+    "partners": {
+     "type": "object",
+     "properties": {
+      "pin": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "channel": {
+          "enum": [
+           "fuel_timing",
+           "bottleneck_rescue",
+           "loophole_key",
+           "shared_fuel_squad"
+          ]
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1
+         },
+         "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+         },
+         "reason": {
+          "type": "string",
+          "minLength": 1
+         },
+         "rules": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "pattern": "^[1-9][0-9][0-9]\\.[1-9][0-9]*([a-km-np-z]|aa)?$",
+           "description": "A section of the Comprehensive Rules, such as 702.184a. The letters l and o are never used there."
+          }
+         },
+         "direction": {
+          "enum": [
+           "feeds_me",
+           "i_feed_it",
+           "fixes_me",
+           "i_fix_it",
+           "key_to_me",
+           "i_am_the_key",
+           "co_pilot"
+          ],
+          "description": "fuel_timing: feeds_me or i_feed_it. bottleneck_rescue: fixes_me or i_fix_it. loophole_key: key_to_me or i_am_the_key. shared_fuel_squad: co_pilot."
+         },
+         "flaw": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_]+$"
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "channel",
+         "name"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+         {
+          "required": [
+           "reason"
+          ]
+         },
+         {
+          "required": [
+           "remove"
+          ]
+         }
+        ]
+       }
+      },
+      "avoid": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1
+         },
+         "title": {
+          "type": "string",
+          "minLength": 1
+         },
+         "reason": {
+          "type": "string",
+          "minLength": 1
+         },
+         "rules": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "pattern": "^[1-9][0-9][0-9]\\.[1-9][0-9]*([a-km-np-z]|aa)?$",
+           "description": "A section of the Comprehensive Rules, such as 702.184a. The letters l and o are never used there."
+          }
+         },
+         "remove": {
+          "const": true,
+          "description": "Drops this item, the automatic one as well as a hand-written one."
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+         {
+          "required": [
+           "reason"
+          ]
+         },
+         {
+          "required": [
+           "remove"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "name",
+    "oracleHash"
+   ],
+   "additionalProperties": false
+  },
+  "block1_telemetry": {
+   "type": "object",
+   "properties": {
+    "castMv": {
+     "type": "number"
+    },
+    "pips": {
+     "type": "object",
+     "properties": {
+      "W": {
+       "type": "integer"
+      },
+      "U": {
+       "type": "integer"
+      },
+      "B": {
+       "type": "integer"
+      },
+      "R": {
+       "type": "integer"
+      },
+      "G": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "W",
+      "U",
+      "B",
+      "R",
+      "G"
+     ],
+     "additionalProperties": false
+    },
+    "activationMana": {
+     "type": "number"
+    },
+    "popOffMana": {
+     "type": "number"
+    },
+    "manaHungry": {
+     "type": "boolean"
+    },
+    "primaryWindow": {
+     "enum": [
+      "instant_any",
+      "combat",
+      "precombat_main",
+      "etb_immediate",
+      "end_step",
+      "upkeep_delayed"
+     ]
+    },
+    "ceilingTier": {
+     "enum": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "ceilingReason": {
+     "type": "string"
+    },
+    "archetypeLanes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "laneId": {
+        "type": "string"
+       },
+       "seat": {
+        "enum": [
+         "hero",
+         "enabler",
+         "amplifier",
+         "interaction",
+         "finisher"
+        ]
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "laneId",
+       "seat"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "modes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "src": {
+        "type": "integer"
+       },
+       "label": {
+        "type": "string"
+       },
+       "mana": {
+        "type": "number"
+       },
+       "window": {
+        "enum": [
+         "instant_any",
+         "combat",
+         "precombat_main",
+         "etb_immediate",
+         "end_step",
+         "upkeep_delayed",
+         "static"
+        ]
+       },
+       "once": {
+        "type": "boolean"
+       },
+       "replacesCast": {
+        "type": "boolean"
+       },
+       "x": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "label",
+       "mana"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "hiddenCastCost": {
+     "type": "number"
+    },
+    "unreadClauses": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "engine": {
+     "type": "object",
+     "properties": {
+      "solo": {
+       "type": "number"
+      },
+      "role": {
+       "type": "string"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    },
+    "turnPlan": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "step": {
+        "type": "string"
+       },
+       "play": {
+        "type": "string"
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "step",
+       "play"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "castMv",
+    "pips",
+    "activationMana",
+    "popOffMana",
+    "manaHungry",
+    "primaryWindow",
+    "ceilingTier",
+    "ceilingReason",
+    "archetypeLanes"
+   ],
+   "additionalProperties": false,
+   "description": "Block 1. ceilingTier: 0 flat filler, 1 one-shot value or answer, 2 repeatable or permanent multiplier, 3 compounding hero. Tier 0 and 1 may never sit in the hero seat."
+  },
+  "block2_clause": {
+   "type": "object",
+   "properties": {
+    "abIndex": {
+     "type": "integer"
+    },
+    "kind": {
+     "enum": [
+      "triggered",
+      "activated",
+      "static",
+      "keyword",
+      "spell",
+      "mode",
+      "chapter",
+      "loyalty",
+      "alt_cast",
+      "extra_cost"
+     ]
+    },
+    "face": {
+     "const": "back"
+    },
+    "modeOf": {
+     "type": "integer"
+    },
+    "worksFrom": {
+     "type": "string"
+    },
+    "costLeftOfColon": {
+     "type": "object",
+     "properties": {
+      "mana": {
+       "type": "string"
+      },
+      "mv": {
+       "type": "number"
+      },
+      "text": {
+       "type": "string"
+      },
+      "x": {
+       "type": "boolean"
+      },
+      "tapSelf": {
+       "type": "boolean"
+      },
+      "sacSelf": {
+       "type": "boolean"
+      },
+      "discardSelf": {
+       "type": "boolean"
+      },
+      "exileSelf": {
+       "type": "boolean"
+      },
+      "exileSelfFromGraveyard": {
+       "type": "boolean"
+      },
+      "exileFromGraveyard": {
+       "type": "boolean"
+      },
+      "returnToHand": {
+       "type": "boolean"
+      },
+      "waterbend": {
+       "type": "boolean"
+      },
+      "powerUp": {
+       "type": "boolean"
+      },
+      "life": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "blight": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "loyalty": {
+       "type": "string"
+      },
+      "crew": {
+       "type": "integer"
+      },
+      "saddle": {
+       "type": "integer"
+      },
+      "addCounter": {
+       "type": "string"
+      },
+      "tapOthers": {
+       "type": "object"
+      },
+      "sacrifice": {
+       "type": "object"
+      },
+      "discard": {
+       "type": "object"
+      },
+      "removeCounter": {
+       "type": "object"
+      },
+      "orElse": {
+       "type": "object",
+       "description": "The other half of an either/or cost, such as Equip-Pay {3} or discard a card."
+      }
+     },
+     "required": [],
+     "additionalProperties": false,
+     "description": "Everything left of the colon (rule 602.1a)."
+    },
+    "triggerWhen": {
+     "type": "string"
+    },
+    "conditionIf": {
+     "type": "string"
+    },
+    "effectRightOfColon": {
+     "type": "string"
+    },
+    "replacement": {
+     "type": "boolean"
+    },
+    "limitsAndTiming": {
+     "type": "object",
+     "properties": {
+      "sorcerySpeedOnly": {
+       "type": "boolean"
+      },
+      "oncePerTurn": {
+       "type": "boolean"
+      },
+      "onceEver": {
+       "enum": [
+        "exhaust",
+        "power-up",
+        "once"
+       ]
+      },
+      "yourTurnOnly": {
+       "type": "boolean"
+      },
+      "level": {
+       "type": "integer"
+      },
+      "stationThreshold": {
+       "type": "integer"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    },
+    "window": {
+     "enum": [
+      "instant_any",
+      "combat",
+      "precombat_main",
+      "etb_immediate",
+      "end_step",
+      "upkeep_delayed",
+      "static"
+     ]
+    },
+    "repeat": {
+     "enum": [
+      "static",
+      "repeatable",
+      "once_per_turn",
+      "one_shot",
+      "once_ever"
+     ]
+    },
+    "compiledStatus": {
+     "enum": [
+      "full",
+      "atom_socket",
+      "curated"
+     ]
+    },
+    "strategicRole": {
+     "type": "string"
+    },
+    "curated": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "abIndex",
+    "kind",
+    "worksFrom",
+    "effectRightOfColon",
+    "window",
+    "repeat",
+    "compiledStatus"
+   ],
+   "additionalProperties": false,
+   "description": "Block 2. One row of Card_Abilities. atom_socket means the v0.6.2 engine could not price the row; the text is still read here."
+  },
+  "block3_bottlenecks": {
+   "type": "object",
+   "properties": {
+    "survivalRisks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "flag": {
+        "enum": [
+         "dies_to_1dmg_ping",
+         "dies_to_shock_2dmg",
+         "dies_to_bolt_3dmg",
+         "no_innate_protection",
+         "aura_2for1_risk"
+        ]
+       },
+       "severity": {
+        "enum": [
+         1,
+         2,
+         3
+        ]
+       },
+       "note": {
+        "type": "string"
+       },
+       "src": {
+        "type": "integer"
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "flag",
+       "severity",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "combatBlockers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "flag": {
+        "enum": [
+         "chump_blocked_no_evasion",
+         "low_base_power",
+         "defender_cant_attack",
+         "combat_damage_player_gate"
+        ]
+       },
+       "severity": {
+        "enum": [
+         1,
+         2,
+         3
+        ]
+       },
+       "note": {
+        "type": "string"
+       },
+       "src": {
+        "type": "integer"
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "flag",
+       "severity",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "tempoLag": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "flag": {
+        "enum": [
+         "summoning_sick_tap_delay",
+         "sorcery_speed_only",
+         "enters_tapped_lag",
+         "once_ever_exhaust_cap",
+         "mana_sink_3plus_tax",
+         "delayed_upkeep_or_end_step"
+        ]
+       },
+       "severity": {
+        "enum": [
+         1,
+         2,
+         3
+        ]
+       },
+       "note": {
+        "type": "string"
+       },
+       "src": {
+        "type": "integer"
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "flag",
+       "severity",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "resourceTaxes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "flag": {
+        "anyOf": [
+         {
+          "enum": [
+           "requires_creature_host",
+           "requires_discard_fodder",
+           "requires_sac_fodder",
+           "requires_stocked_graveyard",
+           "legendary_duplicate_friction",
+           "amplifies_own_drawback_counters"
+          ]
+         },
+         {
+          "type": "string",
+          "pattern": "^requires_pilot_power_[0-9]+$"
+         }
+        ]
+       },
+       "severity": {
+        "enum": [
+         1,
+         2,
+         3
+        ]
+       },
+       "note": {
+        "type": "string"
+       },
+       "src": {
+        "type": "integer"
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "flag",
+       "severity",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "extraHazards": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "flag": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+       },
+       "severity": {
+        "enum": [
+         1,
+         2,
+         3
+        ]
+       },
+       "note": {
+        "type": "string"
+       },
+       "src": {
+        "type": "integer"
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "flag",
+       "severity",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "survivalRisks",
+    "combatBlockers",
+    "tempoLag",
+    "resourceTaxes",
+    "extraHazards"
+   ],
+   "additionalProperties": false,
+   "description": "Block 3. Severity 1 is a nuisance, 2 a real weakness, 3 the thing that stops this card from winning."
+  },
+  "block4_techAndTrap": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "loophole",
+      "hidden_mode",
+      "nonbo_trap"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "explanation": {
+     "type": "string"
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[1-9][0-9][0-9]\\.[1-9][0-9]*([a-km-np-z]|aa)?$",
+      "description": "A section of the Comprehensive Rules, such as 702.184a. The letters l and o are never used there."
+     }
+    },
+    "source": {
+     "enum": [
+      "auto",
+      "curated"
+     ]
+    },
+    "curated": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "kind",
+    "title",
+    "explanation"
+   ],
+   "additionalProperties": false,
+   "description": "Block 4."
+  },
+  "block5_signals": {
+   "type": "object",
+   "properties": {
+    "offers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "enum": [
+         "noncreature_spell",
+         "grant",
+         "land_enters",
+         "draw",
+         "enters_value",
+         "removal",
+         "mana",
+         "pump",
+         "tokens",
+         "sac_fodder",
+         "discard_fodder",
+         "life_gain",
+         "recursion",
+         "tutor",
+         "discard_outlet",
+         "counters",
+         "trigger_multiplier",
+         "modal_choice",
+         "token_multiplier",
+         "counter_multiplier",
+         "face_damage",
+         "free_cast",
+         "optional_extra_cost",
+         "sac_outlet",
+         "graveyard_fill",
+         "land_card",
+         "cheat_into_play",
+         "enters_with_counters",
+         "tap_outlet",
+         "token_copy",
+         "cost_reducer",
+         "counter_doubler",
+         "damage_multiplier",
+         "untap",
+         "extra_combat",
+         "copies_spells",
+         "flicker",
+         "becomes_copy",
+         "pick_up",
+         "tempo",
+         "copy_from_graveyard",
+         "graveyard_exiler",
+         "mana_keep",
+         "undefend",
+         "shrink_or_stun",
+         "exhaust_support",
+         "no_legend_rule",
+         "cast_elsewhere",
+         "spell_tax"
+        ]
+       },
+       "src": {
+        "type": "integer"
+       },
+       "face": {
+        "const": "back"
+       },
+       "window": {
+        "enum": [
+         "instant_any",
+         "combat",
+         "precombat_main",
+         "etb_immediate",
+         "end_step",
+         "upkeep_delayed",
+         "static",
+         "always",
+         "main_only",
+         "instant_or_combat"
+        ]
+       },
+       "repeat": {
+        "enum": [
+         "static",
+         "repeatable",
+         "once_per_turn",
+         "one_shot",
+         "once_ever"
+        ]
+       },
+       "weight": {
+        "enum": [
+         1,
+         2,
+         3
+        ]
+       },
+       "mana": {
+        "type": "number"
+       },
+       "mv": {
+        "type": "number"
+       },
+       "n": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "colors": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "W",
+          "U",
+          "B",
+          "R",
+          "G"
+         ]
+        }
+       },
+       "filter": {
+        "type": "object",
+        "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+       },
+       "effect": {
+        "type": "string"
+       },
+       "speed": {
+        "type": "string"
+       },
+       "atLevel": {
+        "type": "integer"
+       },
+       "atCharge": {
+        "type": "integer"
+       },
+       "loyalty": {
+        "type": "string"
+       },
+       "curated": {
+        "type": "boolean"
+       },
+       "tag": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "additionalProperties": true
+     }
+    },
+    "wants": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "enum": [
+         "host",
+         "mana_sink",
+         "subtype_bodies",
+         "noncreature_spell",
+         "evasion",
+         "creature_to_pick_up",
+         "discard_outlet",
+         "artifact_bodies",
+         "connect",
+         "counter_threshold",
+         "discard_fodder",
+         "creature_enters",
+         "creature_bodies",
+         "counters_placed",
+         "tokens_made",
+         "attackers",
+         "free_spells",
+         "land_enters",
+         "instant_or_sorcery",
+         "sac_fodder",
+         "creature_dies",
+         "tappers",
+         "graveyard_fuel",
+         "token_enters",
+         "life_gain",
+         "big_target",
+         "artifact_enters",
+         "enchantment_enters",
+         "permanents_to_graveyard",
+         "any_spell",
+         "enters_value",
+         "leaves_graveyard",
+         "draw",
+         "creature_spell",
+         "legendary_bodies",
+         "scry_or_surveil",
+         "land_names",
+         "targeted_by_you",
+         "be_tapped",
+         "counters_removed",
+         "exhaust_activation",
+         "modal_choice",
+         "creature_types",
+         "bounced_permanent",
+         "recursion_enters",
+         "recursion_enters"
+        ]
+       },
+       "src": {
+        "type": "integer"
+       },
+       "face": {
+        "const": "back"
+       },
+       "window": {
+        "enum": [
+         "instant_any",
+         "combat",
+         "precombat_main",
+         "etb_immediate",
+         "end_step",
+         "upkeep_delayed",
+         "static",
+         "always",
+         "main_only",
+         "instant_or_combat"
+        ]
+       },
+       "repeat": {
+        "enum": [
+         "static",
+         "repeatable",
+         "once_per_turn",
+         "one_shot",
+         "once_ever"
+        ]
+       },
+       "weight": {
+        "enum": [
+         1,
+         2,
+         3
+        ]
+       },
+       "mana": {
+        "type": "number"
+       },
+       "mv": {
+        "type": "number"
+       },
+       "n": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "colors": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "W",
+          "U",
+          "B",
+          "R",
+          "G"
+         ]
+        }
+       },
+       "filter": {
+        "type": "object",
+        "description": "Which cards qualify: types, sub (creature or artifact subtypes), power and mana value limits, nontoken, legendary, kw."
+       },
+       "effect": {
+        "type": "string"
+       },
+       "speed": {
+        "type": "string"
+       },
+       "atLevel": {
+        "type": "integer"
+       },
+       "atCharge": {
+        "type": "integer"
+       },
+       "loyalty": {
+        "type": "string"
+       },
+       "curated": {
+        "type": "boolean"
+       },
+       "tag": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "kind"
+      ],
+      "additionalProperties": true
+     }
+    },
+    "flaws": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "flag": {
+        "type": "string"
+       },
+       "bucket": {
+        "type": "string"
+       },
+       "severity": {
+        "enum": [
+         2,
+         3
+        ]
+       }
+      },
+      "required": [
+       "flag",
+       "bucket",
+       "severity"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "squad": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "threat": {
+         "type": "boolean"
+        },
+        "engines": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "weight": {
+            "type": "number"
+           },
+           "curated": {
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "id",
+           "weight"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "threat",
+        "engines"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    }
+   },
+   "required": [
+    "offers",
+    "wants",
+    "flaws",
+    "squad"
+   ],
+   "additionalProperties": false,
+   "description": "Block 5. Objects, not strings: two cards shake hands only when window, size, type and side of the table fit."
+  },
+  "partners": {
+   "type": "object",
+   "properties": {
+    "pin": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "enum": [
+         "fuel_timing",
+         "bottleneck_rescue",
+         "loophole_key",
+         "shared_fuel_squad"
+        ]
+       },
+       "name": {
+        "type": "string"
+       },
+       "score": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 99
+       },
+       "reason": {
+        "type": "string"
+       },
+       "rules": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[1-9][0-9][0-9]\\.[1-9][0-9]*([a-km-np-z]|aa)?$",
+         "description": "A section of the Comprehensive Rules, such as 702.184a. The letters l and o are never used there."
+        }
+       },
+       "direction": {
+        "enum": [
+         "feeds_me",
+         "i_feed_it",
+         "fixes_me",
+         "i_fix_it",
+         "key_to_me",
+         "i_am_the_key",
+         "co_pilot"
+        ],
+        "description": "fuel_timing: feeds_me or i_feed_it. bottleneck_rescue: fixes_me or i_fix_it. loophole_key: key_to_me or i_am_the_key. shared_fuel_squad: co_pilot."
+       },
+       "flaw": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_]+$"
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "channel",
+       "name",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "avoid": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       },
+       "rules": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[1-9][0-9][0-9]\\.[1-9][0-9]*([a-km-np-z]|aa)?$",
+         "description": "A section of the Comprehensive Rules, such as 702.184a. The letters l and o are never used there."
+        }
+       },
+       "curated": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "name",
+       "title",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ }
+}

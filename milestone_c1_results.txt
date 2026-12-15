@@ -1,0 +1,1854 @@
+====================================================================================================
+BREWER'S CODEX   Milestone C1 results   spec v2.0-codex-signals
+====================================================================================================
+Cards 5460, ability rows 17421, sets 44, curated cards 35.  Source fingerprint 862c2144-e08a9dee.
+Node v22.23.5 on Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
+
+====================================================================================================
+PASS 1   Whole pool: speed, schema, hero seats
+====================================================================================================
+  PASS  all 5,460 cards compile  (5460 records)
+  PASS  a cold compile in a fresh Node process takes less than 2.5 s  (best of seven 1.76 s, median 1.85 s, slowest 1.94 s)
+        The best run is the cost of the program. Slower runs are other work on the same machine.
+  PASS  every card and every curated file fits codex_schema.json  (5460 cards, 3 files)
+  PASS  no card with ceilingTier 0 or 1 sits in a hero seat  (0 found)
+        Tiers: 0 flat 286 | 1 one-shot or answer 2960 | 2 multiplier 1952 | 3 compounding 262.  Cards with a hero seat: 1188.
+  PASS  every tier example in the handoff comes out right without any curated help  (13 of 13)
+        Hunted Bonebrute: tier 1, station_spacecraft as enabler, tribal:Skeleton as enabler
+        Callous Sell-Sword // Burn Together: tier 1, venom_fight as interaction, control_sweep as interaction, aristocrats as enabler, counters_scale as enabler, raid_burn as enabler
+        70,000 Light-Years from Home: tier 1, spellslinger as interaction, control_sweep as interaction
+  PASS  card keys are unique and carry no STD number  (5460 keys)
+  PASS  no card is named in the program: card-specific knowledge lives in data/curated only
+  PASS  parser fix 1: tokens given to an opponent are not your token maker (Hunted Bonebrute)  (price 1.2)
+  PASS  parser fix 2: "opponent may ... if they don't" is priced as their choice (Terrapact Intimidator)  (price 0.57, was 2.26)
+  PASS  the curated layer names only real cards, valid seats and current card texts
+
+====================================================================================================
+PASS 2   Benchmark dossiers, partners and traps
+====================================================================================================
+* marks the hand-written layer. Everything else is compiled from the printed text.
+
+Checks from the handoff
+ Mai, Jaded Edge
+  PASS  firebending combat mana is in fuel_timing  (Firebending Student, Zuko, Exiled Prince, Fire Nation Palace)
+  PASS  and in Low-Rarity mode too  (Zuko, Exiled Prince, Sun Warriors, Zhao, Ruthless Admiral)
+  PASS  Pit Automaton is in loophole_key or bottleneck_rescue
+  PASS  Demonic Ruckus and Burner Rocket are in bottleneck_rescue
+  PASS  prowess-style co-pilots fill shared_fuel_squad  (Heartfire Immolator, Slickshot Show-Off, Firebending Student, Molten-Core Maestro, Tomik, Izzet Sparkmage)
+  PASS  no flood of Equipment (v0.6 showed 18)  (1 in 4 channels)
+  PASS  Blazing Bomb and Mobile Homestead are traps, not partners
+  PASS  the automatic layer alone finds the same core  (curated layer switched off)
+ Brad Boimler, Eager Ensign
+  PASS  Station cards are in loophole_key  (Oberth-Class Starship, Adagia, Windswept Bastion)
+  PASS  untappers are in loophole_key  (I'm a Doctor, Not a . . ., Tezzeret, Cruel Captain)
+  PASS  permanents that place or count counters are there  (21 of them)
+  PASS  Moonshadow is flagged as a trap with and without the curated layer
+ Andromedan Automatons
+  PASS  free discard and looting outlets are in fuel_timing, Bloodthorn Flail among them  (Liliana the Faultless, Bloodthorn Flail, Gristle Glutton, Kitsa, Otterball Elite, Professor Zei, Anthropologist, Matzalantli, the Great Door // The Core)
+  PASS  a Station partner is there
+  PASS  an artifact-sacrifice partner is there
+ Captain Benjamin Sisko
+  PASS  modal spells and modal engines lead fuel_timing  (Set Phasers to . . ., Command Decision, Kobayashi Maru Scenario, Lita, Little Orphan Amphibian, Test of Loyalty, Momo, Playful Pet)
+  PASS  Command Decision #008 is among them in both modes
+  PASS  the automatic layer alone finds modal fuel  (Set Phasers to . . ., Lita, Little Orphan Amphibian, Test of Loyalty, Cosmogrand Zenith, Momo, Playful Pet)
+ Captain Jean-Luc Picard
+  PASS  cheap Officers and Officer makers  (Captain Benjamin Sisko, Brad Boimler, Eager Ensign, Beckett Mariner, Impetuous Ensign, Academy Instructor)
+  PASS  big Spacecraft to fetch  (Deep Space 9, U.S.S. Cerritos, Following Up, Pinnacle Kill-Ship)
+ Conquest Mission
+  PASS  cheap nontoken artifacts are the fuel  (Andromedan Automatons, Emergency Medical Hologram, Tea, Earl Grey, Hot, Dusk Rose Reliquary, Nutrient Block, Squire's Lightblade, Well-Worn Spatula)
+  PASS  Boimler is a loophole_key partner, with and without the curated layer
+  PASS  Borg against Federation is flagged  (Starfleet Academy, Captain Jonathan Archer, Sarek, Federation Ambassador, Saavik, Stoic Student)
+ Star Trek primitives, automatic layer only
+  PASS  Station: Deep Space 9 asks for high power, summoning-sick or not  (Monoist Sentry, Hunted Bonebrute, Kalakscion, Hunger Tyrant)
+  PASS  Beam me up: Pure Energy returns creatures with an enters bonus, and Miles O'Brien rewards the return  (Nurturing Pixie, Emergency Medical Hologram, Leonardo, Leader in Blue, Novice Inspector)
+  PASS  Face a dilemma: Jett Reno asks for modal spells and abilities  (Test of Priorities, Lost Jitte, Get Out, Monument to Endurance, Federation Probe, Yuriko, Hope from the Shadows)
+  PASS  Federation: Saavik asks for many creature types, and Borg and changelings are flagged  (Curious Farm Animals, Momo, Friendly Flier, Agent Maria Hill, Leonardo, Leader in Blue, Momo, Playful Pet, Nick Fury, Agent of S.H.I.E.L.D., Earth Kingdom Protectors, Dark Leo & Shredder)
+  PASS  Strange new worlds: cards that count land names ask for more land names  (Troop of Ponies, Jeskai Monument, Roads Go Ever, Ever On)
+  PASS  Low-Rarity mode lists only commons and uncommons, with rares and mythics in a separate spotlight
+
+Hand-checked sample
+  Every suggestion below was checked by hand against the printed text of both cards: is the link
+  real, is the reason true, is the price right? The sample is 40 pairs drawn at random (seed
+  8675309) from the automatic layer only, one random card, one random channel and one of its top
+  five partners each time. Earlier rounds on other random pairs found 12 of 20, 20 of 24, 21 of 24,
+  28 of 30, 31 of 40 and 27 of 30 right. After each round the whole class of mistake was fixed, not
+  the single pair.
+  Right: 37 of 40.  The three misses below were fixed after the count was taken, so expect roughly one weak or wrong
+  suggestion in ten on cards nobody has curated yet.
+  miss  World Map with Fomori Vault: the link is right (it counts artifacts), but the sentence
+        called World Map an artifact creature.
+  miss  Three Tree Mascot with Gather the White Lotus: a changeling has every creature type, and
+        Plains is a land type.
+  miss  Rover Blades with Yarus, Roar of the Old Gods: the trigger watches face-down creatures, so
+        double strike on Yarus himself does nothing.
+
+----------------------------------------------------------------------------------------------------
+Mai, Jaded Edge   {1}{R}   Legendary Creature — Human Noble   1/3   TLA-mai-jaded-edge = TLA-147
+----------------------------------------------------------------------------------------------------
+Text     Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of
+         turn.) / Exhaust — {3}: Put a double strike counter on Mai. (Activate each exhaust ability
+         only once.)
+
+BLOCK 1  telemetry
+  casts for 2, then 3 more for abilities, pop-off mana 5, mana hungry.  Main window: combat.  Ceiling tier 2.
+  A multiplier, not an engine. Prowess has no cap per turn and the double strike counter doubles
+  every point you add, but she does nothing without cheap spells behind her.
+  Seats: spellslinger = hero, combat_mana = hero, exhaust_engines = enabler.
+  Turn 2: Cast her. A 1/3 holds off early 2-power attackers while you set up.
+  Turn 3: Attack only with a one-mana trick in hand. One spell makes her 2/4.
+  Turns 4 and 5: Attack first. After blocks, pay {3} for the counter and cast what you have left. Two one-mana
+    spells make her 3/5 with double strike: 6 damage.
+  From then on: The counter stays. Every noncreature spell is worth 2 more damage each combat.
+
+BLOCK 2  clauses
+  #1 keyword [curated, static, static]
+     does   prowess
+     role   The engine. It triggers as you cast, so it resolves before the spell does and still
+            happens if the spell is countered.
+  #2 activated [curated, instant_any, once_ever]
+     cost   {3}
+     does   Put a double strike counter on Mai.
+     limits For this combat, activate before first-strike damage: the declare blockers step is the
+            last good moment.
+     role   The finisher, once per Mai. An ability at instant speed: let them block a small creature
+            first.
+
+BLOCK 3  bottlenecks (1 nuisance, 2 real weakness, 3 stops the card from winning)
+  2  survivalRisks.no_innate_protection *
+     Once the counter is paid for, five mana sit in one unprotected creature.
+  3  combatBlockers.chump_blocked_no_evasion *
+     A 1/1 token absorbs the whole double strike attack. Trample is worth more to her than two more
+     power.
+  2  combatBlockers.low_base_power
+     1 base power: it hits for almost nothing until you feed it.
+  1  tempoLag.once_ever_exhaust_cap *
+     Once is enough. The counter stays, and a second double strike counter adds nothing (rule
+     702.4e).
+  2  tempoLag.mana_sink_3plus_tax *
+     {3} for the counter and {1} per trick in the same turn is a turn-5 play unless attack mana or
+     Pit Automaton helps.
+  1  resourceTaxes.legendary_duplicate_friction
+     Legendary: a second copy in play costs you the first (rule 704.5j).
+  2  extraHazards.counter_is_lost_with_her *
+     Bounce, flicker and death all take the counter along. The {3} is not refunded (rule 122.2).
+
+BLOCK 4  tech and traps
+  hidden_mode: The counter outlasts the turn *
+     It is a keyword counter, not an "until end of turn" effect. She keeps double strike for good,
+     when she attacks and when she blocks. [122.1b, 702.4b]
+  nonbo_trap: Flicker is an escape hatch, not an engine *
+     A flickered Mai is a new object. The exhaust is fresh, but the counter, the prowess bonuses and
+     this turn's attack are gone. Splash Portal is a sorcery, so it can't even dodge removal. Use an
+     instant flicker or airbending only to save her. [400.7, 122.2, 302.6]
+  loophole: Pay after they block *
+     They decide blocks against a 1/3. Then activate. Double strike only has to be there when the
+     combat damage step begins, so the last good moment is the declare blockers step. After regular
+     damage it is too late. [510.4, 702.4b]
+  hidden_mode: The trigger beats the spell
+     It triggers on casting, so it resolves before the spell does and still happens if the spell is
+     countered. Copies of a spell are not cast and do not trigger it. [603.3, 702.108a]
+  loophole: Attack mana pays for the exhaust *
+     Firebending adds its mana when attackers are declared and it lasts until combat ends. Spend it
+     on the {3} after blocks and keep your lands for spells. Firebending is an ordinary trigger, so
+     opponents can respond before the mana is there. [702.189a, 605.1b]
+  nonbo_trap: A second exhaust buys nothing *
+     Copying the exhaust, or making it usable again, puts another double strike counter on her.
+     Several instances of double strike are redundant. Pit Automaton is in the deck for its {C}{C},
+     not for its copy mode. [702.4e, 707.10]
+  nonbo_trap: The exhaust is not a spell *
+     Activating it is not casting, so it triggers neither her own prowess nor anyone else's. [602.1,
+     702.108a]
+
+BLOCK 5  signals
+  offers  counters{counter:double strike, n:1, on:self, repeat:once_ever, window:instant_any,
+          mana:3}
+  wants   noncreature_spell{weight:3, effect:+1/+1 for the turn, window:instant_any};
+          mana_sink{amount:3, generic:3, colors:[], window:instant_or_combat, once:true, effect:adds
+          counters, weight:3, exhaust:exhaust}; evasion{weight:3, effect:getting its growing power
+          through}
+  flaws   no_innate_protection(2), chump_blocked_no_evasion(3), low_base_power(2), mana_sink_3plus_tax(2)
+  squad   cheap_noncreature_spells(3)
+
+PARTNERS  All-Rarity mode
+  fuel_timing   (1516 cards in the pool qualify)
+    95  Firebending Student [TLA rare {1}{R}] *  feeds_me
+        The two-drop that pays for her. It attacks beside her and adds {R} equal to its own power,
+        and prowess grows that power with every spell you cast first. Two cheap spells before combat
+        mean three red mana: the whole exhaust. [702.189a]
+    88  Zuko, Exiled Prince [TLA uncommon {3}{R}] *  feeds_me
+        Firebending 3 is exactly her exhaust cost. Attack with both, pay after blocks, and all your
+        lands are free for tricks. [702.189a]
+    87  Ancestral Anger [SOS common {R}]  feeds_me
+        Ancestral Anger is a 1-mana sorcery that replaces itself, adds power on top and gets Mai
+        past a blocker: one more trigger for Mai. [603.3]
+    87  Dreadmaw's Ire [LCI uncommon {R}]  feeds_me
+        Dreadmaw's Ire is a 1-mana instant that adds power on top and gets Mai past a blocker: one
+        more trigger for Mai. [603.3]
+    87  Impolite Entrance [ECL uncommon {R}]  feeds_me
+        Impolite Entrance is a 1-mana sorcery that replaces itself and gets Mai past a blocker: one
+        more trigger for Mai. [603.3]
+    76  Fire Nation Palace [TLA rare land]  feeds_me
+        Fire Nation Palace can give Mai firebending 4. That mana lasts until end of combat, so it
+        pays the whole {3} for Mai's exhaust after blocks. [702.189a, 511.2]
+    73  Boommobile [DFT rare {2}{R}{R}]  feeds_me
+        Boommobile makes 4 mana that can only pay for abilities. Mai's exhaust is one, so it covers
+        3 of 3.
+    67  Torgal, A Fine Hound [FIN uncommon {1}{G}]  i_feed_it
+        Mai is a Human for 2 mana, which is what Torgal rewards.
+  bottleneck_rescue   (225 cards in the pool qualify)
+    96  Demonic Ruckus [OTJ uncommon {1}{R}] *  fixes_me
+        Plot it for {R} on an idle turn and cast it for nothing later. She gets trample, menace and
+        +1/+1 for good, the free cast is a prowess trigger, and it draws a card if she dies. That
+        covers chump blockers and the two-for-one risk at once. [702.19b, 702.4b]
+    91  Burner Rocket [DFT common {1}{R}] *  fixes_me
+        Flash it in after blocks: +2/+0 and trample, one prowess trigger, and a 3/1 Vehicle stays
+        behind. [702.19b, 702.4b]
+    85  Ajani's Anguish [FRA rare {X}{R}]  fixes_me
+        Ajani's Anguish gives Mai trample for good for 1 mana, so the extra damage runs over a chump
+        blocker, twice with double strike. Casting it is a trigger as well. [702.19b, 702.4b]
+    84  Dreadmaw's Ire [LCI uncommon {R}]  fixes_me
+        Dreadmaw's Ire gives Mai trample for a turn for 1 mana, so the extra damage runs over a
+        chump blocker, twice with double strike. Casting it is a trigger as well. [702.19b, 702.4b]
+    82  Boom Scholar [DFT uncommon {1}{R}{G}]  fixes_me
+        Boom Scholar takes {2} off Mai's exhaust, so it costs 1 mana instead of 3.
+    81  Pit Automaton [DFT uncommon {2}]  fixes_me
+        Pit Automaton's mana can only pay for abilities, so it goes straight into Mai's exhaust: 2
+        of 3 covered.
+    71  Lavaspur Boots [OTJ uncommon {1}]  fixes_me
+        Lavaspur Boots gives Mai ward that stays for 2 mana with the first equip.
+    69  Agatha of the Vile Cauldron [WOE mythic {R}{G}]  fixes_me
+        Agatha of the Vile Cauldron makes Mai's ability cheaper.
+  loophole_key   (2 cards in the pool qualify)
+    92  Pit Automaton [DFT uncommon {2}] *  key_to_me
+        {T} for {C}{C} that only abilities can use. Exhaust is an ability, so it pays two of the {3}
+        every game, and the 0/4 defender holds the ground meanwhile. Leave its copy mode alone here.
+        [702.177a, 702.4e]
+    78  Boom Scholar [DFT uncommon {1}{R}{G}] *  key_to_me
+        Cuts the exhaust from {3} to {1}. That leaves room for two or three tricks in the same turn,
+        at the price of a green splash. [702.177a]
+  shared_fuel_squad   (117 cards in the pool qualify)
+    90  Heartfire Immolator [FDN uncommon {1}{R}] *  co_pilot
+        The same cheap spells grow both. When a chump blocker steps in, sacrifice it for {R}: it
+        deals its power to a creature or planeswalker. [702.108a]
+    90  Slickshot Show-Off [OTJ rare {1}{R}] *  co_pilot
+        Flying and +2/+0 per spell. It wins the race in the air while Mai keeps blockers busy on the
+        ground.
+    81  Firebending Student [TLA rare {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Firebending Student (+1/+1
+        for the turn). Two threats on one fuel, so one removal spell doesn't end the plan.
+    81  Molten-Core Maestro [SOS rare {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Molten-Core Maestro (adds
+        counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    81  Tomik, Izzet Sparkmage [FRA uncommon {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Tomik (+1/+1 for the turn).
+        Two threats on one fuel, so one removal spell doesn't end the plan.
+    79  Pompous Battlemage // Improvised Act [FRA rare {R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Pompous Battlemage (+1/+1
+        for the turn). Two threats on one fuel, so one removal spell doesn't end the plan.
+    79  Emberheart Challenger [BLB rare {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Emberheart Challenger
+        (+1/+1 for the turn). Two threats on one fuel, so one removal spell doesn't end the plan.
+    79  Speed, Young Avenger [MSH uncommon {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Speed (hands out keywords).
+        Two threats on one fuel, so one removal spell doesn't end the plan.
+
+PARTNERS  Low-Rarity mode (giantKillerRarity)
+  fuel_timing   (1516 cards in the pool qualify)
+    88  Zuko, Exiled Prince [TLA uncommon {3}{R}] *  feeds_me
+        Firebending 3 is exactly her exhaust cost. Attack with both, pay after blocks, and all your
+        lands are free for tricks. [702.189a]
+    87  Ancestral Anger [SOS common {R}]  feeds_me
+        Ancestral Anger is a 1-mana sorcery that replaces itself, adds power on top and gets Mai
+        past a blocker: one more trigger for Mai. [603.3]
+    87  Dreadmaw's Ire [LCI uncommon {R}]  feeds_me
+        Dreadmaw's Ire is a 1-mana instant that adds power on top and gets Mai past a blocker: one
+        more trigger for Mai. [603.3]
+    87  Impolite Entrance [ECL uncommon {R}]  feeds_me
+        Impolite Entrance is a 1-mana sorcery that replaces itself and gets Mai past a blocker: one
+        more trigger for Mai. [603.3]
+    71  Sun Warriors [TLA uncommon {2}{R}{W}]  feeds_me
+        Sun Warriors adds X mana (the number of creatures you control) when it attacks. That mana
+        lasts until end of combat, so once X is 3 it pays the whole {3} for Mai's exhaust after
+        blocks. [702.189a, 511.2]
+    70  Pit Automaton [DFT uncommon {2}]  feeds_me
+        Pit Automaton makes 2 mana that can only pay for abilities. Mai's exhaust is one, so it
+        covers 2 of 3.
+    67  Torgal, A Fine Hound [FIN uncommon {1}{G}]  i_feed_it
+        Mai is a Human for 2 mana, which is what Torgal rewards.
+    67  Zhao, Ruthless Admiral [TLA uncommon {2}{B/R}{B/R}]  feeds_me
+        Zhao adds {R}{R} when it attacks. That mana lasts until end of combat, so after blocks it
+        pays 2 of the {3} for Mai's exhaust. [702.189a, 511.2]
+     spotlight  Firebending Student [TLA rare {1}{R}]
+        The two-drop that pays for her. It attacks beside her and adds {R} equal to its own power,
+        and prowess grows that power with every spell you cast first. Two cheap spells before combat
+        mean three red mana: the whole exhaust.
+     spotlight  End-Blaze Epiphany [ECL rare {X}{R}]
+        End-Blaze Epiphany is a 1-mana (X can be 0) instant: one more trigger for Mai.
+  bottleneck_rescue   (225 cards in the pool qualify)
+    96  Demonic Ruckus [OTJ uncommon {1}{R}] *  fixes_me
+        Plot it for {R} on an idle turn and cast it for nothing later. She gets trample, menace and
+        +1/+1 for good, the free cast is a prowess trigger, and it draws a card if she dies. That
+        covers chump blockers and the two-for-one risk at once. [702.19b, 702.4b]
+    91  Burner Rocket [DFT common {1}{R}] *  fixes_me
+        Flash it in after blocks: +2/+0 and trample, one prowess trigger, and a 3/1 Vehicle stays
+        behind. [702.19b, 702.4b]
+    84  Dreadmaw's Ire [LCI uncommon {R}]  fixes_me
+        Dreadmaw's Ire gives Mai trample for a turn for 1 mana, so the extra damage runs over a
+        chump blocker, twice with double strike. Casting it is a trigger as well. [702.19b, 702.4b]
+    82  Boom Scholar [DFT uncommon {1}{R}{G}]  fixes_me
+        Boom Scholar takes {2} off Mai's exhaust, so it costs 1 mana instead of 3.
+    81  Ancestral Anger [SOS common {R}]  fixes_me
+        Ancestral Anger gives Mai trample for a turn for 1 mana, so the extra damage runs over a
+        chump blocker, twice with double strike. Casting it is a trigger as well. [702.19b, 702.4b]
+    81  Pit Automaton [DFT uncommon {2}]  fixes_me
+        Pit Automaton's mana can only pay for abilities, so it goes straight into Mai's exhaust: 2
+        of 3 covered.
+    71  Lavaspur Boots [OTJ uncommon {1}]  fixes_me
+        Lavaspur Boots gives Mai ward that stays for 2 mana with the first equip.
+    66  Purple Dragon Punks [TMT common {1}{R}]  fixes_me
+        Purple Dragon Punks' mana can only pay for abilities, so it goes straight into Mai's
+        exhaust: 1 of 3 covered.
+     spotlight  Ajani's Anguish [FRA rare {X}{R}]
+        Ajani's Anguish gives Mai trample for good for 1 mana, so the extra damage runs over a chump
+        blocker, twice with double strike. Casting it is a trigger as well.
+     spotlight  Redshift, Rocketeer Chief [DFT rare {R}{G}]
+        Redshift's mana can only pay for abilities, so it goes straight into Mai's exhaust: 2 of 3
+        covered.
+  loophole_key   (2 cards in the pool qualify)
+    92  Pit Automaton [DFT uncommon {2}] *  key_to_me
+        {T} for {C}{C} that only abilities can use. Exhaust is an ability, so it pays two of the {3}
+        every game, and the 0/4 defender holds the ground meanwhile. Leave its copy mode alone here.
+        [702.177a, 702.4e]
+    78  Boom Scholar [DFT uncommon {1}{R}{G}] *  key_to_me
+        Cuts the exhaust from {3} to {1}. That leaves room for two or three tricks in the same turn,
+        at the price of a green splash. [702.177a]
+  shared_fuel_squad   (117 cards in the pool qualify)
+    90  Heartfire Immolator [FDN uncommon {1}{R}] *  co_pilot
+        The same cheap spells grow both. When a chump blocker steps in, sacrifice it for {R}: it
+        deals its power to a creature or planeswalker. [702.108a]
+    81  Tomik, Izzet Sparkmage [FRA uncommon {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Tomik (+1/+1 for the turn).
+        Two threats on one fuel, so one removal spell doesn't end the plan.
+    79  Speed, Young Avenger [MSH uncommon {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Speed (hands out keywords).
+        Two threats on one fuel, so one removal spell doesn't end the plan.
+    78  Bothersome Noisemaker [HOB uncommon {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Bothersome Noisemaker
+        (makes creatures). Two threats on one fuel, so one removal spell doesn't end the plan.
+    78  Coruscation Mage [BLB uncommon {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Coruscation Mage (deals
+        damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    78  Expressive Firedancer [SOS common {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Expressive Firedancer (adds
+        power). Two threats on one fuel, so one removal spell doesn't end the plan.
+    78  Firebrand Archer [FDN common {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Firebrand Archer (deals
+        damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    78  Thunderdrum Soloist [SOS uncommon {1}{R}]  co_pilot
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Thunderdrum Soloist (deals
+        damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+     spotlight  Slickshot Show-Off [OTJ rare {1}{R}]
+        Flying and +2/+0 per spell. It wins the race in the air while Mai keeps blockers busy on the
+        ground.
+     spotlight  Molten-Core Maestro [SOS rare {1}{R}]
+        Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Molten-Core Maestro (adds
+        counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+
+NEAR-MISS TRAPS
+  Splash Portal [BLB] *: It burns what you paid for
+     It makes the exhaust usable again but wipes the counter, the pumps and her attack this turn. It
+     is a sorcery, so it can't answer removal. [400.7, 122.2]
+  Elvish Refueler [DFT] *: A redundant second exhaust
+     It lets her exhaust again. On Mai that is a second double strike counter, and that does
+     nothing. [702.4e]
+  Mobile Homestead [OTJ] *: She can't drive it
+     Crew 2 is more than her 1 power, and its haste asks for a Mount. Mai is a Human Noble.
+     [702.122a]
+  Blazing Bomb [FIN] *: Same words, different fuel
+     It counts only noncreature spells you spent four or more mana on. The one-mana tricks that feed
+     Mai leave it a 1/1.
+  Prompto Argentum [FIN]: Same trigger, different fuel
+     Prompto Argentum also says "noncreature spell", but only counts one you spent 4 or more mana
+     on. The cheap spells that feed Mai do nothing for it.
+  Ultros, Obnoxious Octopus [FIN]: Same trigger, different fuel
+     Ultros also says "noncreature spell", but only counts one you spent 4 or more mana on. The
+     cheap spells that feed Mai do nothing for it.
+  Test of Priorities [TRK]: Flicker refunds the ability and burns the result
+     Test of Priorities makes Mai a new object. The once-only ability is ready again, but the double
+     strike counter it paid for is gone. [122.2, 400.7, 302.6]
+  Appa, Steadfast Guardian [TLA]: Flicker refunds the ability and burns the result
+     Appa makes Mai a new object. The once-only ability is ready again, but the double strike
+     counter it paid for is gone. [122.2, 400.7, 302.6]
+
+----------------------------------------------------------------------------------------------------
+Brad Boimler, Eager Ensign   {1}{W}   Legendary Creature — Human Officer   2/2   TRK-005 = TRK-brad-boimler-eager-ensign
+----------------------------------------------------------------------------------------------------
+Text     Lifelink / Whenever Brad Boimler becomes tapped, until end of turn, if one or more counters
+         would be put on a permanent you control, that many plus one of each of those kinds of
+         counters are put on that permanent instead.
+
+BLOCK 1  telemetry
+  casts for 2, then 0 more for abilities, pop-off mana 2.  Main window: instant_any.  Ceiling tier 3.
+  For a whole turn every kind of counter you place gets one extra, and tapping him again adds
+  another. He scales with everything else you do.
+  Seats: tap_matters = hero, station_spacecraft = amplifier, lifegain = enabler, raid_burn = enabler, tribal:Officer = enabler.
+  Turn 2: Cast him. Lifelink already helps in a race.
+  Turn 3: Cast a cheap Spacecraft and station with him at once. His 2 power becomes three charge counters.
+  Every turn after: Tap him first. Then do everything that places counters: station, loyalty, +1/+1, quest.
+
+BLOCK 2  clauses
+  #1 keyword [curated, static, static]
+     does   lifelink
+     role   Side value. It keeps you alive while the counters pile up.
+  #2 triggered [curated, instant_any, repeatable]
+     when   Brad Boimler becomes tapped
+     does   Until end of turn, if one or more counters would be put on a permanent you control, that
+            many plus one of each of those kinds of counters are put on that permanent instead.
+     role   The multiplier. Switch it on before anything else that places counters.
+
+BLOCK 3  bottlenecks (1 nuisance, 2 real weakness, 3 stops the card from winning)
+  3  survivalRisks.dies_to_shock_2dmg *
+     The whole plan hangs on a 2/2, and two-damage burn is everywhere.
+  1  survivalRisks.no_innate_protection
+     No ward, hexproof or indestructible: one removal spell ends the engine.
+  1  tempoLag.summoning_sick_tap_delay *
+     Only his attack has to wait. A cost can tap him on the turn he lands (rule 302.6).
+  1  resourceTaxes.legendary_duplicate_friction
+     Legendary: a second copy in play costs you the first (rule 704.5j).
+  3  resourceTaxes.amplifies_own_drawback_counters *
+     The bonus is mandatory. -1/-1, stun, blight and time counters on your side grow too.
+  1  extraHazards.only_this_turn *
+     The bonus ends with the turn. Counters placed on an opponent's turn need him tapped again.
+
+BLOCK 4  tech and traps
+  loophole: Station with him first *
+     Tapping him is the cost, so his trigger lands on the stack above the station ability and
+     resolves first. The ship then gets two counters plus one, and every later station, loyalty or
+     +1/+1 counter this turn gets one more as well. [603.3, 702.184a, 614.16]
+  nonbo_trap: He can't pick which counters *
+     The bonus covers every kind, wanted or not. Moonshadow would enter with seven -1/-1 counters
+     and die. A card cast for impending waits one turn longer. [614.1, 704.5f]
+  hidden_mode: Tap him early, the whole turn is covered *
+     "If one or more counters would be put" describes the bonus. It is not a condition on the
+     trigger. He can be tapped long before the first counter shows up. [614.1, 603.4]
+  loophole: Two taps, two extra *
+     Each time the trigger resolves it adds its own plus one. Untap him, tap him again, and a single
+     counter becomes three. [616.1]
+  loophole: Costs count, not only effects *
+     A planeswalker's plus ability puts loyalty counters on as a cost. His text doesn't say "an
+     effect", so a +1 becomes +2. [606.4, 614.1]
+  loophole: Skip a chapter's wait *
+     Tap him in your upkeep by crewing a Vehicle. The lore counter that arrives as your main phase
+     starts becomes two, and two chapters trigger in one turn. [715.2b]
+  hidden_mode: You choose the order with doublers *
+     With Geordi La Forge or a level 3 Innkeeper's Talent, add his extra counter first and double
+     afterwards: one counter becomes four. [616.1]
+  nonbo_trap: Vigilance switches him off *
+     An attacker with vigilance doesn't tap, so there is no trigger. Command Subadjunct is safe: it
+     only touches artifact creatures, and he is none. [702.20b, 508.1f]
+
+BLOCK 5  signals
+  offers  counter_multiplier{counter:any, on:permanent, plus:1, timing:for the rest of the turn,
+          once it has been set off, coversCosts:true}
+  wants   be_tapped{effect:one extra counter of each kind, all turn, weight:3, who:itself};
+          counters_placed{counter:any, on:your permanents, weight:3, effect:one extra each time,
+          afterTap:true}
+  flaws   dies_to_shock_2dmg(3), amplifies_own_drawback_counters(3)
+  squad   counters(3), tapping_creatures(1)
+
+PARTNERS  All-Rarity mode
+  fuel_timing   (888 cards in the pool qualify)
+    86  Test of Conviction [TRK uncommon {1}{W}] *  feeds_me
+        A +1/+1 counter on each creature for two mana. Tap him first and everyone gets two. [614.16]
+    84  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  feeds_me
+        Attack with him first, then cast a ship in your second main phase. It enters with three
+        charge counters instead of two, and a ship that needs 6 is already halfway there. [122.6,
+        616.1]
+    83  Cosmogrand Zenith [EOE mythic {2}{W}]  feeds_me
+        Cosmogrand Zenith puts a +1/+1 counter on your whole team again and again. With Brad Boimler
+        every one of them gets an extra counter. [603.3b, 614.16]
+    82  Ajani Resolute [FRA mythic {1}{W}]  feeds_me
+        Ajani Resolute puts a loyalty counter on itself again and again. With Brad Boimler 1 becomes
+        2. Brad Boimler attacks with lifelink, so one swing does both jobs. [603.3b, 614.16]
+    82  Lyra, Archangel of Dawn [FRA rare {2}{W}]  feeds_me
+        Lyra puts a +1/+1 counter on each Angel you control again and again. With Brad Boimler every
+        one of them gets an extra counter. Brad Boimler attacks with lifelink, so one swing does
+        both jobs. [603.3b, 614.16]
+    82  Sally Pride, Lioness Leader [TMT rare {3}{W}{W}]  feeds_me
+        Sally Pride puts a +1/+1 counter on your whole team again and again. With Brad Boimler every
+        one of them gets an extra counter. Attacking taps Brad Boimler, and you stack the triggers
+        so its bonus comes first. [603.3b, 614.16]
+    75  Captain Jean-Luc Picard [TRK mythic {2}{W}]  i_feed_it
+        Brad Boimler is a 2-mana Officer: one of the 7 bodies Captain Jean-Luc Picard wants to tap,
+        summoning sick or not. [302.6]
+    65  The Seriema [EOE rare {1}{W}{W}]  i_feed_it
+        Brad Boimler is legendary, and The Seriema only covers legendary creatures.
+  bottleneck_rescue   (179 cards in the pool qualify)
+    88  Shields Up! [TRK common {1}{W}] *  fixes_me
+        Hexproof and indestructible in response to their removal, plus a +1/+1 counter that makes
+        him a 3/3. With his bonus on, it is two counters. [702.11b, 702.12b]
+    83  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    82  Divine Resilience [FDN uncommon {W}]  fixes_me
+        Divine Resilience answers their removal spell for 1 mana (indestructible). [702.12b]
+    82  Restoration Magic [FIN uncommon {W}]  fixes_me
+        Restoration Magic answers their removal spell for 1 mana (hexproof). [702.11b]
+    81  Lightfoot Technique [TDM common {1}{W}]  fixes_me
+        Lightfoot Technique answers their removal spell for 2 mana (indestructible). [702.12b]
+    81  Spectacular Tactics [MSC common {1}{W}]  fixes_me
+        Spectacular Tactics answers their removal spell for 2 mana (hexproof). [702.11b]
+    81  Take Up the Shield [MSH common {1}{W}]  fixes_me
+        Take Up the Shield answers their removal spell for 2 mana (indestructible). [702.12b]
+    61  Unidentified Hovership [DSK rare {1}{W}{W}]  i_fix_it
+        Brad Boimler crews alone: 2 power for 2 mana.
+  loophole_key   (400 cards in the pool qualify)
+    94  Oberth-Class Starship [TRK common {1}{W}] *  key_to_me
+        A two-mana ship that fetches its own land. He stations it for three, and the next 2-power
+        creature makes it six: online. [603.3, 702.184a]
+    88  I'm a Doctor, Not a . . . [TRK common {G}] *  key_to_me
+        One mana. With his bonus on, the +1/+1 counter is two, and it untaps him so that a second
+        cost can tap him again. [603.2, 701.26]
+    84  Adagia, Windswept Bastion [EOE mythic land]  key_to_me
+        Stationing Adagia taps Brad Boimler as a cost, so Brad Boimler's trigger goes on the stack
+        above it and resolves first: the charge counters then arrive with one extra, and so does
+        every later station this turn. [302.6, 603.3]
+    84  Captain Jean-Luc Picard [TRK mythic {2}{W}]  i_am_the_key
+        The Spacecraft Captain Jean-Luc Picard fetches enters with its counters, and that counts as
+        putting them on: 7 becomes 8. Brad Boimler can be one of the creatures tapped for the cost,
+        so the bonus is already live when it resolves. [122.6, 616.1]
+    81  Airbender Ascension [TLA rare {1}{W}]  i_am_the_key
+        Airbender Ascension gets its bigger effect at 4 quest counters. With Brad Boimler active
+        each trigger places two instead of one, so it gets there in 2 triggers, not 4. [614.16,
+        616.1]
+    79  Tezzeret, Cruel Captain [EOE mythic {3}]  key_to_me
+        Tezzeret untaps Brad Boimler every turn so it can be tapped a second time. Each time the
+        trigger resolves the bonus goes up by one more, and Tezzeret places a counter itself.
+        [603.2, 701.26]
+    72  Delney, Streetwise Lookout [MKM mythic {2}{W}]  i_am_the_key
+        Delney makes Brad Boimler's trigger happen an additional time. [603.2d]
+    72  Lt. Cmdr. Geordi La Forge [TRK rare {2}{U}]  key_to_me
+        Two counter effects on one permanent: you choose the order. Take Brad Boimler's extra one
+        first, then double it with Lt. Cmdr. Geordi La Forge, so a single counter becomes four.
+        [616.1, 616.1f]
+  shared_fuel_squad   (213 cards in the pool qualify)
+    89  Mossborn Hydra [FDN rare {2}{G}] *  co_pilot
+        Counters are the shared fuel. Tap him before your land drop: each time the Hydra doubles, it
+        gets one more on top, and the next doubling builds on that. [614.16]
+    76  Prairie Dog [OTJ uncommon {1}{W}]  co_pilot
+        Counters feed both: Brad Boimler (one extra each time) and Prairie Dog (one extra each
+        time). Two threats on one fuel, so one removal spell doesn't end the plan.
+    70  Yoshimaru, Beloved Companion [FRA uncommon {2}{W}]  co_pilot
+        Counters feed both: Brad Boimler (one extra each time) and Yoshimaru (one extra each time).
+        Two threats on one fuel, so one removal spell doesn't end the plan.
+    66  Belladonna Took [HOB rare {1}{W}]  co_pilot
+        Counters feed both Brad Boimler and Belladonna Took. Two threats on one fuel, so one removal
+        spell doesn't end the plan.
+    65  Agent Maria Hill [MSH uncommon {W}]  co_pilot
+        Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
+        turn) and Agent Maria Hill (draws cards). Two threats on one fuel, so one removal spell
+        doesn't end the plan.
+    65  Sunstar Chaplain [EOE rare {1}{W}]  co_pilot
+        Counters feed both Brad Boimler and Sunstar Chaplain. Two threats on one fuel, so one
+        removal spell doesn't end the plan.
+    64  Sulu, Space Swashbuckler [TRK rare {1}{W}]  co_pilot
+        Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
+        turn) and Sulu (draws cards). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    61  Tributary Vaulter [ECL common {2}{W}]  co_pilot
+        Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
+        turn) and Tributary Vaulter (adds power). Two threats on one fuel, so one removal spell
+        doesn't end the plan.
+
+PARTNERS  Low-Rarity mode (giantKillerRarity)
+  fuel_timing   (888 cards in the pool qualify)
+    86  Test of Conviction [TRK uncommon {1}{W}] *  feeds_me
+        A +1/+1 counter on each creature for two mana. Tap him first and everyone gets two. [614.16]
+    84  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  feeds_me
+        Attack with him first, then cast a ship in your second main phase. It enters with three
+        charge counters instead of two, and a ship that needs 6 is already halfway there. [122.6,
+        616.1]
+    81  Political Triumph [MSH uncommon {W}]  feeds_me
+        Political Triumph puts a +1/+1 counter on your whole team again and again. With Brad Boimler
+        every one of them gets an extra counter. [603.3b, 614.16]
+    81  Ajani's Pridemate [FDN uncommon {1}{W}]  feeds_me
+        Ajani's Pridemate puts a +1/+1 counter on itself again and again. With Brad Boimler 1
+        becomes 2. Brad Boimler attacks with lifelink, so one swing does both jobs. [603.3b, 614.16]
+    81  Unflinching Hortimancer [FRA common {1}{W}]  feeds_me
+        Unflinching Hortimancer puts a +1/+1 counter on itself again and again. With Brad Boimler 1
+        becomes 2. Brad Boimler attacks with lifelink, so one swing does both jobs. [603.3b, 614.16]
+    81  Southern Air Temple [TLA uncommon {3}{W}]  feeds_me
+        Southern Air Temple puts a +1/+1 counter on your whole team again and again. With Brad
+        Boimler every one of them gets an extra counter. [603.3b, 614.16]
+    68  Torgal, A Fine Hound [FIN uncommon {1}{G}]  i_feed_it
+        Brad Boimler is a Human for 2 mana, which is what Torgal rewards.
+    63  Cat Collector [FDN uncommon {2}{W}]  i_feed_it
+        Brad Boimler has lifelink, and each gain triggers Cat Collector.
+     spotlight  Cosmogrand Zenith [EOE mythic {2}{W}]
+        Cosmogrand Zenith puts a +1/+1 counter on your whole team again and again. With Brad Boimler
+        every one of them gets an extra counter.
+     spotlight  Captain Jean-Luc Picard [TRK mythic {2}{W}]
+        Brad Boimler is a 2-mana Officer: one of the 7 bodies Captain Jean-Luc Picard wants to tap,
+        summoning sick or not.
+  bottleneck_rescue   (179 cards in the pool qualify)
+    88  Shields Up! [TRK common {1}{W}] *  fixes_me
+        Hexproof and indestructible in response to their removal, plus a +1/+1 counter that makes
+        him a 3/3. With his bonus on, it is two counters. [702.11b, 702.12b]
+    83  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    82  Divine Resilience [FDN uncommon {W}]  fixes_me
+        Divine Resilience answers their removal spell for 1 mana (indestructible). [702.12b]
+    82  Restoration Magic [FIN uncommon {W}]  fixes_me
+        Restoration Magic answers their removal spell for 1 mana (hexproof). [702.11b]
+    81  Lightfoot Technique [TDM common {1}{W}]  fixes_me
+        Lightfoot Technique answers their removal spell for 2 mana (indestructible). [702.12b]
+    81  Spectacular Tactics [MSC common {1}{W}]  fixes_me
+        Spectacular Tactics answers their removal spell for 2 mana (hexproof). [702.11b]
+    81  Stone by Sunlight [HOB uncommon {1}{W}]  fixes_me
+        Stone by Sunlight answers their removal spell for 2 mana (indestructible). [702.12b]
+    81  Take Up the Shield [MSH common {1}{W}]  fixes_me
+        Take Up the Shield answers their removal spell for 2 mana (indestructible). [702.12b]
+     spotlight  Hardlight Containment [EOE rare {W}]
+        Hardlight Containment gives Brad Boimler ward that stays for 1 mana.
+     spotlight  Unidentified Hovership [DSK rare {1}{W}{W}]
+        Brad Boimler crews alone: 2 power for 2 mana.
+  loophole_key   (400 cards in the pool qualify)
+    94  Oberth-Class Starship [TRK common {1}{W}] *  key_to_me
+        A two-mana ship that fetches its own land. He stations it for three, and the next 2-power
+        creature makes it six: online. [603.3, 702.184a]
+    88  I'm a Doctor, Not a . . . [TRK common {G}] *  key_to_me
+        One mana. With his bonus on, the +1/+1 counter is two, and it untaps him so that a second
+        cost can tap him again. [603.2, 701.26]
+    82  Class-F Shuttlecraft [TRK common {3}]  key_to_me
+        Stationing Class-F Shuttlecraft taps Brad Boimler as a cost, so Brad Boimler's trigger goes
+        on the stack above it and resolves first: the charge counters then arrive with one extra,
+        and so does every later station this turn. [302.6, 603.3]
+    81  Wedgelight Rammer [EOE uncommon {3}{W}]  key_to_me
+        Stationing Wedgelight Rammer taps Brad Boimler as a cost, so Brad Boimler's trigger goes on
+        the stack above it and resolves first: the charge counters then arrive with one extra, and
+        so does every later station this turn. [302.6, 603.3]
+    80  Conquest Mission [TRK uncommon {2}{W}]  i_am_the_key
+        Conquest Mission gets its bigger effect at 6 quest counters. With Brad Boimler active each
+        trigger places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
+    79  Contested Game Ball [LCI uncommon {2}]  i_am_the_key
+        Contested Game Ball gets its bigger effect at 5 point counters. With Brad Boimler active
+        each trigger places two instead of one, so it gets there in 3 triggers, not 5. [614.16,
+        616.1]
+    75  Thistledown Players [BLB common {2}{W}]  key_to_me
+        Thistledown Players untaps Brad Boimler every turn so it can be tapped a second time. Each
+        time the trigger resolves the bonus goes up by one more. [603.2, 701.26]
+    73  Cat-Owl [TLA common {3}{W/U}]  key_to_me
+        Cat-Owl untaps Brad Boimler every turn so it can be tapped a second time. Each time the
+        trigger resolves the bonus goes up by one more. [603.2, 701.26]
+     spotlight  Captain Jean-Luc Picard [TRK mythic {2}{W}]
+        The Spacecraft Captain Jean-Luc Picard fetches enters with its counters, and that counts as
+        putting them on: 7 becomes 8. Brad Boimler can be one of the creatures tapped for the cost,
+        so the bonus is already live when it resolves.
+     spotlight  Adagia, Windswept Bastion [EOE mythic land]
+        Stationing Adagia taps Brad Boimler as a cost, so Brad Boimler's trigger goes on the stack
+        above it and resolves first: the charge counters then arrive with one extra, and so does
+        every later station this turn.
+  shared_fuel_squad   (213 cards in the pool qualify)
+    76  Prairie Dog [OTJ uncommon {1}{W}]  co_pilot
+        Counters feed both: Brad Boimler (one extra each time) and Prairie Dog (one extra each
+        time). Two threats on one fuel, so one removal spell doesn't end the plan.
+    70  Yoshimaru, Beloved Companion [FRA uncommon {2}{W}]  co_pilot
+        Counters feed both: Brad Boimler (one extra each time) and Yoshimaru (one extra each time).
+        Two threats on one fuel, so one removal spell doesn't end the plan.
+    65  Agent Maria Hill [MSH uncommon {W}]  co_pilot
+        Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
+        turn) and Agent Maria Hill (draws cards). Two threats on one fuel, so one removal spell
+        doesn't end the plan.
+    65  Aunt May [MSC uncommon {W}]  co_pilot
+        Counters feed both Brad Boimler and Aunt May. Two threats on one fuel, so one removal spell
+        doesn't end the plan.
+    64  Optimistic Scavenger [DSK uncommon {W}]  co_pilot
+        Counters feed both Brad Boimler and Optimistic Scavenger. Two threats on one fuel, so one
+        removal spell doesn't end the plan.
+    61  Tributary Vaulter [ECL common {2}{W}]  co_pilot
+        Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
+        turn) and Tributary Vaulter (adds power). Two threats on one fuel, so one removal spell
+        doesn't end the plan.
+    56  Hemosymbic Mite [EOE uncommon {G}]  co_pilot
+        Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
+        turn) and Hemosymbic Mite (adds power). Two threats on one fuel, so one removal spell
+        doesn't end the plan.
+    56  Traveling Botanist [TDM uncommon {1}{G}]  co_pilot
+        Tapping your own creatures feeds both: Brad Boimler (one extra counter of each kind, all
+        turn) and Traveling Botanist (finds cards). Two threats on one fuel, so one removal spell
+        doesn't end the plan.
+     spotlight  Mossborn Hydra [FDN rare {2}{G}]
+        Counters are the shared fuel. Tap him before your land drop: each time the Hydra doubles, it
+        gets one more on top, and the next doubling builds on that.
+     spotlight  Belladonna Took [HOB rare {1}{W}]
+        Counters feed both Brad Boimler and Belladonna Took. Two threats on one fuel, so one removal
+        spell doesn't end the plan.
+
+NEAR-MISS TRAPS
+  Moonshadow [ECL] *: It dies on arrival
+     With his bonus on, Moonshadow enters with seven -1/-1 counters instead of six. A 7/7 becomes
+     0/0. Cast it before you tap him, or not at all. [614.1, 704.5f]
+  Overlord of the Mistmoors [FRC] *: Impending takes longer
+     Cast for its impending cost while his bonus is on, it enters with five time counters instead of
+     four. It becomes a creature one turn later. [614.1]
+  Encumbered Reejerey [ECL]: The bonus is not optional
+     Brad Boimler adds to every kind of counter once its trigger has resolved. Encumbered Reejerey
+     would enter with 4 -1/-1 counters instead of 3: 5/4 becomes 1/0 and it dies at once (rule
+     704.5f). [614.1, 616.1]
+  Patched Plaything [DSK]: The bonus is not optional
+     Brad Boimler adds to every kind of counter once its trigger has resolved. Patched Plaything
+     would enter with 3 -1/-1 counters instead of 2: 4/3 becomes 1/0 and it dies at once (rule
+     704.5f). [614.1, 616.1]
+  Three Blind Mice [WOE]: Vigilance turns it off
+     Three Blind Mice gives Brad Boimler vigilance. Attacking then no longer taps it, so the attack
+     stops triggering it. [702.20b, 508.1f]
+  Tarrian's Soulcleaver [LCI]: Vigilance turns it off
+     Tarrian's Soulcleaver gives Brad Boimler vigilance. Attacking then no longer taps it, so the
+     attack stops triggering it. [702.20b, 508.1f]
+  Pyrrhic Strike [ECL]: Blight gets worse
+     Blight puts -1/-1 counters on your own creature, and Brad Boimler adds one more each time.
+     [614.16]
+  Bogslither's Embrace [ECL]: Blight gets worse
+     Blight puts -1/-1 counters on your own creature, and Brad Boimler adds one more each time.
+     [614.16]
+
+----------------------------------------------------------------------------------------------------
+Andromedan Automatons   {2}{W}   Artifact Creature — Android   3/1   TRK-002 = TRK-andromedan-automatons
+----------------------------------------------------------------------------------------------------
+Text     When this creature enters, you may search your library for any number of cards named
+         Andromedan Automatons, reveal them, put them into your hand, then shuffle.
+
+BLOCK 1  telemetry
+  casts for 3, then 0 more for abilities, pop-off mana 3.  Main window: etb_immediate.  Ceiling tier 2.
+  One card becomes up to four. Each body is plain, so the payoff has to come from what you do with
+  three spare 3/1 artifact creatures in hand.
+  Seats: station_spacecraft = enabler, borg_swarm = enabler, discard_engine = enabler.
+  Turn 3: Cast the first copy and take all the others.
+  Turns 4 and 5: Feed the spares to a free discard outlet, or cast one a turn. Each is 3 power for a Spacecraft
+    on the turn it lands.
+  Late game: Every copy is one more nontoken artifact for a Conquest Mission or a body for an artifact lord.
+
+BLOCK 2  clauses
+  #1 triggered [curated, etb_immediate, one_shot]
+     when   this creature enters
+     does   you may search your library for any number of cards named Andromedan Automatons, reveal
+            them, put them into your hand, then shuffle.
+     role   A burst of card advantage, once per game. Only the first trigger finds anything.
+
+BLOCK 3  bottlenecks (1 nuisance, 2 real weakness, 3 stops the card from winning)
+  2  survivalRisks.dies_to_1dmg_ping *
+     Three mana for a body that any ping kills. You can live with that while three more sit in hand.
+  2  extraHazards.needs_the_playset *
+     The text is worth one card per copy left in your library. It asks for four deck slots, and
+     drawing two naturally shrinks the haul.
+  1  extraHazards.hand_size_overflow *
+     Three extra cards on turn 3 can push you past seven in hand. Have an outlet ready before the
+     end step.
+
+BLOCK 4  tech and traps
+  hidden_mode: You decide how many *
+     "Any number" includes fewer than all. Leave one copy behind if you plan a second enters trigger
+     later, so that it still finds something. [701.23]
+  loophole: An artifact body that is not a Borg *
+     It is an Android. Borg lords say "artifact creatures", so it gets their bonus, and Federation
+     counts non-Borg creatures, so it counts there as well. Few cards do both.
+  loophole: Pitch it now, play it later *
+     Spare copies lose nothing by going to the graveyard first. Overflow Submatrix casts one back
+     every turn, and Resistance Is Futile returns one for {1}{B}.
+  nonbo_trap: The second trigger whiffs *
+     Blinking or replaying it searches again. If the first trigger took every copy, there is nothing
+     left to find. [701.23]
+
+BLOCK 5  signals
+  offers  tutor{what:more copies of itself, n:any, repeat:one_shot, self:true};
+          discard_fodder{why:it fetches its own extra copies, n:3, burst:true};
+          sac_fodder{tag:replaceable, what:an artifact creature with three more behind it, n:1,
+          types:["artifact","creature"]}
+  wants   discard_outlet{weight:2, spares:true, effect:puts the spare copies to work}
+  flaws   dies_to_1dmg_ping(2)
+  squad   discarding(2)
+
+PARTNERS  All-Rarity mode
+  fuel_timing   (515 cards in the pool qualify)
+    96  Bloodthorn Flail [LCI uncommon {B}] *  feeds_me
+        Its equip cost can be paid by discarding a card. Each spare Automaton is a free +2/+1 on
+        whichever creature needs it, as often as you like in your main phase. [702.6a]
+    92  Conquest Mission [TRK uncommon {2}{W}] *  i_feed_it
+        Four copies are four nontoken artifacts. Cast them over a few turns and one draw has become
+        four quest counters and four Borg tokens.
+    79  Hardened Academic [SOS rare {R}{W}]  i_feed_it
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Hardened
+        Academic for its effect, at no mana cost.
+    78  Liliana the Faultless [FRA rare {W}]  feeds_me
+        Liliana the Faultless lets you discard for 1 mana, turn after turn. One Andromedan
+        Automatons fetches up to three more: those are the cards to throw away.
+    72  Gristle Glutton [ECL common {1}{R}]  feeds_me
+        Gristle Glutton lets you discard for free, turn after turn and draws a card for it. One
+        Andromedan Automatons fetches up to three more: those are the cards to throw away.
+    72  Kitsa, Otterball Elite [BLB mythic {1}{U}]  feeds_me
+        Kitsa lets you discard for free, turn after turn and draws a card for it. One Andromedan
+        Automatons fetches up to three more: those are the cards to throw away.
+    72  Professor Zei, Anthropologist [TLA uncommon {U/R}{U/R}]  feeds_me
+        Professor Zei lets you discard for free, turn after turn and draws a card for it. One
+        Andromedan Automatons fetches up to three more: those are the cards to throw away.
+    67  Technodrome [TMT mythic {2}]  i_feed_it
+        Andromedan Automatons supplies an artifact creature with three more behind it to sacrifice
+        to Technodrome.
+  bottleneck_rescue   (257 cards in the pool qualify)
+    86  Oberth-Class Starship [TRK common {1}{W}] *  i_fix_it
+        The ship needs six charge counters. Two Automatons tap for exactly six, and the second can
+        do it on the turn it lands. [702.184a, 302.6]
+    78  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Divine Resilience [FDN uncommon {W}]  fixes_me
+        Divine Resilience answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Restoration Magic [FIN uncommon {W}]  fixes_me
+        Restoration Magic answers their removal spell for 1 mana (hexproof). [702.11b]
+    67  Possessed Goat [DSK common {W}]  i_fix_it
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Possessed
+        Goat and it adds counters.
+    66  Avishkar Raceway [DFT common land]  i_fix_it
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Avishkar
+        Raceway and it draws cards.
+    53  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Andromedan Automatons supplies an artifact creature with three more behind it to sacrifice
+        to Dusk Rose Reliquary.
+    53  Technodrome [TMT mythic {2}]  i_fix_it
+        Andromedan Automatons supplies an artifact creature with three more behind it to sacrifice
+        to Technodrome.
+  loophole_key   (0 cards in the pool qualify)
+    90  Overflow Submatrix [TRK rare {2}{B}] *  key_to_me
+        Once a turn it casts an artifact creature from your graveyard. Automatons you discarded are
+        still cards.
+    80  Resistance Is Futile [TRK uncommon {1}{B}] *  key_to_me
+        Discard a spare early, then return it for two mana. When you don't need the body, the same
+        card kills a creature.
+  shared_fuel_squad   (12 cards in the pool qualify)
+    65  Hobgoblin, Mantled Marauder [MSC uncommon {1}{R}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Hobgoblin
+        (adds power). Two threats on one fuel, so one removal spell doesn't end the plan.
+    64  Marauding Mako [DFT uncommon {R}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Marauding
+        Mako (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    64  Inti, Seneschal of the Sun [LCI rare {1}{R}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Inti
+        (exiles cards to play). Two threats on one fuel, so one removal spell doesn't end the plan.
+    64  Scrounging Skyray [DFT uncommon {1}{U}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Scrounging
+        Skyray (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    60  Magmakin Artillerist [DFT common {2}{R}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Magmakin
+        Artillerist (deals damage). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    60  Tinybones, Pocket Nuisance [FRA uncommon {2}{B}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Tinybones
+        (deals damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    56  Hostile Investigator [BIG mythic {3}{B}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Hostile
+        Investigator (makes artifact tokens). Two threats on one fuel, so one removal spell doesn't
+        end the plan.
+    56  Titanbones, Towering Heart [FRA uncommon {3}{G}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Titanbones
+        (gains life). Two threats on one fuel, so one removal spell doesn't end the plan.
+
+PARTNERS  Low-Rarity mode (giantKillerRarity)
+  fuel_timing   (515 cards in the pool qualify)
+    96  Bloodthorn Flail [LCI uncommon {B}] *  feeds_me
+        Its equip cost can be paid by discarding a card. Each spare Automaton is a free +2/+1 on
+        whichever creature needs it, as often as you like in your main phase. [702.6a]
+    92  Conquest Mission [TRK uncommon {2}{W}] *  i_feed_it
+        Four copies are four nontoken artifacts. Cast them over a few turns and one draw has become
+        four quest counters and four Borg tokens.
+    78  Iron-Shield Elf [ECL uncommon {1}{B}]  i_feed_it
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Iron-Shield
+        Elf for its effect, at no mana cost.
+    72  Gristle Glutton [ECL common {1}{R}]  feeds_me
+        Gristle Glutton lets you discard for free, turn after turn and draws a card for it. One
+        Andromedan Automatons fetches up to three more: those are the cards to throw away.
+    72  Professor Zei, Anthropologist [TLA uncommon {U/R}{U/R}]  feeds_me
+        Professor Zei lets you discard for free, turn after turn and draws a card for it. One
+        Andromedan Automatons fetches up to three more: those are the cards to throw away.
+    69  Charging Strifeknight [SOS uncommon {2}{R}]  feeds_me
+        Charging Strifeknight lets you discard for free, turn after turn and draws a card for it.
+        One Andromedan Automatons fetches up to three more: those are the cards to throw away.
+    67  Thrór's Map [HOB uncommon {2}]  feeds_me
+        Thrór's Map lets you discard for 2 mana, turn after turn and draws a card for it. One
+        Andromedan Automatons fetches up to three more: those are the cards to throw away.
+    66  Vanguard of the Rose [LCI uncommon {1}{W}]  i_feed_it
+        Andromedan Automatons supplies an artifact creature with three more behind it to sacrifice
+        to Vanguard of the Rose.
+     spotlight  Hardened Academic [SOS rare {R}{W}]
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Hardened
+        Academic for its effect, at no mana cost.
+     spotlight  Liliana the Faultless [FRA rare {W}]
+        Liliana the Faultless lets you discard for 1 mana, turn after turn. One Andromedan
+        Automatons fetches up to three more: those are the cards to throw away.
+  bottleneck_rescue   (257 cards in the pool qualify)
+    86  Oberth-Class Starship [TRK common {1}{W}] *  i_fix_it
+        The ship needs six charge counters. Two Automatons tap for exactly six, and the second can
+        do it on the turn it lands. [702.184a, 302.6]
+    78  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Divine Resilience [FDN uncommon {W}]  fixes_me
+        Divine Resilience answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Restoration Magic [FIN uncommon {W}]  fixes_me
+        Restoration Magic answers their removal spell for 1 mana (hexproof). [702.11b]
+    67  Possessed Goat [DSK common {W}]  i_fix_it
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Possessed
+        Goat and it adds counters.
+    66  Avishkar Raceway [DFT common land]  i_fix_it
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Avishkar
+        Raceway and it draws cards.
+    53  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Andromedan Automatons supplies an artifact creature with three more behind it to sacrifice
+        to Dusk Rose Reliquary.
+    53  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
+        Andromedan Automatons supplies an artifact creature with three more behind it to sacrifice
+        to Vanguard of the Rose.
+     spotlight  Hardlight Containment [EOE rare {W}]
+        Hardlight Containment gives Andromedan Automatons ward that stays for 1 mana.
+     spotlight  Fomori Vault [BIG mythic land]
+        One Andromedan Automatons puts up to three more in your hand. Discard a spare to Fomori
+        Vault and it finds cards.
+  loophole_key   (0 cards in the pool qualify)
+    80  Resistance Is Futile [TRK uncommon {1}{B}] *  key_to_me
+        Discard a spare early, then return it for two mana. When you don't need the body, the same
+        card kills a creature.
+     spotlight  Overflow Submatrix [TRK rare {2}{B}]
+        Once a turn it casts an artifact creature from your graveyard. Automatons you discarded are
+        still cards.
+  shared_fuel_squad   (12 cards in the pool qualify)
+    65  Hobgoblin, Mantled Marauder [MSC uncommon {1}{R}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Hobgoblin
+        (adds power). Two threats on one fuel, so one removal spell doesn't end the plan.
+    64  Marauding Mako [DFT uncommon {R}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Marauding
+        Mako (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    64  Scrounging Skyray [DFT uncommon {1}{U}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Scrounging
+        Skyray (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    60  Magmakin Artillerist [DFT common {2}{R}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Magmakin
+        Artillerist (deals damage). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    60  Tinybones, Pocket Nuisance [FRA uncommon {2}{B}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Tinybones
+        (deals damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    56  Titanbones, Towering Heart [FRA uncommon {3}{G}]  co_pilot
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Titanbones
+        (gains life). Two threats on one fuel, so one removal spell doesn't end the plan.
+     spotlight  Inti, Seneschal of the Sun [LCI rare {1}{R}]
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Inti
+        (exiles cards to play). Two threats on one fuel, so one removal spell doesn't end the plan.
+     spotlight  Hostile Investigator [BIG mythic {3}{B}]
+        Discarding feeds both: Andromedan Automatons (puts the spare copies to work) and Hostile
+        Investigator (makes artifact tokens). Two threats on one fuel, so one removal spell doesn't
+        end the plan.
+
+NEAR-MISS TRAPS
+  Nurturing Pixie [OTJ] *: Nothing left to find
+     Picking up an Automaton to replay its trigger looks clever. The first trigger already emptied
+     the library of copies. [701.23]
+  Sunpearl Kirin [TDM]: Nothing left to find
+     Sunpearl Kirin looks like a way to reuse Andromedan Automatons. The first trigger already took
+     every copy out of the library, so the second finds nothing. [701.23]
+  Prehistoric Pet [TMT]: Nothing left to find
+     Prehistoric Pet looks like a way to reuse Andromedan Automatons. The first trigger already took
+     every copy out of the library, so the second finds nothing. [701.23]
+  Eerie Gravestone [MSC]: Milling thins the payoff
+     Eerie Gravestone can mill the very copies Andromedan Automatons wants to fetch. Play Andromedan
+     Automatons first.
+  Most Decrepit Old Bird // Speak Secrets [HOB]: Milling thins the payoff
+     Most Decrepit Old Bird can mill the very copies Andromedan Automatons wants to fetch. Play
+     Andromedan Automatons first.
+
+----------------------------------------------------------------------------------------------------
+Captain Benjamin Sisko   {1}{W}   Legendary Creature — Human Officer   2/2   TRK-006 = TRK-captain-benjamin-sisko
+----------------------------------------------------------------------------------------------------
+Text     At the beginning of your end step, create a 1/1 red Officer creature token for each dilemma
+         you've faced this turn. / {2}{W}{U}{B}{R}{G}, {T}: Exile the top five cards of your
+         library. You may cast any number of spells with mana value less than or equal to the number
+         of Officers you control from among those cards without paying their mana costs.
+
+BLOCK 1  telemetry
+  casts for 2, then 7 more for abilities, pop-off mana 9, mana hungry.  Main window: instant_any.  Ceiling tier 3.
+  Turns every choice into a body, and late in the game casts a handful of free spells every turn.
+  Seats: tokens_wide = hero, dilemma_modal = hero, tribal:Officer = hero, aristocrats = enabler, raid_burn = enabler.
+  Turn 2: Cast him only if you can follow up with cheap modal spells. He does nothing until you choose
+    something.
+  Turns 3 to 5: One modal spell a turn is one Officer a turn. Cast them on your own turn, because he counts at
+    your end step.
+  Seven mana: Use his second ability in the main phase. Modal spells you cast free are dilemmas too, so the
+    end step pays you again.
+
+BLOCK 2  clauses
+  #1 triggered [curated, end_step, repeatable]
+     when   the beginning of your end step
+     does   create a 1/1 red Officer creature token for each dilemma you've faced this turn.
+     role   The engine. It counts dilemmas from the whole turn, spells and abilities alike.
+  #2 activated [curated, instant_any, once_per_turn]
+     cost   {2}{W}{U}{B}{R}{G}, tap
+     does   Exile the top five cards of your library. You may cast any number of spells with mana
+            value less than or equal to the number of Officers you control from among those cards
+            without paying their mana costs.
+     role   The late game. Instant speed, but {T} means he must have been in play since your turn
+            began.
+
+BLOCK 3  bottlenecks (1 nuisance, 2 real weakness, 3 stops the card from winning)
+  2  survivalRisks.dies_to_shock_2dmg
+     2 toughness: cheap 2-damage burn trades up against it.
+  1  survivalRisks.no_innate_protection
+     No ward, hexproof or indestructible: one removal spell ends the engine.
+  1  tempoLag.delayed_upkeep_or_end_step
+     Pays at the end step, after the attack it could have helped.
+  2  tempoLag.summoning_sick_tap_delay
+     Its {T} ability has to wait a turn (rule 302.6).
+  3  tempoLag.mana_sink_3plus_tax *
+     {2}{W}{U}{B}{R}{G} asks for all five colors. In a two-color deck this half of the card is
+     blank.
+  1  resourceTaxes.legendary_duplicate_friction
+     Legendary: a second copy in play costs you the first (rule 704.5j).
+  2  extraHazards.only_your_turn_counts *
+     The trigger looks at this turn, at your end step. A modal spell on an opponent's turn gives him
+     nothing.
+
+BLOCK 4  tech and traps
+  nonbo_trap: What a free spell can't do *
+     X is 0, and you can't swap in another alternative cost such as flashback. Kicker and other
+     additional costs can be paid on top, and mandatory ones must be. [118.9a, 118.9d, 107.3]
+  loophole: Late dilemmas still count *
+     He counts when the trigger resolves. With it on the stack at your end step, cast a modal
+     instant and you still get the Officer. A modal ability that triggers at your end step counts as
+     well, because its mode is chosen as it goes on the stack. [608.2h, 603.3c, 700.17]
+  hidden_mode: Casting is enough *
+     You face the dilemma while you choose, so a countered spell still counts. Two modes chosen at
+     once are one dilemma. [700.17]
+  loophole: Free spells refill the engine *
+     Modal spells he casts for free are dilemmas. They make Officers at the end step, and more
+     Officers raise the mana value limit next turn. [700.17]
+  hidden_mode: The limit is never zero *
+     He is an Officer himself. Picard's and Kobayashi Maru's tokens count, and so does any
+     changeling. [702.73a]
+  nonbo_trap: Now or never *
+     The free spells are cast while the ability resolves. Whatever you skip stays in exile, and
+     lands are not spells.
+
+BLOCK 5  signals
+  offers  tokens{n:1, power:1, toughness:1, types:["creature"], sub:["Officer"], repeat:repeatable,
+          window:end_step, perEach:dilemma you've faced this turn}; free_cast{many:true,
+          repeat:once_per_turn}; sac_fodder{what:tokens, n:1, repeat:repeatable,
+          types:["creature"]}; cast_elsewhere{zone:exile, how:impulse, repeat:once_per_turn, mana:7}
+  wants   modal_choice{effect:makes creatures, weight:3, perEach:true, window:end_step};
+          mana_sink{amount:7, generic:2, colors:["W","U","B","R","G"], window:instant_or_combat,
+          tap:true, effect:exiles cards to play, weight:2}; subtype_bodies{sub:["Officer"],
+          counts:true, weight:3, effect:exiles cards to play}; free_spells{weight:2, mvMax:the
+          number of Officers you control, sub:Officer}
+  flaws   dies_to_shock_2dmg(2), summoning_sick_tap_delay(2), mana_sink_3plus_tax(3)
+  squad   modal_choices(3), tribe:Officer(3)
+
+PARTNERS  All-Rarity mode
+  fuel_timing   (770 cards in the pool qualify)
+    96  Set Phasers to . . . [TRK common {W}] *  feeds_me
+        One mana, always useful, and a dilemma. It is an instant, so you can cast it with his
+        trigger already on the stack. [700.17, 608.2h]
+    94  Command Decision [TRK common {1}{W}] *  feeds_me
+        A dilemma that is never a dead card: kill something with power 4 or more, or draw. Either
+        way you also get an Officer. [700.17]
+    88  Kobayashi Maru Scenario [TRK mythic {1}{U}{U}] *  feeds_me
+        A dilemma in each of your upkeeps, and one of its modes makes two Officers. Get rid of it
+        before the fourth upkeep: by then the only mode left loses you the game. [700.17]
+    86  Lita, Little Orphan Amphibian [TMT uncommon {1}{W}]  feeds_me
+        Lita asks you to choose each time another creature you control enters. Each choice is a
+        dilemma: one more body from Captain Benjamin Sisko. [700.17]
+    85  Test of Loyalty [TRK uncommon {B}]  feeds_me
+        Test of Loyalty is a 1-mana modal spell. That is one dilemma, so one more body from Captain
+        Benjamin Sisko, even if it is countered. [700.17]
+    84  Captain Jean-Luc Picard [TRK mythic {2}{W}]  feeds_me
+        Captain Jean-Luc Picard makes Officers for Captain Benjamin Sisko to count.
+    79  Ayli, Eternal Pilgrim [FDN rare {W}{B}]  i_feed_it
+        Captain Benjamin Sisko supplies tokens to sacrifice to Ayli.
+    78  Momo, Playful Pet [TLA uncommon {W}]  feeds_me
+        Momo makes you choose as it enters. That is one dilemma, so one more body from Captain
+        Benjamin Sisko, even if it is countered. [700.17]
+  bottleneck_rescue   (297 cards in the pool qualify)
+    78  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    78  Agatha of the Vile Cauldron [WOE mythic {R}{G}]  fixes_me
+        Agatha of the Vile Cauldron makes Captain Benjamin Sisko's ability cheaper.
+    77  Blossoming Defense [ECL uncommon {G}]  fixes_me
+        Blossoming Defense answers their removal spell for 1 mana (hexproof). [702.11b]
+    77  Snakeskin Veil [TDM common {G}]  fixes_me
+        Snakeskin Veil answers their removal spell for 1 mana (hexproof). [702.11b]
+    72  Lavaspur Boots [OTJ uncommon {1}]  fixes_me
+        Lavaspur Boots gives Captain Benjamin Sisko haste, so its {T} ability works the turn it
+        lands. [302.6]
+    72  Skateboard [TMT uncommon {1}]  fixes_me
+        Skateboard gives Captain Benjamin Sisko haste, so its {T} ability works the turn it lands.
+        [302.6]
+    64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Captain Benjamin Sisko supplies tokens to sacrifice to Dusk Rose Reliquary.
+    63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
+        Captain Benjamin Sisko supplies tokens to sacrifice to Vanguard of the Rose.
+  loophole_key   (50 cards in the pool qualify)
+    72  Delney, Streetwise Lookout [MKM mythic {2}{W}]  i_am_the_key
+        Delney makes Captain Benjamin Sisko's trigger happen an additional time. [603.2d]
+    71  Feisty Spikeling [ECL common {1}{R/W}]  key_to_me
+        Feisty Spikeling is every creature type, so it counts as an Officer for Captain Benjamin
+        Sisko. [702.73a]
+    70  Three Tree Mascot [FDN common {2}]  key_to_me
+        Three Tree Mascot is every creature type, so it counts as an Officer for Captain Benjamin
+        Sisko. [702.73a]
+    69  Annie Joins Up [OTJ rare {1}{R}{G}{W}]  i_am_the_key
+        Annie Joins Up makes Captain Benjamin Sisko's trigger happen an additional time. [603.2d]
+    56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
+        In a pinch Bovine Intervention can hit one of Captain Benjamin Sisko's spare tokens, and the
+        compensation is yours. [115.1]
+    56  Harsh Annotation [SOS uncommon {1}{W}]  i_am_the_key
+        In a pinch Harsh Annotation can hit one of Captain Benjamin Sisko's spare tokens, and the
+        compensation is yours. [115.1]
+    54  Into the Roil [FDN common {1}{U}]  key_to_me
+        Captain Benjamin Sisko casts Into the Roil free. Kicker is an additional cost, so you can
+        still pay it and get the big version. [118.9d]
+    54  Whoosh! [MSC common {1}{U}]  key_to_me
+        Captain Benjamin Sisko casts Whoosh! free. Kicker is an additional cost, so you can still
+        pay it and get the big version. [118.9d]
+  shared_fuel_squad   (9 cards in the pool qualify)
+    90  Captain Jean-Luc Picard [TRK mythic {2}{W}] *  co_pilot
+        They feed each other. Sisko makes the Officers Picard taps, and Picard's Officers raise the
+        limit for Sisko's free spells.
+    87  Jett Reno, Problem Solver [TRK uncommon {1}{U}] *  co_pilot
+        The same choices grow her and crew him. Each dilemma is a +1/+1 counter for her and an
+        Officer for him. [700.17]
+    74  Elim Garak, Simple Tailor [TRK rare {2}{B}]  co_pilot
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Elim Garak (deals
+        damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    73  Melkotian Adjudicator [TRK common {2}{U}]  co_pilot
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Melkotian Adjudicator
+        (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    72  Academy Instructor [TRK uncommon {2}{R}]  co_pilot
+        Officers feed both Captain Benjamin Sisko and Academy Instructor. Two threats on one fuel,
+        so one removal spell doesn't end the plan.
+    68  Riku of Many Paths [OTJ rare {G}{U}{R}]  co_pilot
+        Modal choices feed both Captain Benjamin Sisko and Riku of Many Paths. Two threats on one
+        fuel, so one removal spell doesn't end the plan.
+    67  Obsidian Order Operative [TRK common {3}{B}]  co_pilot
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Obsidian Order
+        Operative (deals damage). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    63  Seven of Nine [TRK uncommon {2}{U}{B}]  co_pilot
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Seven of Nine (draws
+        cards). Two threats on one fuel, so one removal spell doesn't end the plan.
+
+PARTNERS  Low-Rarity mode (giantKillerRarity)
+  fuel_timing   (770 cards in the pool qualify)
+    96  Set Phasers to . . . [TRK common {W}] *  feeds_me
+        One mana, always useful, and a dilemma. It is an instant, so you can cast it with his
+        trigger already on the stack. [700.17, 608.2h]
+    94  Command Decision [TRK common {1}{W}] *  feeds_me
+        A dilemma that is never a dead card: kill something with power 4 or more, or draw. Either
+        way you also get an Officer. [700.17]
+    86  Lita, Little Orphan Amphibian [TMT uncommon {1}{W}]  feeds_me
+        Lita asks you to choose each time another creature you control enters. Each choice is a
+        dilemma: one more body from Captain Benjamin Sisko. [700.17]
+    85  Test of Loyalty [TRK uncommon {B}]  feeds_me
+        Test of Loyalty is a 1-mana modal spell. That is one dilemma, so one more body from Captain
+        Benjamin Sisko, even if it is countered. [700.17]
+    81  Academy Instructor [TRK uncommon {2}{R}]  feeds_me
+        Academy Instructor makes Officers for Captain Benjamin Sisko to count.
+    78  Momo, Playful Pet [TLA uncommon {W}]  feeds_me
+        Momo makes you choose as it enters. That is one dilemma, so one more body from Captain
+        Benjamin Sisko, even if it is countered. [700.17]
+    77  Aunt May [MSC uncommon {W}]  i_feed_it
+        Captain Benjamin Sisko keeps making bodies, and Aunt May triggers for each.
+    77  Edgar, Ancient Bloodlord [FRA uncommon {W}{B}]  i_feed_it
+        Captain Benjamin Sisko supplies tokens to sacrifice to Edgar.
+     spotlight  Kobayashi Maru Scenario [TRK mythic {1}{U}{U}]
+        A dilemma in each of your upkeeps, and one of its modes makes two Officers. Get rid of it
+        before the fourth upkeep: by then the only mode left loses you the game.
+     spotlight  Captain Jean-Luc Picard [TRK mythic {2}{W}]
+        Captain Jean-Luc Picard makes Officers for Captain Benjamin Sisko to count.
+  bottleneck_rescue   (297 cards in the pool qualify)
+    78  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Blossoming Defense [ECL uncommon {G}]  fixes_me
+        Blossoming Defense answers their removal spell for 1 mana (hexproof). [702.11b]
+    77  Snakeskin Veil [TDM common {G}]  fixes_me
+        Snakeskin Veil answers their removal spell for 1 mana (hexproof). [702.11b]
+    72  Lavaspur Boots [OTJ uncommon {1}]  fixes_me
+        Lavaspur Boots gives Captain Benjamin Sisko haste, so its {T} ability works the turn it
+        lands. [302.6]
+    72  Skateboard [TMT uncommon {1}]  fixes_me
+        Skateboard gives Captain Benjamin Sisko haste, so its {T} ability works the turn it lands.
+        [302.6]
+    71  Super Speed [MSH common {R}]  fixes_me
+        Super Speed gives Captain Benjamin Sisko haste, so its {T} ability works the turn it lands.
+        [302.6]
+    64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Captain Benjamin Sisko supplies tokens to sacrifice to Dusk Rose Reliquary.
+    63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
+        Captain Benjamin Sisko supplies tokens to sacrifice to Vanguard of the Rose.
+     spotlight  Agatha of the Vile Cauldron [WOE mythic {R}{G}]
+        Agatha of the Vile Cauldron makes Captain Benjamin Sisko's ability cheaper.
+     spotlight  Hardlight Containment [EOE rare {W}]
+        Hardlight Containment gives Captain Benjamin Sisko ward that stays for 1 mana.
+  loophole_key   (50 cards in the pool qualify)
+    71  Feisty Spikeling [ECL common {1}{R/W}]  key_to_me
+        Feisty Spikeling is every creature type, so it counts as an Officer for Captain Benjamin
+        Sisko. [702.73a]
+    70  Three Tree Mascot [FDN common {2}]  key_to_me
+        Three Tree Mascot is every creature type, so it counts as an Officer for Captain Benjamin
+        Sisko. [702.73a]
+    69  Mischievous Sneakling [ECL common {1}{U/B}]  key_to_me
+        Mischievous Sneakling is every creature type, so it counts as an Officer for Captain
+        Benjamin Sisko. [702.73a]
+    56  70,000 Light-Years from Home [TRK uncommon {1}{W}]  i_am_the_key
+        In a pinch 70,000 Light-Years from Home can hit one of Captain Benjamin Sisko's spare
+        tokens, and the compensation is yours. [115.1]
+    56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
+        In a pinch Bovine Intervention can hit one of Captain Benjamin Sisko's spare tokens, and the
+        compensation is yours. [115.1]
+    56  Harsh Annotation [SOS uncommon {1}{W}]  i_am_the_key
+        In a pinch Harsh Annotation can hit one of Captain Benjamin Sisko's spare tokens, and the
+        compensation is yours. [115.1]
+    54  Into the Roil [FDN common {1}{U}]  key_to_me
+        Captain Benjamin Sisko casts Into the Roil free. Kicker is an additional cost, so you can
+        still pay it and get the big version. [118.9d]
+    54  Whoosh! [MSC common {1}{U}]  key_to_me
+        Captain Benjamin Sisko casts Whoosh! free. Kicker is an additional cost, so you can still
+        pay it and get the big version. [118.9d]
+     spotlight  Delney, Streetwise Lookout [MKM mythic {2}{W}]
+        Delney makes Captain Benjamin Sisko's trigger happen an additional time.
+     spotlight  Get Lost [LCI rare {1}{W}]
+        In a pinch Get Lost can hit one of Captain Benjamin Sisko's spare tokens, and the
+        compensation is yours.
+  shared_fuel_squad   (9 cards in the pool qualify)
+    87  Jett Reno, Problem Solver [TRK uncommon {1}{U}] *  co_pilot
+        The same choices grow her and crew him. Each dilemma is a +1/+1 counter for her and an
+        Officer for him. [700.17]
+    73  Melkotian Adjudicator [TRK common {2}{U}]  co_pilot
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Melkotian Adjudicator
+        (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    72  Academy Instructor [TRK uncommon {2}{R}]  co_pilot
+        Officers feed both Captain Benjamin Sisko and Academy Instructor. Two threats on one fuel,
+        so one removal spell doesn't end the plan.
+    67  Obsidian Order Operative [TRK common {3}{B}]  co_pilot
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Obsidian Order
+        Operative (deals damage). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    63  Seven of Nine [TRK uncommon {2}{U}{B}]  co_pilot
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Seven of Nine (draws
+        cards). Two threats on one fuel, so one removal spell doesn't end the plan.
+     spotlight  Captain Jean-Luc Picard [TRK mythic {2}{W}]
+        They feed each other. Sisko makes the Officers Picard taps, and Picard's Officers raise the
+        limit for Sisko's free spells.
+     spotlight  Elim Garak, Simple Tailor [TRK rare {2}{B}]
+        Modal choices feed both: Captain Benjamin Sisko (makes creatures) and Elim Garak (deals
+        damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+
+NEAR-MISS TRAPS
+  Highly Illogical [TRK] *: Kicker is not a mode
+     It looks like a choice, but kicker is an extra cost. No dilemma, no Officer. It is still a fine
+     free cast, because you may pay the kicker on top. [700.17, 118.9d]
+  Divine Resilience [FDN]: Kicker is not a mode
+     Divine Resilience has a choice, but kicker is a cost, not a mode. No dilemma, no trigger.
+     [700.17]
+  Aang's Journey [TLA]: Kicker is not a mode
+     Aang's Journey has a choice, but kicker is a cost, not a mode. No dilemma, no trigger. [700.17]
+  Arni, Humble Scribe [FRA]: Tokens don't count here
+     Captain Benjamin Sisko makes tokens, and Arni only counts nontoken creatures. [111.1]
+  Warden of the Grove [TDM]: Tokens don't count here
+     Captain Benjamin Sisko makes tokens, and Warden of the Grove only counts nontoken creatures.
+     [111.1]
+  The Jolly Balloon Man [DSK]: The copy is legendary too
+     The Jolly Balloon Man copies Captain Benjamin Sisko as printed, so the legend rule makes you
+     keep only one. [704.5j]
+  Devastating Onslaught [EOE]: The copy is legendary too
+     Devastating Onslaught copies Captain Benjamin Sisko as printed, so the legend rule makes you
+     keep only one. [704.5j]
+
+----------------------------------------------------------------------------------------------------
+Captain Jean-Luc Picard   {2}{W}   Legendary Creature — Human Officer   2/3   TRK-007 = TRK-captain-jean-luc-picard
+----------------------------------------------------------------------------------------------------
+Text     Other creatures you control get +1/+1. / Whenever you cast a creature or Spacecraft spell,
+         create a 1/1 red Officer creature token. / Tap seven untapped Officers you control: Search
+         your library for a Spacecraft card, put it onto the battlefield with seven charge counters
+         on it, then shuffle.
+
+BLOCK 1  telemetry
+  casts for 3, then 0 more for abilities, pop-off mana 3.  Main window: instant_any.  Ceiling tier 3.
+  Every creature or Spacecraft you cast brings a second body that is already 2/2, and seven Officers
+  fetch the biggest ship in the deck for no mana.
+  Seats: tokens_wide = hero, station_spacecraft = hero, tribal:Officer = hero, aristocrats = enabler, tap_matters = enabler.
+  Turn 3: Cast him. If you can, wait until you have a cheap creature to follow in the same turn.
+  Turns 4 and 5: Chain cheap creatures. Each is two bodies, and one of the two is an Officer.
+  Seven Officers: Tap them all, the new ones and Picard included, and put a Spacecraft into play with seven charge
+    counters.
+
+BLOCK 2  clauses
+  #1 static [curated, static, static]
+     does   Other creatures you control get +1/+1.
+     role   Anthem for everyone else. It also makes every station tap worth one more.
+  #2 triggered [curated, instant_any, repeatable]
+     when   you cast a creature or Spacecraft spell
+     does   create a 1/1 red Officer creature token.
+     role   Token engine. It pays when you cast, not when the creature enters.
+  #3 activated [curated, instant_any, repeatable]
+     cost   tap seven untapped officers you control
+     does   Search your library for a Spacecraft card, put it onto the battlefield with seven charge
+            counters on it, then shuffle.
+     role   Finisher. No mana, no {T}, instant speed, and no limit per turn.
+
+BLOCK 3  bottlenecks (1 nuisance, 2 real weakness, 3 stops the card from winning)
+  2  survivalRisks.dies_to_bolt_3dmg
+     3 toughness on an engine you paid 3 for: 3-damage burn undoes the turn.
+  3  survivalRisks.no_innate_protection *
+     When he goes, the whole team shrinks and the chain stops.
+  1  resourceTaxes.legendary_duplicate_friction
+     Legendary: a second copy in play costs you the first (rule 704.5j).
+  3  extraHazards.needs_seven_officers *
+     Seven untapped Officers take several turns of casting, or cards that make two or three at once.
+
+BLOCK 4  tech and traps
+  loophole: The newest recruits can pay *
+     The cost taps creatures without using {T}. Officers made this turn count, and so does Picard
+     himself. [302.6, 602.5a]
+  loophole: The token arrives before the spell *
+     He triggers on casting. The Officer is in play before the spell resolves, even if it is
+     countered, and it can station the very ship that brought it. [603.3, 702.184a]
+  loophole: Seven counters, seven at once *
+     The ship enters with seven charge counters, so every station line up to seven is online
+     immediately. Deep Space 9 needs nine: Zefram Cochrane adds exactly two. [122.6, 722.2]
+  hidden_mode: Instant speed changes combat *
+     Nothing limits the ability to your main phase. Attack, see the blocks, then tap the Officers
+     who stayed home and drop a ship with an enters trigger. [602.5d]
+  nonbo_trap: Put into play is not cast *
+     The fetched ship doesn't trigger him. Neither does a creature that is blinked, reanimated or
+     created as a token. [601.2]
+  nonbo_trap: The crew is spent *
+     The seven you tap can't station the new ship in the same turn. Keep another creature back if it
+     still needs counters. [702.184a]
+
+BLOCK 5  signals
+  offers  tap_outlet{form:tap_n, n:7, filter:{"sub":["Officer"]}, window:instant_any, speed:instant,
+          repeat:repeatable}; pump{p:1, t:1, to:team, speed:always, window:always, repeat:static,
+          filter:{"types":["creature"],"other":true}}; tokens{n:1, power:1, toughness:1,
+          types:["creature"], sub:["Officer"], repeat:repeatable, window:instant_any};
+          cheat_into_play{what:a spacecraft card, filter:{"sub":["Spacecraft"]}, from:library,
+          repeat:repeatable}; sac_fodder{what:tokens, n:1, repeat:repeatable, types:["creature"]}
+  wants   creature_spell{effect:makes creatures, weight:3, also:Spacecraft}; tappers{form:tap_n,
+          n:7, filter:{"sub":["Officer"]}, weight:3, effect:puts cards straight into play};
+          creature_bodies{weight:2, effect:adds power, lord:true, other:true};
+          big_target{filter:{"sub":["Spacecraft"]}, counters:7, weight:2, effect:put straight into
+          play}
+  flaws   dies_to_bolt_3dmg(2), no_innate_protection(3)
+  squad   creature_spells(3), tribe:Officer(2)
+
+PARTNERS  All-Rarity mode
+  fuel_timing   (2411 cards in the pool qualify)
+    95  Deep Space 9 [TRK mythic {9}] *  feeds_me
+        The best thing he can fetch. You skip nine mana, its enters trigger puts up to four
+        permanents into play, and it starts two counters short of its +3/+3. [122.6]
+    87  U.S.S. Cerritos, Following Up [TRK uncommon {5}] *  feeds_me
+        Three Officers from one card: his trigger makes one as you cast it, and the ship brings two.
+        [603.3]
+    85  Captain Benjamin Sisko [TRK rare {1}{W}]  feeds_me
+        Captain Benjamin Sisko makes Officers turn after turn, and tokens can be tapped for Captain
+        Jean-Luc Picard's cost the turn they arrive. [302.6]
+    80  Aunt May [MSC uncommon {W}]  i_feed_it
+        Captain Jean-Luc Picard keeps making bodies, and Aunt May triggers for each.
+    80  Belladonna Took [HOB rare {1}{W}]  i_feed_it
+        Captain Jean-Luc Picard makes tokens turn after turn for Belladonna Took to count.
+    78  Cosmogrand Zenith [EOE mythic {2}{W}]  feeds_me
+        Cosmogrand Zenith makes bodies every turn, and Captain Jean-Luc Picard improves each one.
+    78  Pinnacle Kill-Ship [EOE common {7}]  feeds_me
+        Captain Jean-Luc Picard puts Pinnacle Kill-Ship into play without paying its 7 mana, already
+        past its 7-counter line. [122.6]
+    69  Wurmwall Sweeper [EOE common {2}]  feeds_me
+        Casting Wurmwall Sweeper for 2 sets off Captain Jean-Luc Picard before it even resolves.
+        [603.3]
+  bottleneck_rescue   (172 cards in the pool qualify)
+    87  Shields Up! [TRK common {1}{W}] *  fixes_me
+        Two mana at instant speed keep the whole engine alive: hexproof, indestructible and a +1/+1
+        counter for him. [702.11b, 702.12b]
+    78  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Divine Resilience [FDN uncommon {W}]  fixes_me
+        Divine Resilience answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Restoration Magic [FIN uncommon {W}]  fixes_me
+        Restoration Magic answers their removal spell for 1 mana (hexproof). [702.11b]
+    76  Lightfoot Technique [TDM common {1}{W}]  fixes_me
+        Lightfoot Technique answers their removal spell for 2 mana (indestructible). [702.12b]
+    64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Dusk Rose Reliquary.
+    63  Fountainport [BLB rare land]  i_fix_it
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Fountainport.
+    63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Vanguard of the Rose.
+  loophole_key   (47 cards in the pool qualify)
+    93  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  key_to_me
+        Spacecraft enter with two more charge counters. Seven becomes nine, which is exactly where
+        Deep Space 9 gives everyone +3/+3. [122.6]
+    90  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}] *  key_to_me
+        He is an Officer, so tap him as one of the seven. His bonus is live before the ability
+        resolves, and the ship enters with eight. [603.3, 122.6]
+    72  Delney, Streetwise Lookout [MKM mythic {2}{W}]  i_am_the_key
+        Delney makes Captain Jean-Luc Picard's trigger happen an additional time. [603.2d]
+    72  Lt. Cmdr. Geordi La Forge [TRK rare {2}{U}]  key_to_me
+        The Spacecraft Captain Jean-Luc Picard fetches enters with its counters, and that counts as
+        putting them on: 7 becomes 14. [122.6, 616.1]
+    71  Feisty Spikeling [ECL common {1}{R/W}]  key_to_me
+        Feisty Spikeling is every creature type, so it counts as an Officer for Captain Jean-Luc
+        Picard. [702.73a]
+    70  Command Subadjunct [TRK uncommon {W}]  i_am_the_key
+        With vigilance the team attacks and stays untapped, so the same creatures can pay Captain
+        Jean-Luc Picard's tap cost after combat. Every body works twice a turn. [702.20b, 302.6]
+    56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
+        In a pinch Bovine Intervention can hit one of Captain Jean-Luc Picard's spare tokens, and
+        the compensation is yours. [115.1]
+    50  Beckett Mariner, Impetuous Ensign [TRK uncommon {1}{R}]  i_am_the_key
+        Captain Jean-Luc Picard's cost taps Beckett Mariner, so Beckett Mariner's trigger goes on
+        the stack above it and resolves first. No attack needed, and summoning sickness does not
+        matter. [302.6, 603.3]
+  shared_fuel_squad   (10 cards in the pool qualify)
+    90  Captain Benjamin Sisko [TRK rare {1}{W}] *  co_pilot
+        Both want Officers. Sisko makes them from modal spells, Picard from creatures, and each
+        raises what the other can do.
+    59  Academy Instructor [TRK uncommon {2}{R}]  co_pilot
+        Officers feed both Captain Jean-Luc Picard and Academy Instructor. Two threats on one fuel,
+        so one removal spell doesn't end the plan.
+    58  Oltec Matterweaver [BIG mythic {2}{W}]  co_pilot
+        Casting creatures feeds both: Captain Jean-Luc Picard (makes creatures) and Oltec
+        Matterweaver (makes creatures). Two threats on one fuel, so one removal spell doesn't end
+        the plan.
+    53  Wildgrowth Archaic [SOS rare {2/G}{2/G}]  co_pilot
+        Casting creatures feeds both: Captain Jean-Luc Picard (makes creatures) and Wildgrowth
+        Archaic (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    51  Selvala, Eager Trailblazer [OTJ mythic {2}{G}{W}]  co_pilot
+        Casting creatures feeds both: Captain Jean-Luc Picard (makes creatures) and Selvala (makes
+        creatures). Two threats on one fuel, so one removal spell doesn't end the plan.
+    49  Flickering Hound [FRA rare {3}{W}]  co_pilot
+        Casting creatures feeds both: Captain Jean-Luc Picard (makes creatures) and Flickering Hound
+        (flickers permanents). Two threats on one fuel, so one removal spell doesn't end the plan.
+    46  Champions of the Perfect [ECL rare {3}{G}]  co_pilot
+        Casting creatures feeds both: Captain Jean-Luc Picard (makes creatures) and Champions of the
+        Perfect (draws cards). Two threats on one fuel, so one removal spell doesn't end the plan.
+    44  Silk, Web Weaver [SPM rare {2}{G}{W}]  co_pilot
+        Casting creatures feeds both: Captain Jean-Luc Picard (makes creatures) and Silk (makes
+        creatures). Two threats on one fuel, so one removal spell doesn't end the plan.
+
+PARTNERS  Low-Rarity mode (giantKillerRarity)
+  fuel_timing   (2411 cards in the pool qualify)
+    87  U.S.S. Cerritos, Following Up [TRK uncommon {5}] *  feeds_me
+        Three Officers from one card: his trigger makes one as you cast it, and the ship brings two.
+        [603.3]
+    80  Aunt May [MSC uncommon {W}]  i_feed_it
+        Captain Jean-Luc Picard keeps making bodies, and Aunt May triggers for each.
+    78  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}]  feeds_me
+        Brad Boimler is a 2-mana Officer: one of the 7 bodies Captain Jean-Luc Picard wants to tap,
+        summoning sick or not. [302.6]
+    78  Vanguard of the Rose [LCI uncommon {1}{W}]  i_feed_it
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Vanguard of the Rose.
+    78  Pinnacle Kill-Ship [EOE common {7}]  feeds_me
+        Captain Jean-Luc Picard puts Pinnacle Kill-Ship into play without paying its 7 mana, already
+        past its 7-counter line. [122.6]
+    77  Dalkovan Packbeasts [TDM uncommon {2}{W}]  feeds_me
+        Dalkovan Packbeasts makes bodies every turn, and Captain Jean-Luc Picard improves each one.
+    73  Rescue Skiff [EOE uncommon {5}{W}]  feeds_me
+        Captain Jean-Luc Picard puts Rescue Skiff into play without paying its 6 mana, with 7 of the
+        10 counters it needs. [122.6]
+    69  Wurmwall Sweeper [EOE common {2}]  feeds_me
+        Casting Wurmwall Sweeper for 2 sets off Captain Jean-Luc Picard before it even resolves.
+        [603.3]
+     spotlight  Deep Space 9 [TRK mythic {9}]
+        The best thing he can fetch. You skip nine mana, its enters trigger puts up to four
+        permanents into play, and it starts two counters short of its +3/+3.
+     spotlight  Captain Benjamin Sisko [TRK rare {1}{W}]
+        Captain Benjamin Sisko makes Officers turn after turn, and tokens can be tapped for Captain
+        Jean-Luc Picard's cost the turn they arrive.
+  bottleneck_rescue   (172 cards in the pool qualify)
+    87  Shields Up! [TRK common {1}{W}] *  fixes_me
+        Two mana at instant speed keep the whole engine alive: hexproof, indestructible and a +1/+1
+        counter for him. [702.11b, 702.12b]
+    78  Reroute Systems [EOE uncommon {W}]  fixes_me
+        Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Divine Resilience [FDN uncommon {W}]  fixes_me
+        Divine Resilience answers their removal spell for 1 mana (indestructible). [702.12b]
+    77  Restoration Magic [FIN uncommon {W}]  fixes_me
+        Restoration Magic answers their removal spell for 1 mana (hexproof). [702.11b]
+    76  Lightfoot Technique [TDM common {1}{W}]  fixes_me
+        Lightfoot Technique answers their removal spell for 2 mana (indestructible). [702.12b]
+    64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Dusk Rose Reliquary.
+    63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Vanguard of the Rose.
+    59  Ravenous Amulet [FDN uncommon {2}]  i_fix_it
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Ravenous Amulet.
+     spotlight  Hardlight Containment [EOE rare {W}]
+        Hardlight Containment gives Captain Jean-Luc Picard ward that stays for 1 mana.
+     spotlight  Fountainport [BLB rare land]
+        Captain Jean-Luc Picard supplies tokens to sacrifice to Fountainport.
+  loophole_key   (47 cards in the pool qualify)
+    93  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  key_to_me
+        Spacecraft enter with two more charge counters. Seven becomes nine, which is exactly where
+        Deep Space 9 gives everyone +3/+3. [122.6]
+    90  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}] *  key_to_me
+        He is an Officer, so tap him as one of the seven. His bonus is live before the ability
+        resolves, and the ship enters with eight. [603.3, 122.6]
+    71  Feisty Spikeling [ECL common {1}{R/W}]  key_to_me
+        Feisty Spikeling is every creature type, so it counts as an Officer for Captain Jean-Luc
+        Picard. [702.73a]
+    71  Doc Samson, Super Psychiatrist [MSH uncommon {4}{G}]  key_to_me
+        The Spacecraft Captain Jean-Luc Picard fetches enters with its counters, and that counts as
+        putting them on: 7 becomes 8. [122.6, 616.1]
+    70  Command Subadjunct [TRK uncommon {W}]  i_am_the_key
+        With vigilance the team attacks and stays untapped, so the same creatures can pay Captain
+        Jean-Luc Picard's tap cost after combat. Every body works twice a turn. [702.20b, 302.6]
+    70  Three Tree Mascot [FDN common {2}]  key_to_me
+        Three Tree Mascot is every creature type, so it counts as an Officer for Captain Jean-Luc
+        Picard. [702.73a]
+    56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
+        In a pinch Bovine Intervention can hit one of Captain Jean-Luc Picard's spare tokens, and
+        the compensation is yours. [115.1]
+    50  Beckett Mariner, Impetuous Ensign [TRK uncommon {1}{R}]  i_am_the_key
+        Captain Jean-Luc Picard's cost taps Beckett Mariner, so Beckett Mariner's trigger goes on
+        the stack above it and resolves first. No attack needed, and summoning sickness does not
+        matter. [302.6, 603.3]
+     spotlight  Lt. Cmdr. Geordi La Forge [TRK rare {2}{U}]
+        The Spacecraft Captain Jean-Luc Picard fetches enters with its counters, and that counts as
+        putting them on: 7 becomes 14.
+     spotlight  Delney, Streetwise Lookout [MKM mythic {2}{W}]
+        Delney makes Captain Jean-Luc Picard's trigger happen an additional time.
+  shared_fuel_squad   (10 cards in the pool qualify)
+    59  Academy Instructor [TRK uncommon {2}{R}]  co_pilot
+        Officers feed both Captain Jean-Luc Picard and Academy Instructor. Two threats on one fuel,
+        so one removal spell doesn't end the plan.
+     spotlight  Captain Benjamin Sisko [TRK rare {1}{W}]
+        Both want Officers. Sisko makes them from modal spells, Picard from creatures, and each
+        raises what the other can do.
+     spotlight  Oltec Matterweaver [BIG mythic {2}{W}]
+        Casting creatures feeds both: Captain Jean-Luc Picard (makes creatures) and Oltec
+        Matterweaver (makes creatures). Two threats on one fuel, so one removal spell doesn't end
+        the plan.
+
+NEAR-MISS TRAPS
+  Troubling Tribbles [TRK] *: Copies are not cast
+     A new Tribble every upkeep looks like an army of triggers. The copies are created, not cast, so
+     Picard makes no Officers, and a Tribble is no Officer either. [707.2, 601.2]
+  Arni, Humble Scribe [FRA]: Tokens don't count here
+     Captain Jean-Luc Picard makes tokens, and Arni only counts nontoken creatures. [111.1]
+  Warden of the Grove [TDM]: Tokens don't count here
+     Captain Jean-Luc Picard makes tokens, and Warden of the Grove only counts nontoken creatures.
+     [111.1]
+  The Jolly Balloon Man [DSK]: The copy is legendary too
+     The Jolly Balloon Man copies Captain Jean-Luc Picard as printed, so the legend rule makes you
+     keep only one. [704.5j]
+  Devastating Onslaught [EOE]: The copy is legendary too
+     Devastating Onslaught copies Captain Jean-Luc Picard as printed, so the legend rule makes you
+     keep only one. [704.5j]
+
+----------------------------------------------------------------------------------------------------
+Conquest Mission   {2}{W}   Enchantment   TRK-010 = TRK-conquest-mission
+----------------------------------------------------------------------------------------------------
+Text     Whenever a nontoken artifact you control enters, put a quest counter on this enchantment.
+         Create a 1/1 colorless Borg artifact creature token. If this enchantment has six or more
+         quest counters on it, create two of those tokens instead.
+
+BLOCK 1  telemetry
+  casts for 3, then 0 more for abilities, pop-off mana 3.  Main window: precombat_main.  Ceiling tier 3.
+  One extra body for every nontoken artifact, and two from the sixth on. It scales with how many
+  cheap artifacts you can cast.
+  Seats: borg_swarm = hero, enchantments = enabler.
+  Turn 3: Cast it. The turn has no body, so do it when you are not under pressure.
+  Turn 4: Two cheap artifacts are two counters and two Borg.
+  The sixth artifact: That trigger already makes two Borg, and so does every one after it.
+
+BLOCK 2  clauses
+  #1 triggered [curated, instant_any, repeatable]
+     when   a nontoken artifact you control enters
+     does   put a quest counter on this enchantment. Create a 1/1 colorless Borg artifact creature
+            token. If this enchantment has six or more quest counters on it, create two of those
+            tokens instead.
+     role   The engine. It listens for nontoken artifacts only, and it doesn't care whether they
+            were cast.
+
+BLOCK 3  bottlenecks (1 nuisance, 2 real weakness, 3 stops the card from winning)
+  2  extraHazards.no_impact_on_arrival *
+     Three mana and nothing happens until the next artifact.
+  2  extraHazards.needs_cheap_artifacts *
+     It is only as good as the number of one- and two-mana nontoken artifacts in the deck.
+
+BLOCK 4  tech and traps
+  loophole: Number six already pays double *
+     The counter goes on first and the check comes after. The trigger that places the sixth quest
+     counter makes two Borg. [608.2c]
+  loophole: The same artifact again *
+     It says enters, not cast. An artifact you blink, or pick up and replay, is a new trigger. Miles
+     O'Brien picks one up and draws a card for it. [400.7]
+  hidden_mode: It remembers after it is gone *
+     If the enchantment is destroyed in response, its trigger still uses the number of quest
+     counters it last had. [608.2h, 113.7a]
+  nonbo_trap: Tokens don't feed it *
+     Its own Borg, Clues, Food and Treasures are tokens. They are never a trigger, so there is no
+     loop. [111.1]
+  nonbo_trap: Borg and Federation pull apart *
+     Everything it makes is a Borg, and Federation counts non-Borg creatures only. Pick one of the
+     two plans.
+
+BLOCK 5  signals
+  offers  noncreature_spell{mv:3, window:precombat_main}; tokens{n:1, power:1, toughness:1,
+          types:["creature","artifact"], sub:["Borg"], repeat:repeatable, window:instant_any};
+          counters{counter:quest, n:1, on:self, repeat:repeatable, window:instant_any,
+          on_event:enters}; sac_fodder{what:tokens, n:1, repeat:repeatable,
+          types:["creature","artifact"]}
+  wants   artifact_enters{effect:makes a Borg, later two, weight:3, nontoken:true};
+          counter_threshold{counter:quest, n:6, weight:3, effect:makes creatures}
+  flaws   none
+  squad   artifacts_entering(3)
+
+PARTNERS  All-Rarity mode
+  fuel_timing   (1033 cards in the pool qualify)
+    93  Andromedan Automatons [TRK common {2}{W}] *  feeds_me
+        One draw, four nontoken artifacts. Cast them over a few turns for four counters and four
+        Borg.
+    88  Emergency Medical Hologram [TRK common {W}] *  feeds_me
+        One mana for an artifact creature, a +1/+1 counter, a life and a Borg.
+    86  Tea, Earl Grey, Hot [TRK common {2}] *  feeds_me
+        It replaces itself, so the quest counter and the Borg cost you no card.
+    87  Dusk Rose Reliquary [LCI uncommon {W}]  feeds_me
+        Dusk Rose Reliquary is a nontoken artifact for 1 mana plus its additional cost that already
+        pays for itself when it enters: one trigger of Conquest Mission each time.
+    84  Nutrient Block [EOE common {1}]  feeds_me
+        Nutrient Block is a nontoken artifact for 1 mana that replaces itself: one trigger of
+        Conquest Mission each time.
+    84  Squire's Lightblade [EOE common {W}]  feeds_me
+        Squire's Lightblade is a nontoken artifact for 1 mana that already pays for itself when it
+        enters: one trigger of Conquest Mission each time.
+    84  Well-Worn Spatula [HOB common {1}]  feeds_me
+        Well-Worn Spatula is a nontoken artifact for 1 mana that already pays for itself when it
+        enters: one trigger of Conquest Mission each time.
+    82  Antagonist Incorporator [TRK rare {1}{W}]  i_feed_it
+        Conquest Mission makes artifact creatures, and Antagonist Incorporator improves each one.
+  bottleneck_rescue   (136 cards in the pool qualify)
+    64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Dusk Rose Reliquary.
+    64  Technodrome [TMT mythic {2}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Technodrome.
+    63  Castle Doom [MSH rare land]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Castle Doom.
+    63  Fountainport [BLB rare land]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Fountainport.
+    63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Vanguard of the Rose.
+    62  Duty Beyond Death [TDM uncommon {1}{W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Duty Beyond Death.
+    59  Ravenous Amulet [FDN uncommon {2}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Ravenous Amulet.
+    59  The Needs of the Many [TRK rare {1}{W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to The Needs of the Many.
+  loophole_key   (22 cards in the pool qualify)
+    94  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}] *  key_to_me
+        With his bonus on, each artifact places two quest counters. Three artifacts do the work of
+        six. [614.16]
+    80  Miles O'Brien, Transporter Ops [TRK rare {2}{W}] *  key_to_me
+        Return a cheap artifact to your hand, cast it again for another trigger, and he draws you a
+        card at the end step. [400.7]
+    75  Innkeeper's Talent [BLB rare {1}{G}]  key_to_me
+        Conquest Mission gets its bigger effect at 6 quest counters. With Innkeeper's Talent each
+        trigger places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
+    71  Doc Samson, Super Psychiatrist [MSH uncommon {4}{G}]  key_to_me
+        Conquest Mission gets its bigger effect at 6 quest counters. With Doc Samson each trigger
+        places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
+    64  Starfield Vocalist [EOE rare {3}{U}]  i_am_the_key
+        Starfield Vocalist makes Conquest Mission's trigger happen an additional time. [603.2d]
+    62  Virtue of Knowledge // Vantress Visions [WOE mythic {4}{U}]  i_am_the_key
+        Virtue of Knowledge makes Conquest Mission's trigger happen an additional time. [603.2d]
+    56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
+        In a pinch Bovine Intervention can hit one of Conquest Mission's spare tokens, and the
+        compensation is yours. [115.1]
+    56  Harsh Annotation [SOS uncommon {1}{W}]  i_am_the_key
+        In a pinch Harsh Annotation can hit one of Conquest Mission's spare tokens, and the
+        compensation is yours. [115.1]
+  shared_fuel_squad   (24 cards in the pool qualify)
+    75  Ultron, Artificial Malevolence [MSH mythic {3}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Ultron (copies
+        permanents). Two threats on one fuel, so one removal spell doesn't end the plan.
+    74  Tezzeret, Cruel Captain [EOE mythic {3}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Tezzeret (adds
+        counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    71  HYDRA Assault Robot [MSH common {1}{R}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and HYDRA Assault
+        Robot (deals damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    71  Oreplate Pangolin [EOE common {1}{R}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Oreplate
+        Pangolin (adds counters). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    71  Ravenous Robots [TMT rare {1}{R}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Ravenous Robots
+        (makes creatures). Two threats on one fuel, so one removal spell doesn't end the plan.
+    70  Elvish Archivist [WOE rare {1}{G}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Elvish
+        Archivist (adds counters). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    68  Mendicant Core, Guidelight [DFT rare {W}{U}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Mendicant Core
+        (copies spells). Two threats on one fuel, so one removal spell doesn't end the plan.
+    67  Forensic Gadgeteer [MKM rare {2}{U}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Forensic
+        Gadgeteer (makes artifact tokens). Two threats on one fuel, so one removal spell doesn't end
+        the plan.
+
+PARTNERS  Low-Rarity mode (giantKillerRarity)
+  fuel_timing   (1033 cards in the pool qualify)
+    93  Andromedan Automatons [TRK common {2}{W}] *  feeds_me
+        One draw, four nontoken artifacts. Cast them over a few turns for four counters and four
+        Borg.
+    88  Emergency Medical Hologram [TRK common {W}] *  feeds_me
+        One mana for an artifact creature, a +1/+1 counter, a life and a Borg.
+    86  Tea, Earl Grey, Hot [TRK common {2}] *  feeds_me
+        It replaces itself, so the quest counter and the Borg cost you no card.
+    87  Dusk Rose Reliquary [LCI uncommon {W}]  feeds_me
+        Dusk Rose Reliquary is a nontoken artifact for 1 mana plus its additional cost that already
+        pays for itself when it enters: one trigger of Conquest Mission each time.
+    84  Nutrient Block [EOE common {1}]  feeds_me
+        Nutrient Block is a nontoken artifact for 1 mana that replaces itself: one trigger of
+        Conquest Mission each time.
+    84  Squire's Lightblade [EOE common {W}]  feeds_me
+        Squire's Lightblade is a nontoken artifact for 1 mana that already pays for itself when it
+        enters: one trigger of Conquest Mission each time.
+    84  Well-Worn Spatula [HOB common {1}]  feeds_me
+        Well-Worn Spatula is a nontoken artifact for 1 mana that already pays for itself when it
+        enters: one trigger of Conquest Mission each time.
+    77  Aunt May [MSC uncommon {W}]  i_feed_it
+        Conquest Mission keeps making bodies, and Aunt May triggers for each.
+     spotlight  Antagonist Incorporator [TRK rare {1}{W}]
+        Conquest Mission makes artifact creatures, and Antagonist Incorporator improves each one.
+     spotlight  Voyager Glidecar [DFT rare {W}]
+        Voyager Glidecar is a nontoken artifact for 1 mana: one trigger of Conquest Mission each
+        time.
+  bottleneck_rescue   (136 cards in the pool qualify)
+    64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Dusk Rose Reliquary.
+    63  The Gold Saucer [FIN uncommon land]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to The Gold Saucer.
+    63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Vanguard of the Rose.
+    62  Duty Beyond Death [TDM uncommon {1}{W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Duty Beyond Death.
+    59  Ravenous Amulet [FDN uncommon {2}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Ravenous Amulet.
+    58  Sidequest: Catch a Fish // Cooking Campsite [FIN uncommon {2}{W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Sidequest: Catch a Fish.
+    58  Prosperity Tycoon [OTJ uncommon {3}{W}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Prosperity Tycoon.
+    57  Hellish Sideswipe [DFT uncommon {B}]  i_fix_it
+        Conquest Mission supplies tokens to sacrifice to Hellish Sideswipe.
+     spotlight  Technodrome [TMT mythic {2}]
+        Conquest Mission supplies tokens to sacrifice to Technodrome.
+     spotlight  Castle Doom [MSH rare land]
+        Conquest Mission supplies tokens to sacrifice to Castle Doom.
+  loophole_key   (22 cards in the pool qualify)
+    94  Brad Boimler, Eager Ensign [TRK uncommon {1}{W}] *  key_to_me
+        With his bonus on, each artifact places two quest counters. Three artifacts do the work of
+        six. [614.16]
+    71  Doc Samson, Super Psychiatrist [MSH uncommon {4}{G}]  key_to_me
+        Conquest Mission gets its bigger effect at 6 quest counters. With Doc Samson each trigger
+        places two instead of one, so it gets there in 3 triggers, not 6. [614.16, 616.1]
+    56  70,000 Light-Years from Home [TRK uncommon {1}{W}]  i_am_the_key
+        In a pinch 70,000 Light-Years from Home can hit one of Conquest Mission's spare tokens, and
+        the compensation is yours. [115.1]
+    56  Bovine Intervention [MSC uncommon {1}{W}]  i_am_the_key
+        In a pinch Bovine Intervention can hit one of Conquest Mission's spare tokens, and the
+        compensation is yours. [115.1]
+    56  Harsh Annotation [SOS uncommon {1}{W}]  i_am_the_key
+        In a pinch Harsh Annotation can hit one of Conquest Mission's spare tokens, and the
+        compensation is yours. [115.1]
+    55  Crib Swap [ECL uncommon {2}{W}]  i_am_the_key
+        In a pinch Crib Swap can hit one of Conquest Mission's spare tokens, and the compensation is
+        yours. [115.1]
+    55  Stroke of Midnight [FRC uncommon {2}{W}]  i_am_the_key
+        In a pinch Stroke of Midnight can hit one of Conquest Mission's spare tokens, and the
+        compensation is yours. [115.1]
+    54  Emergency Eject [EOE uncommon {2}{W}]  i_am_the_key
+        In a pinch Emergency Eject can hit one of Conquest Mission's spare tokens, and the
+        compensation is yours. [115.1]
+     spotlight  Miles O'Brien, Transporter Ops [TRK rare {2}{W}]
+        Return a cheap artifact to your hand, cast it again for another trigger, and he draws you a
+        card at the end step.
+     spotlight  Innkeeper's Talent [BLB rare {1}{G}]
+        Conquest Mission gets its bigger effect at 6 quest counters. With Innkeeper's Talent each
+        trigger places two instead of one, so it gets there in 3 triggers, not 6.
+  shared_fuel_squad   (24 cards in the pool qualify)
+    71  HYDRA Assault Robot [MSH common {1}{R}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and HYDRA Assault
+        Robot (deals damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    71  Oreplate Pangolin [EOE common {1}{R}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Oreplate
+        Pangolin (adds counters). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    67  Donatello, Way with Machines [TMT uncommon {2}{U}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Donatello (adds
+        counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    67  Machinesmith Automaton [MSH common {2}{R}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Machinesmith
+        Automaton (adds counters). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+    66  Tidus, Blitzball Star [FIN uncommon {1}{W}{U}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Tidus (adds
+        counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    61  Builder's Talent [BLB uncommon {1}{W}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Builder's
+        Talent (adds counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+    61  Pactdoll Terror [DFT common {3}{B}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Pactdoll Terror
+        (deals damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+    55  Mechan Assembler [EOE uncommon {4}{U}]  co_pilot
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Mechan
+        Assembler (makes creatures). Two threats on one fuel, so one removal spell doesn't end the
+        plan.
+     spotlight  Ultron, Artificial Malevolence [MSH mythic {3}]
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Ultron (copies
+        permanents). Two threats on one fuel, so one removal spell doesn't end the plan.
+     spotlight  Tezzeret, Cruel Captain [EOE mythic {3}]
+        Artifacts entering feed both: Conquest Mission (makes a Borg, later two) and Tezzeret (adds
+        counters). Two threats on one fuel, so one removal spell doesn't end the plan.
+
+NEAR-MISS TRAPS
+  Starfleet Academy [TRK] *: Federation ignores the Borg
+     It counts creature types among non-Borg creatures. Your whole army is Borg.
+  Captain Jonathan Archer [TRK] *: Federation ignores the Borg
+     His bonus counts creature types among non-Borg creatures, and this enchantment makes nothing
+     else.
+  Castle Doom [MSH]: Tokens don't count here
+     Castle Doom makes artifact tokens. Conquest Mission only counts nontoken artifacts, so they do
+     nothing for it. [111.1]
+  Fountainport [BLB]: Tokens don't count here
+     Fountainport makes artifact tokens. Conquest Mission only counts nontoken artifacts, so they do
+     nothing for it. [111.1]
+  Sarek, Federation Ambassador [TRK]: Federation ignores the Borg
+     Sarek counts creature types among non-Borg creatures. Conquest Mission makes Borg tokens, and
+     none of them count.
+  Saavik, Stoic Student [TRK]: Federation ignores the Borg
+     Saavik counts creature types among non-Borg creatures. Conquest Mission makes Borg tokens, and
+     none of them count.
+  Arni, Humble Scribe [FRA]: Tokens don't count here
+     Conquest Mission makes tokens, and Arni only counts nontoken creatures. [111.1]
+  Simulacrum Synthesizer [BIG]: Tokens have mana value 0
+     Conquest Mission makes artifact tokens, and those have mana value 0. Simulacrum Synthesizer
+     needs mana value 3 or more. [202.3]
+
+====================================================================================================
+PASS 3   The curated layer survives every rebuild
+====================================================================================================
+  PASS  two builds from the same source are byte for byte the same  (90 files)
+  PASS  the build never touched data/curated  (3 files unchanged)
+  PASS  data/sets holds no hand-written content
+  PASS  every value in seed_overrides.json is present in the merged codex  (803 of 803)
+  PASS  a re-sync that shifts all STD numbers keeps 100% of it  (Boimler moved from STD-0529 to STD-3907, 803 of 803 values kept)
+  PASS  changed card text is reported instead of silently trusted  (stale: TRK-009)
+  PASS  a card that leaves Standard is reported, and its notes stay in the file  (orphan: TRK-008)
+  PASS  merging the same notes twice changes nothing
+  PASS  a note in TRK_overrides.json wins over the seed, and the rest of the seed stays
+  PASS  data/codex_manifest.js and data/sets/TRK.js alone give the same partners: the page needs no other data file  (5460 cards)
+
+====================================================================================================
+RESULT   49 of 49 checks pass.
+====================================================================================================

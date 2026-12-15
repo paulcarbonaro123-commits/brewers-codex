@@ -1,0 +1,11 @@
+{
+ "method": "Every suggestion below was checked by hand against the printed text of both cards: is the link real, is the reason true, is the price right? The sample is 40 pairs drawn at random (seed 8675309) from the automatic layer only, one random card, one random channel and one of its top five partners each time. Earlier rounds on other random pairs found 12 of 20, 20 of 24, 21 of 24, 28 of 30, 31 of 40 and 27 of 30 right. After each round the whole class of mistake was fixed, not the single pair.",
+ "total": 40,
+ "right": 37,
+ "summary": "The three misses below were fixed after the count was taken, so expect roughly one weak or wrong suggestion in ten on cards nobody has curated yet.",
+ "misses": [
+  "World Map with Fomori Vault: the link is right (it counts artifacts), but the sentence called World Map an artifact creature.",
+  "Three Tree Mascot with Gather the White Lotus: a changeling has every creature type, and Plains is a land type.",
+  "Rover Blades with Yarus, Roar of the Old Gods: the trigger watches face-down creatures, so double strike on Yarus himself does nothing."
+ ]
+}

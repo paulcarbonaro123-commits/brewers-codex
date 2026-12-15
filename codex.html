@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brewer's Codex</title>
+<meta name="description" content="A reference sheet for every Standard card: what it costs, what it does, what stops it, and which cards reach out to it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%238F4A42' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M4 4h3v3H4zM4 9h3v3H4zM9 4h3v3H9zM9 9h3v3H9z'/%3E%3C/svg%3E">
+<script>
+// A head start: the file with the full texts of the card in the address loads next to everything else. Sets that are not listed here load a moment later.
+(function () {
+  var h = location.hash.slice(1) || "TRK-005", s = (/^([A-Za-z0-9]+)-/.exec(h) || [])[1];
+  if (!s || " AFR BIG BLB CMM DDG DFT DSK ECC ECL EOC EOE FDN FIN FRA FRC HOB HOC INR J25 JMP LCI M19 MDD MKM MOM MSC MSH ONE OTJ PSPL SOC SOS SPM TDC TDM TLA TLE TMC TMT TRC TRK W17 WOE ZNR ".indexOf(" " + s.toUpperCase() + " ") < 0) return;
+  var e = document.createElement("script"); e.src = "data/sets/" + s.toUpperCase() + ".js"; e.async = true; e.setAttribute("data-set", s.toUpperCase()); e.onerror = function () { e.setAttribute("data-dead", "1"); }; document.head.appendChild(e);
+})();
+</script>
+<link rel="stylesheet" href="codex_fonts.css">
+<style>
+/* ------------------------------------------------------------------ ink
+   The sheet is printed in the color of the card. Red is exactly the palette of the Mai_Jaded_Edge tab; the other six keep its steps. */
+:root {
+  --bar: #8F4A42; --head: #FFD9D5; --ink: #5C3F3C; --text: #231817; --zebra: #FFF7F6; --sum: #FBE9E7; --line: #DDC3BF; --desk: #F5EDEB;
+  --hd: "Codex Head", Montserrat, "Segoe UI", sans-serif; --tx: "Codex Text", Roboto, "Segoe UI", sans-serif;
+}
+[data-ink=W] { --bar: #7A6222; --head: #F8E9B6; --ink: #54461C; --text: #211C10; --zebra: #FFFCF3; --sum: #FAF2DA; --line: #DFD3AC; --desk: #F4F1E6; }
+[data-ink=U] { --bar: #2F5F8A; --head: #CFE4F8; --ink: #2F4A62; --text: #151C22; --zebra: #F6FAFE; --sum: #E4EEF8; --line: #B9CCDE; --desk: #EAF0F6; }
+[data-ink=B] { --bar: #594F66; --head: #E4DCEE; --ink: #473E54; --text: #1C191F; --zebra: #FAF8FC; --sum: #EDE8F3; --line: #CCC3D7; --desk: #EFECF2; }
+[data-ink=G] { --bar: #3A6840; --head: #CBE8CD; --ink: #31503A; --text: #161D17; --zebra: #F6FBF5; --sum: #E3F0E3; --line: #B7D0B9; --desk: #EAF1EA; }
+[data-ink=M] { --bar: #80551A; --head: #FBDDB4; --ink: #5A4222; --text: #21190F; --zebra: #FFF9F1; --sum: #FAEBD5; --line: #DFC8A4; --desk: #F4EDE2; }
+[data-ink=C] { --bar: #565B60; --head: #DEE2E6; --ink: #42474C; --text: #191B1D; --zebra: #F9FAFB; --sum: #ECEFF1; --line: #C7CCD1; --desk: #EEF0F1; }
+
+* { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--text); font: 400 13px/1.45 var(--tx); padding-bottom: 64px; }
+h1, h2, h3, p, ul, ol, figure, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+.bar :focus-visible, .title :focus-visible { outline-color: #fff; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; z-index: 60; background: #fff; padding: 8px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quiet { color: var(--ink); opacity: .86; }
+.name { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: var(--line); }
+.name:hover { text-decoration-color: currentColor; }
+svg.i { width: 1em; height: 1em; fill: currentColor; vertical-align: -.12em; flex: none; }
+
+/* ------------------------------------------------------------------ small parts */
+.m { display: inline-block; min-width: 1.45em; height: 1.45em; padding: 0 .2em; border-radius: .75em; background: #DDD8D4; color: #231F1C; font: 700 .8em/1.45em var(--hd); text-align: center; text-decoration: none; vertical-align: .06em; margin: 0 .5px; white-space: nowrap; }
+.m-W { background: #F7EBB8; color: #4A3E10; } .m-U { background: #A9D2F0; color: #0E3350; } .m-B { background: #4B4453; color: #fff; } .m-R { background: #F0A08C; color: #551406; } .m-G { background: #A5D3A8; color: #0E3D1B; }
+.m-H { text-shadow: 0 0 2px #fff, 0 0 2px #fff; font-size: .72em; }
+.cost { white-space: nowrap; }
+.badge { display: inline-flex; gap: 4px; align-items: center; border: 1px solid var(--ink); padding: 0 6px; font: 700 12px/19px var(--hd); } .badge.on { background: var(--bar); border-color: var(--bar); color: #fff; } .badge .star { color: inherit; }
+.tag { display: inline-block; padding: 0 5px; border: 1px solid var(--line); background: var(--sum); color: var(--ink); font-weight: 500; font-size: 12px; line-height: 17px; white-space: nowrap; }
+.rar { display: inline-block; width: 17px; font: 700 11px/17px var(--hd); text-align: center; background: #E3E1DF; color: #33302E; }
+.rar.u { background: #C6D8E3; color: #1F3E50; } .rar.r { background: #EBCF7C; color: #4E3A04; } .rar.x { background: #F2A37D; color: #5B1B05; }
+.cr { white-space: nowrap; color: var(--ink); font-weight: 500; font-size: 12px; }
+.star { color: var(--bar); }
+.sev { display: inline-block; width: 18px; font: 700 12px/18px var(--hd); text-align: center; background: #E4DFDC; color: #3C3532; }
+.sev.s2 { background: #F3C04B; color: #3A2900; } .sev.s3 { background: #AE2A1E; color: #fff; }
+.btn { border: 1px solid var(--bar); background: #fff; color: var(--bar); font: 700 12px/1.2 var(--hd); padding: 7px 10px; }
+.btn:hover:not(:disabled) { background: var(--sum); } .btn:disabled { opacity: .5; cursor: default; }
+.btn.main { background: var(--bar); color: #fff; } .btn.main:hover:not(:disabled) { filter: brightness(.92); }
+
+/* ------------------------------------------------------------------ top */
+.nav { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 8px 14px; background: #fff; border-bottom: 2px solid var(--bar); }
+.brand { font: 800 16px/1 var(--hd); color: var(--bar); text-decoration: none; white-space: nowrap; }
+.find { position: relative; max-width: 760px; }
+.find input { width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--line); background: var(--zebra); font-size: 14px; }
+.find input::placeholder { color: var(--ink); opacity: .8; } .find input::-webkit-search-cancel-button { filter: grayscale(1) brightness(.6); }
+.hits { position: absolute; left: 0; right: 0; top: 36px; z-index: 40; max-height: min(62vh, 520px); overflow: auto; background: #fff; border: 1px solid var(--bar); box-shadow: 0 8px 18px rgba(35, 24, 23, .18); }
+.hits li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.hits li[aria-selected=true], .hits li:hover { background: var(--head); } .hits li b { font-weight: 700; } .hits small { grid-column: 1; font-size: 12px; color: var(--ink); } .hits .at { font-size: 12px; white-space: nowrap; }
+.hits .note { display: block; cursor: default; color: var(--ink); background: var(--zebra); }
+.shell { display: block; }
+.desk { max-width: 1520px; margin: 0 auto; padding: 12px 14px 24px; display: grid; gap: 12px; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.step a { display: flex; gap: 5px; min-width: 0; font-weight: 500; text-decoration: none; white-space: nowrap; padding: 4px 0; } .step a b { font-weight: inherit; overflow: hidden; text-overflow: ellipsis; } .step a:hover b { text-decoration: underline; } .step a:last-child { justify-content: flex-end; } .step span { color: var(--ink); white-space: nowrap; }
+
+/* ------------------------------------------------------------------ the sheet */
+.sheet { background: #fff; border: 1px solid var(--line); min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; background: var(--bar); color: #fff; font: 700 13px/1.35 var(--hd); padding: 7px 10px; }
+.bar h2, .bar h3 { font: inherit; } .bar small { font: 400 12px/1.35 var(--tx); opacity: .95; }
+.col { background: var(--head); color: var(--ink); font: 700 12px/1.35 var(--hd); padding: 5px 8px; }
+.stripe { display: flex; height: 6px; } .stripe i { flex: 1; }
+.title { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; background: var(--bar); color: #fff; padding: 10px 12px; }
+.title h1 { font: 700 23px/1.2 var(--hd); letter-spacing: -.01em; text-wrap: balance; outline: none; } .title h1 .cost { font-size: 17px; margin-left: 6px; vertical-align: 2px; }
+.title .btn { border-color: #fff; background: transparent; color: #fff; white-space: nowrap; } .title .btn:hover:not(:disabled) { background: rgba(255, 255, 255, .16); } .title .btn[aria-pressed=true] { background: #fff; color: var(--bar); }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; background: var(--head); color: var(--ink); font-weight: 500; padding: 6px 12px; }
+.one { display: grid; grid-template-columns: 262px minmax(0, 1fr); }
+.pic { padding: 10px; border-right: 1px solid var(--line); background: var(--zebra); }
+.frame { position: relative; aspect-ratio: 488 / 680; border-radius: 4.6% / 3.3%; overflow: hidden; background: var(--bar); color: var(--text); display: grid; grid-template-rows: auto 38% auto minmax(0, 1fr); gap: 4px; padding: 10px; font-size: 11px; line-height: 1.32; }
+.frame > div { background: #fff; padding: 4px 6px; overflow: hidden; } .frame .n { display: flex; justify-content: space-between; gap: 6px; font: 700 11px/1.3 var(--hd); } .frame .a { background: var(--head); color: var(--bar); display: grid; place-content: center; text-align: center; font: 800 24px/1.1 var(--hd); } .frame .a small { font: 500 11px/1.4 var(--tx); color: var(--ink); } .frame .t { font-weight: 700; } .frame .x p + p { margin-top: 3px; } .frame .pt { position: absolute; right: 8px; bottom: 8px; background: #fff; border: 1px solid var(--bar); font: 700 13px/1 var(--hd); padding: 4px 7px; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; padding: 0; }
+.pic .btn { width: 100%; margin-top: 8px; }
+.oracle { padding: 10px 12px; font-size: 14.5px; line-height: 1.5; max-width: 92ch; } .oracle p + p { margin-top: 6px; } .oracle i { color: var(--ink); } .oracle h3 { font: 700 13px/1.4 var(--hd); margin: 10px 0 4px; color: var(--ink); }
+.tele { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.tele > div { grid-row: span 2; display: grid; grid-template-rows: subgrid; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); } .tele > div:last-child { border-right: 0; } .tele dd { margin: 0; padding: 7px 8px; } .tele strong { display: block; font: 700 18px/1.2 var(--hd); } .tele strong.w { font-size: 14px; line-height: 1.35; padding: 1px 0 2px; }
+.ladder { display: flex; gap: 2px; margin-top: 5px; flex-wrap: wrap; } .ladder i { width: 11px; height: 11px; background: var(--bar); } .ladder i.act { background: transparent; border: 2px solid var(--bar); }
+.tier { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: 1px; } .tier i { width: 10px; height: 10px; border: 2px solid currentColor; } .tier i.on { background: currentColor; }
+.lanes { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px; align-items: center; } .lanes .tag.hero { background: var(--bar); border-color: var(--bar); color: #fff; } .lanes .tag b { font-weight: 700; }
+.wide { border-bottom: 1px solid var(--line); padding: 7px 8px; }
+table { width: 100%; border-collapse: collapse; } th { text-align: left; } th.col { border: 1px solid var(--line); border-top: 0; } td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; } tbody tr:nth-child(even) > * { background: var(--zebra); } tbody th { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; font-weight: 700; } tr > :first-child { border-left: 0; } tr > :last-child { border-right: 0; } tbody tr:last-child > * { border-bottom: 0; }
+.clauses td:nth-child(1) { width: 34px; font: 700 12px/1.6 var(--hd); color: var(--ink); } .clauses td:nth-child(2) { width: 10%; } .clauses td:nth-child(3) { width: 12%; } .clauses td:nth-child(4) { width: 17%; } .clauses td:nth-child(5) { width: 25%; font-weight: 500; } .clauses td:nth-child(6) { width: 13%; }
+.colon { font: 800 15px/1 var(--hd); color: var(--bar); margin-left: 3px; } .clauses .face td { background: var(--sum); font-weight: 700; width: auto; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .four > div { border-right: 1px solid var(--line); } .four > div:last-child { border-right: 0; } .four p.none { padding: 8px; color: var(--ink); }
+.flaw { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 8px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 8px; } .flaw b { font-weight: 700; } .flaw span.n { grid-column: 2; } .flaw .go { grid-column: 2; font-weight: 700; color: var(--bar); text-decoration: underline; text-underline-offset: 2px; } button.flaw:hover { background: var(--zebra); } button.flaw[aria-pressed=true] { background: var(--head); box-shadow: inset 4px 0 0 var(--bar); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.notes li { padding: 8px 10px; border-bottom: 1px solid var(--line); } .notes li:nth-child(even) { background: var(--zebra); } .notes li:last-child { border-bottom: 0; } .notes b { font-weight: 700; } .notes p { max-width: 84ch; }
+details.sheet > summary { cursor: pointer; list-style: none; } details.sheet > summary::-webkit-details-marker { display: none; } details.sheet > summary::before { content: "+"; width: 10px; font: 800 15px/1 var(--hd); } details.sheet[open] > summary::before { content: "−"; } .sigs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .sigs > div { border-right: 1px solid var(--line); } .sigs > div:last-child { border-right: 0; } .sigs li { padding: 5px 8px; border-bottom: 1px solid var(--line); } .sigs li span { color: var(--ink); }
+
+/* ------------------------------------------------------------------ shelves */
+.reach { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; background: var(--sum); padding: 8px 10px; border-top: 0; }
+.switch { display: inline-flex; gap: 8px; align-items: center; border: 0; background: none; padding: 3px 0; font: 700 12.5px/1.3 var(--hd); color: var(--ink); } .switch i { width: 34px; height: 18px; border: 2px solid var(--bar); background: #fff; position: relative; } .switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; background: var(--bar); transition: transform .12s; } .switch[aria-checked=true] i { background: var(--bar); } .switch[aria-checked=true] i::after { transform: translateX(16px); background: #fff; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--bar); background: #fff; } .seg button { border: 0; border-right: 1px solid var(--bar); background: #fff; color: var(--ink); font: 700 12px/1.25 var(--hd); padding: 6px 9px; } .seg button:last-child { border-right: 0; } .seg button[aria-pressed=true], .seg button[aria-selected=true] { background: var(--bar); color: #fff; } .seg button:hover:not([aria-pressed=true]):not([aria-selected=true]) { background: var(--zebra); } .seg button:disabled { opacity: .45; cursor: default; }
+.dots { display: inline-flex; gap: 5px; align-items: center; } .dot { border: 2px solid transparent; background: none; padding: 1px; border-radius: 50%; line-height: 1; } .dot .m { font-size: 13px; margin: 0; vertical-align: 0; } .dot[aria-pressed=true] { border-color: var(--bar); } .dot:disabled { opacity: .35; cursor: default; } .dot:disabled[aria-pressed=true] { opacity: 1; }
+.chan { container-type: inline-size; } .chan > .seg { display: flex; border-width: 0 0 1px; } .chan > .seg button { flex: 1; text-align: left; } .chan > .seg small { display: block; font: 400 12px/1.3 var(--tx); }
+.lit > .bar { animation: lit 1.4s ease-out; } @keyframes lit { 0%, 45% { background: #AE2A1E; } 100% { background: var(--bar); } }
+.only { display: flex; gap: 8px; justify-content: space-between; align-items: center; background: var(--head); padding: 5px 8px; } .only button { border: 0; background: none; text-decoration: underline; font-weight: 700; padding: 2px; }
+.row { display: grid; grid-template-columns: 30px minmax(140px, 27%) minmax(0, 1fr) 32px; gap: 2px 8px; align-items: start; padding: 7px 8px; border-bottom: 1px solid var(--line); } .row:nth-child(even) { background: var(--zebra); } .row .fit { font: 700 12px/19px var(--hd); color: var(--ink); text-align: center; background: var(--sum); } .row .who { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .row .why { max-width: 78ch; }
+.row .hs { font-weight: 700; color: var(--bar); }
+.pin { width: 30px; height: 26px; border: 1px solid var(--bar); background: #fff; color: var(--bar); font: 700 13px/1 var(--hd); padding: 0; } .pin:hover { background: var(--head); } .pin[aria-pressed=true] { background: var(--bar); color: #fff; }
+.spot { background: var(--sum); } .spot .row { background: none; } .spot .row:last-child { border-bottom: 0; } .chan p.none { padding: 10px; } .chan .more { display: block; width: 100%; border: 0; border-top: 1px solid var(--line); background: #fff; color: var(--bar); font: 700 12px/1.2 var(--hd); padding: 8px; text-align: left; } .chan .more:hover { background: var(--zebra); }
+@container (max-width: 620px) { .row { grid-template-columns: 30px minmax(0, 1fr) 32px; } .row .why { grid-column: 2; grid-row: 2; } }
+
+/* ------------------------------------------------------------------ set explorer */
+.sets { position: fixed; z-index: 35; left: 0; top: 0; bottom: 0; width: min(350px, 92vw); background: #fff; border-right: 2px solid var(--bar); display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+.sets .tools { display: grid; gap: 8px; padding: 10px; border-bottom: 1px solid var(--line); background: var(--zebra); } .sets select { width: 100%; height: 34px; border: 1px solid var(--line); background: #fff; padding: 0 6px; } .sets .pills { display: flex; flex-wrap: wrap; gap: 5px; } .pill { border: 1px solid var(--bar); background: #fff; color: var(--ink); font: 700 12px/1.2 var(--hd); padding: 5px 8px; } .pill[aria-pressed=true] { background: var(--bar); color: #fff; }
+.sets ol { overflow: auto; overscroll-behavior: contain; } .sets li a { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto; gap: 0 7px; align-items: center; padding: 5px 10px; border-bottom: 1px solid var(--line); text-decoration: none; } .sets li:nth-child(even) a { background: var(--zebra); } .sets li a:hover { background: var(--sum); } .sets li a[aria-current] { background: var(--head); font-weight: 700; } .sets li .no { color: var(--ink); font: 700 11px/1.3 var(--hd); } .sets .tier { margin: 0 0 0 5px; color: var(--bar); } .sets .tier i { width: 7px; height: 7px; border-width: 1px; } .sets li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shut { border: 0; background: none; color: inherit; font: 700 13px/1 var(--hd); padding: 4px; text-decoration: underline; }
+
+/* ------------------------------------------------------------------ sheet link */
+.linker { width: min(700px, calc(100vw - 20px)); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); margin: auto; padding: 0; border: 2px solid var(--bar); background: #fff; color: var(--text); overflow: auto; overscroll-behavior: contain; } .linker::backdrop { background: rgba(35, 24, 23, .5); }
+.linker > .bar { position: sticky; top: 0; } .linker .ask, .linker section { display: grid; gap: 7px; padding: 11px 12px 13px; } .linker .ask { background: var(--sum); } .linker section { border-top: 1px solid var(--line); justify-items: start; }
+.linker label, .linker h3 { font: 700 13px/1.35 var(--hd); color: var(--ink); } .linker input { width: 100%; height: 34px; padding: 0 9px; border: 1px solid var(--bar); background: #fff; font-size: 14px; } .linker p { max-width: 80ch; }
+.linker textarea { display: block; width: 100%; padding: 7px 9px; border: 1px solid var(--line); background: var(--zebra); color: var(--ink); font: 400 12px/1.5 var(--tx); overflow-wrap: anywhere; resize: none; } .linker .told { max-width: none; padding: 9px 12px; background: var(--head); color: var(--ink); font-weight: 700; position: sticky; bottom: 0; } .linker .told::before { content: "\200b"; } .linker .told:empty { background: none; }
+
+/* ------------------------------------------------------------------ sketchpad: the summary row of the sheet */
+.pad { position: fixed; z-index: 32; left: 0; right: 0; bottom: 0; background: var(--sum); border-top: 2px solid var(--bar); } .pad .line { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 7px 14px; min-height: 46px; }
+.pad .open { border: 0; background: none; font: 700 14px/1.2 var(--hd); color: var(--bar); padding: 4px 0; display: inline-flex; gap: 7px; align-items: center; } .pad .open svg { transition: transform .15s; } .pad.up .open svg { transform: rotate(180deg); }
+.meter { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; } .meter b { font: 700 13px/1 var(--hd); } .meter .cells { display: inline-flex; gap: 2px; } .meter .cells i { width: 9px; height: 14px; border: 1px solid var(--bar); background: #fff; } .meter .cells i.on { background: var(--bar); } .meter.full .cells i.on { background: #B77900; border-color: #B77900; } .meter.over, .meter.over b { color: #AE2A1E; } .meter .sh { display: none; }
+.curve { display: inline-flex; gap: 3px; align-items: flex-end; height: 30px; } .curve span { display: grid; justify-items: center; align-content: end; width: 15px; height: 30px; font: 500 10px/1 var(--tx); color: var(--ink); } .curve i { width: 13px; background: var(--bar); min-height: 1px; margin-bottom: 2px; }
+.pad .acts { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; } .pad .say { width: 100%; font-weight: 500; } .pad .say:empty { display: none; }
+body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { display: none; } .pad.up .body { display: block; max-height: min(58vh, 560px); overflow: auto; overscroll-behavior: contain; background: #fff; border-top: 1px solid var(--line); } .pad .body > p { padding: 12px 14px; max-width: 78ch; }
+.deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); } .deck section { border-right: 1px solid var(--line); min-width: 0; } .deck section:last-child { border-right: 0; } .slot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); align-items: center; } .slot:nth-child(even) { background: var(--zebra); } .slot .n { font: 700 13px/1 var(--hd); min-width: 18px; text-align: right; } .slot small { grid-column: 2 / 4; font-size: 12px; color: var(--ink); } .slot .who { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
+.count { display: inline-flex; align-items: center; } .count button { width: 24px; height: 24px; border: 1px solid var(--bar); background: #fff; color: var(--bar); font: 700 14px/1 var(--hd); padding: 0; } .count button:disabled { opacity: .35; cursor: default; } .count output { min-width: 24px; text-align: center; font: 700 13px/1 var(--hd); }
+.paper { width: 100%; min-height: 150px; border: 1px solid var(--line); font: 13px/1.5 var(--tx); padding: 8px; }
+
+/* ------------------------------------------------------------------ narrower sheets */
+@media (max-width: 1380px) { .meter.low .ln { display: none; } .meter.low .sh { display: inline; } .pad .line { gap: 6px 13px; } }
+@media (min-width: 1180px) { .dock .shell { margin-left: 350px; } .dock .nav { margin-left: 350px; } .dock .pad { left: 350px; } }
+@media (max-width: 1000px) { .two, .channels { grid-template-columns: minmax(0, 1fr); } .four, .sigs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .four > div:nth-child(2) { border-right: 0; } .four > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .tele { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  body { font-size: 14px; padding-bottom: 70px; } .nav { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; padding: 8px 10px; } .find { grid-column: 1 / 4; grid-row: 2; } .nav .btn { padding: 7px 8px; } .desk { padding: 10px 8px 20px; gap: 10px; } .step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .step span { grid-column: 1 / 3; grid-row: 2; text-align: center; font-size: 12px; }
+  .title h1 { font-size: 20px; } .title { grid-template-columns: minmax(0, 1fr); } .title .btn { justify-self: start; } .facts { gap: 4px 12px; }
+  .one { grid-template-columns: minmax(0, 1fr); } .pic { border-right: 0; border-bottom: 1px solid var(--line); } .frame { max-width: 250px; margin: 0 auto; } .pic .btn { max-width: 250px; display: block; margin: 8px auto 0; }
+  .tele { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tele > div:last-child { grid-column: 1 / -1; } summary.bar h2 { flex-basis: 100% !important; } .four, .sigs { grid-template-columns: minmax(0, 1fr); } .four > div, .sigs > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .clauses thead { display: none; } .clauses, .clauses tbody, .clauses tr, .clauses td { display: block; width: auto !important; } .clauses tr { border-bottom: 1px solid var(--line); padding: 6px 0; } .clauses tbody tr:nth-child(even) { background: var(--zebra); } .clauses td { border: 0; padding: 2px 10px; background: none !important; } .clauses td:empty { display: none; } .clauses td[data-l]::before { content: attr(data-l) " "; color: var(--ink); font: 700 12px/1.4 var(--hd); } .clauses td:first-child { float: left; padding-right: 4px; } .clauses td:nth-child(2) { font-weight: 700; } .clauses td:nth-child(2) div, .clauses td[data-l=Limits] div { display: inline; font-weight: 400; } .clauses td[data-l=Limits] div + div::before, .clauses td:nth-child(2) div::before { content: ", "; }
+  .pad .line { padding: 6px 10px; gap: 5px 12px; } .pad .curve { display: none; } .meter .ln, .pad:not(.up) .meter .cells { display: none; } .meter .sh { display: inline; } .pad .acts { margin-left: 0; } .pad.up .curve { display: inline-flex; } .pad:not(.up) .acts { display: none; } .pad.up .body { max-height: 52vh; } .deck { grid-template-columns: minmax(0, 1fr); } .deck section { border-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+@media print { .nav, .step, .pad, .sets, .reach, .pin, .more, .title .btn { display: none !important; } body { background: #fff; padding: 0; } .sheet { break-inside: avoid; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body data-ink="C">
+<a class="skip" href="#sheet-start">Skip to the card</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-star" viewBox="0 0 16 16"><path d="M8 .8l2.2 4.7 5 .6-3.7 3.5 1 5L8 12.100 3.500 14.600l1-5L.8 6.100l5-.6z"/></symbol>
+<symbol id="i-up" viewBox="0 0 16 16"><path d="M8 4l6 6.500-1.800 1.700L8 7.600l-4.200 4.600L2 10.500z"/></symbol>
+</defs></svg>
+
+<aside class="sets" id="sets" aria-label="Set explorer" hidden>
+  <div class="bar"><h2>Set explorer</h2><button type="button" class="shut" data-do="sets">Close</button></div>
+  <div class="tools">
+    <label class="vh" for="set-pick">Set</label><select id="set-pick"></select>
+    <div class="pills" id="set-pills"></div>
+    <p class="quiet" id="set-count"></p>
+  </div>
+  <ol id="set-cards"></ol>
+</aside>
+
+<header class="nav">
+  <a class="brand" href="#TRK-005">Brewer's Codex</a>
+  <div class="find" id="find">
+    <label class="vh" for="q">Find a card</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" placeholder="Find a card by name, type, keyword or set">
+    <ul class="hits" id="hits" role="listbox" aria-label="Matching cards" hidden></ul>
+  </div>
+  <button type="button" class="btn" data-do="link" id="link-btn" aria-haspopup="dialog">Sheet Link</button>
+  <button type="button" class="btn" data-do="sets" id="sets-btn" aria-expanded="false" aria-controls="sets">Set explorer</button>
+</header>
+
+<div class="shell"><main class="desk" id="desk">
+  <nav class="step" id="step" aria-label="Previous and next card in this set"></nav>
+
+  <section class="sheet" id="b1" aria-labelledby="sheet-start">
+    <div id="head"></div>
+    <div id="b1-body"></div>
+  </section>
+
+  <section class="sheet" id="b2" aria-labelledby="h-b2"><div class="bar"><h2 id="h-b2">2. The text, line by line</h2><small>What you pay stands left of the colon, what you get stands right of it.</small></div><div id="b2-body"></div></section>
+
+  <section class="sheet" id="b3" aria-labelledby="h-b3"><div class="bar"><h2 id="h-b3">3. Bottlenecks and hazards</h2><small>1 is a nuisance, 2 a real weakness, 3 stops the card from winning. Click one to see its rescues.</small></div><div id="b3-body"></div></section>
+
+  <div class="two" id="b4">
+    <section class="sheet" aria-labelledby="h-b4a"><div class="bar"><h2 id="h-b4a">4. Rulebook loopholes and hidden modes</h2></div><div id="b4-tech"></div></section>
+    <section class="sheet" aria-labelledby="h-b4b"><div class="bar"><h2 id="h-b4b">Near-miss rules traps avoided</h2></div><div id="b4-traps"></div></section>
+  </div>
+
+  <details class="sheet" id="b5"><summary class="bar"><h2 style="flex:1">5. Broadcast signals: offers, wants, flaws, squad</h2><small>What the matcher reads on this card</small></summary><div id="b5-body"></div></details>
+
+  <section id="reach" aria-labelledby="h-reach" style="display:grid;gap:12px">
+    <div class="sheet"><div class="bar"><h2 id="h-reach">Cards reaching out to me</h2><small id="reach-note"></small></div><div class="reach" id="controls"></div></div>
+    <div class="two channels" id="channels">
+      <section class="sheet chan" id="ch1" aria-labelledby="h-ch1"></section><section class="sheet chan" id="ch2" aria-labelledby="h-ch2"></section>
+      <section class="sheet chan" id="ch3" aria-labelledby="h-ch3"></section><section class="sheet chan" id="ch4" aria-labelledby="h-ch4"></section>
+    </div>
+  </section>
+</main></div>
+
+<dialog class="linker" id="link" aria-labelledby="h-link">
+  <div class="bar"><h2 id="h-link">Open any card from your Google Sheet</h2><button type="button" class="shut" data-do="link-close">Close</button></div>
+  <div class="ask"><label for="link-base">Address of this page online</label><input id="link-base" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="link-note"><p id="link-note"></p></div>
+  <section><h3>A link for every card, in the Standard_Cards tab</h3><p>Right-click the letter R above the last column and choose <b>Insert 1 column right</b>. Then click cell S1, paste, and press Enter. This one cell fills the whole column.</p>
+    <textarea id="link-cards" rows="2" readonly spellcheck="false" aria-label="Formula for cell S1 in Standard_Cards"></textarea><button type="button" class="btn main" data-do="copy-cards">Copy Standard_Cards!S1 formula</button></section>
+  <section><h3>Optional: a link for your seed card, in the Deck_Builder tab</h3><p>Paste this one into cell G1. It opens the card you typed into C1.</p>
+    <textarea id="link-seed" rows="2" readonly spellcheck="false" aria-label="Formula for cell G1 in Deck_Builder"></textarea><button type="button" class="btn" data-do="copy-seed">Copy Deck_Builder!G1 formula</button></section>
+  <p class="told" id="link-say" role="status" aria-live="polite"></p>
+</dialog>
+
+<section class="pad" id="pad" aria-label="Brew sketchpad"><div class="line" id="pad-line"></div><div class="body" id="pad-body"></div></section>
+<noscript><p style="padding:20px">This page is built by a script in your browser. Turn JavaScript on to use it.</p></noscript>
+
+<script src="codex_match.js"></script>
+<script src="data/codex_manifest.js"></script>
+<script src="codex_shell.js"></script>
+<script>
+/* Brewer's Codex, the page.
+ * codex_match.js            who shakes hands with whom
+ * data/codex_manifest.js    one line of facts for each card: enough to search, to browse and to fill the shelves
+ * data/sets/<SET>.js        full text, clauses, notes and hand-written content, loaded when a card of that set is opened
+ * codex_shell.js            60-card lists. The deck engine and its pool load only when you ask for one.
+ * Nothing here talks to a server, apart from the card pictures, which come from Scryfall one at a time.
+ */
+(function () {
+  "use strict";
+  const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const esc = s => String(s === undefined || s === null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]);
+  const M = window.CodexMatch, MAN = window.CODEX_MANIFEST, SHELL = window.CodexShell, HOME = "TRK-005", WUBRG = "WUBRG";
+  if (!M || !MAN || !SHELL) { $("#desk").innerHTML = "<p class=\"sheet\" style=\"padding:14px\">" + (!MAN ? "data/codex_manifest.js" : !M ? "codex_match.js" : "codex_shell.js") + " is missing next to this page. Run <b>node build_codex_signals.js</b> in the project folder, then reload.</p>"; return; }
+
+  /* ================================================================ words */
+  const SET_NAMES = { AFR: "Adventures in the Forgotten Realms", BIG: "The Big Score", BLB: "Bloomburrow", CMM: "Commander Masters", DDG: "Knights vs. Dragons", DFT: "Aetherdrift", DSK: "Duskmourn: House of Horror", ECC: "Lorwyn Eclipsed Commander", ECL: "Lorwyn Eclipsed", EOC: "Edge of Eternities Commander", EOE: "Edge of Eternities", FDN: "Foundations", FIN: "Final Fantasy", FRA: "Reality Fracture", FRC: "Reality Fracture Commander", HOB: "The Hobbit", HOC: "The Hobbit Commander", INR: "Innistrad Remastered", J25: "Foundations Jumpstart", JMP: "Jumpstart", LCI: "The Lost Caverns of Ixalan", M19: "Core Set 2019", MKM: "Murders at Karlov Manor", MOM: "March of the Machine", MSC: "Marvel Super Heroes Commander", MSH: "Marvel Super Heroes", ONE: "Phyrexia: All Will Be One", OTJ: "Outlaws of Thunder Junction", SOC: "Secrets of Strixhaven Commander", SOS: "Secrets of Strixhaven", SPM: "Marvel's Spider-Man", TDC: "Tarkir: Dragonstorm Commander", TDM: "Tarkir: Dragonstorm", TLA: "Avatar: The Last Airbender", TLE: "Avatar: The Last Airbender Eternal", TMC: "Teenage Mutant Ninja Turtles Commander", TMT: "Teenage Mutant Ninja Turtles", TRC: "Star Trek Commander", TRK: "Star Trek", W17: "Welcome Deck 2017", WOE: "Wilds of Eldraine", ZNR: "Zendikar Rising" };
+  const COLOR = { W: "white", U: "blue", B: "black", R: "red", G: "green", C: "colorless" }, SWATCH = { W: "#F7EBB8", U: "#A9D2F0", B: "#A79FB1", R: "#F0A08C", G: "#A5D3A8", C: "#DDD8D4", 2: "#DDD8D4", P: "#DDD8D4" }, STRIPE = { W: "#E2CF86", U: "#3F86C6", B: "#4B4453", R: "#C8452F", G: "#3D8A4A" };
+  const RARITY = { common: ["C", ""], uncommon: ["U", "u"], rare: ["R", "r"], mythic: ["M", "x"] };
+  const KIND = { triggered: "Triggered", activated: "Activated", static: "Static", keyword: "Keyword", spell: "Spell", mode: "Mode", chapter: "Chapter", loyalty: "Loyalty", alt_cast: "Other way to cast", extra_cost: "Extra cost" };
+  const ZONE = { battlefield: "on the battlefield", stack: "on the stack", hand: "from your hand", graveyard: "from the graveyard", "any zone": "from any zone" };
+  const WINDOW = { instant_any: "Any time", combat: "Combat", precombat_main: "Main phase", etb_immediate: "When it enters", end_step: "End step", upkeep_delayed: "Upkeep", static: "Always" };
+  const WHEN = { instant_any: "Any time, at instant speed", combat: "Combat", precombat_main: "Main phase", etb_immediate: "The moment it enters", end_step: "End step", upkeep_delayed: "A later upkeep" };
+  // how often, and when: "Every time it happens" for a trigger, "As often as you pay" for a cost
+  function timing(c) {
+    const L = c.limitsAndTiming || {}, paid = c.kind === "activated", spell = c.worksFrom === "stack", out = [];
+    out.push(L.onceEver ? { exhaust: "Exhaust: once per object", "power-up": "Power-up: once per object", once: "Only once" }[L.onceEver] : { repeatable: paid ? "As often as you pay" : "Every time it happens", once_per_turn: "Once each turn", one_shot: spell ? "" : "One time", once_ever: "Once per object" }[c.repeat] || "");
+    out.push(L.sorcerySpeedOnly ? "Sorcery speed" : c.window === "instant_any" ? (paid || spell ? "At instant speed" : "") : WINDOW[c.window]); if (L.oncePerTurn && c.repeat !== "once_per_turn") out.push("Once each turn"); if (L.yourTurnOnly) out.push("Your turn only");
+    if (L.level) out.push("From level " + L.level); if (L.stationThreshold) out.push("From " + L.stationThreshold + " charge counters"); if (L.text) out.push(L.text.charAt(0).toUpperCase() + L.text.slice(1)); return out.filter(Boolean);
+  }
+  const TIER = ["Flat filler", "One-shot value or an answer", "Repeats or multiplies", "Compounds: a hero"], SEAT = { hero: "hero", amplifier: "amplifier", enabler: "enabler", interaction: "interaction", finisher: "finisher" };
+  const FLAW = { dies_to_1dmg_ping: "Dies to 1 damage", dies_to_shock_2dmg: "Dies to 2 damage", dies_to_bolt_3dmg: "Dies to 3 damage", no_innate_protection: "No protection of its own", aura_2for1_risk: "Two cards lost to one", chump_blocked_no_evasion: "Chump blocked", low_base_power: "Low base power", defender_cant_attack: "Can't attack", combat_damage_player_gate: "Must hit the player", summoning_sick_tap_delay: "Summoning sick", sorcery_speed_only: "Sorcery speed only", enters_tapped_lag: "Enters tapped", once_ever_exhaust_cap: "Works only once", mana_sink_3plus_tax: "Expensive to use", delayed_upkeep_or_end_step: "Pays out late", requires_creature_host: "Needs a creature to carry it", requires_discard_fodder: "Needs cards to discard", requires_sac_fodder: "Needs something to sacrifice", requires_stocked_graveyard: "Needs a full graveyard", legendary_duplicate_friction: "Legendary: one at a time", amplifies_own_drawback_counters: "Grows its own drawback" };
+  const human = s => { const t = String(s).replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const flawName = f => { const m = /^requires_(pilot_power|station_charge)_(\d+)$/.exec(f); return FLAW[f] || (m ? "Needs " + m[2] + (m[1] === "pilot_power" ? " power to crew" : " charge counters") : human(f)); };
+  const GIVES = { enters_value: "value on arrival", sac_fodder: "something to sacrifice", tokens: "tokens", pump: "power", draw: "cards", removal: "removal", life_gain: "life", face_damage: "direct damage", graveyard_fill: "cards in the graveyard", mana: "mana", discard_outlet: "a way to discard", modal_choice: "a choice of modes", tap_outlet: "a way to tap creatures", recursion: "cards back from the graveyard", sac_outlet: "a way to sacrifice", discard_fodder: "a card to discard", land_enters: "lands entering", untap: "an untap", cheat_into_play: "cards into play for free", token_copy: "copies", enters_with_counters: "counters on arrival", free_cast: "free spells", cost_reducer: "cheaper costs", tutor: "a search", flicker: "a flicker", tempo: "tempo", cast_elsewhere: "a cast from outside your hand", spell_tax: "a price on everyone's spells, yours too" };
+  // what the second face of a card is: a Room has two doors, an Adventure is a second spell, and only a card that turns over has a back
+  const faceWord = (r, b) => /\bRoom\b/.test(r.typeLine) ? "Second door" : /Adventure/.test(b.typeLine) ? "Adventure" : /Omen/.test(b.typeLine) ? "Omen" : /prepared/i.test(r.oracle) ? "Prepared spell" : /^(Instant|Sorcery)/.test(r.typeLine) && /Instant|Sorcery/.test(b.typeLine) ? "Other half" : "Back";
+  const ASKS = { mana_sink: "mana", evasion: "a way past blockers", attackers: "attackers", discard_fodder: "cards to discard", tappers: "creatures to tap", sac_fodder: "something to sacrifice", host: "a creature to carry it", creature_bodies: "creatures", graveyard_fuel: "a full graveyard", creature_dies: "creatures dying", connect: "hits on the player", any_spell: "spells", noncreature_spell: "noncreature spells", creature_enters: "creatures entering", land_enters: "lands entering", enters_value: "abilities that trigger on arrival", creature_to_pick_up: "a creature to return", instant_or_sorcery: "instants and sorceries", artifact_bodies: "artifacts", counters_placed: "counters being placed", life_gain: "life gain", draw: "extra draws", be_tapped: "ways to tap it", artifact_enters: "artifacts entering", leaves_graveyard: "cards leaving the graveyard", token_enters: "tokens entering", targeted_by_you: "spells that target it", counter_threshold: "more counters" };
+  const signal = (s, book) => s.kind === "grant" ? s.kw : s.kind === "counters" ? (s.counter || "") + " counters" : s.kind === "subtype_bodies" ? (s.sub || []).join(", ") + " cards" : book[s.kind] || human(s.kind).toLowerCase();
+  const CHANNEL = {
+    fuel_timing: { el: "ch1", title: "Channel 1. Fuel and timing", views: [["feeds_me", "Feeds me", "Enablers and mana timing"], ["i_feed_it", "What I feed", "Payoffs and consumers"]] },
+    bottleneck_rescue: { el: "ch2", title: "Channel 2. Bottleneck rescues", views: [["fixes_me", "Fixes my flaws", "Cards that solve a problem of mine"], ["i_fix_it", "Flaws I fix", "Cards whose problem I solve"]] },
+    loophole_key: { el: "ch3", title: "Channel 3. Rulebook loophole keys", sub: "Two cards that read differently together" }, shared_fuel_squad: { el: "ch4", title: "Channel 4. Shared-fuel co-pilots", sub: "Two threats on one fuel: one removal spell doesn't end the plan" }
+  };
+
+  /* ================================================================ small pieces of markup */
+  const icon = n => "<svg class=\"i\" aria-hidden=\"true\"><use href=\"#i-" + n + "\"/></svg>", star = "<span class=\"star\" title=\"Hand-written\">" + icon("star") + "</span>";
+  function pip(s) {
+    const u = s.toUpperCase(), h = /^([WUBRGC2])\/([WUBRGP])$/.exec(u);
+    if (h) return "<abbr class=\"m m-H\" title=\"" + (h[2] === "P" ? COLOR[h[1]] + " or 2 life" : (COLOR[h[1]] || "2") + " or " + COLOR[h[2]]) + "\" style=\"background:linear-gradient(115deg," + SWATCH[h[1]] + " 50%," + SWATCH[h[2]] + " 50%)\">" + u + "</abbr>";
+    return "<abbr class=\"m" + (COLOR[u] && u !== "C" ? " m-" + u : "") + "\" title=\"" + (COLOR[u] || ({ T: "tap", Q: "untap", X: "X mana", S: "snow mana", E: "energy" })[u] || esc(u) + " mana") + "\">" + esc(u) + "</abbr>";
+  }
+  const mana = t => esc(t).replace(/\{([^{}]+)\}/g, (m, s) => pip(s)), costOf = c => c ? "<span class=\"cost\">" + mana(c) + "</span>" : "";
+  const printed = t => String(t || "").split("\n").filter(Boolean).map(l => "<p>" + mana(l).replace(/\((?:[^()]|\([^()]*\))*\)/g, x => "<i>" + x + "</i>") + "</p>").join("");
+  const cr = r => r && r.length ? " <span class=\"cr\">CR " + r.map(esc).join(", ") + "</span>" : "";
+  const no = r => r.number ? r.set + " #" + ("00" + r.number).slice(-3) : r.set, front = n => n.split(" // ")[0];
+  const rar = r => { const k = RARITY[r] || ["?", ""]; return "<span class=\"rar " + k[1] + "\" title=\"" + esc(r) + "\">" + k[0] + "</span>"; };
+  const steps = (n, of) => "<span class=\"tier\" aria-hidden=\"true\">" + Array.from({ length: of }, (x, i) => "<i" + (i < n ? " class=\"on\"" : "") + "></i>").join("") + "</span>";
+  const link = (key, name) => "<a class=\"name\" href=\"#" + esc(key) + "\">" + esc(name) + "</a>";
+  const many = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+  const identity = r => r.identity || r.colors || "", inkOf = r => { const c = identity(r); return c.length > 1 ? "M" : c || "C"; };
+
+  /* ================================================================ cards */
+  const POOL = M.unpack(MAN), RANGE = {}, seenKey = new Map(); let names = null;
+  { let at = 0; MAN.sets.forEach(s => { RANGE[s[0]] = [at, at + s[1]]; at += s[1]; }); }
+  const setOf = code => POOL.slice(RANGE[code][0], RANGE[code][1]);
+  function card(key) { if (!seenKey.has(key)) seenKey.set(key, M.findKey(POOL, key)); return seenKey.get(key); }
+  function byName(n) { if (!names) { names = new Map(); POOL.forEach(r => names.set(r.name, r)); } return names.get(n); }
+  function script(src) { return new Promise((yes, no2) => { const e = document.createElement("script"); e.src = src; e.onload = () => yes(); e.onerror = () => { e.remove(); no2(new Error(src)); }; document.head.appendChild(e); }); }
+  // the full texts of a set; calls back at once when they are here already
+  const coming = {};
+  function withSet(code, then, fail) {
+    const have = () => window.CODEX_SETS && window.CODEX_SETS[code]; if (have()) { then(have()); return; }
+    if (!coming[code]) {
+      const early = $("script[data-set=" + code + "]"), src = "data/sets/" + code + ".js";
+      coming[code] = early && !early.hasAttribute("data-dead") ? new Promise((yes, no2) => { early.addEventListener("load", yes); early.addEventListener("error", () => no2(new Error(src))); }) : script(src);
+    }
+    coming[code].then(() => have() ? then(have()) : fail(), () => { delete coming[code]; fail(); });
+  }
+
+  /* ================================================================ the open card */
+  const state = { rec: null, full: null, low: true, scope: "all", splash: "", tab: {}, more: {}, flaw: null, found: null, traps: null }, warm = { up: false };
+  const base = () => identity(state.rec) || "C";
+  const scopeColors = () => state.scope === "all" ? undefined : state.scope === "card" || !state.splash ? base() : base().replace("C", "") + state.splash;
+  function search(more) { return M.findCardPartners(state.full || state.rec, POOL, Object.assign({ views: true, giantKillerRarity: state.low, colors: scopeColors() }, more)); }
+
+  function open(rec) {
+    state.rec = rec; state.full = null; state.flaw = null; state.tab = {}; state.more = {}; state.traps = null;
+    if (base().length === 5) { if (state.scope === "splash") state.scope = "card"; } else if (!state.splash || base().indexOf(state.splash) >= 0) state.splash = WUBRG.split("").find(x => base().indexOf(x) < 0);
+    paintHead(rec);
+    const noText = why => { if (state.rec !== rec) return; $("#b1-body").innerHTML = "<p style=\"padding:12px\">" + why + "</p>"; ["b2-body", "b3-body", "b4-tech", "b4-traps", "b5-body"].forEach(id => { $("#" + id).innerHTML = ""; }); shelves(); };
+    withSet(rec.set, cards => {
+      if (state.rec !== rec) return; if (!cards[rec.key]) { noText("This card is missing in data/sets/" + esc(rec.set) + ".js, so that file is older than the rest. Run <b>node build_codex_signals.js</b>, then reload."); return; }
+      state.full = cards[rec.key]; paintCard(state.full); stamp("dossier");
+      // the very first search also warms the matcher up, so the sheet is drawn before it starts
+      if (warm.up) shelves(); else setTimeout(() => { warm.up = true; shelves(); }, 0);
+    }, () => noText("The full text of this card is in data/sets/" + esc(rec.set) + ".js, and that file did not load. Check that the data folder sits next to this page, then reload."));
+  }
+  function stamp(what) { window.CODEX_READY = window.CODEX_READY || {}; const r = window.CODEX_READY; r[what] = Math.round(performance.now() * 10) / 10; r.card = state.rec.key; if (what === "shelves") r.search = Math.round(state.took * 10) / 10; }
+
+  function paintHead(r) {
+    document.body.setAttribute("data-ink", inkOf(r)); document.title = front(r.name) + " (" + no(r) + ") - Brewer's Codex";
+    const c = identity(r), list = setOf(r.set), i = list.indexOf(r), back = list[i - 1], next = list[i + 1];
+    $("#step").innerHTML = (back ? "<a href=\"#" + back.key + "\" rel=\"prev\">←<b>" + esc(no(back) + " " + front(back.name)) + "</b></a>" : "<i></i>") + "<span>" + esc((SET_NAMES[r.set] || r.set) + ", card " + (i + 1) + " of " + list.length) + "</span>" + (next ? "<a href=\"#" + next.key + "\" rel=\"next\"><b>" + esc(no(next) + " " + front(next.name)) + "</b>→</a>" : "<i></i>");
+    $("#head").innerHTML = (c.length > 1 ? "<div class=\"stripe\" aria-hidden=\"true\">" + c.split("").map(x => "<i style=\"background:" + STRIPE[x] + "\"></i>").join("") + "</div>" : "") +
+      "<div class=\"title\"><h1 id=\"sheet-start\" tabindex=\"-1\">" + esc(r.name) + " " + costOf(r.cost) + "</h1>" + pinButton(r, true) + "</div>" +
+      "<div class=\"facts\"><span>" + esc(r.typeLine + (r.back && r.back.typeLine ? " // " + r.back.typeLine : "")) + "</span>" + (r.pt ? "<span>" + r.pt.join("/") + (r.ptVaries ? ", varies" : "") + "</span>" : "") + "<span id=\"loyal\" hidden></span><span>" + rar(r.rarity) + " " + esc(no(r)) + "</span>" +
+      (r.curated ? "<span class=\"badge on\" title=\"Hand-written notes on top of the compiled text\">" + star + "Curated</span>" : "<span class=\"badge\" title=\"Compiled from the printed text, nothing added by hand\">Auto-compiled</span>") + "</div>";
+    const here = $("#set-cards a[aria-current]"); if (here) here.removeAttribute("aria-current"); const now = $("#set-cards a[href=\"#" + r.key + "\"]"); if (now) { now.setAttribute("aria-current", "true"); now.scrollIntoView({ block: "nearest" }); }
+  }
+
+  function paintCard(r) {
+    const t = r.telemetry, T = t.modes || [];
+    if (r.loyalty) { const l = $("#loyal"); l.textContent = "Loyalty " + r.loyalty; l.hidden = false; }
+    const back = r.back || null, turns = back && !/Adventure|Omen|Room|Instant|Sorcery/.test(back.typeLine || "");
+    // block 1
+    const modes = T.map(m => "<div>" + esc(human(m.label)) + (m.mana !== undefined ? ", " + m.mana + (m.x ? " + X" : "") + " mana" : "") + "</div>").join("");
+    const ladder = Array.from({ length: Math.min(14, t.popOffMana) }, (x, i) => "<i" + (i < Math.min(t.castMv, t.popOffMana) ? "" : " class=\"act\"") + "></i>").join("");
+    const seats = t.archetypeLanes.map(l => "<span class=\"tag " + (l.seat === "hero" ? "hero" : "") + "\">" + esc(MAN.lanes[l.laneId] || human(l.laneId)) + ": <b>" + SEAT[l.seat] + "</b></span>").join("");
+    $("#b1-body").innerHTML = "<div class=\"bar\"><h2>1. Card and telemetry</h2><small>" + (r.curated ? "Lines with a star are hand-written. The rest is compiled." : "Everything here is compiled from the printed text.") + "</small></div><div class=\"one\"><figure class=\"pic\"><div class=\"frame\" id=\"frame\">" + drawn(r) + "</div>" + (turns ? "<button type=\"button\" class=\"btn\" data-do=\"flip\" aria-pressed=\"false\">Show the back</button>" : "") + "</figure><div>" +
+      "<div class=\"oracle\">" + (printed(r.oracle) || "<p class=\"quiet\">No rules text.</p>") + (back && back.oracle ? "<h3>" + esc(back.name) + (back.cost ? " " + costOf(back.cost) : "") + "</h3>" + printed(back.oracle) : "") + "</div>" +
+      "<dl class=\"tele\" style=\"margin:0\">" +
+      "<div><dt class=\"col\">Cast mana value</dt><dd><strong>" + t.castMv + "</strong>" + (costOf(r.cost) || "no mana cost") + (t.hiddenCastCost ? "<div>The real price is at least " + (t.castMv + t.hiddenCastCost) + "</div>" : "") + "</dd></div>" +
+      "<div><dt class=\"col\">Activation or cash-in mana</dt><dd><strong>" + (t.activationMana || "0") + "</strong>" + (modes || "Nothing to pay after casting") + "</dd></div>" +
+      "<div><dt class=\"col\">Pop-off mana</dt><dd><strong>" + t.popOffMana + "</strong><div class=\"ladder\" title=\"Solid: mana to cast it. Outlined: mana to use it.\">" + ladder + "</div>" + (t.manaHungry ? "<div>Mana hungry</div>" : "") + "</dd></div>" +
+      "<div><dt class=\"col\">Primary window</dt><dd><strong class=\"w\">" + WHEN[t.primaryWindow] + "</strong></dd></div>" +
+      "<div><dt class=\"col\">Ceiling tier</dt><dd><strong>" + t.ceilingTier + " of 3" + steps(t.ceilingTier, 3) + "</strong>" + TIER[t.ceilingTier] + "</dd></div></dl>" +
+      "<div class=\"wide\"><b>Why this tier:</b> " + mana(t.ceilingReason) + "</div>" +
+      "<div class=\"col\">Archetype seats</div><div class=\"lanes\">" + (seats || "<span class=\"quiet\">No archetype has a seat for it.</span>") + "</div>" +
+      (t.turnPlan && t.turnPlan.length ? "<table><thead><tr><th class=\"col\" style=\"width:24%\">Turn sequence " + star + "</th><th class=\"col\">Play</th></tr></thead><tbody>" + t.turnPlan.map(p => "<tr><th scope=\"row\">" + esc(p.step) + "</th><td>" + mana(p.play) + "</td></tr>").join("") + "</tbody></table>" : "") + "</div></div>";
+    picture(r, false);
+    // block 2
+    let side = null; const heard = {}; ["offers", "wants"].forEach(k => r.signals[k].forEach(s => { if (s.src === undefined) return; const at = (heard[s.src] = heard[s.src] || { offers: [], wants: [] })[k], w = signal(s, k === "offers" ? GIVES : ASKS); if (at.indexOf(w) < 0) at.push(w); }));
+    $("#b2-body").innerHTML = "<table class=\"clauses\"><thead><tr>" + ["#", "Kind and zone", "Cost (left of :)", "Trigger or condition", "Effect (right of :)", "Limits and timing", "Role and notes"].map(h => "<th class=\"col\" scope=\"col\">" + h + "</th>").join("") + "</tr></thead><tbody>" + (r.clauses || []).map(c => {
+      const turn = c.face !== side && c.face === "back"; side = c.face; const role = c.strategicRole, lim = timing(c), h = heard[c.abIndex], paid = c.kind === "activated" || c.kind === "loyalty";
+      const note = role ? star + " " + mana(role) : h ? [h.offers.length ? "Gives " + esc(h.offers.join(", ")) + "." : "", h.wants.length ? "Wants " + esc(h.wants.join(", ")) + "." : ""].filter(Boolean).join(" ") : "";
+      const cell = (l, x) => "<td" + (x ? " data-l=\"" + l + "\"" : "") + ">" + x + "</td>";
+      return (turn ? "<tr class=\"face\"><td colspan=\"7\">" + esc(back ? faceWord(r, back) + ": " + back.name : "") + "</td></tr>" : "") + "<tr><td>" + c.abIndex + "</td>" + cell("", esc(KIND[c.kind] || c.kind) + (c.modeOf ? " of #" + c.modeOf : "") + (c.worksFrom !== "battlefield" || paid ? "<div class=\"quiet\">" + esc(ZONE[c.worksFrom] || c.worksFrom) + "</div>" : "") + (c.replacement ? "<div class=\"quiet\">replacement effect</div>" : "")) +
+        cell("Cost", c.costLeftOfColon ? costText(c.costLeftOfColon, (c.face === "back" && back ? back.oracle : r.oracle) || "") + (paid ? "<span class=\"colon\">:</span>" : "") : "") + cell("When", [c.triggerWhen ? mana(sentence(c.triggerWhen)) : "", c.conditionIf ? "<div>" + (/^(?:during|as long as|while|if|unless)\b/i.test(c.conditionIf) ? "" : "If ") + mana(c.conditionIf) + "</div>" : ""].join("")) + cell("Effect", mana(sentence(c.effectRightOfColon))) + cell("Limits", lim.map(x => "<div>" + mana(x) + "</div>").join("")) + cell("Role", note) + "</tr>";
+    }).join("") + "</tbody></table>" + (!(r.clauses || []).length ? "<p style=\"padding:8px\">There is no rules text to take apart.</p>" : "");
+    // block 3
+    const groups = [["Survival and removal risks", ["survivalRisks"]], ["Combat and board blockers", ["combatBlockers"]], ["Tempo and activation lag", ["tempoLag"]], ["Resource and board taxes, extra hazards", ["resourceTaxes", "extraHazards"]]];
+    $("#b3-body").innerHTML = "<div class=\"four\">" + groups.map(g => { const list = [].concat.apply([], g[1].map(k => r.bottlenecks[k] || [])).slice().sort((a, b) => b.severity - a.severity); return "<div><h3 class=\"col\">" + g[0] + "</h3>" + (list.map(flawRow).join("") || "<p class=\"none\">None found.</p>") + "</div>"; }).join("") + "</div>";
+    // block 4
+    const tech = r.techAndTraps || [], note = x => "<li>" + (x.curated ? star + " " : "") + "<b>" + esc(x.title) + ".</b> <p>" + mana(x.explanation) + cr(x.rules) + "</p></li>";
+    $("#b4-tech").innerHTML = "<ul class=\"notes\">" + (tech.filter(x => x.kind !== "nonbo_trap").map(note).join("") || "<li class=\"quiet\">No loophole or hidden mode found in this text.</li>") + "</ul>"; $("#b4-traps").innerHTML = "<ul class=\"notes\"><li class=\"quiet\">Checking the pool.</li></ul>";
+    // block 5
+    const told = s => "<li><b>" + esc(human(s.kind)) + "</b>" + (s.src !== undefined ? " from #" + s.src : "") + (s.curated ? " " + star : "") + " <span>" + esc(Object.keys(s).filter(k => ["kind", "src", "curated"].indexOf(k) < 0).map(k => k + ": " + (typeof s[k] === "object" ? JSON.stringify(s[k]).replace(/["{}[\]]/g, "").replace(/,/g, ", ") : s[k])).join("; ")) + "</span></li>", none = t2 => "<li class=\"quiet\">" + t2 + "</li>", q = r.signals.squad;
+    $("#b5-body").innerHTML = "<div class=\"sigs\"><div><h3 class=\"col\">Offers</h3><ul>" + (r.signals.offers.map(told).join("") || none("Offers nothing the matcher knows.")) + "</ul></div><div><h3 class=\"col\">Wants</h3><ul>" + (r.signals.wants.map(told).join("") || none("Asks for nothing.")) + "</ul></div><div><h3 class=\"col\">Flaws</h3><ul>" + ((r.signals.flaws || []).map(f => "<li><b>" + esc(flawName(f.flag)) + "</b> <span>" + esc(f.flag) + ", severity " + f.severity + "</span></li>").join("") || none("No flaw flagged.")) + "</ul></div><div><h3 class=\"col\">Squad</h3><ul>" + (q ? "<li><b>" + (q.threat ? "A threat of its own" : "A supporting card") + "</b></li>" + q.engines.map(e => "<li><b>" + esc(human(e.id.replace(":", ": "))) + "</b> <span>weight " + e.weight + "</span></li>").join("") : none("Runs no engine that a second card could share.")) + "</ul></div></div>";
+  }
+  const sentence = t => { const s = String(t || ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+  function costText(k, text) {
+    let t = String(k.text || ""); const out = [], cased = s => { const i = text.toLowerCase().indexOf(s); return i < 0 ? s : text.slice(i, i + s.length); };   // the data keeps costs in lower case; the printed text knows better
+    if (k.loyalty) return "<b>" + esc(k.loyalty) + "</b> loyalty";
+    if (k.waterbend) t = t.replace(/,? ?waterbend/, ""); if (k.powerUp) t = t.replace(/power-up —/, "");
+    if (k.mana) out.push((k.waterbend ? "Waterbend " : "") + mana(k.mana)); if (k.tapSelf) { out.push(pip("T")); t = t.replace(/^tap(?:, )?/, ""); }
+    t = t.trim(); if (t) { t = cased(t); out.push(esc(out.length ? t.charAt(0).toLowerCase() + t.slice(1) : sentence(t))); } return out.join(", ");
+  }
+  function flawRow(f) {
+    return "<button type=\"button\" class=\"flaw\" data-flaw=\"" + esc(f.flag) + "\" aria-pressed=\"false\"><span class=\"sev s" + f.severity + "\" title=\"Severity " + f.severity + " of 3\">" + f.severity + "</span><span><b>" + esc(flawName(f.flag)) + "</b>" + (f.curated ? " " + star : "") + "</span><span class=\"n\">" + (f.note.replace(/\.$/, "").toLowerCase() === flawName(f.flag).toLowerCase() ? "" : mana(f.note)) + "</span><span class=\"go\"></span></button>";
+  }
+  function paintCures() {
+    const n = state.found.cures || {}, pins = ((state.full || {}).partners || {}).pin || [];
+    $$("#b3-body .flaw").forEach(b => { const f = b.getAttribute("data-flaw"), c = n[f] || 0, rare = pins.some(p => p.flaw === f), go = $(".go", b); go.textContent = c ? many(c, "rescue") : rare ? "See the rescue" : ""; b.disabled = !c && !rare; b.style.cursor = b.disabled ? "default" : ""; b.setAttribute("aria-pressed", String(state.flaw === f)); });
+  }
+
+  /* ================================================================ the picture: drawn at once, replaced by the real one when it arrives */
+  function drawn(r, backSide) {
+    const f = backSide && r.back ? r.back : r, pt = backSide ? f.pt : r.pt;
+    return "<div class=\"n\"><span>" + esc(front(f.name || r.name)) + "</span>" + costOf(f.cost) + "</div><div class=\"a\">" + esc(r.set) + (r.number ? "<br>" + ("00" + r.number).slice(-3) : "") + "</div><div class=\"t\">" + esc(f.typeLine) + "</div><div class=\"x\">" + printed(f.oracle) + "</div>" + (pt ? "<span class=\"pt\">" + (Array.isArray(pt) ? pt.join("/") : esc(pt)) + "</span>" : r.loyalty && !backSide ? "<span class=\"pt\">" + esc(r.loyalty) + "</span>" : "") + "<img id=\"pic\" alt=\"\" referrerpolicy=\"no-referrer\" hidden>";
+  }
+  // Scryfall asks for a pause between requests. One picture at a time, the newest wish wins, and after a failure the page stops asking for a while.
+  const shots = { gap: 150, free: 0, timer: 0, fails: 0, pausedUntil: 0 };
+  function picture(r, backSide) {
+    clearTimeout(shots.timer); const img = $("#pic"), now = Date.now(); if (!img || navigator.onLine === false || now < shots.pausedUntil) return;
+    const q = "format=image&version=normal" + (backSide ? "&face=back" : ""), url = "https://api.scryfall.com/cards/" + (r.number ? r.set.toLowerCase() + "/" + r.number + "?" + q : "named?exact=" + encodeURIComponent(r.name) + "&set=" + r.set.toLowerCase() + "&" + q);
+    shots.timer = setTimeout(() => {
+      if (!img.isConnected) return; shots.free = Date.now() + shots.gap; img.alt = "Card picture: " + (backSide && r.back ? r.back.name : r.name);
+      img.onload = () => { img.hidden = false; shots.fails = 0; }; img.onerror = () => { img.removeAttribute("src"); shots.fails++; shots.pausedUntil = Date.now() + Math.min(600, 15 * Math.pow(4, shots.fails - 1)) * 1000; }; img.src = url;
+    }, Math.max(0, shots.free - now));
+  }
+
+  /* ================================================================ shelves */
+  function shelves() {
+    const t = performance.now(); state.found = search({ flaw: state.flaw || undefined }); state.took = performance.now() - t;
+    if (!state.traps) state.traps = scopeColors() ? search({ colors: undefined }).traps : state.found.traps;   // traps are about rules, so the color filter does not hide them
+    paintTraps(); paintControls(); Object.keys(CHANNEL).forEach(c => paintChannel(c)); paintCures(); stamp("shelves");
+  }
+  function paintTraps() {
+    const own = ((state.full || {}).techAndTraps || []).filter(x => x.kind === "nonbo_trap");
+    $("#b4-traps").innerHTML = "<ul class=\"notes\">" + (own.map(x => "<li>" + (x.curated ? star + " " : "") + "<b>" + esc(x.title) + ".</b> <p>" + mana(x.explanation) + cr(x.rules) + "</p></li>").join("") + state.traps.map(t => "<li>" + (t.curated ? star + " " : "") + link(t.key, t.name) + ": " + esc(t.title) + ". <p>" + mana(t.explanation) + cr(t.rules) + "</p></li>").join("") || "<li class=\"quiet\">No card in the pool looks like a partner and then fails on the rules.</li>") + "</ul>";
+  }
+  function paintControls() {
+    const b = base(), five = b.length === 5, own = b === "C" ? "colorless" : b.split("").map(x => COLOR[x]).join(", ");
+    $("#controls").innerHTML = "<button type=\"button\" class=\"switch\" role=\"switch\" data-do=\"low\" aria-checked=\"" + state.low + "\"><i></i><span>Giant-Killer low-rarity mode</span></button>" +
+      "<div role=\"group\" aria-label=\"Color scope\" class=\"seg\">" + [["card", "Card's colors"], ["splash", "+1 splash color"], ["all", "All colors"]].map(s => "<button type=\"button\" data-scope=\"" + s[0] + "\" aria-pressed=\"" + (state.scope === s[0]) + "\"" + (s[0] === "splash" && five ? " disabled" : "") + (s[0] === "card" ? " title=\"" + own + "\"" : "") + ">" + s[1] + "</button>").join("") + "</div>" +
+      "<div class=\"dots\" role=\"group\" aria-label=\"Splash color\">" + WUBRG.split("").map(x => "<button type=\"button\" class=\"dot\" data-splash=\"" + x + "\" aria-label=\"Splash " + COLOR[x] + "\" aria-pressed=\"" + (state.scope === "splash" && state.splash === x) + "\"" + (b.indexOf(x) >= 0 ? " disabled title=\"The card is " + COLOR[x] + " already\"" : "") + ">" + pip(x) + "</button>").join("") + "</div>";
+    $("#reach-note").textContent = state.low ? "Commons and uncommons first. Rares and mythics stand apart, two for each channel." : "Every rarity in one list.";
+  }
+  const tagOf = (c, p) => p.curated ? "Hand-picked" : c === "bottleneck_rescue" && p.flaw ? flawName(p.flaw) : p.handshake.indexOf("tribe:") === 0 ? p.handshake.slice(6) + " cards" : human(p.handshake);
+  const rowOf = (c, p) => "<li class=\"row\"><span class=\"fit\" title=\"Fit, out of 99\">" + p.score + "</span><div class=\"who\">" + link(p.key, p.name) + costOf(p.cost) + "<span>" + rar(p.rarity) + " " + esc(p.set) + "</span></div><p class=\"why\">" + (p.curated ? star + " " : "") + "<span class=\"hs\">" + esc(tagOf(c, p)) + ".</span> " + mana(c === "shared_fuel_squad" ? p.reason.replace(/ Two threats on one fuel, so one removal spell doesn't end the plan\.$/, "") : p.reason) + cr(p.rules) + "</p>" + pinButton(p) + "</li>";
+  function viewOf(c) {
+    const ch = state.found.channels[c]; if (!ch.views) return { name: "", v: ch };
+    const V = CHANNEL[c].views.map(x => x[0]), hits = v => ch.views[v].matched || 0; let pick = state.tab[c];
+    if (!pick) pick = hits(V[0]) || !hits(V[1]) ? V[0] : V[1];   // the first list, unless only the second one has anything in it
+    return { name: pick, v: ch.views[pick] };
+  }
+  function paintChannel(c) {
+    const C = CHANNEL[c], ch = state.found.channels[c], at = viewOf(c); let v = at.v;
+    if (state.more[c]) { const big = search({ flaw: state.flaw || undefined, limit: 60, perHandshake: 60 }).channels[c]; v = at.name ? big.views[at.name] : big; }
+    const found = at.v.matched || 0, above = at.v.above || 0, only = c === "bottleneck_rescue" && state.flaw && at.name === "fixes_me";
+    const empty = above && state.low ? "No common or uncommon qualifies. The rares and mythics that do stand below." : state.scope !== "all" ? "Nothing qualifies in these colors. Try All colors." : "Nothing in the pool qualifies.";
+    $("#" + C.el).innerHTML = "<div class=\"bar\"><h3 id=\"h-" + C.el + "\">" + C.title + (C.views ? "" : " (" + found + ")") + "</h3>" + (C.sub ? "<small>" + C.sub + "</small>" : "") + "</div>" +
+      (C.views ? "<div class=\"seg\" role=\"group\" aria-label=\"Direction\">" + C.views.map(x => "<button type=\"button\" data-tab=\"" + c + ":" + x[0] + "\" aria-pressed=\"" + (x[0] === at.name) + "\">" + x[1] + " (" + (ch.views[x[0]].matched || 0) + ")<small>" + x[2] + "</small></button>").join("") + "</div>" : "") +
+      (only ? "<div class=\"only\"><span>Only rescues for: <b>" + esc(flawName(state.flaw)) + "</b></span><button type=\"button\" data-do=\"all-flaws\">Show all</button></div>" : "") +
+      (v.partners.length ? "<ol>" + v.partners.map(p => rowOf(c, p)).join("") + "</ol>" : "<p class=\"none\">" + empty + "</p>") +
+      (v.spotlight && v.spotlight.length ? "<h4 class=\"col\" style=\"margin:0\">Rare and mythic spotlight" + (above > v.spotlight.length ? ", the best " + v.spotlight.length + " of " + above : "") + "</h4><ol class=\"spot\">" + v.spotlight.map(p => rowOf(c, p)).join("") + "</ol>" : "") +
+      (state.more[c] ? "<button type=\"button\" class=\"more\" data-more=\"" + c + "\">Show fewer</button>" : found > v.partners.length ? "<button type=\"button\" class=\"more\" data-more=\"" + c + "\">Show more of the " + found + "</button>" : "");
+  }
+
+  /* ================================================================ sketchpad */
+  const PAD = "codex.sketchpad.v1", LIST = "codex.setlist.v1", keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window: the pad then lasts as long as the page */ } }, recall = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+  const pad = { pins: [], fill: [], colors: "", up: false, say: "", plan: "", undo: null, busy: false, paper: "" };
+  { const old = recall(PAD); if (old && Array.isArray(old.pins)) { const ok = x => x && card(x.k) && x.n > 0; pad.pins = old.pins.filter(ok); pad.fill = (old.fill || []).filter(ok); pad.colors = old.colors || ""; pad.plan = old.plan || ""; pad.up = !!old.up; } }
+  const LIMIT = SHELL.CAP, held = k => pad.pins.find(p => p.k === k), isLand = r => r.types.indexOf("land") >= 0, basic = r => /^Basic/.test(r.typeLine);
+  function tally() {
+    const t = { low: 0, rare: 0, mythic: 0, total: 0, lands: 0, curve: [0, 0, 0, 0, 0, 0, 0] };
+    pad.pins.concat(pad.fill).forEach(p => { const r = card(p.k); t.total += p.n; if (isLand(r)) t.lands += p.n; else t.curve[Math.min(6, Math.round(r.mv))] += p.n; if (t[r.rarity] !== undefined && !basic(r)) t[r.rarity] += p.n; else t.low += p.n; }); return t;
+  }
+  const room = r => Math.min(M.util.copyLimit(r) - ((held(r.key) || {}).n || 0), LIMIT[r.rarity] !== undefined && !basic(r) ? LIMIT[r.rarity] - tally()[r.rarity] : 99);
+  function pinButton(p, big, off) {
+    const h = held(p.key), n = esc(front(p.name));
+    if (off) return "<button type=\"button\" class=\"pin\" data-drop=\"" + esc(p.key) + "\" aria-label=\"Take " + n + " off the sketchpad\" title=\"Take it off the sketchpad\">×</button>";
+    return big ? "<button type=\"button\" class=\"btn\" data-pin=\"" + esc(p.key) + "\" aria-pressed=\"" + !!h + "\">" + (h ? "In the sketchpad: " + h.n : "+ Sketchpad") + "</button>" : "<button type=\"button\" class=\"pin\" data-pin=\"" + esc(p.key) + "\" aria-pressed=\"" + !!h + "\" aria-label=\"" + (h ? "Take " + n + " off the sketchpad" : "Pin " + n + " to the sketchpad") + "\" title=\"" + (h ? "In the sketchpad. Click to take it off." : "Pin to the sketchpad") + "\">" + (h ? h.n : "+") + "</button>";
+  }
+  function pin(key) {
+    const r = card(key), h = held(key); pad.undo = null; pad.paper = "";
+    if (h) { pad.pins.splice(pad.pins.indexOf(h), 1); pad.say = front(r.name) + " is off the sketchpad."; }
+    else {
+      const was = pad.fill.findIndex(f => f.k === key), kept = was >= 0 ? pad.fill.splice(was, 1)[0].n : 0, free = room(r);
+      if (free <= 0) { pad.say = "No room for " + front(r.name) + ": the limit of " + LIMIT[r.rarity] + " " + r.rarity + " copies is used up. Lower another " + r.rarity + " first."; paintPad(); return; }
+      const n = Math.min(free, kept || (LIMIT[r.rarity] !== undefined ? 2 : basic(r) ? 4 : r.legendary ? 3 : 4)); pad.pins.push({ k: key, n: n }); pad.say = "Pinned " + n + " " + front(r.name) + ".";
+    }
+    savePad();
+  }
+  function setCopies(key, by) { const h = held(key), r = card(key); if (!h) return; if (by > 0 && room(r) <= 0) return; h.n += by; pad.undo = null; pad.paper = ""; if (h.n <= 0) pad.pins.splice(pad.pins.indexOf(h), 1); pad.say = ""; savePad(); }
+  function savePad() { keep(PAD, { pins: pad.pins, fill: pad.fill, colors: pad.colors, plan: pad.plan, up: pad.up }); paintPad(); $$("[data-pin]").forEach(b => { const k = b.getAttribute("data-pin"), r = card(k), big = b.classList.contains("btn"), t = document.createElement("template"); t.innerHTML = pinButton({ key: k, name: r.name }, big); if (b.outerHTML !== t.innerHTML) { const f = document.activeElement === b; b.replaceWith(t.content); if (f) { const n = $$("[data-pin=\"" + k + "\"]").find(x => x.classList.contains("btn") === big); if (n) n.focus(); } } }); }
+
+  const pinColors = () => WUBRG.split("").filter(x => pad.pins.some(p => !isLand(card(p.k)) && card(p.k).colors.indexOf(x) >= 0)).join("");
+  const both = (long, brief) => "<span class=\"ln\">" + long + "</span><span class=\"sh\" aria-label=\"" + long + "\">" + brief + "</span>";   // a phone shows the short one
+  function meter(label, n, max) { return "<span class=\"meter" + (n > max ? " over" : n === max ? " full" : "") + "\">" + label + " <b>" + n + " / " + max + "</b><span class=\"cells\" aria-hidden=\"true\">" + Array.from({ length: max }, (x, i) => "<i" + (i < n ? " class=\"on\"" : "") + "></i>").join("") + "</span></span>"; }
+  function paintPad() {
+    const t = tally(), top = Math.max(4, Math.max.apply(null, t.curve)), any = pad.pins.length + pad.fill.length > 0; $("#pad").classList.toggle("up", pad.up); document.body.classList.toggle("roomy", pad.up);
+    $("#pad-line").innerHTML = "<button type=\"button\" class=\"open\" data-do=\"pad\" aria-expanded=\"" + pad.up + "\" aria-controls=\"pad-body\">" + icon("up") + "Sketchpad</button><span class=\"meter" + (t.total > 60 ? " over" : "") + "\"><b>" + t.total + " / 60</b> cards</span><span class=\"meter low\">" + both("Commons and uncommons", "C/U") + " <b>" + t.low + "</b></span>" + meter(both("Rares", "R"), t.rare, LIMIT.rare) + meter(both("Mythics", "M"), t.mythic, LIMIT.mythic) +
+      "<span class=\"curve\" role=\"img\" aria-label=\"Nonland cards by mana value: " + t.curve.map((n, i) => (i === 6 ? "6 or more" : i) + ": " + n).join(", ") + "\">" + t.curve.map((n, i) => "<span title=\"" + many(n, "nonland card") + " at mana value " + (i === 6 ? "6 or more" : i) + "\"><i style=\"height:" + Math.round(18 * n / top) + "px\"></i>" + (i === 6 ? "6+" : i) + "</span>").join("") + "</span>" +
+      "<div class=\"acts\"><button type=\"button\" class=\"btn main\" data-do=\"complete\"" + (pad.busy || !pad.pins.length ? " disabled" : "") + ">" + (pad.busy ? "Working" : pad.fill.length ? "Complete again" : "Complete 60-card Giant-Killer shell") + "</button><button type=\"button\" class=\"btn\" data-do=\"copy\"" + (any ? "" : " disabled") + ">Copy for MTG Arena</button>" + (pad.undo ? "<button type=\"button\" class=\"btn\" data-do=\"undo\">Undo clear</button>" : "<button type=\"button\" class=\"btn\" data-do=\"clear\"" + (any ? "" : " disabled") + ">Clear</button>") + "</div><p class=\"say\" role=\"status\" aria-live=\"polite\">" + esc(pad.say || (pad.fill.length && t.total !== 60 ? "The list has " + t.total + " cards now. Complete again to bring it back to 60." : "")) + "</p>";
+    if (!pad.up) { $("#pad-body").innerHTML = ""; return; }
+    const slot = (p, mine) => { const r = card(p.k); return "<li class=\"slot\">" + (mine ? "<span class=\"count\"><button type=\"button\" data-less=\"" + p.k + "\" aria-label=\"One " + esc(front(r.name)) + " less\">−</button><output>" + p.n + "</output><button type=\"button\" data-plus=\"" + p.k + "\" aria-label=\"One more " + esc(front(r.name)) + "\"" + (room(r) > 0 ? "" : " disabled") + ">+</button></span>" : "<span class=\"n\">" + p.n + "</span>") + "<span class=\"who\">" + link(r.key, r.name) + costOf(r.cost) + rar(r.rarity) + "</span>" + (basic(r) && !mine ? "<i></i>" : pinButton(r, false, mine)) + (p.why ? "<small>" + mana(p.why) + "</small>" : "") + "</li>"; };
+    const part = (title, list, mine) => list.length ? "<section><h3 class=\"col\">" + title + " (" + list.reduce((a, p) => a + p.n, 0) + ")</h3><ul>" + list.map(p => slot(p, mine)).join("") + "</ul></section>" : "";
+    const own = pinColors(), dots = "<span class=\"dots\" role=\"group\" aria-label=\"Deck colors\">" + WUBRG.split("").map(x => "<button type=\"button\" class=\"dot\" data-deck=\"" + x + "\" aria-label=\"" + COLOR[x] + "\" aria-pressed=\"" + (own.indexOf(x) >= 0 || pad.colors.indexOf(x) >= 0) + "\"" + (own.indexOf(x) >= 0 ? " disabled title=\"Your pins are " + COLOR[x] + "\"" : "") + ">" + pip(x) + "</button>").join("") + "</span>";
+    $("#pad-body").innerHTML = (pad.paper ? "<p>Your browser did not allow copying. Select the text and copy it yourself.</p><div style=\"padding:0 14px 12px\"><textarea class=\"paper\" readonly aria-label=\"Deck list\">" + esc(pad.paper) + "</textarea></div>" : "") +
+      (!any ? "<p>Nothing is pinned yet. Press + next to any card and it lands here. A Giant-Killer deck holds up to 4 rare and 4 mythic copies in total; everything else is common or uncommon.</p>" :
+      "<div class=\"reach\"><span><b>Deck colors</b></span>" + dots + "<span class=\"quiet\">" + (own.length === 1 && !pad.colors ? "With pins of one color, the best partner color may join. Click a color to choose it yourself." : "Click a color to add it before you complete the list.") + "</span></div><div class=\"deck\">" +
+      part("Your pins", pad.pins, true) + part("Partners of your pins", pad.fill.filter(f => f.part === "partner")) + part("Filled in by the deck engine", pad.fill.filter(f => f.part === "engine")) + part("Lands", pad.fill.filter(f => f.part === "land")) + "</div>");
+  }
+
+  // the deck engine, its pool and the full texts of the pins load on the first click
+  let engine = null;
+  function withEngine() { return engine || (engine = Promise.all([script("event_ledger_v06_2.js"), script("data/engine_pool.js")]).catch(e => { engine = null; throw e; })); }
+  function complete() {
+    if (pad.busy || !pad.pins.length) return; pad.busy = true; pad.undo = null; pad.paper = ""; pad.say = window.CODEX_ENGINE_POOL ? "Building the list." : "Loading the deck engine. This happens once."; paintPad();
+    const sets = Array.from(new Set(pad.pins.map(p => card(p.k).set))).map(s => new Promise(done => withSet(s, done, done)));
+    Promise.all([withEngine()].concat(sets)).then(() => new Promise(r => setTimeout(r, 30))).then(() => {
+      const pins = pad.pins.map(p => { const r = card(p.k), s = (window.CODEX_SETS || {})[r.set]; return { name: r.name, copies: p.n, record: s && s[r.key] || r }; });
+      const R = SHELL.complete({ engine: window, pool: window.CODEX_ENGINE_POOL, match: M, records: POOL, pins: pins, colors: pad.colors });
+      if (!R.ok) { pad.say = R.problem; return; }
+      pad.fill = R.list.filter(x => x.part !== "pin").map(x => ({ k: byName(x.name).key, n: x.copies, part: x.part, why: x.why || "" })); pad.up = true;
+      pad.say = "Built a 60-card " + (R.colors.split("").map(x => COLOR[x]).join(", ").replace(/, ([^,]*)$/, " and $1") || "colorless") + " deck around " + front(R.lead).split(", ")[0] + "." + (R.plan ? " Main plan: " + R.plan.title + "." : "") + (R.plan2 ? " Second plan: " + R.plan2.title + "." : "") + " " + R.notes.join(" ");
+    }).catch(e => { pad.say = /\.js$/.test(e.message) ? e.message + " did not load. Check that it sits in the project folder, then try again." : "The list could not be built: " + e.message; }).then(() => { pad.busy = false; savePad(); });
+  }
+  function copyList() {
+    const text = SHELL.arenaText(pad.pins.concat(pad.fill).map(p => { const r = card(p.k); return { name: r.name, copies: p.n, backType: (r.back || {}).typeLine }; })), ok = () => { pad.say = "Copied " + many(tally().total, "card") + ". In MTG Arena, open Decks and choose Import."; pad.paper = ""; paintPad(); };
+    clip(text, ok, () => { pad.paper = text; pad.up = true; pad.say = ""; paintPad(); const p = $(".paper"); p.focus(); p.select(); });
+  }
+  // field: a text box on the page that already holds the text. A page behind an open dialog can't be selected, so the dialog hands in its own
+  function clip(text, ok, fail, field) {
+    const old = () => { const a = field || document.createElement("textarea"); if (!field) { a.value = text; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); } a.focus(); a.select(); let done = false; try { done = document.execCommand("copy"); } catch (e) { done = false; } if (!field) a.remove(); if (done) ok(); else fail(); };
+    window.CODEX_COPIED = text; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old); else old();
+  }
+
+  /* ================================================================ sheet link: one formula for a whole column of a Google Sheet */
+  // Google Sheets' ENCODEURL writes every character except A-Z a-z 0-9 - . _ ~ as %XX, and route() turns it back. The link names the set and the full card name,
+  // because column D holds the same full name on the front and on the back row of a card. A back name alone can be on three cards.
+  const NOBODY = "<github-user>", EXAMPLE = "https://" + NOBODY + ".github.io/brewers-codex/codex.html", ADDRESS = "codex.address.v1";
+  const FORMULA = {
+    cards: base => "={\"Codex Dossier\"; ARRAYFORMULA(IF(D2:D=\"\",, HYPERLINK(\"" + base + "#\"&F2:F&\"-\"&ENCODEURL(D2:D), E2:E)))}",
+    seed: base => "=IF($C$1=\"\",, LET(card, XLOOKUP($C$1, Standard_Cards!$E:$E, Standard_Cards!$D:$D, $C$1), set, XLOOKUP(card, Standard_Cards!$D:$D, Standard_Cards!$F:$F, \"\"), IF(set=\"\", \"Not in the Codex\", HYPERLINK(\"" + base + "#\"&set&\"-\"&ENCODEURL(card), \"Open dossier\"))))"
+  };
+  const online = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "";
+  // what a person may type: the full address, the folder, the repository on github.com, or just the GitHub name
+  function address(text) {
+    let t = String(text).trim().replace(/^["'<]+|["'>]+$/g, ""), m; if (t === online) return t;
+    if (t.indexOf(NOBODY) >= 0) return address(t.replace(NOBODY, "name-to-fill-in")).replace("name-to-fill-in", NOBODY);
+    if (/^[a-z0-9][a-z0-9-]*$/i.test(t)) t = "https://" + t + ".github.io/brewers-codex/"; else if (!/^[a-z][a-z0-9+.-]*:/i.test(t)) t = "https://" + t;
+    if ((m = /^https?:\/\/(?:www\.)?github\.com\/([^\/?#]+)\/([^\/?#]+)/i.exec(t))) t = "https://" + m[1] + ".github.io/" + m[2].replace(/\.git$/, "") + "/";
+    let u; try { u = new URL(t); } catch (e) { return ""; } if (!/^https?:$/.test(u.protocol) || !/\.|^localhost$/.test(u.hostname)) return "";
+    return u.origin + (/\.html?$/i.test(u.pathname) ? u.pathname.replace(/index\.html?$/i, "codex.html") : u.pathname.replace(/\/*$/, "/") + "codex.html");
+  }
+  function paintLink(tidy) {
+    const box = $("#link-base"), base = address(box.value), open = base.indexOf(NOBODY) >= 0; if (tidy && base) box.value = base;
+    $("#link-note").innerHTML = !base ? "That is no web address yet. It looks like https://yourname.github.io/brewers-codex/codex.html" : open ? "You opened this page from your disk, and a Google Sheet can only open pages that are online. Type your GitHub name over <b>" + esc(NOBODY) + "</b>." : base === online ? "This is the page you are on, so there is nothing to change." : "Your links will start with this address. <a class=\"name\" target=\"_blank\" rel=\"noopener\" href=\"" + esc(base) + "#" + HOME + "\">Try it</a> before you paste.";
+    ["cards", "seed"].forEach(k => { const f = $("#link-" + k); f.value = base ? FORMULA[k](base) : ""; f.style.height = "auto"; if (f.scrollHeight) f.style.height = f.scrollHeight + 2 + "px"; $("[data-do=copy-" + k + "]").disabled = !base; }); $("#link-say").textContent = "";
+    if (base && !open && base !== online) keep(ADDRESS, base); return base;
+  }
+  function openLink() {
+    const d = $("#link"), box = $("#link-base"); box.value = online || recall(ADDRESS) || EXAMPLE; if (d.showModal) d.showModal(); else d.setAttribute("open", ""); const base = paintLink();
+    const at = base.indexOf(NOBODY); if (at >= 0) { box.focus(); box.setSelectionRange(at, at + NOBODY.length); } else $("[data-do=copy-cards]").focus();
+  }
+  function copyFormula(k) {
+    const base = paintLink(true), say = t => { $("#link-say").textContent = t; }, field = $("#link-" + k); if (!base) return;
+    clip(field.value, () => say(base.indexOf(NOBODY) >= 0 ? "Copied, but the address still says " + NOBODY + ". Put your GitHub name there and copy again." : k === "cards" ? "Copied. Click cell S1 in Standard_Cards, paste, and press Enter." : "Copied. Click cell G1 in Deck_Builder, paste, and press Enter."),
+      () => { field.focus(); field.select(); say("Your browser did not allow copying. The formula is selected now: press Ctrl+C, or Cmd+C on a Mac."); }, field);
+  }
+
+  /* ================================================================ set explorer */
+  const list = Object.assign({ open: false, set: "TRK", heroes: false, low: false, star: false, colors: "" }, recall(LIST)); if (!RANGE[list.set]) list.set = "TRK";
+  function paintList() {
+    $("#sets").hidden = !list.open; $("#sets-btn").setAttribute("aria-expanded", String(list.open)); document.body.classList.toggle("dock", list.open); keep(LIST, { open: list.open, set: list.set }); if (!list.open) return;
+    const pick = $("#set-pick"); if (!pick.options.length) pick.innerHTML = MAN.sets.slice().sort((a, b) => (b[0] === "TRK") - (a[0] === "TRK") || b[1] - a[1]).map(s => "<option value=\"" + s[0] + "\">" + esc(s[0] + (SET_NAMES[s[0]] ? " " + SET_NAMES[s[0]] : "") + " (" + s[1] + ")") + "</option>").join(""); pick.value = list.set;
+    const on = (k, t) => "<button type=\"button\" class=\"pill\" data-pill=\"" + k + "\" aria-pressed=\"" + list[k] + "\">" + t + "</button>";
+    $("#set-pills").innerHTML = on("heroes", "Heroes and engines (tier 2 and 3)") + on("low", "Commons and uncommons") + on("star", "Curated ★") + "<span class=\"dots\" role=\"group\" aria-label=\"Colors\">" + (WUBRG + "C").split("").map(x => "<button type=\"button\" class=\"dot\" data-hue=\"" + x + "\" aria-label=\"" + COLOR[x] + "\" aria-pressed=\"" + (list.colors.indexOf(x) >= 0) + "\">" + pip(x) + "</button>").join("") + "</span>";
+    const all = setOf(list.set), show = all.filter(r => (!list.heroes || r.telemetry.ceilingTier >= 2) && (!list.low || r.rarity === "common" || r.rarity === "uncommon") && (!list.star || r.curated) && (!list.colors || list.colors.split("").some(x => x === "C" ? !identity(r) : identity(r).indexOf(x) >= 0)));
+    $("#set-count").textContent = show.length === all.length ? many(all.length, "card") + (all.some(r => r.number) && list.set === "TRK" ? ", in collector order" : ", by name") : show.length + " of " + many(all.length, "card");
+    $("#set-cards").innerHTML = show.map(r => "<li><a href=\"#" + r.key + "\"" + (state.rec === r ? " aria-current=\"true\"" : "") + "><span class=\"no\">" + (r.number ? "#" + ("00" + r.number).slice(-3) : "") + "</span><span class=\"nm\">" + esc(front(r.name)) + (r.curated ? " " + star : "") + "</span>" + (costOf(r.cost) || "<i></i>") + "<span>" + rar(r.rarity) + steps(r.telemetry.ceilingTier, 3) + "</span></a></li>").join("") || "<li style=\"padding:10px\">No card in this set passes all of these filters.</li>";
+    const now = $("#set-cards a[aria-current]"); if (now) now.scrollIntoView({ block: "center" });
+  }
+
+  /* ================================================================ find a card */
+  const find = { box: $("#q"), list: $("#hits"), rows: [], at: -1, book: null };
+  function lookUp(text) {
+    if (!find.book) find.book = POOL.map(r => { const n = r.name.toLowerCase(); return { r: r, n: n, h: " " + (n + " " + r.typeLine + " " + (r.kw || []).join(" ") + " " + r.set + " " + r.rarity + (r.number ? " #" + r.number + " #" + ("00" + r.number).slice(-3) + " " + r.number + " " + ("00" + r.number).slice(-3) : "")).toLowerCase().replace(/[—,/'’-]/g, " ") }; });
+    const q = text.trim().toLowerCase(), words = q.replace(/[—,/'’-]/g, " ").split(/\s+/).filter(Boolean); if (!words.length) return [];
+    const out = []; find.book.forEach(b => {
+      if (!words.every(w => b.h.indexOf(" " + w) >= 0 || w.length > 2 && b.h.indexOf(w) >= 0)) return;
+      const f = b.n.indexOf(q), rank = b.n === q || front(b.n) === q ? 0 : f === 0 ? 1 : f > 0 && /[\s,"]/.test(b.n.charAt(f - 1)) ? 2 : words.every(w => b.n.indexOf(w) >= 0) ? 3 : 4; out.push({ r: b.r, s: rank });
+    });
+    return out.sort((a, b) => a.s - b.s || (a.s === 4 ? b.r.telemetry.ceilingTier - a.r.telemetry.ceilingTier : 0) || (a.r.name < b.r.name ? -1 : 1)).map(x => x.r);
+  }
+  function paintHits() {
+    const q = find.box.value, all = q.trim() ? lookUp(q) : []; find.rows = all.slice(0, 14); find.at = find.rows.length ? 0 : -1;
+    find.list.innerHTML = find.rows.map((r, i) => "<li role=\"option\" id=\"hit-" + i + "\" data-hit=\"" + i + "\" aria-selected=\"" + (i === 0) + "\"><b>" + esc(r.name) + (r.curated ? " " + star : "") + "</b>" + (costOf(r.cost) || "<i></i>") + "<span class=\"at\">" + rar(r.rarity) + " " + esc(no(r)) + "</span><small>" + esc(r.typeLine + (r.pt ? ", " + r.pt.join("/") : "")) + "</small></li>").join("") + (q.trim() ? "<li class=\"note\" role=\"presentation\">" + (all.length ? many(all.length, "card") + (all.length === 1 ? " matches." : " match.") + (all.length > 14 ? " Add a word to narrow it down, for example a creature type or a set code." : "") : "No card matches. Try part of a name, a creature type, a keyword such as flying, or a set code such as BLB.") + "</li>" : "");
+    const on = !!q.trim(); find.list.hidden = !on; find.box.setAttribute("aria-expanded", String(on)); mark();
+  }
+  function mark() { $$("[data-hit]", find.list).forEach((l, i) => { l.setAttribute("aria-selected", String(i === find.at)); if (i === find.at) l.scrollIntoView({ block: "nearest" }); }); if (find.at >= 0 && !find.list.hidden) find.box.setAttribute("aria-activedescendant", "hit-" + find.at); else find.box.removeAttribute("aria-activedescendant"); }
+  function shutHits() { find.list.hidden = true; find.box.setAttribute("aria-expanded", "false"); find.box.removeAttribute("aria-activedescendant"); }
+  function take(i) { const r = find.rows[i]; if (!r) return; find.box.value = ""; shutHits(); find.box.blur(); go(r.key); }
+  find.box.addEventListener("input", paintHits); find.box.addEventListener("focus", () => { if (find.box.value.trim()) paintHits(); });
+  find.box.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!find.rows.length) return; e.preventDefault(); find.at = (find.at + (e.key === "ArrowDown" ? 1 : -1) + find.rows.length) % find.rows.length; mark(); } else if (e.key === "Enter") { e.preventDefault(); if (find.list.hidden) paintHits(); take(find.at); } else if (e.key === "Escape") { if (find.list.hidden) find.box.value = ""; shutHits(); } });
+  find.list.addEventListener("mousedown", e => { e.preventDefault(); const l = e.target.closest("[data-hit]"); if (l) take(+l.getAttribute("data-hit")); });
+  document.addEventListener("mousedown", e => { if (!e.target.closest("#find")) shutHits(); });
+
+  /* ================================================================ addresses: #TRK-005, #TLA-mai-jaded-edge */
+  const place = {}; let forward = false;
+  function go(key) { if (location.hash === "#" + key) { window.scrollTo(0, 0); return; } forward = true; location.hash = key; }
+  function route() {
+    let raw = location.hash.slice(1); for (let i = 0; i < 3 && /%[0-9a-f]{2}/i.test(raw); i++) { try { raw = decodeURIComponent(raw); } catch (e) { break; } }   // more than once, because some programs encode a link a second time
+    const rec = card(raw || HOME); if (state.rec && (!rec || rec !== state.rec)) place[state.rec.key] = place.now || 0;
+    if (!rec) { lost(raw); return; }
+    $("#lost") && $("#lost").remove(); if (location.hash !== "#" + rec.key) history.replaceState(null, "", "#" + rec.key);
+    const jump = forward || !state.rec; forward = false; if (state.rec === rec) return; open(rec);
+    const y = jump ? 0 : place[rec.key] || 0; if (window.scrollY !== y) window.scrollTo(0, y); if (jump && document.activeElement && document.activeElement !== document.body && !document.activeElement.closest("#sets")) $("#sheet-start").focus({ preventScroll: true });
+    if (list.open && window.innerWidth < 1180) { list.open = false; paintList(); }
+  }
+  function lost(key) {
+    if (!state.rec) open(card(HOME)); const old = $("#lost"); if (old) old.remove();
+    const p = document.createElement("p"); p.id = "lost"; p.className = "sheet"; p.setAttribute("role", "alert"); p.style.padding = "10px 12px"; p.textContent = "No card in the pool has the address #" + key + ". Cards are addressed by set and number, such as #TRK-005, or by set and name, such as #TLA-mai-jaded-edge. Use the search box to find it."; $("#desk").prepend(p); window.scrollTo(0, 0);
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("scroll", () => { place.now = window.scrollY; }, { passive: true }); window.addEventListener("hashchange", route);
+
+  /* ================================================================ clicks and keys */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const DO = {
+    sets: () => { list.open = !list.open; paintList(); if (list.open) { const n = $("#set-cards a[aria-current]") || $("#set-pick"); n.focus({ preventScroll: true }); } else $("#sets-btn").focus(); },
+    low: () => { state.low = !state.low; state.more = {}; shelves(); $("[data-do=low]").focus(); }, "all-flaws": () => { state.flaw = null; shelves(); $("#ch2 .seg button").focus(); },
+    flip: b => { const back = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(back)); b.textContent = back ? "Show the front" : "Show the back"; $("#frame").innerHTML = drawn(state.full, back); picture(state.full, back); },
+    link: openLink, "link-close": () => { const d = $("#link"); if (d.close) d.close(); else d.removeAttribute("open"); }, "copy-cards": () => copyFormula("cards"), "copy-seed": () => copyFormula("seed"),
+    pad: () => { pad.up = !pad.up; if (!pad.up) pad.paper = ""; savePad(); $("[data-do=pad]").focus(); }, complete: complete, copy: copyList,
+    clear: () => { pad.undo = { pins: pad.pins, fill: pad.fill, plan: pad.plan, colors: pad.colors }; pad.pins = []; pad.fill = []; pad.colors = ""; pad.paper = ""; pad.say = "The sketchpad is empty."; savePad(); $("[data-do=undo]").focus(); },
+    undo: () => { Object.assign(pad, pad.undo, { undo: null, say: "Everything is back." }); savePad(); $("[data-do=pad]").focus(); }
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^=\"#\"]"); if (a) { if (a.classList.contains("skip")) { e.preventDefault(); $("#sheet-start").focus(); return; } if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(decodeURIComponent(a.getAttribute("href").slice(1))); return; }
+    if (e.target.id === "link") { DO["link-close"](); return; }   // a click beside the dialog closes it
+    const b = e.target.closest("button"); if (!b) return; const at = n => b.getAttribute("data-" + n); let v;
+    if ((v = at("do"))) DO[v](b);
+    else if ((v = at("pin")) || (v = at("drop"))) pin(v);
+    else if ((v = at("plus"))) { setCopies(v, 1); refocus("plus", v); } else if ((v = at("less"))) { setCopies(v, -1); refocus("less", v); }
+    else if ((v = at("scope"))) { state.scope = v; state.more = {}; shelves(); $("[data-scope=" + v + "]").focus(); } else if ((v = at("splash"))) { state.scope = "splash"; state.splash = v; state.more = {}; shelves(); $("[data-splash=" + v + "]").focus(); }
+    else if ((v = at("tab"))) { const p = v.split(":"); state.tab[p[0]] = p[1]; delete state.more[p[0]]; paintChannel(p[0]); $("[data-tab=\"" + v + "\"]").focus(); }
+    else if ((v = at("more"))) { state.more[v] = !state.more[v]; paintChannel(v); const m = $("[data-more=" + v + "]"); if (!state.more[v]) $("#" + CHANNEL[v].el).scrollIntoView({ block: "start" }); if (m) m.focus({ preventScroll: true }); }
+    else if ((v = at("flaw"))) { state.flaw = state.flaw === v ? null : v; state.tab.bottleneck_rescue = "fixes_me"; delete state.more.bottleneck_rescue; shelves(); if (state.flaw) { const c = $("#ch2"); c.classList.remove("lit"); void c.offsetWidth; c.classList.add("lit"); window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - $(".nav").offsetHeight - 10, behavior: calm.matches ? "auto" : "smooth" }); } }
+    else if ((v = at("pill"))) { list[v] = !list[v]; paintList(); $("[data-pill=" + v + "]").focus(); } else if ((v = at("hue"))) { list.colors = list.colors.indexOf(v) >= 0 ? list.colors.replace(v, "") : list.colors + v; paintList(); $("[data-hue=" + v + "]").focus(); }
+    else if ((v = at("deck"))) { pad.colors = pad.colors.indexOf(v) >= 0 ? pad.colors.replace(v, "") : pad.colors + v; savePad(); $("[data-deck=" + v + "]").focus(); }
+  });
+  const refocus = (n, k) => { const b = $("[data-" + n + "=\"" + k + "\"]"); if (b && !b.disabled) b.focus(); };
+  $("#set-pick").addEventListener("change", e => { list.set = e.target.value; paintList(); });
+  $("#link-base").addEventListener("input", () => paintLink()); $("#link-base").addEventListener("change", () => paintLink(true)); $("#link-base").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); DO["copy-cards"](); } });
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || /^(?:INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || $("#link").open) return;
+    if (e.key === "/") { e.preventDefault(); find.box.focus(); find.box.select(); } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const a = $("#step a[rel=" + (e.key === "ArrowLeft" ? "prev" : "next") + "]"); if (a) { e.preventDefault(); go(a.getAttribute("href").slice(1)); } } else if (e.key === "Escape" && list.open) DO.sets();
+  });
+
+  paintPad(); if (list.open && window.innerWidth < 1180) list.open = false; if (list.open) paintList();
+  route();
+})();
+</script>
+</body>
+</html>

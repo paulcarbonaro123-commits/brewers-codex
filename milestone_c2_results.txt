@@ -1,0 +1,526 @@
+====================================================================================================
+BREWER'S CODEX   The 74 checks of Milestone C2, run on spec v2.2-codex-bridge-cli
+====================================================================================================
+Cards 5460, sets 44, curated cards 35.  Source fingerprint 862c2144-e08a9dee.
+Node v22.23.5, HeadlessChrome/158.0.8127.107 headless, Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
+
+====================================================================================================
+PASS 1   The page in headless Chrome, from disk and over http
+====================================================================================================
+  PASS  data/codex_manifest.js is smaller than 2.5 MB  (1,423 KB. The one-file index of Milestone C1
+        was 12.0 MB)
+  PASS  and smaller than 400 KB compressed  (222 KB)
+  PASS  every set has its on-demand script next to its .json file  (44 sets. The largest is TRK.js,
+        851 KB, 125 KB compressed)
+  PASS  codex.html from disk: five blocks and four channels in less than 400 ms  (all best 256,
+        median 309, slowest 329 ms; the five blocks alone best 130, median 137, slowest 151 ms; 9
+        loads, each in a fresh browser profile)
+  PASS  codex.html#TRK-005 from disk: five blocks and four channels in less than 400 ms  (all best
+        243, median 308, slowest 352 ms; the five blocks alone best 123, median 138, slowest 164 ms;
+        9 loads, each in a fresh browser profile)
+  PASS  codex.html over http: five blocks and four channels in less than 400 ms  (all best 260,
+        median 315, slowest 355 ms; the five blocks alone best 129, median 149, slowest 197 ms; 9
+        loads, each in a fresh browser profile)
+  PASS  codex.html#TRK-005 over http: five blocks and four channels in less than 400 ms  (all best
+        266, median 271, slowest 344 ms; the five blocks alone best 126, median 138, slowest 176 ms;
+        9 loads, each in a fresh browser profile)
+        Times run from the start of the navigation and include reading the files. The first search of a visit takes about 100 to 150 ms because the browser still has to compile the matcher.
+  PASS  no console message and no page error in any of these 36 loads
+  PASS  with no card in the address the page opens TRK-005
+  PASS  block 1: printed text, five telemetry cells, ceiling tier, archetype seats and the turn
+        sequence  (Cast mana value, Activation or cash-in mana, Pop-off mana, Primary window,
+        Ceiling tier)
+  PASS  block 2: one row per clause in seven columns  (#, Kind and zone, Cost (left of :), Trigger
+        or condition, Effect (right of :), Limits and timing, Role and notes)
+  PASS  block 3: four cells with severity badges  (Survival and removal risks, Combat and board
+        blockers, Tempo and activation lag, Resource and board taxes, extra hazards. 6 entries)
+  PASS  block 4: loopholes and hidden modes next to the near-miss traps  (6 notes, 8 trap cards)
+  PASS  block 5: the signals are there and folded away
+  PASS  all four channels have cards for Boimler  (8 + 2, 8 + 2, 8 + 2, 8 + 2)
+  PASS  the first view loads one set script and neither the deck engine nor its pool  (codex.html,
+        codex_fonts.css, codex_match.js, codex_manifest.js, codex_shell.js, TRK.js)
+  PASS  the stepper names both neighbors: TRK #004 Assembly Specialist and TRK #006 Captain Benjamin
+        Sisko
+  PASS  Next, Next, Prev lands on TRK-006
+  PASS  clicking a partner opens it, Back returns and Forward goes there again  (TRK-006, TRK-034,
+        TRK-006, TRK-034)
+  PASS  #TLA-mai-jaded-edge and #tla-147 open the same card, and a red card prints the sheet in the
+        colors of the Mai_Jaded_Edge tab
+  PASS  a link from a spreadsheet can name any card by set and printed name  (five spellings of each
+        of the 5460 cards tried, for example #BLB-Artist%27s%20Talent)
+  PASS  an address that matches no card says so and keeps the page alive
+  PASS  search finds cards by name, creature type, keyword, set code and number  ("boimler" 1,
+        "officer trk" 35, "blb frog" 19, "#007" 1, "double strike" 29, "mai jaded" 1)
+  PASS  Enter in the search box opens the first hit
+  PASS  the arrow keys step through the set, and / jumps to the search box
+  PASS  Next walks through all 306 Star Trek cards in collector order without a miss  (each step
+        best 10, median 25, slowest 94 ms)
+  PASS  607 cards from all sets open correctly  (median 25 ms each, the set script included)
+  PASS  no card shows a raw symbol or a missing value
+  PASS  another set's script loads on demand in less than 30 ms  (best 1, median 5, slowest 27 ms
+        for 43 sets)
+  PASS  the long visit (933 cards) leaves no console message and no page error
+  PASS  pictures are asked for one at a time: six quick steps make 3 requests, and the last card
+        wins  (221 ms, 173 ms, 151 ms apart. A stand-in answered, not Scryfall itself)
+  PASS  without a connection nothing is requested, and the card is drawn from its own text instead
+  PASS  if Scryfall can't be reached the page asks once, then pauses, and the drawn card stays  (the
+        browser itself logs that one failed request; nothing else)
+
+====================================================================================================
+PASS 2   Sub-views, Low-Rarity mode, colors, traps, sketchpad
+====================================================================================================
+  PASS  channel 1 opens on Feeds me, and both sub-tabs carry live counts  (Feeds me 467, What I feed
+        107)
+  PASS  channel 2 opens on Fixes my flaws, with Flaws I fix second  (Fixes my flaws 61, Flaws I fix
+        62)
+  PASS  a click on the other sub-tab shows the other list, and the directions are never mixed
+  PASS  a card that nothing feeds opens on What I feed by itself  (Peace in Our Time: Feeds me 0,
+        What I feed 36)
+  PASS  the page shows exactly what the full records say, for 36 cards  (four channels, spotlight
+        and traps, name by name)
+  PASS  Giant-Killer mode is on from the start: only commons and uncommons in the main lists, two
+        rares or mythics apart for each channel  (8 + 2, 8 + 2, 8 + 2, 8 + 2)
+  PASS  switched off, every rarity shares one list  (14 rares and mythics in the four lists)
+  PASS  Card's colors keeps every shelf to cards that white mana alone can cast  (Boimler: 40 cards,
+        none outside white. With All colors there were 5)
+  PASS  +1 splash with the green bubble adds green cards and nothing else  (40 cards, 18 of them
+        green)
+  PASS  All colors opens the whole pool again
+  PASS  the handoff's own examples are one click away  (green bubble: I'm a Doctor, Not a . . . and
+        Mossborn Hydra; blue bubble: Geordi La Forge and Zefram Cochrane)
+  PASS  a near-miss trap is a link: Moonshadow opens its own sheet  (ECL-moonshadow)
+  PASS  a click on a bottleneck scrolls to channel 2 and lists only its rescues  (Tactical Officer,
+        chump blocked: 93 rescues)
+  PASS  Show more opens the longer list  (8 rows, then 60)
+  PASS  the set explorer opens on Star Trek, #001 to #306 in collector order, with all 44 sets to
+        choose from
+  PASS  its filters work alone and together  (tier 2 and 3: 128; those at common or uncommon: 63;
+        curated: 34; blue: 67)
+  PASS  another set lists its own cards, and a click opens one  (BLB, 261 cards)
+  PASS  + pins a partner without leaving the sheet  (Pinned 4 Oberth-Class Starship.)
+  PASS  copies count toward the limits: two mythics at 2 copies each fill the mythic meter  (Rares 0
+        / 4, Mythics 4 / 4)
+  PASS  at the limit the + button of a mythic is switched off
+  PASS  a fifth mythic copy is refused with a reason  (No room for Dr. Beverly Crusher: the limit of
+        4 mythic copies is used up. Lower another mythic first.)
+  PASS  Complete builds a 60-card list around the pins with at most 4 rares and 4 mythics  (Built a
+        60-card white deck around Brad Boimler. Main plan: Go Wide. Second plan: Fast Raid and Burn.
+        Rares 0, mythics 4)
+  PASS  Copy for MTG Arena writes a list that the importer reads: "Deck", then one line per card 
+        (Copied 60 cards. In MTG Arena, open Decks and choose Import. Read back from the clipboard)
+  PASS  the sketchpad survives a reload  (4 Oberth-Class Starship, 3 Brad Boimler, Eager Ensign, 2
+        Captain Jean-Luc Picard, 2 Adagia, Windswept Bastion)
+  PASS  Clear empties it, and Undo brings it back
+  PASS  no console message and no page error in all of pass 2
+  PASS  on a phone (390 pixels) nothing sticks out sideways  (4 cards)
+  PASS  120 random sets of pins all end at 60 cards, 4 rares and 4 mythics at most, pins untouched,
+        and nothing rare added  (best 50, median 198, slowest 771 ms)
+  PASS  a completed list starts with the pins' own partners and never holds one of their traps  (4
+        Oberth-Class Starship, 4 Class-F Shuttlecraft, 2 Southern Air Temple, 4 Conquest Mission, 4
+        Test of Conviction, 2 Wedgelight Rammer)
+  PASS  the deck engine event_ledger_v06_2.js is the frozen file, byte for byte
+
+====================================================================================================
+PASS 3   Milestone C1 again, the hand-written layer, and the slim manifest
+====================================================================================================
+  PASS  all 49 checks of Milestone C1 still pass  (RESULT 49 of 49 checks pass)
+  PASS  TRK_overrides.json holds 12 new sheets from #011 to #045, all of tier 2 or 3  (#011 Deanna
+        Troi, Psychic Counsel, #012 DOT-7 Repair Squad, #013 Dr. Beverly Crusher, #014 Dr. McCoy,
+        Surly Surgeon, #016 Excalbian Gamemaster, #024 Miles O'Brien, Transporter Ops, #027 Peace in
+        Our Time, #029 Picard, Leading by Example, #030 Primary Unimatrix Adjunct, #037 Sulu, Space
+        Swashbuckler, #038 Tactical Officer, #041 Troubling Tribbles. Besides them: one more partner
+        for #005 Brad Boimler, Eager Ensign)
+  PASS  every one of its values is found again in the finished codex, before and after a rebuild 
+        (2330 of 2330)
+  PASS  its card names, channels, seats and card texts are all valid
+  PASS  its rule references are exact section numbers  (101 different sections, cited 449 times)
+  PASS  the files in data are exactly what the build writes now  (90 files)
+  PASS  no price, popularity rank or collection count is in any public file
+  PASS  every one of the 5460 cards can be looked up  (136,915 rows, 18 ms per search)
+  PASS  and every one of those rows is a complete sentence
+  PASS  eight rules that read only the printed text find no suggestion a card can't keep  (357 rows
+        tested, for example: nothing but legendary spells for a card that counts legendary spells)
+  PASS  the slim manifest answers exactly like the full records  (976 searches compared)
+
+====================================================================================================
+THE SCAN   Star Trek #011 to #045, which finishes white
+====================================================================================================
+  #011  tier 2  Deanna Troi, Psychic Counsel  CURATED
+  #012  tier 2  DOT-7 Repair Squad  CURATED
+  #013  tier 3  Dr. Beverly Crusher  CURATED
+  #014  tier 1, 2 by hand  Dr. McCoy, Surly Surgeon  CURATED
+  #015  tier 1  Emergency Medical Hologram
+  #016  tier 2  Excalbian Gamemaster  CURATED
+  #017  tier 1  Federation Field Medic
+  #018  tier 1  Federation Resupply
+  #019  tier 1  Free Borg Revolutionaries
+  #020  tier 1  Ghost of Illyria
+  #021  tier 2  Hologram Janeway  left out: the same attack with 8 power as Tactical Officer, whose sheet names her as co-pilot
+  #022  tier 1  Malfunctioning Holodeck
+  #023  tier 1  The Measure of a Man
+  #024  tier 2  Miles O'Brien, Transporter Ops  CURATED
+  #025  tier 1  The Needs of the Many
+  #026  tier 1  Oberth-Class Starship
+  #027  tier 3  Peace in Our Time  CURATED
+  #028  tier 1  Pet Sehlat
+  #029  tier 2  Picard, Leading by Example  CURATED
+  #030  tier 2  Primary Unimatrix Adjunct  CURATED
+  #031  tier 1  Pure Energy
+  #032  tier 2  Rutherford, Upgraded Ensign  left out: steady card advantage with no rules trick; the compiled sheet says it all
+  #033  tier 1  Saavik, Stoic Student
+  #034  tier 1  Set Phasers to . . .
+  #035  tier 1  Shields Up!
+  #036  tier 1  Shuttle Ace
+  #037  tier 2  Sulu, Space Swashbuckler  CURATED
+  #038  tier 2  Tactical Officer  CURATED
+  #039  tier 1  Test of Conviction
+  #040  tier 1  There's Coffee in that Nebula
+  #041  tier 3  Troubling Tribbles  CURATED
+  #042  tier 2  Una Chin-Riley, Number One  left out: the same attack with 8 power as Tactical Officer, whose sheet names her as co-pilot
+  #043  tier 1  U.S.S. Enterprise-A, Free Spirit
+  #044  tier 1  U.S.S. Excelsior, Cutting Edge
+  #045  tier 1  Vexing Drone
+  Tier 0 and 1 cards without a star are one-shot effects, answers or plain bodies. Their compiled sheets stand as they are.
+
+====================================================================================================
+THE TWELVE NEW SHEETS
+====================================================================================================
+
+TRK-011  Deanna Troi, Psychic Counsel  {1}{W}  rare  tier 2
+  Every creature that arrives after her is one size bigger for good, tokens included. The more
+  bodies you make, the more she is worth.
+  loophole: Persist without an end. Persist returns a creature with a -1/-1 counter, and she adds a +1/+1
+    counter. The two cancel before anyone can act. So the creature has no -1/-1 counter the next
+    time it dies, and persist works again. Isilu gives every other nontoken creature persist.
+    Bartolomé del Presidio sacrifices for free and grows each time. [702.79a, 704.5q, 122.3]
+  loophole: Entering with counters is placing them. A creature that enters with a counter has had it put on,
+    so effects that raise the number apply. With Boimler's bonus active each newcomer arrives with
+    two. [122.6, 614.16]
+  hidden mode: Moonshadow arrives bigger. It enters with six -1/-1 counters and her one +1/+1 counter. One pair
+    cancels at once. Moonshadow starts as a 2/2 and needs five triggers, not six. [122.3, 704.5q]
+  trap: Ships and Vehicles get nothing. The game looks at what a permanent is as it enters. A Spacecraft
+    or Vehicle enters as a plain artifact, so it gets no counter, even if it becomes a creature
+    later. [614.12]
+  trap: She has to be there first. Creatures that enter at the same time as she does get nothing, and
+    she never helps herself. [614.12]
+  partners: Hop to It, Conquest Mission, Troubling Tribbles, Shields Up!, Eirdu, Carrier of Dawn // Isilu,
+    Carrier of Twilight, Bartolomé del Presidio, Brad Boimler, Eager Ensign, Captain Benjamin Sisko
+  near-miss traps: Rhys, the Evermore (Only one round trip)
+
+TRK-012  DOT-7 Repair Squad  {3}{W}  common  tier 2
+  Two mana a turn buy a second use of your best tapped creature. It is worth exactly as much as that
+  creature's tap.
+  loophole: Station twice in one turn. Stationing taps a creature but is no {T} ability, so even a creature
+    that arrived this turn can do it. Tap it for the ship, untap it, tap it again. A 7-power
+    Kalakscion adds 14 charge counters in one turn. [702.184a, 302.6]
+  loophole: It may repair itself. It is a creature, so it can be its own target. Attack for 3 in the air,
+    pay {1}{W} after combat, and your flier is back as a blocker. [701.26b, 505.1a]
+  hidden mode: A robot, not a Borg. It is an artifact creature, so Primary Unimatrix Adjunct gives it double
+    strike: 6 damage in the air each turn. Because it is no Borg, Federation counts it too. [702.4b]
+  trap: Stun counters eat the untap. If the creature has a stun counter, the untap removes one of those
+    and the creature stays tapped. [122.1d]
+  trap: No endless mana. A creature that taps for a lot of mana does not go infinite with it. The
+    ability works once each turn, whoever controls it. [602.5b]
+  partners: Primary Unimatrix Adjunct, Brad Boimler, Eager Ensign, Kalakscion, Hunger Tyrant, Sulu, Space
+    Swashbuckler, Picard, Leading by Example
+  near-miss traps: Command Subadjunct (Nothing left to untap)
+
+TRK-013  Dr. Beverly Crusher  {2}{W}  mythic  tier 3
+  Every life-gain trigger you control happens twice, her own included. Each gain is two counters on
+  her and double value everywhere else.
+  hidden mode: Count the gains, not the life. Gaining 1 life or 10 is one event. Two creatures with lifelink
+    that connect at the same time are two events, so she gets four counters. [702.15e, 603.2d]
+  loophole: The first time also counts twice. An ability that looks for your first life gain of the turn
+    still triggers an additional time. Cat Collector makes two Cats. [603.2d]
+  trap: Once each turn means once. Bloombrute and Kwia Vigorbloom say that they trigger only once each
+    turn. She can't add a second trigger to that. [603.2d]
+  trap: The end step is not a life gain. Cards that check at the end step whether you gained life
+    trigger because the end step began. Gaining life didn't cause it, so she doesn't double them.
+    [603.2d, 603.4]
+  trap: The counters come too late in a fight. Damage and lifelink happen together. If that damage is
+    lethal to her, she dies before her triggers resolve. [510.2, 704.5g]
+  partners: Hinterland Sanctifier, Lifecreed Duo, Unflinching Courage, Ajani Resolute, Cat Collector,
+    Ajani's Pridemate, Unflinching Hortimancer
+  near-miss traps: Bloombrute (Only once each turn), Resplendent Angel (The end step asks, not the life)
+
+TRK-014  Dr. McCoy, Surly Surgeon  {2}{W}{W}  uncommon  tier 2
+  Every +1/+1 counter becomes a spare life, and counters can be replaced. The more ways you have to
+  add them, the longer your team refuses to die.
+  loophole: Your sweeper is one-sided. "Destroy all creatures" tries to destroy each creature on its own.
+    Yours lose their counters and stay. He has no shield himself, so he goes with the rest. [701.8b,
+    614.1]
+  loophole: Saved in the middle of combat. Regeneration would tap the creature and take it out of combat. He
+    does neither. A blocker saved from first-strike damage still deals its own damage a moment
+    later. [701.19a, 701.69a, 510.4]
+  hidden mode: Lethal damage is destruction too. So is any damage from deathtouch. The creature is healed on
+    the spot and doesn't die again when the game looks a second time. [704.5g, 704.5h, 701.69a]
+  trap: What he can't treat. Exile, bounce, sacrifice and -X/-X are not destruction. A creature with 0
+    toughness dies, counters or not. [701.8b, 704.5f]
+  trap: Some patients are all counters. A creature with 0 printed toughness has nothing left once the
+    counters are gone. It is saved from the damage and dies to its own size. [704.5f]
+  partners: Deanna Troi, Psychic Counsel, Test of Conviction, Shields Up!, Day of Judgment, Pyroclasm,
+    Tactical Officer
+  near-miss traps: Mossborn Hydra (Nothing underneath)
+
+TRK-016  Excalbian Gamemaster  {5}{W}  mythic  tier 2
+  Each creature of yours that dies makes another one bigger, and he brings the first batch of
+  volunteers himself.
+  loophole: A mass death is a mass payout. If he and five Officers die at once, all six deaths are seen and
+    each leaves a counter. You need one creature that survives to receive them. [603.10a]
+  loophole: A second crew for one mana. The Officers come from entering. Daydream exiles him and returns him
+    at once with a +1/+1 counter and a new set of Officers, and its flashback does it again. [400.7]
+  hidden mode: Counters go where the fight is. The trigger targets as it goes on the stack. Sacrifice a blocked
+    Officer before damage and an unblocked attacker gets the counter in time. [603.3, 510.2]
+  trap: Later lands don't help. X is counted once, when his first ability resolves. [608.2h]
+  trap: Leaving is not dying. A creature that is exiled, returned to hand or used to pay for beam me up
+    doesn't die. No counter.
+  partners: Bartolomé del Presidio, Vanguard of the Rose, Daydream, Brad Boimler, Eager Ensign, Troubling
+    Tribbles
+
+TRK-024  Miles O'Brien, Transporter Ops  {2}{W}  rare  tier 2
+  One card on every turn in which something of yours comes home, on your end step and on theirs. He
+  supplies the first return himself.
+  loophole: Both end steps pay. It says each end step. Bring something home on an opponent's turn and you
+    draw there too. [603.4]
+  loophole: Tokens can pay the transporter. A token returned to your hand really was returned, even though
+    it vanishes right afterwards. Pay for beam me up with a 1/1 Officer and you still draw. [111.7,
+    702.196]
+  hidden mode: He can beam himself. Return Miles to pay for beam me up, cast him again, and his first ability
+    picks up something else. [702.196, 400.7]
+  hidden mode: Their bounce spell draws you a card. He doesn't ask who returned it. If an opponent sends your
+    permanent back to your hand, you draw at the end step. [603.4]
+  trap: Too late once the end step has begun. He checks as the step begins. A permanent that comes home
+    during the end step doesn't count. [603.4]
+  partners: Sunpearl Kirin, Pure Energy, Emergency Medical Hologram, Trusty Boomerang, Dour Port-Mage,
+    Conquest Mission
+  near-miss traps: Ghost of Illyria (Blinked is not returned)
+
+TRK-027  Peace in Our Time  {3}{W}  rare  tier 3
+  Twelve counters win the game, and each one you take on your own turn is also a card. Effects that
+  place extra counters cut the wait in half or better.
+  loophole: Every combat counts, even an empty one. It triggers at the beginning of each combat, with or
+    without attackers. An extra combat phase is another card and another counter. Full Throttle
+    makes it three in one turn. [500.8]
+  loophole: Add first, then double. With Boimler's bonus and Innkeeper's Talent at level 3 you choose the
+    order. One counter becomes two, and two become four. That is twelve counters in three combats.
+    [616.1, 616.1f]
+  loophole: Boimler works on their turn too. Crew a Vehicle with him while the trigger is on the stack. The
+    counter is only placed as it resolves, so it already gets the bonus. [702.122a, 614.16]
+  hidden mode: Staying home is not doing nothing. The price is the attack and nothing else. The same creatures
+    can station, crew or pay any other tap cost. [702.184a]
+  hidden mode: Removing it in response is too late. Once the upkeep trigger is on the stack, destroying the
+    enchantment doesn't stop it. Its last number of counters is used. [603.4, 608.2h]
+  trap: Combats that must be earned. Many extra combats ask you to attack first. After taking the card
+    you can't, so those cards do nothing here. [508.3a]
+  partners: Brad Boimler, Eager Ensign, Innkeeper's Talent, Doc Samson, Super Psychiatrist, Full Throttle,
+    Oberth-Class Starship
+  near-miss traps: Aurelia, the Warleader (You can't attack for it), Raph & Leo, Sibling Rivals (You can't attack
+    for it)
+
+TRK-029  Picard, Leading by Example  {1}{W}  uncommon  tier 2
+  Every point of power he gains is handed to someone else each turn. A counter on him is worth two.
+  loophole: Pump him in response. X is read as the ability resolves. With it on the stack, give Picard +2/+2
+    at instant speed and the other creature gets the 2 as well. [608.2h]
+  loophole: A stronger hand on the ship. The bonus lasts all turn and charge counters follow power. Pump a
+    creature that just arrived, then station with it: that ignores summoning sickness. [702.184a,
+    302.6]
+  hidden mode: Total power 8, made to order. The bonus is there before attackers are declared, so it counts for
+    Tactical Officer, Hologram Janeway and Una Chin-Riley. [508.3d]
+  hidden mode: The order outlives the captain. If he leaves in response, X is the power he had when he was last
+    in play. [608.2h]
+  trap: One answer stops everything. If the target leaves before the ability resolves, the turn's bonus
+    is lost. He can't choose another. [608.2b]
+  partners: Iron Hills Blacksmith, Healer's Hawk, Tactical Officer, Shields Up!, DOT-7 Repair Squad, Captain
+    Jean-Luc Picard
+
+TRK-030  Primary Unimatrix Adjunct  {3}{W}  rare  tier 2
+  Every artifact creature strikes twice, this one included. Each body you add and each point of
+  power counts double.
+  loophole: Ships and Vehicles join in. A crewed Vehicle and a Spacecraft past its station line are artifact
+    creatures. The Enterprise-A then deals 5 twice in the air and gains 10 life. [702.122a,
+    702.184a, 702.15b]
+  loophole: Damage triggers pay twice. An ability that triggers on combat damage triggers on both strikes.
+    Antagonist Incorporator may ask for {1} twice and make two Borg for each attacker that connects.
+    [702.4b, 510.4]
+  trap: It has to survive the first strike. If it dies between the two damage steps, your creatures have
+    lost double strike and deal no regular damage. [702.4c]
+  trap: A second one adds nothing. Several instances of double strike are redundant. Draw two and keep
+    one in hand. [702.4e]
+  partners: DOT-7 Repair Squad, Andromedan Automatons, Conquest Mission, Antagonist Incorporator, U.S.S.
+    Enterprise-A, Free Spirit, Careening Mine Cart, Locutus, the One Who Speaks, Assault Drone
+  near-miss traps: Starfleet Academy (Federation ignores the Borg)
+
+TRK-037  Sulu, Space Swashbuckler  {1}{W}  rare  tier 2
+  On a turn in which a ship or an Equipment arrives, every tap is a card. One new piece of gear each
+  turn is one card each turn.
+  loophole: The ship pays its pilot. Cast a Spacecraft, then tap Sulu to station it. He becomes tapped and a
+    ship arrived this turn, so you draw. Stationing is no {T} ability: it works on the turn he
+    arrives. [302.6, 702.184a, 603.4]
+  loophole: Tap your own pilot. Skateboard enters and taps any permanent. Aim it at Sulu: the Equipment is
+    already in play, so one mana draws a card without an attack. [603.4, 603.6a]
+  hidden mode: Arriving is enough. The gear doesn't have to be there any more. A ship that was destroyed or an
+    Equipment that went back to your hand still counts for this turn. [603.4]
+  trap: First the gear, then the tap. The game checks at the moment he becomes tapped. Flash in an
+    Equipment after attackers are declared and you draw nothing. [603.4]
+  trap: A Vehicle is no ship. Crewing taps him, but a Vehicle that arrives is neither an Equipment nor a
+    Spacecraft. [702.122a]
+  partners: Squire's Lightblade, Tricorder, Skateboard, Trusty Boomerang, Oberth-Class Starship, DOT-7
+    Repair Squad, Brad Boimler, Eager Ensign, Adelbert Steiner
+  near-miss traps: Burner Rocket (A Vehicle is no ship)
+
+TRK-038  Tactical Officer  {1}{W}  common  tier 2
+  Each attack with 8 total power makes him bigger and gives him back untapped, so he does two jobs a
+  turn.
+  loophole: Two shifts at the station. Tap him for a ship in the first main phase, then attack with the
+    others. The trigger gives him a counter and untaps him, and after combat he stations again with
+    one more power. [508.3d, 702.184a]
+  hidden mode: Ships count toward the 8. A Spacecraft past its station line is a creature, so its power is part
+    of the total. So is the power of a crewed Vehicle. [702.184a, 702.122a]
+  hidden mode: Untapped and still attacking. Untapping doesn't take him out of combat. He deals his damage and
+    can block on their turn. [506.4]
+  trap: The total is read once. It is checked as you declare attackers. Removal afterwards doesn't stop
+    the counter, and a pump spell afterwards doesn't earn it. [508.3d]
+  partners: Picard, Leading by Example, Kalakscion, Hunger Tyrant, Pet Sehlat, Brad Boimler, Eager Ensign,
+    Hologram Janeway, Una Chin-Riley, Number One
+
+TRK-041  Troubling Tribbles  {2}{W}  rare  tier 3
+  They double every upkeep: 1, 2, 4, 8, 16. Anything that counts creatures arriving or dying wins
+  the game with them.
+  loophole: They double, they don't add. Each token has the upkeep ability too. One Tribble on turn 3 is
+    sixteen by turn 7, and a second one on turn 4 makes that twenty-four. [707.2]
+  loophole: Killing it in response is too late. Once the upkeep trigger is on the stack, the copy is made
+    even if the original is gone. Its last known values are used. [608.2h, 707.2]
+  hidden mode: Small hands still count as hands. Costs that count bodies don't ask for power: sacrifice,
+    convoke, tapping untapped creatures. New Tribbles can pay the moment they arrive. [302.6]
+  trap: Eight Tribbles can't fly a ship. Station and crew add up power, and a Tribble has none. Not one
+    charge counter. [702.184a, 702.122a]
+  trap: Copies are born without luggage. The token copies the printed card, not its counters, Auras or
+    Equipment. [707.2]
+  partners: Impact Tremors, Raphael, Tough Turtle, Bartolomé del Presidio, Hinterland Sanctifier, Deanna
+    Troi, Psychic Counsel, Exalted Sunborn, Roaming Throne, Delney, Streetwise Lookout, Excalbian
+    Gamemaster
+  near-miss traps: Oberth-Class Starship (No power, no charge), U.S.S. Cerritos, Following Up (No power, no charge)
+
+====================================================================================================
+SAMPLE LISTS   What "Complete 60-card Giant-Killer shell" builds
+====================================================================================================
+
+Pins: 3 Brad Boimler, Eager Ensign, 4 Oberth-Class Starship, 2 Captain Jean-Luc Picard
+W. Commons and uncommons 58, rares 0, mythics 2, lands 23. Plan: Go Wide. 
+   3 Brad Boimler, Eager Ensign  [pin]
+   4 Oberth-Class Starship  [pin]
+   2 Captain Jean-Luc Picard  [pin]
+   4 Conquest Mission  [partner]
+       Conquest Mission gets its bigger effect at 6 quest counters. With Brad Boimler active each
+       trigger places two instead of one, so it gets there in 3 triggers, not 6.
+   2 U.S.S. Cerritos, Following Up  [partner]
+       Stationing U.S.S. Cerritos taps Brad Boimler as a cost, so Brad Boimler's trigger goes on the
+       stack above it and resolves first: the charge counters then arrive with one extra, and so
+       does every later station this turn.
+   4 Tactical Officer  [partner]
+       Tactical Officer puts a +1/+1 counter on itself again and again. With Brad Boimler 1 becomes
+       2. Attacking taps Brad Boimler, and you stack the triggers so its bonus comes first.
+   4 Wanderbrine Trapper  [partner]
+       Wanderbrine Trapper's cost taps Brad Boimler, so Brad Boimler's trigger goes on the stack
+       above it and resolves first: every counter after that gets one extra this turn.
+   3 Summon: Primal Garuda  [engine]
+       Removal on a 3/3 flying body for 4 mana.
+   4 Bovine Intervention  [engine]
+       Removal: one of the best-priced answers in these colors.
+   4 Harsh Annotation  [engine]
+       Removal: one of the best-priced answers in these colors.
+   2 Southern Air Temple  [engine]
+       Southern Air Temple puts a +1/+1 counter on your whole team again and again. With Brad
+       Boimler every one of them gets an extra counter.
+   1 Dawnwing Marshal  [engine]
+       Feeds Captain Jean-Luc Picard, which makes a creature token whenever you cast a spell; this
+       card makes that happen.
+  23 Plains  [land]
+       Plains: 35 of the deck's 35 colored mana symbols are W.
+
+Pins: 3 Mai, Jaded Edge
+R. Commons and uncommons 60, rares 0, mythics 0, lands 23. Plan: Spells Matter. 
+   3 Mai, Jaded Edge  [pin]
+   4 Pit Automaton  [partner]
+       {T} for {C}{C} that only abilities can use. Exhaust is an ability, so it pays two of the {3}
+       every game, and the 0/4 defender holds the ground meanwhile. Leave its copy mode alone here.
+   4 Ancestral Anger  [partner]
+       Ancestral Anger is a 1-mana sorcery that replaces itself, adds power on top and gets Mai past
+       a blocker: one more trigger for Mai.
+   2 Zuko, Exiled Prince  [partner]
+       Firebending 3 is exactly her exhaust cost. Attack with both, pay after blocks, and all your
+       lands are free for tricks.
+   4 Dreadmaw's Ire  [partner]
+       Dreadmaw's Ire is a 1-mana instant that adds power on top and gets Mai past a blocker: one
+       more trigger for Mai.
+   4 Impolite Entrance  [partner]
+       Impolite Entrance is a 1-mana sorcery that replaces itself and gets Mai past a blocker: one
+       more trigger for Mai.
+   2 Tomik, Izzet Sparkmage  [partner]
+       Cheap noncreature spells feed both: Mai (+1/+1 for the turn) and Tomik (+1/+1 for the turn).
+       Two threats on one fuel, so one removal spell doesn't end the plan.
+   3 Runescale Stormbrood // Chilling Screech  [engine]
+       Removal on a 2/4 flying body for 4 mana.
+   4 Manhole Missile  [engine]
+       Removal: deals with a creature worth about 3.0 mana for 2 mana.
+   4 Unsubtle Mockery  [engine]
+       Removal: deals with a creature worth about 3.5 mana for 3 mana.
+   2 Iron-Fist Pulverizer  [engine]
+       Pays off the deck's plan: each time you cast a spell, it burns the opponent.
+   1 Tetsuko Umezawa, Pursuer  [engine]
+       Next in line for the same job as Runescale Stormbrood.
+  23 Mountain  [land]
+       Mountain: 33 of the deck's 33 colored mana symbols are R.
+
+Pins: 2 Deanna Troi, Psychic Counsel, 2 Troubling Tribbles, 4 Impact Tremors
+WR. Commons and uncommons 56, rares 4, mythics 0, lands 23. Plan: Go Wide. 
+   2 Deanna Troi, Psychic Counsel  [pin]
+   2 Troubling Tribbles  [pin]
+   4 Impact Tremors  [pin]
+   4 Dalkovan Packbeasts  [partner]
+       Dalkovan Packbeasts keeps making bodies, and Impact Tremors triggers for each.
+   4 Hop to It  [partner]
+       Three bodies for three mana. With her in play they arrive as three 2/2s: six power from one
+       card.
+   4 Fishing Pole  [partner]
+       Fishing Pole keeps making bodies, and Impact Tremors triggers for each.
+   3 Shocking Sharpshooter  [partner]
+       Creatures entering feed both: Impact Tremors (deals damage) and Shocking Sharpshooter (deals
+       damage). Two threats on one fuel, so one removal spell doesn't end the plan.
+   4 Lightning Helix  [engine]
+       Removal: one of the best-priced answers in these colors.
+   4 Bovine Intervention  [engine]
+       Removal: one of the best-priced answers in these colors.
+   2 Southern Air Temple  [engine]
+       Makes your creatures better, and the deck has plenty of them.
+   4 Brimstone Roundup  [engine]
+       Brimstone Roundup keeps making bodies, and Impact Tremors triggers for each.
+   4 Dedicated Commons  [land]
+       Dual land for R/W, usually untapped.
+   4 Raucous Carnival  [land]
+       Dual land for R/W, usually untapped.
+   9 Plains  [land]
+       Plains: 22 of the deck's 37 colored mana symbols are W.
+   6 Mountain  [land]
+       Mountain: 15 of the deck's 37 colored mana symbols are R.
+
+The list copied from the page in pass 2, as MTG Arena reads it:
+  Deck
+  4 Oberth-Class Starship
+  3 Brad Boimler, Eager Ensign
+  2 Captain Jean-Luc Picard
+  2 Adagia, Windswept Bastion
+  4 Conquest Mission
+  2 U.S.S. Cerritos, Following Up
+  4 Tactical Officer
+  4 Wanderbrine Trapper
+  3 Summon: Primal Garuda
+  4 Bovine Intervention
+  4 Harsh Annotation
+  2 Southern Air Temple
+  1 Dawnwing Marshal
+  21 Plains
+
+====================================================================================================
+RESULT   74 of 74 checks pass.
+====================================================================================================

@@ -1,0 +1,595 @@
+====================================================================================================
+BREWER'S CODEX   Milestone C3 results   spec v2.2-codex-bridge-cli
+====================================================================================================
+Cards 5460, sets 44, curated cards 35.  Source fingerprint 862c2144-e08a9dee.
+Node v22.23.5, HeadlessChrome/158.0.8127.107 headless, Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
+
+====================================================================================================
+PASS 1   Everything from before, and the Sheet Link window
+====================================================================================================
+  PASS  all 74 checks of Milestone C2 pass, the 49 of Milestone C1 among them  (RESULT 74 of 74
+        checks pass. Details: milestone_c2_results.txt and milestone_c1_results.txt)
+  PASS  the whole page stands in less than 400 ms, also with the new window in it  (from disk 309
+        ms, from disk #TRK-005 308 ms, over http 315 ms, over http #TRK-005 271 ms)
+  PASS  no console message and no page error in any of those visits
+  PASS  opened from disk, "Sheet Link" shows the example address with <github-user> already selected
+        (a real mouse click on the button in the top bar)
+  PASS  typing your GitHub name over it changes both formulas at once 
+        (https://example.github.io/brewers-codex/codex.html)
+  PASS  Copy Standard_Cards!S1 formula puts exactly the tested formula on the clipboard, in one line
+        (143 characters, read back from the clipboard)
+  PASS  Copy Deck_Builder!G1 formula does the same for the seed card  (295 characters)
+  PASS  Esc, Close and a click beside the window close it, and the arrow keys do not turn pages
+        behind it
+  PASS  the address is remembered for the next time 
+        (https://example.github.io/brewers-codex/codex.html)
+  PASS  the address box takes what people paste: a GitHub name, the repository page, the folder, a
+        link to a card  (9 forms accepted; an empty box, plain words and a file on your disk switch
+        the copy buttons off)
+  PASS  if the browser refuses to copy, the formula is selected and the window says which keys to
+        press
+  PASS  opened from https://example.github.io the address is filled in, and one click copies the
+        finished formula  (the browser was given these files under that address; the window opened
+        in 16 ms)
+  PASS  the window opens in less than 400 ms  (16 ms)
+  PASS  the folder address that GitHub's "Visit site" opens leads on to codex.html and keeps the
+        card  (https://example.github.io/brewers-codex/#TRK-079)
+  PASS  on any other web server it takes that server's address
+  PASS  on a phone (390 pixels) the window fits, shows the whole formula, and copies it
+  PASS  no console message and no page error in any of these visits
+
+====================================================================================================
+PASS 2   Every row of Standard_Cards finds its card
+====================================================================================================
+  PASS  page, guide and the Google test hold the same two formulas, letter for letter 
+        (sheets/google_sheets_setup.md, codex.html, tests/sheets_links.json)
+  PASS  the copied formula, run on the real tab, fills S1 with "Codex Dossier" and gives every row a
+        link that shows the card name  (5,720 rows, columns A to F as in the sheet. A stand-in for
+        Google Sheets runs the text of the formula)
+  PASS  these are the very links that a real Google Sheet made on 2026-12-15, all 5,720 of them 
+        (fingerprint 97422112e467795a... on both sides)
+  PASS  every row leads to exactly its own card  (5,200 single cards, 260 fronts and 260 backs)
+  PASS  that includes every unusual name  (423 rows with an apostrophe, 892 rows with a comma, 520
+        rows with two faces, 288 rows with a hyphen, 13 rows with an accent or another letter
+        outside English, 4 rows with three dots, 21 rows with an exclamation or question mark, 30
+        rows with a colon, 15 rows with an ampersand, 1 row with double quotes, 14 rows with a
+        digit)
+  PASS  the hard cases that the handoff names all arrive  (Glóin the Mighty:
+        #HOB-Gl%C3%B3in%20the%20Mighty%20%2F%2F%20Easy%20Pickings; Thrór's Map:
+        #HOB-Thr%C3%B3r%27s%20Map; Bartolomé del Presidio: #LCI-Bartolom%C3%A9%20del%20Presidio; I'm
+        a Doctor, Not a . . .: #TRK-I%27m%20a%20Doctor%2C%20Not%20a%20.%20.%20.; Set Phasers to . .
+        .: #TRK-Set%20Phasers%20to%20.%20.%20.)
+  PASS  every link was opened in headless Chrome, and the right page came up each time  (5,460
+        addresses for the 5,720 rows, because a front and its back share one. Median 36 ms)
+  PASS  without a console message or a page error
+  PASS  a link still works when another program has encoded it a second time, changed its case, or
+        left some characters as they are  (all 5,720 rows in three spellings, and three of them in
+        Chrome)
+  PASS  the optional seed link gives what Google gave: front names, a back name, full names, small
+        letters, quotes and accents  (9 recorded cases, "Not in the Codex" for an unknown name and
+        an empty cell for an empty C1 among them)
+  PASS  and every name in the tab, typed into C1, opens a card of that name  (5,970 different names)
+
+====================================================================================================
+PASS 3   curate_codex.js, and every hand-written value
+====================================================================================================
+  PASS  scan TRK 046-090 prints all 45 blue cards with number, name, cost, rarity, type, tier,
+        curated mark, text and seats  (TRK 046-090: 45 cards. 18 of tier 2 or 3, 9 of tier 0 or 1
+        with unusual rules wording, 18 that stand as they are. 12 curated.)
+  PASS  it puts the build-arounds of tier 2 and 3 first with their best partners, then the cards
+        whose wording hides a rules trick  (18 build-arounds. Scotty, the Saboteur and the
+        Bird-of-Prey were found that way: the compiler had them at tier 1)
+  PASS  it also takes sets without collector numbers and single cards by name, and answers a wrong
+        call with a hint  (TRK has the numbers 001 to 306. Nothing is in 400-500.)
+  PASS  status counts cards, tier 2 and 3 build-arounds and curated sheets for every set  (Star
+        Trek: 306 cards, 128 build-arounds, 34 curated)
+  PASS  status TRK draws the map of all 306 collector numbers, and every sign on it is right
+  PASS  taken out and merged in again, in two halves and in either order, the 12 blue sheets give
+        the delivered project byte for byte  (merge writes TRK_overrides.json, builds, and the
+        result does not depend on the order)
+  PASS  it prints what is new on each sheet and which files go to GitHub  (TRK_overrides.json,
+        TRK.js and codex_manifest.js)
+  PASS  merge --dry-run checks the example patch of the README and writes nothing
+  PASS  merge adds it and changes three files  (data/codex_manifest.js,
+        data/curated/TRK_overrides.json, data/sets/TRK.js)
+  PASS  the same merge a second time changes nothing
+  PASS  and the page built from it shows the new sheet  (Elim Garak, Simple Tailor)
+  PASS  a patch for a finished sheet changes only what it names, and the report shows it with +, ~
+        and -  (Jett Reno, Problem Solver out, The Caretaker in, one reason changed, everything else
+        as it was)
+  PASS  a set without notes gets its own file  (BLB_overrides.json for Agate-Blade Assassin)
+  PASS  if a file can't be written in the middle of a merge, the notes and the built files go back
+        to what they were  (tried with a locked codex_manifest.js)
+  PASS  32 kinds of broken patches are refused, each with a line that names the card, the place and
+        the mistake  (a key that is no card, the name of another card, a misspelled partner, an
+        unknown channel, an unknown seat, a hero of tier 1, an unknown lane, malformed rule numbers,
+        rules that do not exist, a card as its own partner, a card as its own trap, the fingerprint
+        of another text, no fingerprint, a direction of another channel, no direction, a rescue for
+        a weakness the card does not have, a partner that is also a trap, the same partner twice, a
+        line the card does not have, a misspelled field, numbers out of range, a note that replaces
+        nothing, a removal of something that is not there, an unfinished sentence, a symbol that is
+        no mana, an empty reason, a field that only the build sets, a patch for another set, an
+        empty patch, broken JSON, the same card twice, a good sheet next to a bad one)
+  PASS  none of them changed a single file, not even the one with a good sheet in it  (124 files
+        compared)
+  PASS  with all 90 generated files deleted, one build brings them back byte for byte
+  PASS  and 100% of the hand-written values are in the rebuilt page data  (C1: 803 values on 11
+        cards, C2 White: 1,124 on 13, C3 Blue: 1,206 on 12)
+  PASS  12 sheets from #046 to #090, all of tier 2 or 3, each with a turn sequence, at least four
+        rules notes that name their rule, partners, and a near-miss trap  (#047 The Caretaker, #054
+        Dominion Saboteur, #061 Gwyndala, #063 H.M.S. Bounty, #067 Jett Reno, #068 Kobayashi Maru
+        Scenario, #069 Lieutenant Commander Data, #070 Lt. Cmdr. Geordi La Forge, #074 Mr. Spock,
+        #077 Romulan Bird-of-Prey, #079 Scotty, #090 Zefram Cochrane)
+  PASS  every rule number on every hand-written sheet exists in the Comprehensive Rules of
+        2026-11-06  (588 citations of 123 rules)
+  PASS  most pinned partners of the new sheets are commons and uncommons  (71 of 90)
+  PASS  and so does every rule number that the program itself can print  (72 rules)
+  PASS  the folder fits GitHub's upload page in two drags, with .nojekyll and index.html in place 
+        (data: 97 files, the rest: 23. The limits are 100 files a drag and 25 MB a file; the largest
+        is data/engine_pool.js, 4.3 MB)
+  PASS  the README has the five publishing steps and the scan, merge and status commands for #091 to
+        #306, and every file it names exists
+  PASS  every command in the README runs  (16 commands)
+  PASS  no price, popularity rank or collection count is in any public file
+  PASS  the deck engine event_ledger_v06_2.js is the frozen file, byte for byte
+  PASS  and all these tests left the project itself untouched
+
+====================================================================================================
+WHAT WAS TESTED WHERE
+====================================================================================================
+  In a real Google Sheet, on 2026-12-15: both formulas, with the columns A to F of all 5,720 rows
+    in a temporary spreadsheet. Every row gave a clickable link, none an error. The links were right
+    again after sorting Z to A, with a filter on the Set column, and with column S added by "Insert
+    1 column right". Blank rows stayed blank. That spreadsheet is in the trash now. Your own
+    workbook was only read.
+  In headless Chrome, by this program: the page, the Sheet Link window and all 5,460 link
+    addresses.
+  Not tested: a live GitHub Pages address and clicks in your own sheet, because both need your
+    account. The browser was given the same files under https://example.github.io/brewers-codex/
+    instead.
+
+====================================================================================================
+THE TWO FORMULAS   for the address https://example.github.io/brewers-codex/codex.html
+====================================================================================================
+Standard_Cards!S1
+={"Codex Dossier"; ARRAYFORMULA(IF(D2:D="",, HYPERLINK("https://example.github.io/brewers-codex/codex.html#"&F2:F&"-"&ENCODEURL(D2:D), E2:E)))}
+
+Deck_Builder!G1, optional
+=IF($C$1="",, LET(card, XLOOKUP($C$1, Standard_Cards!$E:$E, Standard_Cards!$D:$D, $C$1), set, XLOOKUP(card, Standard_Cards!$D:$D, Standard_Cards!$F:$F, ""), IF(set="", "Not in the Codex", HYPERLINK("https://example.github.io/brewers-codex/codex.html#"&set&"-"&ENCODEURL(card), "Open dossier"))))
+
+====================================================================================================
+CHANGED SINCE MILESTONE C2, besides the new files
+====================================================================================================
+  Rulebook: the Comprehensive Rules of November 6, 2026 moved Sagas from section 714 to 715 and
+    station cards from 721 to 722. Four citations from Milestone C1 still had the old numbers and
+    are corrected: 722.2b on TRK-001 and TRK-003, 715.2b on TRK-005, 722.2 on TRK-007. Nothing else
+    on the sheets of C1 and C2 was touched.
+  Automatic sheets: 30 of the 5,460 records read differently. Six cards whose modes can each be
+    chosen only once are no longer called repeating (Kobayashi Maru Scenario, Demonic Pact, Silent
+    Hallcreeper, Three Bowls of Porridge, Gollum, Riddle Master and Zuko, Conflicted). Seventeen
+    creatures that get trample, menace, flying or "can't be blocked" from the same ability that
+    makes them bigger are no longer called easy to block (Otter-Penguin, Merfolk Cave-Diver, Sahagin
+    and others). On six more cards the counters are credited to the right place (Romulan
+    Bird-of-Prey, Sumala Sentry, Claim the Kingdom, Terrasymbiosis, Stalwart Successor, Stocking the
+    Pantry). Sumala Sentry and Pyrotechnic Performer trigger each time a creature is turned face up,
+    so they moved from tier 1 to tier 2. No other tier changed.
+  Partner lists: Geordi La Forge doubles counters on artifacts only, so no list claims any more
+    that he doubles them on Planets, which are lands. Mr. Spock's lines now say that he turns one
+    draw into two.
+  Page: a link is decoded up to three times, and a second face can be named alone when only one
+    card of the set has it.
+
+====================================================================================================
+THE TRIAGE   Star Trek #046 to #090, the blue cards
+====================================================================================================
+  #046  tier 2  Anthropological Mission  left out: a steady draw engine without a rules
+            trick. It is a partner on Spock's sheet
+  #047  tier 3  The Caretaker  CURATED
+  #048  tier 2  Cetacean Ops  left out: grows by one for each noncreature spell, and that
+            is all. Co-pilot on three of the new sheets
+  #049  tier 1  Cloak and Phaser
+  #050  tier 1  Cloistered Telepath
+  #051  tier 1  Consider the Prime Directive
+  #052  tier 2  Data, New Life  left out: grows by one for each card. Partner on the
+            sheets of Spock and the Saboteur
+  #053  tier 2  Deep Space Scan  left out: one big draw spell, and the compiled sheet
+            counts it
+  #054  tier 1, 2 by hand  Dominion Saboteur  CURATED
+  #055  tier 1  Emergency Holographic Crew
+  #056  tier 1  Energize
+  #057  tier 1  Ensign Pavel Chekov  left out: a one-time effect as he enters
+  #058  tier 1  Enterprise NX-01
+  #059  tier 1  Federation Probe
+  #060  tier 1  Guidance Failure
+  #061  tier 2  Gwyndala, the Progeny  CURATED
+  #062  tier 1  Highly Illogical
+  #063  tier 3  H.M.S. Bounty, Unlikely Timeship  CURATED
+  #064  tier 1  Hoshi Sato, Exolinguist
+  #065  tier 0  Humpback Whales
+  #066  tier 1  Interstellar Effigy
+  #067  tier 2  Jett Reno, Problem Solver  CURATED
+  #068  tier 2  Kobayashi Maru Scenario  CURATED
+  #069  tier 2  Lieutenant Commander Data  CURATED
+  #070  tier 3  Lt. Cmdr. Geordi La Forge  CURATED
+  #071  tier 1  Make It So
+  #072  tier 1  Marooned
+  #073  tier 2  Melkotian Adjudicator  left out: Jett Reno's trigger without her second
+            line. Co-pilot on two sheets
+  #074  tier 3  Mr. Spock, Science Officer  CURATED
+  #075  tier 2  Nyota Uhura, Communications  left out: depends on what the opponent casts,
+            so no card of yours can feed her
+  #076  tier 1  Open Communications
+  #077  tier 1, 2 by hand  Romulan Bird-of-Prey  CURATED
+  #078  tier 1  Rules of Acquisition  left out: a one-time effect. Its trick, handing over
+            the last mode, is on the Kobayashi sheet
+  #079  tier 1, 3 by hand  Scotty, Miracle Worker  CURATED
+  #080  tier 2  Seven of Nine, Unassimilated  left out: steady card selection that asks
+            for five and seven different lands. Nothing hidden in it
+  #081  tier 1  Starfleet Spanner Jockey  left out: a plain body with a condition
+  #082  tier 1  Subcommander T'Pol  left out: a one-time effect. Her trick, countering
+            Abandon Ship, is on the Kobayashi sheet
+  #083  tier 1  Suurok-Class Science Vessel
+  #084  tier 2  Suus Mahna Practitioner  left out: taps one creature a turn. No growth and
+            no rules trick
+  #085  tier 1  Test of Priorities  left out: a one-time effect. Partner on three of the
+            new sheets
+  #086  tier 1  Those Old Scientists
+  #087  tier 2  V'Ger, the Intruder  left out: a seven-mana finisher. The compiled sheet
+            says it all
+  #088  tier 1  Vulcan Mind-Meld  left out: a one-time effect
+  #089  tier 1  Wesley Crusher, Starfleet Cadet
+  #090  tier 2  Zefram Cochrane, Warp Pioneer  CURATED
+  Cards without a remark are one-time effects, answers or plain bodies of tier 0 or 1. Their compiled sheets stand as they are.
+
+====================================================================================================
+THE NEW SHEETS
+====================================================================================================
+
+TRK-047  The Caretaker  {5}{U}  rare  tier 3
+  Every turn with a dilemma in it ends with a free spell from the opponent's library. Yours and
+  theirs both count, so it can be two spells a round.
+  Turns 1 to 5: Play cards that ask you to choose more than once: Elven Raft-Steerer, Kobayashi
+    Maru Scenario, or Tea, Earl Grey, Hot kept for later.
+  Turn 6: Cast him in a turn that has a dilemma anyway, such as a land drop with Elven
+    Raft-Steerer in play. He pays out at this very end step.
+  Their turn: Cast a modal instant or sacrifice the Tea before their end step. That is the second
+    free spell.
+  loophole: Two free spells a round. It says each end step, not your end step. A modal instant on
+    the opponent's turn sets it off there as well. [700.17, 603.4]
+  hidden mode: The choice may come first. He only asks whether you faced a dilemma this turn. One
+    from your upkeep counts, even if he was cast after it. [603.4, 700.17]
+  hidden mode: An Elemental with friends. His type line says Elemental. Twinflame Travelers makes
+    his ability trigger a second time, so each end step gives two spells. [603.2d]
+  hidden mode: Now or never. You cast the card while the ability resolves, even a creature or a
+    sorcery. X is 0, and no other casting cost can replace the free one, but kicker may be paid on
+    top. [608.2g, 107.3b, 118.9a, 118.9d]
+  trap: The end step is too late. If you have not faced a dilemma when the end step begins, the
+    ability does not trigger. A modal instant cast during that step does nothing for him. [603.4]
+  trap: Blinking him costs the spell. Test of Priorities can save him from removal, but he comes
+    back after the end step has begun. He was not there to trigger. [603.2, 513.2]
+  partners: Elven Raft-Steerer; Kobayashi Maru Scenario; Tea, Earl Grey, Hot; Test of Priorities;
+    Twinflame Travelers; Seven of Nine; Melkotian Adjudicator
+  near-miss traps: Highly Illogical (Kicker is not a mode)
+
+TRK-054  Dominion Saboteur  {4}{U}  uncommon  tier 2
+  It is a second copy of the best artifact or creature in play, with all its counters and without
+  the legend rule. Its ceiling is the ceiling of what it copies.
+  Before turn 5: Put something worth copying into play: a ship with charge counters, a legend, a
+    creature full of counters.
+  Turn 5: Copy a ship that is past its line. The copy is past it too, and flies next turn.
+  When you are behind: Copy the opponent's best artifact or creature. It does not have to be
+    yours.
+  loophole: The ship comes fully charged. Copy a Spacecraft with eight charge counters and yours
+    enters with eight. It is an artifact creature from the first moment. Only summoning sickness
+    holds it back a turn. [707.5, 614.12, 722.2b, 302.6]
+  loophole: Two of the same legend. The copy is not legendary, so the legend rule never looks at
+    it. Two Mr. Spocks turn every draw into four cards. [704.5j, 707.9b]
+  hidden mode: It brings the arrival along. It enters as the copy, so "when this enters" abilities
+    of the original trigger for you. [707.5]
+  hidden mode: It never targets. Ward and hexproof do not stop it, and neither does the cloak of a
+    Romulan Bird-of-Prey. [115.10]
+  trap: It copies the card, not its day. Printed values are copied, and then the counters are
+    added. Equipment, a pump spell or the crew of a Vehicle do not come along. [707.2]
+  trap: Bad counters come too. It takes every kind of counter. A copy of a stunned creature has
+    its stun counters, and -1/-1 counters arrive as well. [122.1d, 704.5f]
+  partners: Enterprise NX-01; Suurok-Class Science Vessel; Mr. Spock, Science Officer; Lt. Cmdr.
+    Geordi La Forge; H.M.S. Bounty, Unlikely Timeship; Data, New Life
+  near-miss traps: Moonshadow (It would get both sets)
+
+TRK-061  Gwyndala, the Progeny  {1}{U}  rare  tier 2
+  For {2} the Heirloom becomes your best Equipment, already attached, at instant speed and as often
+  as you can pay. Nobody ever pays the equip cost.
+  Turn 2: Cast her. With the Heirloom on she is a 2/2.
+  Turn 3: Play a one-mana Equipment such as Vibranium Energy Daggers and keep {2}. After blocks
+    the Heirloom becomes a second pair: 3/3.
+  Later: Pay the Heirloom's own equip {2} once to move it to a flier. From then on that flier
+    carries your best Equipment each turn for {2}.
+  loophole: Skip the equip cost. The token stays attached while it changes. As a copy of Doc Ock's
+    Tentacles it gives +4/+4 for {2}, and the equip {5} is never paid. [707.4, 301.5b]
+  loophole: Wait for the blocks. The ability has no timing limit. The opponent blocks a 2/2 and
+    meets a double striker. [117.1b, 510.4]
+  hidden mode: Every token changes. A second Equipment token, such as the Axe of Iron Hills
+    Blacksmith, becomes a copy for the same {2}. One that arrives later in the turn stays as it is.
+    [611.2c]
+  trap: Legendary Equipment pays with its life. A copy of a legendary Equipment has the same name
+    and is legendary too. You keep one, and the other goes to the graveyard. [704.5j]
+  trap: Nothing enters. The token changes on the battlefield. "When this Equipment enters" does
+    nothing, and job select makes no second Hero. [707.4]
+  trap: Counters stay on the original. Only the printed card is copied. A growing Equipment such
+    as Chainsaw gives the token nothing. [707.2]
+  partners: Vibranium Energy Daggers; Fireshrieker; Spider-Suit; Thief's Knife; Doc Ock's
+    Tentacles; Genji Glove; Iron Hills Blacksmith
+  near-miss traps: Excalibur II (Legendary, and empty)
+
+TRK-063  H.M.S. Bounty, Unlikely Timeship  {4}{U}  rare  tier 3
+  Each hit draws a card, and the first turn in which it connects ends with an extra turn. If it hits
+  more than once in that turn, you take one for each hit.
+  Turn 5: Cast it and fetch a Whale: Starbreach Whale for speed, Humpback Whales for power.
+    Station at once with whatever is untapped.
+  The turn it reaches eight: Cast Starbreach Whale for its warp cost before combat. You control a
+    Whale, and that is all the ability asks.
+  With Fireshrieker on: Both strikes trigger before an extra turn has begun. That is two cards and
+    two extra turns.
+  loophole: Two hits, two extra turns. The ability asks whether an extra turn has begun, not
+    whether one is waiting. Two triggers in the same turn both find that none has begun, and each
+    adds a turn. [608.2c, 500.7, 702.4b]
+  hidden mode: A Whale for two mana. Starbreach Whale has warp {1}{U}. It leaves at the next end
+    step, long after combat damage. [702.185a]
+  hidden mode: Whales work twice. Humpback Whales have vigilance. Attack with them first and
+    station for five after combat. [702.20b, 702.184a]
+  trap: The Whale must still be there. You need it when the trigger resolves. If they remove your
+    only Whale in response, you still draw, but the extra turn is gone. [608.2c]
+  trap: A borrowed body is not enough. An effect that turns the ship into a creature lets it
+    attack. The card and the extra turn still need eight counters. [722.2a]
+  partners: Starbreach Whale; Humpback Whales; Lt. Cmdr. Geordi La Forge; Zefram Cochrane, Warp
+    Pioneer; Fireshrieker; Genji Glove; Dominion Saboteur; Cetacean Ops
+  near-miss traps: Synthesizer Labship (It flies, but it doesn't pay)
+
+TRK-067  Jett Reno, Problem Solver  {1}{U}  uncommon  tier 2
+  Every tap is a look at your next card, and from 4 power on it is a card. Any reason to tap counts:
+  an attack, a ship, a Vehicle, even mana.
+  Turn 2: Cast her. With a ship or Springleaf Drum in play she can be tapped the same turn.
+  Turns 3 to 5: Tap her once each turn and play cards that ask you to choose. Three dilemmas make
+    her a 4/5.
+  From 4 power on: Each tap draws a card. Now untap her with Elven Raft-Steerer or D'Vana Tendi
+    and do it twice.
+  loophole: Tapped to pay is tapped. Station, crew and Springleaf Drum all tap her as a cost. None
+    of them uses a {T} on her, so she can pay on the turn she arrives. [603.2e, 302.6]
+  hidden mode: The power check comes late. Her power counts when the ability resolves. Tap her at
+    3 power, answer with a modal instant, and the surveil becomes a card. [608.2h, 603.3]
+  hidden mode: She still draws when they kill her. If she leaves in response, her last power
+    counts. With 4 or more you draw. [608.2h, 113.7a]
+  trap: Two choices, one dilemma. One spell or ability is one dilemma, however many modes you
+    choose. One counter. [700.17]
+  partners: Springleaf Drum; Cargo Ship; Test of Priorities; Elven Raft-Steerer; D'Vana Tendi,
+    Optimistic Ensign; Nanoform Sentinel; Brad Boimler, Eager Ensign; Melkotian Adjudicator
+  near-miss traps: Wesley Crusher, Starfleet Cadet (Choose two, get one)
+
+TRK-068  Kobayashi Maru Scenario  {1}{U}{U}  mythic  tier 2
+  Three mana buys two cards, two bodies and a bounce over three turns. Then it has to go, and if it
+  goes to your opponent, it wins you the game.
+  Turn 3: Cast it. Nothing happens until your next upkeep.
+  Your next three upkeeps: Two cards, two Officers, one bounce, in the order you need them.
+    Abandon Ship can wait until it is the only one left.
+  The turn of the third mode: It must be gone before your next upkeep. Give it away with Rules of
+    Acquisition, and Abandon Ship is the only mode your opponent can choose.
+  loophole: Hand over the last mode. The chosen modes stay with the enchantment. Give it away
+    after the third one. In their upkeep your opponent must choose Abandon Ship and loses. [700.2b,
+    109.5, 104.3e]
+  loophole: T'Pol defuses it for good. With Abandon Ship on the stack, flash in Subcommander T'Pol
+    and counter it. The mode still counts as chosen. No mode is left, so it never does anything
+    again. [700.2b, 113.7a]
+  loophole: A fresh list. If it leaves and comes back, it is a new object and all four modes are
+    open again. Fear of Isolation picks it up as a cost and adds a 2/3 flier. [400.7]
+  hidden mode: Hail without a target. It says up to one target. You can choose the mode with
+    nothing to bounce, just to buy a turn. [700.2b]
+  trap: Too late in the upkeep. Once Abandon Ship is on the stack, removing the enchantment does
+    not help. The ability resolves without it. [113.7a]
+  trap: Two of them, two clocks. Each copy keeps its own list. Two in play give you double value
+    and two bombs. [700.2b]
+  partners: Jett Reno, Problem Solver; Fear of Isolation; Ice Out; Get Out; Rules of Acquisition;
+    Stiltzkin, Moogle Merchant; Harmless Offering; Subcommander T'Pol; Demonic Pact
+  near-miss traps: Consider the Prime Directive (It counters spells only); Shifting Grift (It
+    needs their enchantment)
+
+TRK-069  Lieutenant Commander Data  {2}{U}  mythic  tier 2
+  He grows with every noncreature spell, theirs included, and turns any three counters into a card.
+  Counters that hurt you are as good as the others.
+  Turn 3: Cast him, best with a one-mana spell to follow.
+  Every turn after: Keep {1} open. If they try to remove him, take his counters off three at a
+    time and draw.
+  With a weighed-down creature: Pay {1} and take three -1/-1 counters off Encumbered Reejerey. You
+    draw a card and own a 5/4.
+  loophole: Pay with the bad counters. The cost takes any three counters from creatures you
+    control, from one or from several. -1/-1 counters and stun counters are fine. [602.1a, 122.1]
+  loophole: Nothing is lost. The counters are a cost, so you can spend them in response to
+    removal. Nine counters and {3} are three cards before he dies. [602.1a, 117.1b]
+  hidden mode: Their spells feed him first. It says a player. Their Shock triggers him, and the
+    counter arrives before the damage: a 3/3 survives. [603.3]
+  trap: Ships can be grounded. Charge counters pay only while the Spacecraft is a creature. Take
+    three from a ship at eight and it drops below its line. [722.2b]
+  trap: Some bodies live on counters. A creature with 0 printed toughness dies when you take its
+    last +1/+1 counter. [704.5f]
+  partners: Pym Particles; Open Communications; Encumbered Reejerey; Moonshadow; Creakwood
+    Safewright; Loch Mare; Cetacean Ops
+  near-miss traps: Test of Priorities (It saves the body, not the counters)
+
+TRK-070  Lt. Cmdr. Geordi La Forge  {2}{U}  rare  tier 3
+  Every charge counter counts twice, from a station, from a spell and from the moment a ship enters.
+  Your ships need half the crew.
+  Turn 2: A cheap ship: Wurmwall Sweeper, or Romulan Bird-of-Prey.
+  Turn 3: Cast him and station with him at once. 3 power becomes six counters, enough for most of
+    the cheap ships.
+  Later ships: Keep him in play when you cast them. Counters that a ship enters with are doubled
+    too.
+  loophole: Arriving with counters counts. A ship that enters with charge counters has them put
+    on. Zefram's two become four, and the seven from Picard become fourteen. [122.6, 614.12]
+  loophole: Borrowed counters that stay. Point Systems Override at your own ship. It puts on ten
+    and takes ten away later. With him it puts on twenty, so ten remain. [614.16, 603.7]
+  loophole: Add first, then double. With Boimler's bonus on, you choose the order. One counter
+    becomes two, and then four. [616.1, 616.1f]
+  trap: Planets are lands. He only doubles counters on artifacts. Uthros and the other Planets are
+    lands and fill up at normal speed. [205.3i]
+  trap: Don't lend it to the enemy. Systems Override on their ship doubles as well. They get it
+    back with ten counters they did not have. [614.16]
+  partners: Suurok-Class Science Vessel; Enterprise NX-01; Drill Too Deep; Warp Core; Galvanizing
+    Sawship; Systems Override; Brad Boimler, Eager Ensign; Zefram Cochrane, Warp Pioneer
+  near-miss traps: Uthros, Titanic Godcore (A Planet is no artifact); Engineered Explosives (It
+    overshoots)
+
+TRK-074  Mr. Spock, Science Officer  {2}{U}{U}  mythic  tier 3
+  Every card you draw is two. Your draw step, each cantrip and each loot are a card better for the
+  rest of the game.
+  Turn 4: Cast him. If he lives until your next draw step, he has already paid for himself.
+  Turn 5: With five mana, add a one-mana cantrip in the same turn: {U} for two cards.
+  Every turn after: Cards that wait for your second draw trigger in your draw step, without any
+    help. Keep an eye on your library.
+  loophole: The second card is free. Your draw step is now two draws. Everything that says "your
+    second card each turn" triggers there, every turn. [121.2, 614.11]
+  loophole: Two of him make four. Dominion Saboteur copies him without the legend rule. Each
+    effect changes a draw once, so one becomes two and two become four. [614.5, 616.1]
+  hidden mode: Loot turns into profit. "Draw a card, then discard a card": he doubles the draw and
+    leaves the discard alone. [614.11a]
+  trap: Taking is not drawing. A card put into your hand without the word draw is not doubled.
+    [121.5]
+  trap: It is not optional. With few cards left, your own draw step can lose the game. Two cards a
+    turn empty a library twice as fast. [104.3c, 704.5b]
+  partners: Mischievous Mystic; Open Communications; Anthropological Mission; Pond Prophet;
+    Erudite Wizard; Dominion Saboteur; Data, New Life; Clinquant Skymage
+  near-miss traps: Hoshi Sato, Exolinguist (She does not draw)
+
+TRK-077  Romulan Bird-of-Prey  {1}{U}  rare  tier 2
+  Four noncreature spells make a 4/4 flier for two mana, and no creature has to tap for it. Until
+  then your opponents can't target it.
+  Turn 2: Cast it. From now on each noncreature spell puts on two counters.
+  Turn 3: Warp Core is a spell and a battery: two counters for casting it, two more for {1}.
+  The turn it reaches eight: It has been in play since turn 2, so it attacks at once: 4 damage in
+    the air.
+  loophole: Finish it on their turn. Stop at six. An instant at the end of their turn makes it a
+    creature when sorceries are too late, and it attacks in your turn. [722.2b, 302.6]
+  hidden mode: No crew needed. The trigger works without station, so creature removal can't slow
+    it down. Still, one station by a creature with 4 power saves two spells. [702.184a]
+  trap: The cloak is gone for good. From eight counters on it is always a creature. Hold a
+    one-mana hexproof spell for the first removal. [722.2b, 702.11b]
+  trap: No ninth counter. The trigger checks twice, when you cast and when it resolves. If the
+    ship is a creature at either time, nothing happens. [603.4]
+  partners: Warp Core; Lt. Cmdr. Geordi La Forge; Open Communications; Zefram Cochrane, Warp
+    Pioneer; Shore Up; Lieutenant Commander Data; Cetacean Ops
+  near-miss traps: Synthesizer Labship (An early attack costs the cloak)
+
+TRK-079  Scotty, Miracle Worker  {1}{U}{U}  mythic  tier 3
+  Every instant and sorcery in your graveyard is a card in hand again. The price is its normal cost
+  and a creature to pick up, and a creature with a good arrival makes even that a gain.
+  Turns 1 to 3: Cheap creatures with a good arrival, cheap instants and sorceries.
+  Turn 4 or later: Cast him with mana to spare. His ability works at once, so a one-mana spell
+    comes back the same turn.
+  Every turn after: Pay for the best spell in your graveyard, pick up the best creature, and cast
+    that creature again.
+  loophole: A cheaper beam. Open Communications costs {2}{U} from the graveyard. Scotty gives it a
+    second beam me up for its mana cost, {U}. You choose the cheaper one. [702.196a]
+  hidden mode: It need not have been cast. A spell that was discarded or milled can be beamed up
+    like any other. Filling your graveyard is drawing cards. [702.196a]
+  hidden mode: X and kicker work. You choose X as usual, because it is part of the cost you pay.
+    Kicker can be paid on top. [107.3a, 118.9d]
+  hidden mode: Tokens pay too. Return an Officer token. It ceases to exist, but the cost is paid.
+    [111.7, 601.2h]
+  hidden mode: He can go for the others. For a card with a beam me up of its own, such as
+    Energize, Scotty himself can be the creature you return. [702.196b]
+  trap: Each spell only once. It is exiled afterwards, even if it is countered. [702.196a]
+  partners: Pond Prophet; Open Communications; Spyglass Siren; Energize; Federation Probe; Test of
+    Priorities; Academy Instructor; Miles O'Brien, Transporter Ops
+  near-miss traps: Highly Illogical (No counterspell on their turn)
+
+TRK-090  Zefram Cochrane, Warp Pioneer  {2}{U}  uncommon  tier 2
+  One extra artifact from your library each turn, and a head start of two counters for every ship.
+  Both work as long as he stays in play.
+  Turn 3: Cast him before your ships. Only ships that enter after him get the counters.
+  Each of your turns: Look at the top card first. If it is an artifact, cast it from there and
+    keep your hand.
+  When the top card is wrong: Surveil or shuffle it away: Wurmwall Sweeper, Jett Reno, Warp Core.
+  loophole: Online at once. Two counters are enough for every 2+ line. Synthesizer Labship and
+    Lumen-Class Frigate work from the moment they land. [122.6, 722.2a]
+  loophole: Four with Geordi, three with Boimler. Counters that a ship enters with are put on it,
+    so effects that raise the number apply. [122.6, 614.16]
+  hidden mode: Look, then decide. You may look at any time. Look before you surveil or shuffle,
+    and again after you draw. Only while you are casting a spell is the next card hidden. [401.5]
+  trap: One a turn, and only yours. Once during each of your turns, with all costs and timing as
+    usual. Flash does not help on their turn. [601.3]
+  trap: Ships in play get nothing. The counters come only as a ship enters. [614.12]
+  partners: Wurmwall Sweeper; Suurok-Class Science Vessel; Jett Reno, Problem Solver; Warp Core;
+    Synthesizer Labship; Brad Boimler, Eager Ensign; Lt. Cmdr. Geordi La Forge
+  near-miss traps: Uthros, Titanic Godcore (A Planet is a land)
+
+====================================================================================================
+WHAT A REFUSAL LOOKS LIKE
+====================================================================================================
+
+For a misspelled partner:
+REFUSED   black.json has 1 problem. Nothing was written.
+
+  TRK-106 partners.pin[0].name: "Test of Loyality" is no card of the pool. Did you mean "Test of Loyalty"
+      (TRK-134)?
+
+For malformed rule numbers:
+REFUSED   black.json has 5 problems. Nothing was written.
+
+  TRK-106 techAndTraps[0].rules[0]: "CR 700.17" is not a rule number. Write it like 702.184a, with nothing around
+      it.
+  TRK-106 techAndTraps[0].rules[1]: "702.l84a" is not a rule number. Write it like 702.184a, with nothing around
+      it.
+  TRK-106 techAndTraps[0].rules[2]: "702.184A" is not a rule number. Write it like 702.184a, with nothing around
+      it.
+  TRK-106 techAndTraps[0].rules[3]: "700" is not a rule number. Write it like 702.184a, with nothing around it.
+  TRK-106 techAndTraps[0].rules[4]: "700.17." is not a rule number. Write it like 702.184a, with nothing around
+      it.
+
+For rules that do not exist:
+REFUSED   black.json has 3 problems. Nothing was written.
+
+  TRK-106 partners.pin[0].rules[0]: rule 702.999 does not exist: section 702 ends at 702.196 in the rulebook of
+      2026-11-06.
+  TRK-106 partners.pin[0].rules[1]: rule 700.17z does not exist: 700.17 has no lettered parts in the rulebook of
+      2026-11-06.
+  TRK-106 partners.pin[0].rules[2]: rule 735.1 does not exist: the rulebook of 2026-11-06 has no section 735.
+
+For the fingerprint of another text:
+REFUSED   black.json has 1 problem. Nothing was written.
+
+  TRK-106 oracleHash: "0123abcd" is not the fingerprint of the printed text, which is "5b9dc677". The note was
+      written for another text. Read the card again with: node curate_codex.js scan TRK 106.
+
+====================================================================================================
+node curate_codex.js status TRK
+====================================================================================================
+STATUS   TRK, spec v2.2-codex-bridge-cli
+
+  set    cards  tier 2-3   curated  2-3 curated
+  TRK      306       128        34         23%
+
+  TRK by collector number.  C curated   ! tier 2 or 3, automatic sheet   . tier 0 or 1, automatic sheet
+
+  #001  CCCCCCCCCC CCCC.C.... !..C..C.CC .!....CC.. C!...!C!..
+  #051  .!!C...... C.C...CCCC ..!C!.C.C! ...!..!..C !!!.!!.!!.
+  #101  .!...!.!!! .!!.!..!.! !!.....!!. !...!!!..! !!!.....!!
+  #151  ..!......! ..!..!...! !..!....!. ....!!!!.. ....!!....
+  #201  !!.!!!..!. !.!.!!!!.. !...!.!.!. !.!..!!!!! .!!!!.!.!!
+  #251  !!.!!!.... ..!.!.!!.. ..!....... .......... ......!...
+  #301  ......
+
+  #001-045  White: 45 cards, 22 curated, 21 of tier 2 or 3, automatic so far: 21, 32, 42
+  #046-090  Blue: 45 cards, 12 curated, 21 of tier 2 or 3, automatic so far: 46, 48, 52, 53, 73, 75, 80, 84,
+            87
+  #091-136  Black: 46 cards, 0 curated, 24 of tier 2 or 3, automatic so far: 91, 92, 93, 95, 96, 98, 99,
+            102, 106, 108, 109, 110, 112, 113, 115, 118, 120, 121, 122, 128, 129, 131, 135, 136
+  #137-181  Red: 45 cards, 0 curated, 15 of tier 2 or 3, automatic so far: 137, 140, 141, 142, 143, 149,
+            150, 153, 160, 163, 166, 170, 171, 174, 179
+  #182-225  Green: 44 cards, 0 curated, 20 of tier 2 or 3, automatic so far: 185, 186, 187, 188, 195, 196,
+            201, 202, 204, 205, 206, 209, 211, 213, 215, 216, 217, 218, 221, 225
+  #226-258  Multicolor: 33 cards, 0 curated, 21 of tier 2 or 3, automatic so far: 227, 229, 231, 233, 236,
+            237, 238, 239, 240, 242, 243, 244, 245, 247, 249, 250, 251, 252, 254, 255, 256
+  #259-274  Colorless: 16 cards, 0 curated, 5 of tier 2 or 3, automatic so far: 263, 265, 267, 268, 273
+  #275-306  Land: 32 cards, 0 curated, 1 of tier 2 or 3, automatic so far: 297
+
+====================================================================================================
+RESULT   56 of 56 checks pass.
+====================================================================================================
