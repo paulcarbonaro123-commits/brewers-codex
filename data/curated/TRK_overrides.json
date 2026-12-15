@@ -2,8 +2,8 @@
   "spec": "v2.0-codex-signals",
   "layer": "curated",
   "set": "TRK",
-  "about": "Hand-written deep dives for Star Trek. #001 to #010 are in seed_overrides.json. This file has the build-arounds of #011 to #045 (white) and #046 to #090 (blue), and one more partner for #005. Add to it with: node curate_codex.js merge patch.json",
-  "author": "Claude, Milestones C2 and C3",
+  "about": "Hand-written deep dives for Star Trek. #001 to #010 are in seed_overrides.json. This file has the build-arounds of #011 to #045 (white), #046 to #090 (blue) and #091 to #136 (black), and one more partner for #005. Add to it with: node curate_codex.js merge patch.json",
+  "author": "Claude, Milestones C2 and C3, Phase 3 batch B1",
   "authoredOn": "2026-12-15",
   "cards": {
     "TRK-005": {
@@ -4653,6 +4653,2855 @@
             "reason": "It has station, but he can't cast a land off the top, and only Spacecraft get his counters.",
             "rules": [
               "205.3i"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-096": {
+      "name": "Blastoneuron",
+      "oracleHash": "883a9e94",
+      "telemetry": {
+        "ceilingReason": "It drains for 1 as it arrives, plays a small creature a second time, and then drains again whenever cards leave your graveyard. There is no limit per turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Let a cheap creature that is worth copying die, or surveil it away: Virus Beetle, Tenacious Drone."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast it before combat. You drain for 1, and the hasty copy pays once more, attacks, and goes at the end step."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Take one card out of your graveyard: Storied Veteran for {B}, Bonebind Orator for {3}{B}."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Two payments in one: the copy, and the first drain, because a card has just left your graveyard."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The engine. It counts events, not cards, and it works in the opponent's turn too."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_a_small_creature_card",
+            "severity": 2,
+            "note": "As it arrives it needs a creature card with mana value 3 or less in your graveyard. Without one it is a 2/2 flier for four mana."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "It pays for its own arrival",
+          "explanation": "The creature card is exiled while Blastoneuron is in play. A card has left your graveyard, so the first drain follows at once.",
+          "rules": [
+            "603.2",
+            "603.10a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "An edict that costs you nothing",
+          "explanation": "Copy D'Ghor Bloodletter and let each player sacrifice a creature. You give the copy, which would be sacrificed at the end step anyway.",
+          "rules": [
+            "707.2",
+            "608.2d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A copy that stays a turn",
+          "explanation": "If Blastoneuron arrives during an end step, the copy stays until the end step of the next turn. Test of Priorities in the opponent's turn does that, and the copy attacks in yours.",
+          "rules": [
+            "513.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their graveyard hate pays you",
+          "explanation": "If an opponent exiles your graveyard, the cards leave it all the same: one more drain.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Together is once",
+          "explanation": "Cards that leave at the same moment are one event and one drain, however many they are.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A token leaves nothing",
+          "explanation": "The copy goes to the graveyard when it dies, but a token is no card. Nothing drains when it is gone.",
+          "rules": [
+            "108.2b",
+            "111.7"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "graveyard_fuel",
+            "src": 2,
+            "weight": 2,
+            "effect": "copying it",
+            "mvMax": 3,
+            "what": "a small creature"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Virus Beetle",
+            "score": 90,
+            "reason": "A discard for two mana. From the graveyard its copy takes a second card.",
+            "rules": [
+              "707.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tenacious Drone",
+            "score": 88,
+            "reason": "The copy attacks for 2, and when it is sacrificed it leaves a 1/1 Borg that stays.",
+            "rules": [
+              "707.2",
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Storied Veteran",
+            "score": 86,
+            "reason": "For {B} it comes out of the graveyard: a 2/1 body and a drain.",
+            "rules": [
+              "601.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Wreckage Wickerfolk",
+            "score": 81,
+            "reason": "On turn 2 its surveil 2 can put the creature into your graveyard that Blastoneuron copies on turn 4.",
+            "rules": [
+              "701.25a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_a_small_creature_card"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "D'Ghor Bloodletter",
+            "score": 92,
+            "reason": "Its copy makes each player sacrifice a creature, and yours is the copy itself.",
+            "rules": [
+              "707.2",
+              "608.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bonebind Orator",
+            "score": 87,
+            "reason": "It exiles itself to pay and then returns another creature card. Two events, two drains, for {3}{B}.",
+            "rules": [
+              "602.2b",
+              "603.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Test of Priorities",
+            "score": 82,
+            "reason": "Cast in the opponent's turn, it brings a new copy that stays until the end of yours.",
+            "rules": [
+              "513.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fang, Fearless l'Cie",
+            "score": 89,
+            "reason": "The first event each turn is also a card for you.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Sela, Tal Shiar Paradox",
+            "score": 84,
+            "reason": "Each event drains here and makes a 2/2 there.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Driver of the Dead",
+            "title": "One mana too big",
+            "reason": "It looks like the best creature to copy, but its mana value is 4 and the limit is 3.",
+            "rules": [
+              "202.3"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-098": {
+      "name": "Collation Trimatrix",
+      "oracleHash": "4c49464e",
+      "telemetry": {
+        "ceilingReason": "Three untapped artifact creatures are a card, at instant speed and as often as you have three. It is one of the three itself, and new arrivals may pay at once.",
+        "archetypeLanes": [
+          {
+            "laneId": "borg_swarm",
+            "seat": "hero"
+          },
+          {
+            "laneId": "tap_matters",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Cast it. Two more artifact creatures and it draws."
+          },
+          {
+            "step": "Turns 2 and 3",
+            "play": "Cheap bodies that are worth a card: Tenacious Drone, Relentless Drednok. With red or white mana, Mechanized Ninja Cavalry draws the first card on turn 2."
+          },
+          {
+            "step": "Every round after",
+            "play": "Attack with those that get through. Tap three others at the end of the opponent's turn, and again in your own."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. One card for three bodies. Its only limit is how many you can tap."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_three_artifact_creatures",
+            "severity": 2,
+            "note": "Itself and two more. A ship or a Vehicle counts only while it is a creature."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "New arrivals pay at once",
+          "explanation": "The cost has no {T} symbol. Creatures that came this turn can be tapped for it, and so can the Trimatrix itself.",
+          "rules": [
+            "302.6"
+          ],
+          "replaces": "tap_cost_no_sickness"
+        },
+        {
+          "kind": "loophole",
+          "title": "Block first, then tap",
+          "explanation": "A creature that is already blocking stays in combat when you tap it, and it still deals its damage. Three blockers are a card on the side.",
+          "rules": [
+            "506.4b",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Twice in each round",
+          "explanation": "Tap three at the end of the opponent's turn. They untap in yours and can pay again.",
+          "rules": [
+            "117.1b",
+            "502.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A sweeper still pays",
+          "explanation": "With their sweeper on the stack, tap everything first. Creatures that are about to die draw cards as well.",
+          "rules": [
+            "117.1b",
+            "602.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Attack or draw",
+          "explanation": "An attacker is tapped and can't pay. Without vigilance each body does one job a turn.",
+          "rules": [
+            "508.1f",
+            "118.3"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "tap_outlet",
+            "src": 1,
+            "filter": {
+              "types": [
+                "artifact"
+              ]
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tenacious Drone",
+            "score": 91,
+            "reason": "An artifact creature for two mana. When it dies, the 1/1 Borg takes its place, and you still have your three.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Relentless Drednok",
+            "score": 85,
+            "reason": "A body for one mana, and from the graveyard it is still a card for {2}{B}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Robot Domination",
+            "score": 82,
+            "reason": "It draws when creature cards go to your graveyard. The third time it leaves three Robots, and that is one more card each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Mechanized Ninja Cavalry",
+            "score": 87,
+            "reason": "Two artifact creatures for two mana, red or white. With the Trimatrix on turn 1 you draw on turn 2.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_three_artifact_creatures"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Command Subadjunct",
+            "score": 93,
+            "reason": "It gives all artifact creatures vigilance. Attack with three, then tap the same three for a card.",
+            "rules": [
+              "702.20b",
+              "506.4b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Nanoform Sentinel",
+            "score": 86,
+            "reason": "Tapped for the cost, it untaps one of the others. Five bodies are then enough for two cards.",
+            "rules": [
+              "603.2",
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Interface Ace",
+            "score": 85,
+            "reason": "It untaps itself once in each of your turns, so in your turn it counts as two bodies.",
+            "rules": [
+              "603.2",
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Chrome Companion",
+            "score": 82,
+            "reason": "It gains 1 life whenever it is tapped, so the card costs you nothing.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Locutus, the One Who Speaks",
+            "score": 84,
+            "reason": "He wants the same crowd. He makes each of them bigger, and those that stay home draw cards.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Fire Navy Trebuchet",
+            "title": "Its boulders arrive tapped",
+            "reason": "Each attack brings an artifact creature, but it enters tapped and is sacrificed at the end step. It never pays.",
+            "rules": [
+              "118.3"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-102": {
+      "name": "Death Is Irrelevant",
+      "oracleHash": "3bbb72d1",
+      "telemetry": {
+        "ceilingReason": "Each of your end steps brings the best creature from any graveyard to your side, bigger by one and indestructible. The first one comes in the turn it lands.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Until you have the mana",
+            "play": "Kill what they play, and let your own creatures go to the graveyard. Both graveyards are your stock."
+          },
+          {
+            "step": "The turn it lands",
+            "play": "It works at this end step already. Take a creature with a good arrival."
+          },
+          {
+            "step": "The short way",
+            "play": "Discard it early to Iron-Shield Elf, then return it with Rescue Skiff for six mana."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The shield. It covers every creature that the second line brings."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. One creature each turn, yours or theirs, for no mana."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "eight_mana",
+            "severity": 3,
+            "note": "Eight mana. Plan to live that long, or bring it back from the graveyard for less."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "They arrive protected",
+          "explanation": "An assimilated creature is an artifact creature, and the first line makes those indestructible. Destroy spells and damage don't kill it.",
+          "rules": [
+            "701.72b",
+            "702.12b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their graveyard is yours",
+          "explanation": "The card may lie in any graveyard. Each removal spell you have cast is a down payment.",
+          "rules": [
+            "701.72b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A printed 0/0 lives",
+          "explanation": "The +1/+1 counter comes with it. Threefold Thunderhulk, a 0/0 with counters of its own, arrives with four and makes four Gnomes.",
+          "rules": [
+            "701.72b",
+            "614.1c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Borg and nothing else",
+          "explanation": "It loses all its other creature types. A payoff for Vampires or Klingons no longer counts it.",
+          "rules": [
+            "205.1b",
+            "701.72b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Indestructible is not safe",
+          "explanation": "-X/-X, exile and a forced sacrifice still work. If the enchantment goes, the creatures stay, but the shield is gone.",
+          "rules": [
+            "702.12b",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two of the same legend",
+          "explanation": "Assimilate a legend that you already have in play, and one of the two goes to the graveyard.",
+          "rules": [
+            "704.5j"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Rogue Artificial Intelligence",
+            "score": 90,
+            "reason": "Trade it for a land early. Later it rises as a 7/6 and lets you choose: 3 life or surveil 2.",
+            "rules": [
+              "702.29e",
+              "701.72b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "He's Dead, Jim",
+            "score": 87,
+            "reason": "It kills the creature that you bring over later, and surveil 1 may find a better one.",
+            "rules": [
+              "701.72b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Armus, Skin of Evil",
+            "score": 85,
+            "reason": "Discard him for {2}{B} to give a creature -4/-4. Later he rises as a 7/7 that empties their hand.",
+            "rules": [
+              "701.72b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron-Shield Elf",
+            "score": 80,
+            "reason": "It discards the enchantment for no mana. That is the first half of the short way.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Rescue Skiff",
+            "score": 93,
+            "reason": "It can return an enchantment card, not only a creature card. Six mana instead of eight, and a ship on top.",
+            "direction": "fixes_me",
+            "flaw": "eight_mana"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Threefold Thunderhulk",
+            "score": 88,
+            "reason": "It arrives with four counters instead of three, so it makes four Gnomes, all indestructible. Each attack makes more.",
+            "rules": [
+              "701.72b",
+              "614.1c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Hive Mind Coprocessor",
+            "score": 84,
+            "reason": "Each Borg that hits can draw a card, and no blocker can destroy it.",
+            "rules": [
+              "702.12b"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Crystalline Entity",
+            "title": "It wants to be cast",
+            "reason": "It rises as an 8/8 flier, but its sweep asks whether you cast it. You did not.",
+            "rules": [
+              "701.72b",
+              "601.2i"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-106": {
+      "name": "Elim Garak, Simple Tailor",
+      "oracleHash": "5b9dc677",
+      "telemetry": {
+        "ceilingReason": "Each choice of modes costs every opponent 2 life and gives you 2, even if the spell is countered. One modal card a turn makes him a clock that needs no attack.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast him. If you fear removal, wait one turn and cast Test of Loyalty right after him."
+          },
+          {
+            "step": "Turn 4 or 5",
+            "play": "Test of Loyalty and a two-mana modal spell: two choices, 4 life."
+          },
+          {
+            "step": "Every turn after",
+            "play": "One choice in your turn and one in theirs. Ten choices are a whole game, and his attacks shorten it."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It triggers as you choose, before the spell or ability does anything."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_bolt_3dmg",
+            "severity": 2,
+            "note": "3 toughness. With a choice in the same turn he has paid before they can answer."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_modal_cards",
+            "severity": 2,
+            "note": "Without cards that let you choose he is only a 3/3 with menace."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A countered spell still drains",
+          "explanation": "You choose the mode while you cast. The drain triggers then and resolves before the spell, even if the spell is countered later.",
+          "rules": [
+            "601.2b",
+            "700.17",
+            "603.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Abilities count as well",
+          "explanation": "Tal Shiar Operative asks in each attack, and Tea, Earl Grey, Hot when you sacrifice it. Both are dilemmas.",
+          "rules": [
+            "700.2a",
+            "700.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Spree and tiered are choices too",
+          "explanation": "Unfortunate Accident and Vincent's Limit Break let you pick modes by paying for them. Each of them drains.",
+          "rules": [
+            "702.172a",
+            "702.183a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two modes, one dilemma",
+          "explanation": "Decoy Ploy with both modes is one spell, so it drains once.",
+          "rules": [
+            "700.17"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copy has nothing to choose",
+          "explanation": "A copied spell keeps the modes of the original. Nobody chooses again, and he stays silent.",
+          "rules": [
+            "700.2g",
+            "707.10"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Loyalty",
+            "score": 94,
+            "reason": "One black mana for a card and a drain of 2. Nothing feeds him more cheaply.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tal Shiar Operative",
+            "score": 89,
+            "reason": "A common that asks you to choose in each attack. The deathtouch may go to Garak.",
+            "rules": [
+              "700.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 87,
+            "reason": "It draws a card now. Later it costs them 4 life for {2}: 2 damage, and 2 more from him.",
+            "rules": [
+              "700.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Impossible Choice",
+            "score": 85,
+            "reason": "Removal in their turn, or two cards. With the cards they lose 4 life in all.",
+            "rules": [
+              "700.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Vincent's Limit Break",
+            "score": 90,
+            "reason": "In answer to removal: he dies and returns, and choosing the tier has already drained for 2.",
+            "rules": [
+              "702.183a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Elven Raft-Steerer",
+            "score": 82,
+            "reason": "Each land you play is a choice, so every land drop drains for 2. It costs you no card.",
+            "rules": [
+              "700.2b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_modal_cards"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Gul Dukat, Colonial Prefect",
+            "score": 86,
+            "reason": "He repeats every drain at the end step, so each choice costs them 4.",
+            "rules": [
+              "608.2i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tell Me What You See",
+            "score": 88,
+            "reason": "The same choice returns it to your hand. Cast again, it is a card for you or 4 more life from them.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Obsidian Order Operative",
+            "score": 84,
+            "reason": "The common version of him. With both in play each choice drains for 3.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Bitter Triumph",
+            "title": "A price is not a mode",
+            "reason": "You discard a card or pay 3 life. That is a choice, but not one from a list of modes, so nothing drains.",
+            "rules": [
+              "700.2",
+              "700.17"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-108": {
+      "name": "Gabriel Lorca, Mirror Menace",
+      "oracleHash": "607d8d72",
+      "telemetry": {
+        "ceilingReason": "Each choice of modes brings him back to your hand for {B}. You can discard him, trade him and sacrifice him every turn without losing a card.",
+        "archetypeLanes": [
+          {
+            "laneId": "dilemma_modal",
+            "seat": "hero"
+          },
+          {
+            "laneId": "discard_engine",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Before turn 5",
+            "play": "Get him into the graveyard for a gain: discard him to Iron-Shield Elf, or let a surveil take him."
+          },
+          {
+            "step": "With one black mana to spare",
+            "play": "Cast a modal card. He is back in your hand before it resolves."
+          },
+          {
+            "step": "From turn 5 on",
+            "play": "Cast him, attack, and let him trade. The next choice brings him back."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "worksFrom": "graveyard",
+          "strategicRole": "The engine. It works only from the graveyard, and you pay as it resolves."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "remove": true
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_modal_cards",
+            "severity": 2,
+            "note": "Without a choice of modes he stays in the graveyard."
+          },
+          {
+            "flag": "exile_stops_him",
+            "severity": 2,
+            "note": "Destroying him only sends him where his ability works. Exiled, he is gone."
+          },
+          {
+            "flag": "back_to_hand_only",
+            "severity": 1,
+            "note": "He returns to your hand, not to play. Casting him again costs five mana."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "One card, two creatures back",
+          "explanation": "Cast Test of Loyalty on another creature card and pay {B}. Lorca needs no target, so both return to your hand.",
+          "rules": [
+            "700.17",
+            "603.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Faster than graveyard hate",
+          "explanation": "If they try to exile him from your graveyard, answer with a modal instant and pay {B}. He is in your hand before their effect resolves.",
+          "rules": [
+            "603.3",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He need not have died",
+          "explanation": "Discarded or milled is just as good. The ability asks only whether he is in the graveyard.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "You pay at the last moment",
+          "explanation": "You decide about the {B} as the trigger resolves. Until then you can still make the mana.",
+          "rules": [
+            "608.2g"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He must be there first",
+          "explanation": "The trigger looks at the moment of the choice. A card that puts him into the graveyard comes too late for its own dilemma.",
+          "rules": [
+            "603.2",
+            "700.2a"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "modal_choice",
+            "src": 2,
+            "weight": 3,
+            "effect": "comes back to your hand"
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "modal_choices",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Loyalty",
+            "score": 93,
+            "reason": "Two black mana in all. He comes back, and you also return another creature or draw a card.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tal Shiar Operative",
+            "score": 88,
+            "reason": "A common with a dilemma in each attack. With {B} open he can return every turn.",
+            "rules": [
+              "700.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron-Shield Elf",
+            "score": 86,
+            "reason": "He is the card to discard for indestructible. The next choice returns him, so it costs only {B}.",
+            "rules": [
+              "113.6m"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resistance Is Futile",
+            "score": 85,
+            "reason": "It kills a nonartifact creature for two mana, and for {B} more he is back.",
+            "rules": [
+              "700.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 81,
+            "reason": "It draws a card and waits in play. When he has died, {2} and {B} bring him back at instant speed.",
+            "rules": [
+              "700.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Elven Raft-Steerer",
+            "score": 80,
+            "reason": "Each land you play is a choice. With {B} open he returns every turn, and it costs you no card.",
+            "rules": [
+              "700.2b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_modal_cards"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Monument to Endurance",
+            "score": 94,
+            "reason": "Discard him, and the Monument makes you choose a mode. That choice brings him back for {B}, up to three times a turn: a card, a Treasure, 3 life.",
+            "rules": [
+              "603.3c",
+              "700.2b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Elim Garak, Simple Tailor",
+            "score": 87,
+            "reason": "Each choice drains for 2 and can bring Lorca back.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tell Me What You See",
+            "score": 83,
+            "reason": "One choice returns both to your hand.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "D'Ghor Bloodletter",
+            "title": "The choice comes first",
+            "reason": "You can sacrifice him to it, but you choose the mode while he is still in play. This dilemma does not bring him back.",
+            "rules": [
+              "603.3c",
+              "113.6m"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-109": {
+      "name": "General Chang, Cold Warrior",
+      "oracleHash": "bd6b4ea2",
+      "telemetry": {
+        "ceilingReason": "For {1} any creature becomes a +1/+1 counter on every Klingon you have, at instant speed and as often as you can pay. He costs one mana and is a Klingon himself.",
+        "archetypeLanes": [
+          {
+            "laneId": "tribal:Klingon",
+            "seat": "hero"
+          },
+          {
+            "laneId": "aristocrats",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Cast him."
+          },
+          {
+            "step": "Turns 2 to 4",
+            "play": "Add Klingons that are good victims as well: Storied Veteran, The Duras Sisters, Battle-Scarred Survivalist."
+          },
+          {
+            "step": "In each combat",
+            "play": "Attack and wait for the blocks. Then sacrifice what would die anyway, and every other Klingon grows before damage."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Engine and outlet in one. There is no {T} in the cost, so only your mana limits it."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_more_klingons",
+            "severity": 2,
+            "note": "Alone he is the only one that grows."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The newcomer is in time",
+          "explanation": "Sacrifice The Duras Sisters. Their trigger resolves before his ability, so the new Klingon token gets a counter too.",
+          "rules": [
+            "603.3",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Borrowed creatures don't go home",
+          "explanation": "A creature that is yours only until end of turn can pay the cost. Then it is in the graveyard when the opponent would get it back.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An answer to removal",
+          "explanation": "When they target one of your creatures, sacrifice it. Their spell does nothing, and every Klingon grows.",
+          "rules": [
+            "117.1b",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He can be the last victim",
+          "explanation": "Sacrifice Chang himself. The ability still resolves, and the other Klingons get their counter.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Finality is not dying",
+          "explanation": "Storied Veteran cast from the graveyard is exiled when you sacrifice it. You get the counters, but nothing that waits for a death triggers.",
+          "rules": [
+            "122.1h",
+            "700.4"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "subtype_bodies",
+            "src": 1,
+            "weight": 3,
+            "effect": "adds counters",
+            "sub": [
+              "Klingon"
+            ]
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "tribe:Klingon",
+              "weight": 3
+            },
+            {
+              "id": "counters",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Storied Veteran",
+            "score": 93,
+            "reason": "A Klingon for {B}. Sacrifice it, cast it from the graveyard for {B}, and sacrifice it again.",
+            "rules": [
+              "113.6b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "L'Rell, Fierce Visionary",
+            "score": 88,
+            "reason": "A hasty Klingon in each of your turns, gone at the end step anyway. Let it attack, then give it to Chang.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Reassembling Skeleton",
+            "score": 85,
+            "reason": "It returns for {1}{B}. Three mana are a counter on every Klingon, again and again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Boarding Action",
+            "score": 80,
+            "reason": "One card, two Klingons: a hasty token for two mana, and a second one from the graveyard.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_more_klingons"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Duras Sisters",
+            "score": 92,
+            "reason": "Two black mana cast them. Sacrificed, they leave a Klingon that arrives in time for the counter.",
+            "rules": [
+              "603.3",
+              "608.2h"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Worf, Intelligence Contractor",
+            "score": 87,
+            "reason": "He borrows a creature for a turn. Attack with it, then sacrifice it, and Worf grows as well.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Battle-Scarred Survivalist",
+            "score": 90,
+            "reason": "A Klingon that counts deaths itself. The first sacrifice of each turn gives it two counters.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Death Is Irrelevant",
+            "title": "Assimilated is no longer Klingon",
+            "reason": "It brings your Klingons back, but as Borg and nothing else. His counters pass them by.",
+            "rules": [
+              "205.1b",
+              "701.72b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-110": {
+      "name": "Georgiou, Terran Emperor",
+      "oracleHash": "cb13cc3e",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "At 0 or less life each of your end steps makes ten Officers, and neither damage nor life loss can finish you while she is in play.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 5",
+            "play": "Spend your life on cards and bodies: Risky Shortcut, Gutsplitter Gang."
+          },
+          {
+            "step": "Turn 6 or 7",
+            "play": "Cast her, best with {B} open for Masterful Flourish. At the end step you lose 3 life and draw a card."
+          },
+          {
+            "step": "From 0 life on",
+            "play": "Ten Officers at each of your end steps. They attack in your next turn, and ten more follow."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The net. It holds only while she is in play."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A card and 3 life in each of your end steps."
+        },
+        {
+          "abIndex": 3,
+          "conditionIf": "your life total is 0 or less",
+          "effectRightOfColon": "create ten 1/1 red Officer creature tokens.",
+          "strategicRole": "The payoff. It belongs to the line above and looks at your life after the 3 are gone."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "you_lose_when_she_leaves",
+            "severity": 3,
+            "note": "At 0 or less life you lose as soon as she is gone, whatever the reason."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Lose it, don't pay it",
+          "explanation": "At 0 or less life you can't pay life, not even 1. Losing life has no such limit, so Stargaze costs you only its mana.",
+          "rules": [
+            "119.4",
+            "118.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Three life is low enough",
+          "explanation": "She takes the 3 life first and looks afterwards. Begin the end step with 3 life, and the Officers come at once.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Let the damage through",
+          "explanation": "Your life may fall far below 0 and nothing happens. Block to save her and your Officers, not your life.",
+          "rules": [
+            "119.3",
+            "704.5a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Gaining life stops the Officers",
+          "explanation": "Begin the end step with 4 life or more, and none come. Be careful with lifelink.",
+          "rules": [
+            "119.3",
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A moment without her is fatal",
+          "explanation": "Your life is checked before any trigger can resolve, so a card that returns her when she dies comes too late. Only an effect that exiles and returns her in one go is safe.",
+          "rules": [
+            "704.3",
+            "704.4",
+            "704.5a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Other ways to lose remain",
+          "explanation": "Ten poison counters, an empty library, or a card that says you lose: she stops none of them. She draws each turn, so watch your library.",
+          "rules": [
+            "704.5b",
+            "704.5c",
+            "104.3e"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gutsplitter Gang",
+            "score": 89,
+            "reason": "A 6/6 for four mana that takes 3 life each turn. With her that is a second step down.",
+            "rules": [
+              "119.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Heraldic Banner",
+            "score": 86,
+            "reason": "Choose red. Ten Officers then attack for 20.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Risky Shortcut",
+            "score": 84,
+            "reason": "Two cards for three mana. The 2 life you lose help you, and the opponent loses 2 as well.",
+            "rules": [
+              "119.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nightdrinker Moroii",
+            "score": 80,
+            "reason": "A 4/2 flier for four mana. The 3 life it takes are welcome.",
+            "rules": [
+              "119.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Masterful Flourish",
+            "score": 88,
+            "reason": "One mana keeps her in play when a destroy spell or damage would end the game.",
+            "rules": [
+              "702.12b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "you_lose_when_she_leaves"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Stargaze",
+            "score": 87,
+            "reason": "You lose X life, you don't pay it. Below 0 the only limit is your mana.",
+            "rules": [
+              "119.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Last Ride",
+            "score": 85,
+            "reason": "It shrinks by your life total. At 0 or less it is a 13/13 for one mana, and two Officers crew it.",
+            "rules": [
+              "107.1b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Cecil, Dark Knight // Cecil, Redeemed Paladin",
+            "title": "Good start, wrong end",
+            "reason": "He takes your life down early. At half of it he turns into a 4/4 with lifelink, and each hit lifts you away from 0.",
+            "rules": [
+              "702.15b",
+              "119.3"
+            ]
+          },
+          {
+            "name": "Vincent's Limit Break",
+            "title": "Coming back is too late",
+            "reason": "She would return to play, but for a moment she is dead. At 0 or less life you lose in that moment.",
+            "rules": [
+              "704.3",
+              "704.5a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-112": {
+      "name": "Grand Nagus Zek",
+      "oracleHash": "a7fbe471",
+      "telemetry": {
+        "ceilingReason": "One death in your turn and one in theirs are two Treasures a round. Each is +1/+1 while you keep it, and mana when you need it.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Umbral Collar Zealot. It sacrifices for no mana, at any time."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast him, then sacrifice something small. He is a 2/2, and you have a Treasure."
+          },
+          {
+            "step": "Every turn, theirs too",
+            "play": "One death is enough. Keep the Treasures while he fights, and spend them all when he is about to die."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The body. It changes the moment a Treasure comes or goes."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Once each turn, and the opponent's turn is a turn as well."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 3,
+            "note": "1 toughness until the first Treasure. Have a sacrifice outlet in play before him."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "one_treasure_a_turn",
+            "severity": 1,
+            "note": "Five deaths in one turn are still one Treasure. Spread them over the turns."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "He outgrows burn",
+          "explanation": "With burn on the stack, sacrifice another creature. The Treasure is there first, and he has one more toughness.",
+          "rules": [
+            "603.3",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their turn pays as well",
+          "explanation": "The limit is one Treasure each turn, not one each round. Keep a creature to sacrifice in the opponent's turn.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any creature will do",
+          "explanation": "Theirs count too. A removal spell or a good block is a Treasure.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He sees the sweeper",
+          "explanation": "If he dies together with others, he still makes the Treasure.",
+          "rules": [
+            "603.10a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Spending makes him smaller",
+          "explanation": "Each Treasure you use takes its +1/+1 with it at once. With damage on him that can kill him.",
+          "rules": [
+            "605.3b",
+            "704.5g"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 94,
+            "reason": "It sacrifices a creature for no mana, once in your turn and once in theirs.",
+            "rules": [
+              "117.1b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tenacious Drone",
+            "score": 86,
+            "reason": "Two deaths in one card: the Drone in your turn, its Borg in theirs.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gleaming Barrier",
+            "score": 83,
+            "reason": "It blocks early and leaves a Treasure when it dies. With his own that is +2/+2.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Medic's Kitesail",
+            "score": 85,
+            "reason": "Flying for two mana and equip {2}. A chump blocker on the ground no longer stops him.",
+            "rules": [
+              "702.9b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Escape Tunnel",
+            "score": 80,
+            "reason": "A land that makes him unblockable for a turn. Use it while his power is 2 or less. He may grow afterwards.",
+            "rules": [
+              "608.2b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Quark, Humble Proprietor",
+            "score": 88,
+            "reason": "A Treasure at each upkeep, yours and theirs. Quark won't let you sacrifice them, but Zek only counts them.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Replicator",
+            "score": 84,
+            "reason": "For {2} it copies a Treasure each turn, even when nothing dies.",
+            "rules": [
+              "707.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Popular Egotist",
+            "score": 86,
+            "reason": "An outlet for {1}{B} that drains for each permanent you sacrifice, spent Treasures included.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Battle-Scarred Survivalist",
+            "score": 83,
+            "reason": "The same death gives it a +1/+1 counter.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Storied Veteran",
+            "title": "The second time is no death",
+            "reason": "Cast from the graveyard, it has a finality counter. When it would die it is exiled, and no Treasure comes.",
+            "rules": [
+              "122.1h",
+              "700.4"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-113": {
+      "name": "Gul Dukat, Colonial Prefect",
+      "oracleHash": "4852ade8",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Whatever an opponent loses in a turn, they lose once more at its end, and you gain that much. From the turn he lands, half of their life is enough.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "The fair way",
+            "play": "Attack on turn 7, then cast him. The damage of this combat counts again at the end step."
+          },
+          {
+            "step": "The fast way",
+            "play": "Discard him to Iron-Shield Elf and bring him back with Valgavoth's Faithful. He can be in play on turn 4."
+          },
+          {
+            "step": "Once he is there",
+            "play": "Take half of what they have left in one turn. The end step does the rest."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It looks back at the whole turn, also at the part before he came."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "seven_mana",
+            "severity": 3,
+            "note": "Seven mana, three of it black. From the graveyard he costs four or five."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "He needs no time",
+          "explanation": "He counts all the life that was lost this turn, even before he came. Attack first and cast him after combat.",
+          "rules": [
+            "608.2i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Half is all",
+          "explanation": "A card that takes half of their life, rounded up, wins with him. The end step takes the same amount again.",
+          "rules": [
+            "608.2i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Let the others go first",
+          "explanation": "You order your own end step triggers. Put his on the stack first: it resolves last and counts the rest.",
+          "rules": [
+            "603.3b",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They help you",
+          "explanation": "Paying life is losing life. A land that enters untapped for 2 life costs them 4, and he does it in their turn too.",
+          "rules": [
+            "119.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Be there on time",
+          "explanation": "He must be in play as the end step begins. If he arrives during it, he waits for the next turn.",
+          "rules": [
+            "513.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Exsanguinate",
+            "score": 89,
+            "reason": "X life now and X again at the end step, and you gain it both times.",
+            "rules": [
+              "608.2i"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron-Shield Elf",
+            "score": 82,
+            "reason": "It discards him for no mana. That is the first half of the fast way.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Obsidian Order Operative",
+            "score": 79,
+            "reason": "A common whose drain counts twice: each choice of modes costs them 2.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Zuko's Conviction",
+            "score": 91,
+            "reason": "Kicked, it puts him into play for five mana at instant speed. Do it after combat.",
+            "rules": [
+              "702.33a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "seven_mana"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Valgavoth's Faithful",
+            "score": 88,
+            "reason": "One mana early and four later: he can be in play on turn 4.",
+            "direction": "fixes_me",
+            "flaw": "seven_mana"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Unstoppable Slasher",
+            "score": 95,
+            "reason": "One hit takes 2 life and half of the rest. The end step takes all of that again, and the game is over.",
+            "rules": [
+              "608.2i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rush of Dread",
+            "score": 91,
+            "reason": "Half of their life for five mana, and the other half at the end step.",
+            "rules": [
+              "702.172a",
+              "608.2i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Elim Garak, Simple Tailor",
+            "score": 86,
+            "reason": "Each choice of modes drains for 2, and for 2 more at the end step.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Pox Plague",
+            "title": "It rounds down",
+            "reason": "Only an even life total is fatal. At 19 they lose 9, then 9 more, and 1 life is left. You lose half of yours as well.",
+            "rules": [
+              "107.1a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-119": {
+      "name": "Khan, Vengeful Heart",
+      "oracleHash": "5a5c8d9a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Exile is a second hand for him. Each effect that exiles him from your graveyard lets you cast him again, and each arrival can draw two cards.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Cast him with another creature or artifact in play: a 5/3 and two cards."
+          },
+          {
+            "step": "When he has died",
+            "play": "Exile him from your graveyard. Test of Loyalty does it for {B} and draws a card."
+          },
+          {
+            "step": "With five mana",
+            "play": "Both in one turn: exile him, cast him, sacrifice something. Three cards in all."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The payoff. The sacrifice is optional, and it can't be himself."
+        },
+        {
+          "abIndex": 2,
+          "worksFrom": "exile",
+          "strategicRole": "The hidden engine. It does not matter how he got into exile."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_an_exile_effect",
+            "severity": 2,
+            "note": "From the graveyard alone he does not return. You need cards that exile from a graveyard."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Their cure is your card",
+          "explanation": "Rest in Peace is meant to stop creatures that keep coming back. With it in play he goes to exile whenever he would die, and you cast him again.",
+          "rules": [
+            "614.1a",
+            "113.6b",
+            "601.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Finality is good news",
+          "explanation": "A creature with a finality counter is exiled when it would die. That is exactly where you want him.",
+          "rules": [
+            "122.1h",
+            "113.6b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No time limit, and only you",
+          "explanation": "You may cast him on any later turn. Only his owner can do it, even if an opponent had taken him.",
+          "rules": [
+            "109.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Leave the prison early",
+          "explanation": "If a card exiles him until it leaves play, cast him right away. When it leaves later, there is nothing to return.",
+          "rules": [
+            "610.3",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Face down he is a blank",
+          "explanation": "A card that is exiled face down has no abilities. He can't be cast.",
+          "rules": [
+            "406.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No victim, no cards",
+          "explanation": "You sacrifice as his trigger resolves. If they remove your only other creature first, you draw nothing.",
+          "rules": [
+            "608.2d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Loyalty",
+            "score": 95,
+            "reason": "For {B} it exiles him and draws a card, and you can cast him again at once.",
+            "rules": [
+              "113.6b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Magic Pot",
+            "score": 87,
+            "reason": "{2}, {T} exiles him from your graveyard. Then he sacrifices the Pot for two cards, and a Treasure stays behind.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Qutrub Forayer",
+            "score": 81,
+            "reason": "It arrives, exiles him, and is the body that he wants to sacrifice.",
+            "rules": [
+              "113.6b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Afterthought Sentry",
+            "score": 85,
+            "reason": "A common for two mana that can exile him in each attack, and it can be his next victim.",
+            "rules": [
+              "113.6b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_an_exile_effect"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sela, Tal Shiar Paradox",
+            "score": 93,
+            "reason": "Her attack exiles him, and that makes a Romulan. Cast him and sacrifice it: two cards.",
+            "rules": [
+              "603.2",
+              "113.6b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rest in Peace",
+            "score": 92,
+            "reason": "Two mana, and he never sees a graveyard again. Each time he would die he is exiled, and you may cast him again.",
+            "rules": [
+              "614.1a",
+              "113.6b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "U.S.S. Reliant, From Hell's Heart",
+            "score": 91,
+            "reason": "The ship returns him with a finality counter. When he would die he goes to exile, ready to be cast.",
+            "rules": [
+              "122.1h"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Appa, Loyal Sky Bison",
+            "score": 85,
+            "reason": "Appa can airbend him in each attack. From exile he then costs {2}, and each arrival can draw two cards.",
+            "rules": [
+              "701.65a",
+              "118.9"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fang, Fearless l'Cie",
+            "score": 84,
+            "reason": "Each time an effect exiles Khan from your graveyard, Fang draws a card, once each turn.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Overflow Submatrix",
+            "title": "The wrong zone",
+            "reason": "It lets you cast from the graveyard, but only artifact creatures. He needs exile.",
+            "rules": [
+              "601.3"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-122": {
+      "name": "Overflow Submatrix",
+      "oracleHash": "443a0894",
+      "telemetry": {
+        "ceilingReason": "One artifact creature from your graveyard in each of your turns, for its normal cost. Every body that was traded, surveiled away or cycled is a card in hand again.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          },
+          {
+            "laneId": "reanimator",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Fill the graveyard for a gain: landcycle Rogue Artificial Intelligence, surveil with Wreckage Wickerfolk."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast it. From turn 4 on there is mana for a creature from the graveyard."
+          },
+          {
+            "step": "Every turn after",
+            "play": "One creature from the graveyard and one card from your hand. You don't run out of plays."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. Once in each of your turns, as a normal spell for its normal cost."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "finality_ends_it",
+            "severity": 2,
+            "note": "What it casts is exiled when it would die. Each creature comes back only once, unless it leaves play another way."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Back to hand wipes the counter",
+          "explanation": "A finality counter exists only in play. Return the creature to your hand, and it is as good as new.",
+          "rules": [
+            "122.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two of them, two casts",
+          "explanation": "It is not legendary, and each one gives its own permission. The second can come from the graveyard through the first.",
+          "rules": [
+            "601.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Cast is cast",
+          "explanation": "A creature from the graveyard is cast like any other. \"If you cast it\" is true, so Crystalline Entity sweeps.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled is not dead",
+          "explanation": "With a finality counter a creature never dies. Everything that waits for its death stays silent.",
+          "rules": [
+            "122.1h",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Ships stay below",
+          "explanation": "A Spacecraft card is an artifact, but no creature card. The Submatrix can't cast it.",
+          "rules": [
+            "722.2b"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "counters",
+            "src": 1,
+            "remove": true
+          }
+        ],
+        "wants": [
+          {
+            "kind": "graveyard_fuel",
+            "src": 1,
+            "weight": 3,
+            "effect": "casting it again",
+            "what": "an artifact creature"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Rogue Artificial Intelligence",
+            "score": 94,
+            "reason": "Discard it for a land on turn 2. With six mana you cast the 6/5 from your graveyard.",
+            "rules": [
+              "702.29e"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wreckage Wickerfolk",
+            "score": 89,
+            "reason": "A flier for two mana that surveils 2. It fills the graveyard, and it is worth a second cast.",
+            "rules": [
+              "701.25a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Virus Beetle",
+            "score": 86,
+            "reason": "Two mana for a card from their hand. Cast it from your hand first, and once more from the graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wreck Remover",
+            "score": 81,
+            "reason": "Cycle it when you need a card. Later it is a 3/4 from the graveyard.",
+            "rules": [
+              "702.29a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Pattern Buffer Preservation",
+            "score": 84,
+            "reason": "Beamed up, it returns a creature to your hand. Take the one with the finality counter, and it starts afresh.",
+            "rules": [
+              "702.196a",
+              "122.2"
+            ],
+            "direction": "fixes_me",
+            "flaw": "finality_ends_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Crystalline Entity",
+            "score": 88,
+            "reason": "It asks whether you cast it. From the graveyard you did: a 7/7 flier, and of the others only artifact creatures survive.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Robot Domination",
+            "score": 83,
+            "reason": "It draws when creature cards go to your graveyard, by landcycling or surveil too. The Submatrix plays them later.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Automated Warfare System",
+            "score": 81,
+            "reason": "It can sacrifice an artifact creature for a card in each attack, and the Submatrix casts it again.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Tenacious Drone",
+            "title": "No Borg the second time",
+            "reason": "Cast from the graveyard, it has a finality counter. It is exiled instead of dying and leaves no token.",
+            "rules": [
+              "122.1h",
+              "700.4"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-128": {
+      "name": "Sela, Tal Shiar Paradox",
+      "oracleHash": "c2b5f346",
+      "telemetry": {
+        "ceilingReason": "A 2/2 whenever cards leave your graveyard, in any turn and without a limit. With her a one-mana creature from the graveyard is two bodies.",
+        "archetypeLanes": [
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Trade your cheap creatures freely. Storied Veteran and Bonebind Orator still work from the graveyard."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast her."
+          },
+          {
+            "step": "From turn 5 on",
+            "play": "Attack and exile a card from your own graveyard, then cast Storied Veteran from it. That is two Romulans and a 2/1 for {B}."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The starter. Aim it at your own graveyard, and it makes a Romulan."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Each event is one token, in the opponent's turn too."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "romulans_arrive_tapped",
+            "severity": 2,
+            "note": "They stay tapped until your next untap step. A new one can't block in the opponent's next turn."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two exits, two Romulans",
+          "explanation": "Bonebind Orator is exiled to pay for its ability, and then the ability returns another card. Each is an event of its own.",
+          "rules": [
+            "602.2b",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Casting is leaving",
+          "explanation": "A spell leaves the graveyard as soon as you begin to cast it. The Romulan comes even if the spell is countered.",
+          "rules": [
+            "601.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their hate is your army",
+          "explanation": "If an opponent exiles your graveyard, that is one more Romulan.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Together is once",
+          "explanation": "Cards that leave at the same moment are one event. Two cards returned by one spell make one Romulan.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tapped on arrival",
+          "explanation": "The tokens can't block, crew or station before they untap.",
+          "rules": [
+            "509.1a",
+            "701.26a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Storied Veteran",
+            "score": 94,
+            "reason": "For {B} from the graveyard: a 2/1 and a 2/2.",
+            "rules": [
+              "601.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Loyalty",
+            "score": 90,
+            "reason": "Both modes can take a card out of your graveyard. One mana for a card and a 2/2.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Relentless Drednok",
+            "score": 83,
+            "reason": "From the graveyard it is a card and a Romulan for {2}{B}.",
+            "rules": [
+              "602.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Reassembling Skeleton",
+            "score": 82,
+            "reason": "With a sacrifice outlet, each return for {1}{B} is a 1/1 and a 2/2.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Khan, Vengeful Heart",
+            "score": 92,
+            "reason": "Her attack exiles him from your graveyard. The Romulan that comes is his victim when you cast him: two cards.",
+            "rules": [
+              "113.6b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bonebind Orator",
+            "score": 91,
+            "reason": "{3}{B} from the graveyard: a creature card in your hand and two Romulans.",
+            "rules": [
+              "602.2b",
+              "603.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fang, Fearless l'Cie",
+            "score": 88,
+            "reason": "The first event each turn also draws a card.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Blastoneuron",
+            "score": 84,
+            "reason": "Each event also drains for 1, and its arrival can be an event itself.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Fight On!",
+            "title": "Two cards, one Romulan",
+            "reason": "It returns two creature cards at once. One event is one token.",
+            "rules": [
+              "603.2c"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-132": {
+      "name": "Tell Me What You See",
+      "oracleHash": "ec97dc2d",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Every choice of modes can put it back into your hand, so two mana are a card or 4 life again and again. The opponent decides which, but both help you.",
+        "archetypeLanes": [
+          {
+            "laneId": "dilemma_modal",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast it: a card for you, or 4 life from them."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Test of Loyalty returns it, and you cast it again. Three mana, two rewards."
+          },
+          {
+            "step": "Later",
+            "play": "With two copies in play one choice returns both."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The payoff. The opponent decides as it resolves."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. You may return it, so leave it in play when you can't cast it again."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "opponent_chooses",
+            "severity": 2,
+            "note": "They take what hurts less. At 4 life or less they always let you draw."
+          },
+          {
+            "flag": "needs_modal_cards",
+            "severity": 2,
+            "note": "Without a choice of modes it works only once."
+          },
+          {
+            "flag": "gives_opponent_value",
+            "remove": true
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "One choice, every copy",
+          "explanation": "Each copy triggers for itself. One modal spell can return all of them.",
+          "rules": [
+            "603.2",
+            "700.17"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Safe from removal",
+          "explanation": "Answer a removal spell with a modal instant. The enchantment is back in your hand, and their spell has no target.",
+          "rules": [
+            "603.3",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A new cast every turn",
+          "explanation": "Every time you cast it, it is a new noncreature spell and a new enchantment. Cards that count those are fed each turn.",
+          "rules": [
+            "601.2i",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Their answer is no dilemma",
+          "explanation": "They choose between two results, but there is no list of modes, and the choice is not yours. It does not return itself.",
+          "rules": [
+            "700.2",
+            "700.17"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It doesn't finish the game",
+          "explanation": "At 4 life or less they will always let you draw. Something else has to take the last points.",
+          "rules": [
+            "608.2d"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "modal_choice",
+            "src": 2,
+            "weight": 3,
+            "effect": "comes back to your hand"
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "modal_choices",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Loyalty",
+            "score": 94,
+            "reason": "One mana returns it and is worth a card itself. Three mana a turn for two rewards.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tal Shiar Operative",
+            "score": 90,
+            "reason": "Attack, take the enchantment back, and cast it again after combat. A common can do this every turn.",
+            "rules": [
+              "700.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Balemurk Leech",
+            "score": 84,
+            "reason": "Each time the enchantment enters, the Leech takes 1 life more.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 83,
+            "reason": "It replaces itself and keeps a choice ready for {2} at instant speed.",
+            "rules": [
+              "700.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Elven Raft-Steerer",
+            "score": 82,
+            "reason": "Each land you play is a choice, so the enchantment can return every turn.",
+            "rules": [
+              "700.2b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_modal_cards"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Miles O'Brien, Transporter Ops",
+            "score": 85,
+            "reason": "He draws a card at the end step of each turn in which it returned to your hand.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Elim Garak, Simple Tailor",
+            "score": 92,
+            "reason": "One choice drains for 2 and brings back the next card or 4 life.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Obsidian Order Operative",
+            "score": 83,
+            "reason": "A common that drains for the same choice.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Consumed by Greed",
+            "title": "A gift is no mode",
+            "reason": "You decide whether to promise the gift, but there is no list of modes. That is no dilemma.",
+            "rules": [
+              "700.2",
+              "700.17"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-135": {
+      "name": "U.S.S. Reliant, From Hell's Heart",
+      "oracleHash": "a4f23e47",
+      "telemetry": {
+        "ceilingReason": "It returns a creature as it arrives and one more with each hit. The first one can charge the ship in the same turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Get a strong creature with mana value 4 or less into your graveyard. Kalakscion trades early, and Wreckage Wickerfolk surveils."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast it, return Kalakscion and tap him at once: seven of the ten counters."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Station with him again. The ship is a 4/3 flier, attacks in the same turn and returns the next creature."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The payoff: one creature on arrival, one for each hit."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Only in your main phase. The creature you have just returned can pay for it."
+        }
+      ],
+      "bottlenecks": {
+        "combatBlockers": [
+          {
+            "flag": "combat_damage_player_gate",
+            "severity": 2,
+            "note": "After the first creature it pays only when the ship hits a player."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "requires_station_charge_10",
+            "severity": 3,
+            "note": "Ten counters. One tap of Kalakscion or Gutsplitter Gang is more than half of them."
+          },
+          {
+            "flag": "finality_ends_it",
+            "severity": 1,
+            "note": "What it returns is exiled when it would die."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The crew comes with the ship",
+          "explanation": "Station has no {T} in its cost, so the creature you have just returned can charge the ship at once. Its power counts as station resolves.",
+          "rules": [
+            "702.184a",
+            "302.6"
+          ],
+          "replaces": "station_math"
+        },
+        {
+          "kind": "loophole",
+          "title": "A second one is a reanimation spell",
+          "explanation": "The new ship triggers as it enters, even though the legend rule then takes one of the two. Four mana return a creature, and you keep the ship with the counters.",
+          "rules": [
+            "704.5j",
+            "603.2",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It does not wait",
+          "explanation": "If it came in an earlier turn, it attacks in the same turn in which it reaches ten.",
+          "rules": [
+            "302.6",
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled is not dead",
+          "explanation": "A finality counter sends the creature to exile. Abilities that wait for its death stay silent.",
+          "rules": [
+            "122.1h",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No ships",
+          "explanation": "A Spacecraft card is no creature card, so the Reliant can't return one.",
+          "rules": [
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No Equipment before ten",
+          "explanation": "Until the ship is a creature, no Equipment can be attached to it.",
+          "rules": [
+            "301.5",
+            "722.2b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 95,
+            "reason": "A 7/2 with mana value 3. Returned on turn 4, he puts on seven counters at once.",
+            "rules": [
+              "702.184a",
+              "302.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gutsplitter Gang",
+            "score": 87,
+            "reason": "A 6/6 with mana value 4. It attacks, or it puts on six counters a turn.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Monoist Sentry",
+            "score": 84,
+            "reason": "A 4/1 for one mana that can't attack anyway. It puts on four counters a turn.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wreckage Wickerfolk",
+            "score": 82,
+            "reason": "Surveil 2 on turn 2 can put the first passenger into your graveyard.",
+            "rules": [
+              "701.25a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 80,
+            "reason": "With him the ship enters with two counters, so eight more are enough.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "requires_station_charge_10"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Khan, Vengeful Heart",
+            "score": 94,
+            "reason": "He puts on five counters, draws two cards if you sacrifice something, and from exile you cast him again.",
+            "rules": [
+              "122.1h",
+              "113.6b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Fireshrieker",
+            "score": 83,
+            "reason": "From ten counters on the ship can wear it. Two strikes, two creatures.",
+            "rules": [
+              "702.4b",
+              "722.2b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fang, Fearless l'Cie",
+            "score": 84,
+            "reason": "Each creature that the ship returns leaves your graveyard, and once each turn that is a card.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Rogue Artificial Intelligence",
+            "title": "Too big for the ship",
+            "reason": "Landcycling puts it into your graveyard early, but its mana value is 6 and the limit is 4.",
+            "rules": [
+              "202.3",
+              "702.29e"
+            ]
+          },
+          {
+            "name": "Unstoppable Slasher",
+            "title": "Its own way back fails",
+            "reason": "It returns from death only if it had no counters. With a finality counter it is exiled and does not die at all.",
+            "rules": [
+              "122.1h",
+              "603.4"
             ]
           }
         ]
