@@ -1,0 +1,7 @@
+{
+  "spec": "v2.0-codex-signals",
+  "layer": "curated",
+  "set": "TLA",
+  "about": "Your own notes for Avatar: The Last Airbender cards. Entries here win over seed_overrides.json and over the automatic layer. Add to them with: node curate_codex.js merge patch.json",
+  "cards": {}
+}

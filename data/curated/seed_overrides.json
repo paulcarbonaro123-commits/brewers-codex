@@ -1,0 +1,1678 @@
+{
+  "spec": "v2.0-codex-signals",
+  "layer": "curated",
+  "about": "Hand-written deep dives. The build reads this file and never writes it. Values replace the automatic ones, lists are matched item by item: clauses by abIndex, bottlenecks by flag, techAndTraps by title or by \"replaces\", signals by kind and src, partners by name. { \"remove\": true } drops an automatic item. oracleHash is the fingerprint of the printed text this was written for; the build warns when it changes.",
+  "author": "Claude, Milestone C1",
+  "authoredOn": "2026-12-14",
+  "cards": {
+    "TLA-mai-jaded-edge": {
+      "name": "Mai, Jaded Edge",
+      "oracleHash": "8e3bb3a4",
+      "telemetry": {
+        "ceilingReason": "A multiplier, not an engine. Prowess has no cap per turn and the double strike counter doubles every point you add, but she does nothing without cheap spells behind her.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast her. A 1/3 holds off early 2-power attackers while you set up."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Attack only with a one-mana trick in hand. One spell makes her 2/4."
+          },
+          {
+            "step": "Turns 4 and 5",
+            "play": "Attack first. After blocks, pay {3} for the counter and cast what you have left. Two one-mana spells make her 3/5 with double strike: 6 damage."
+          },
+          {
+            "step": "From then on",
+            "play": "The counter stays. Every noncreature spell is worth 2 more damage each combat."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It triggers as you cast, so it resolves before the spell does and still happens if the spell is countered."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The finisher, once per Mai. An ability at instant speed: let them block a small creature first.",
+          "limitsAndTiming": {
+            "text": "For this combat, activate before first-strike damage: the declare blockers step is the last good moment."
+          }
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "Once the counter is paid for, five mana sit in one unprotected creature."
+          }
+        ],
+        "combatBlockers": [
+          {
+            "flag": "chump_blocked_no_evasion",
+            "severity": 3,
+            "note": "A 1/1 token absorbs the whole double strike attack. Trample is worth more to her than two more power."
+          }
+        ],
+        "tempoLag": [
+          {
+            "flag": "once_ever_exhaust_cap",
+            "severity": 1,
+            "note": "Once is enough. The counter stays, and a second double strike counter adds nothing (rule 702.4e)."
+          },
+          {
+            "flag": "mana_sink_3plus_tax",
+            "severity": 2,
+            "note": "{3} for the counter and {1} per trick in the same turn is a turn-5 play unless attack mana or Pit Automaton helps."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "counter_is_lost_with_her",
+            "severity": 2,
+            "note": "Bounce, flicker and death all take the counter along. The {3} is not refunded (rule 122.2)."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Pay after they block",
+          "explanation": "They decide blocks against a 1/3. Then activate. Double strike only has to be there when the combat damage step begins, so the last good moment is the declare blockers step. After regular damage it is too late.",
+          "rules": [
+            "510.4",
+            "702.4b"
+          ],
+          "replaces": "instant_speed_combat"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The counter outlasts the turn",
+          "explanation": "It is a keyword counter, not an \"until end of turn\" effect. She keeps double strike for good, when she attacks and when she blocks.",
+          "rules": [
+            "122.1b",
+            "702.4b"
+          ],
+          "replaces": "keyword_counter"
+        },
+        {
+          "kind": "loophole",
+          "title": "Attack mana pays for the exhaust",
+          "explanation": "Firebending adds its mana when attackers are declared and it lasts until combat ends. Spend it on the {3} after blocks and keep your lands for spells. Firebending is an ordinary trigger, so opponents can respond before the mana is there.",
+          "rules": [
+            "702.189a",
+            "605.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A second exhaust buys nothing",
+          "explanation": "Copying the exhaust, or making it usable again, puts another double strike counter on her. Several instances of double strike are redundant. Pit Automaton is in the deck for its {C}{C}, not for its copy mode.",
+          "rules": [
+            "702.4e",
+            "707.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Flicker is an escape hatch, not an engine",
+          "explanation": "A flickered Mai is a new object. The exhaust is fresh, but the counter, the prowess bonuses and this turn's attack are gone. Splash Portal is a sorcery, so it can't even dodge removal. Use an instant flicker or airbending only to save her.",
+          "rules": [
+            "400.7",
+            "122.2",
+            "302.6"
+          ],
+          "replaces": "once_ever_new_object"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The exhaust is not a spell",
+          "explanation": "Activating it is not casting, so it triggers neither her own prowess nor anyone else's.",
+          "rules": [
+            "602.1",
+            "702.108a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Firebending Student",
+            "score": 95,
+            "reason": "The two-drop that pays for her. It attacks beside her and adds {R} equal to its own power, and prowess grows that power with every spell you cast first. Two cheap spells before combat mean three red mana: the whole exhaust.",
+            "rules": [
+              "702.189a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Zuko, Exiled Prince",
+            "score": 88,
+            "reason": "Firebending 3 is exactly her exhaust cost. Attack with both, pay after blocks, and all your lands are free for tricks.",
+            "rules": [
+              "702.189a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Demonic Ruckus",
+            "score": 96,
+            "reason": "Plot it for {R} on an idle turn and cast it for nothing later. She gets trample, menace and +1/+1 for good, the free cast is a prowess trigger, and it draws a card if she dies. That covers chump blockers and the two-for-one risk at once.",
+            "rules": [
+              "702.19b",
+              "702.4b"
+            ],
+            "direction": "fixes_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Burner Rocket",
+            "score": 91,
+            "reason": "Flash it in after blocks: +2/+0 and trample, one prowess trigger, and a 3/1 Vehicle stays behind.",
+            "rules": [
+              "702.19b",
+              "702.4b"
+            ],
+            "direction": "fixes_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Pit Automaton",
+            "score": 92,
+            "reason": "{T} for {C}{C} that only abilities can use. Exhaust is an ability, so it pays two of the {3} every game, and the 0/4 defender holds the ground meanwhile. Leave its copy mode alone here.",
+            "rules": [
+              "702.177a",
+              "702.4e"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Boom Scholar",
+            "score": 78,
+            "reason": "Cuts the exhaust from {3} to {1}. That leaves room for two or three tricks in the same turn, at the price of a green splash.",
+            "rules": [
+              "702.177a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Heartfire Immolator",
+            "score": 90,
+            "reason": "The same cheap spells grow both. When a chump blocker steps in, sacrifice it for {R}: it deals its power to a creature or planeswalker.",
+            "rules": [
+              "702.108a"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Slickshot Show-Off",
+            "score": 90,
+            "reason": "Flying and +2/+0 per spell. It wins the race in the air while Mai keeps blockers busy on the ground.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Splash Portal",
+            "title": "It burns what you paid for",
+            "reason": "It makes the exhaust usable again but wipes the counter, the pumps and her attack this turn. It is a sorcery, so it can't answer removal.",
+            "rules": [
+              "400.7",
+              "122.2"
+            ]
+          },
+          {
+            "name": "Elvish Refueler",
+            "title": "A redundant second exhaust",
+            "reason": "It lets her exhaust again. On Mai that is a second double strike counter, and that does nothing.",
+            "rules": [
+              "702.4e"
+            ]
+          },
+          {
+            "name": "Mobile Homestead",
+            "title": "She can't drive it",
+            "reason": "Crew 2 is more than her 1 power, and its haste asks for a Mount. Mai is a Human Noble.",
+            "rules": [
+              "702.122a"
+            ]
+          },
+          {
+            "name": "Blazing Bomb",
+            "title": "Same words, different fuel",
+            "reason": "It counts only noncreature spells you spent four or more mana on. The one-mana tricks that feed Mai leave it a 1/1."
+          }
+        ]
+      }
+    },
+    "TRK-001": {
+      "name": "70,000 Light-Years from Home",
+      "oracleHash": "65260b4d",
+      "telemetry": {
+        "ceilingReason": "One clean answer. It exiles for two mana and hands the controller a land card. Nothing repeats.",
+        "turnPlan": [
+          {
+            "step": "Turns 2 and 3",
+            "play": "Save it unless you are under real pressure. An extra land helps them most now."
+          },
+          {
+            "step": "Turn 5 and later",
+            "play": "The land hardly matters any more. Exile their best creature or Spacecraft and keep building."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Answer. Exile beats indestructible, death triggers and graveyard decks."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "sorcery_speed_only",
+            "severity": 2,
+            "note": "Main phase only. A hasty attacker hits first, and Vehicles are never creatures on your turn."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "gives_opponent_value",
+            "severity": 2,
+            "note": "They may fetch a basic land. It costs you most on turns 2 and 3."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Exile your own spare body, keep the land",
+          "explanation": "It says \"target creature\", not \"an opponent controls\". In your second main phase, aim it at a token that will be sacrificed at end of turn, or at a creature they have locked down. You are its controller, so the basic land goes to your hand.",
+          "rules": [
+            "115.1",
+            "608.2h"
+          ],
+          "replaces": "self_compensation"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It hits a Spacecraft that is still docked",
+          "explanation": "Below its station number a Spacecraft is no creature, so ordinary creature removal can't touch it. This card names Spacecraft. The charge counters on it are lost for good.",
+          "rules": [
+            "722.2b",
+            "122.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Vehicles slip through",
+          "explanation": "A Vehicle is a creature only while crewed, until end of turn. On your own turn theirs is just an artifact, and this is a sorcery.",
+          "rules": [
+            "702.122a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No basics, no prize",
+          "explanation": "They may search for a basic land card. A greedy mana base often finds nothing, and then this is the cleanest two-mana removal you have.",
+          "rules": [
+            "701.23"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "loophole_key",
+            "name": "Dalkovan Packbeasts",
+            "score": 74,
+            "reason": "Its three Warriors are sacrificed at the next end step anyway. After combat, exile one of them instead: you were going to lose it, and you get a basic land.",
+            "rules": [
+              "115.1"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": []
+      }
+    },
+    "TRK-002": {
+      "name": "Andromedan Automatons",
+      "oracleHash": "393d972e",
+      "telemetry": {
+        "ceilingReason": "One card becomes up to four. Each body is plain, so the payoff has to come from what you do with three spare 3/1 artifact creatures in hand.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast the first copy and take all the others."
+          },
+          {
+            "step": "Turns 4 and 5",
+            "play": "Feed the spares to a free discard outlet, or cast one a turn. Each is 3 power for a Spacecraft on the turn it lands."
+          },
+          {
+            "step": "Late game",
+            "play": "Every copy is one more nontoken artifact for a Conquest Mission or a body for an artifact lord."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A burst of card advantage, once per game. Only the first trigger finds anything."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 2,
+            "note": "Three mana for a body that any ping kills. You can live with that while three more sit in hand."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_the_playset",
+            "severity": 2,
+            "note": "The text is worth one card per copy left in your library. It asks for four deck slots, and drawing two naturally shrinks the haul."
+          },
+          {
+            "flag": "hand_size_overflow",
+            "severity": 1,
+            "note": "Three extra cards on turn 3 can push you past seven in hand. Have an outlet ready before the end step."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "You decide how many",
+          "explanation": "\"Any number\" includes fewer than all. Leave one copy behind if you plan a second enters trigger later, so that it still finds something.",
+          "rules": [
+            "701.23"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "An artifact body that is not a Borg",
+          "explanation": "It is an Android. Borg lords say \"artifact creatures\", so it gets their bonus, and Federation counts non-Borg creatures, so it counts there as well. Few cards do both."
+        },
+        {
+          "kind": "loophole",
+          "title": "Pitch it now, play it later",
+          "explanation": "Spare copies lose nothing by going to the graveyard first. Overflow Submatrix casts one back every turn, and Resistance Is Futile returns one for {1}{B}."
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The second trigger whiffs",
+          "explanation": "Blinking or replaying it searches again. If the first trigger took every copy, there is nothing left to find.",
+          "rules": [
+            "701.23"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "sac_fodder",
+            "tag": "replaceable",
+            "what": "an artifact creature with three more behind it",
+            "n": 1,
+            "types": [
+              "artifact",
+              "creature"
+            ]
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bloodthorn Flail",
+            "score": 96,
+            "reason": "Its equip cost can be paid by discarding a card. Each spare Automaton is a free +2/+1 on whichever creature needs it, as often as you like in your main phase.",
+            "rules": [
+              "702.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Conquest Mission",
+            "score": 92,
+            "reason": "Four copies are four nontoken artifacts. Cast them over a few turns and one draw has become four quest counters and four Borg tokens.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Oberth-Class Starship",
+            "score": 86,
+            "reason": "The ship needs six charge counters. Two Automatons tap for exactly six, and the second can do it on the turn it lands.",
+            "rules": [
+              "702.184a",
+              "302.6"
+            ],
+            "direction": "i_fix_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Overflow Submatrix",
+            "score": 90,
+            "reason": "Once a turn it casts an artifact creature from your graveyard. Automatons you discarded are still cards.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Resistance Is Futile",
+            "score": 80,
+            "reason": "Discard a spare early, then return it for two mana. When you don't need the body, the same card kills a creature.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Nurturing Pixie",
+            "title": "Nothing left to find",
+            "reason": "Picking up an Automaton to replay its trigger looks clever. The first trigger already emptied the library of copies.",
+            "rules": [
+              "701.23"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-003": {
+      "name": "Antagonist Incorporator",
+      "oracleHash": "7af7a9a1",
+      "telemetry": {
+        "ceilingReason": "Every artifact creature that connects can turn {1} into one more artifact creature. It multiplies a board that is already hitting and does little from behind.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast it. It has the ability itself, so it is a threat alone."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Add a cheap flyer or another artifact creature and attack with one or two mana open."
+          },
+          {
+            "step": "Turn 4 and later",
+            "play": "Leave one mana for every attacker you expect to connect, or let attack mana pay."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Multiplier. Gives a trigger to every artifact creature you control, itself included."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "If it dies before damage, the whole team loses the trigger."
+          }
+        ],
+        "combatBlockers": [
+          {
+            "flag": "combat_damage_player_gate",
+            "severity": 3,
+            "note": "No damage to a player, no token. Most Borg are ground bodies without evasion."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "one_mana_per_hit",
+            "severity": 2,
+            "note": "Three hits cost {3}. Tapping out before combat switches the ability off."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Every hit is its own trigger",
+          "explanation": "The ability belongs to each creature. Three that connect make three triggers with three separate {1} payments. Double strike deals damage twice and triggers twice.",
+          "rules": [
+            "603.2",
+            "702.4b"
+          ],
+          "replaces": "granted_triggers"
+        },
+        {
+          "kind": "loophole",
+          "title": "Attack mana pays the {1}s",
+          "explanation": "Firebending mana lasts until combat ends, and these triggers resolve inside combat.",
+          "rules": [
+            "702.189a",
+            "511.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Ability-only mana can't pay here",
+          "explanation": "Pit Automaton and Isolinear Processor make mana for activated abilities. This {1} is paid while a trigger resolves, and that is not an activation.",
+          "rules": [
+            "602.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Vehicles and ships join in",
+          "explanation": "A crewed Vehicle, or a Spacecraft past its station number, is an artifact creature. While it is one, it has the ability too.",
+          "rules": [
+            "702.122a",
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Once it triggers, it pays",
+          "explanation": "A trigger on the stack no longer needs Incorporator. Removal after damage comes too late for them.",
+          "rules": [
+            "113.7a"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "connect",
+            "src": 1,
+            "weight": 3,
+            "effect": "a Borg token for {1} each time",
+            "group": {
+              "types": [
+                "artifact",
+                "creature"
+              ]
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Federation Probe",
+            "score": 88,
+            "reason": "The cheapest artifact creature that keeps connecting: a 1/1 flyer for {U}. One Borg a turn for {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Organic Avulsion Unit",
+            "score": 85,
+            "reason": "{2} gives all your artifact creatures menace for the turn. Single chump blockers stop working, and more attackers connect.",
+            "direction": "fixes_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Primary Unimatrix Adjunct",
+            "score": 93,
+            "reason": "Double strike for every artifact creature. Each one connects twice, so each can make two Borg per attack for {1} apiece.",
+            "rules": [
+              "702.4b",
+              "603.2"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Pit Automaton",
+            "title": "The mana doesn't fit",
+            "reason": "Its {C}{C} can only be spent to activate abilities. Incorporator asks for {1} while a trigger resolves.",
+            "rules": [
+              "602.1"
+            ]
+          },
+          {
+            "name": "Isolinear Processor",
+            "title": "The mana doesn't fit",
+            "reason": "Its {C} casts artifact spells or activates artifact abilities. The {1} here belongs to a trigger.",
+            "rules": [
+              "602.1"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-004": {
+      "name": "Assembly Specialist",
+      "oracleHash": "378d59b1",
+      "telemetry": {
+        "ceilingReason": "Two artifact creatures for two mana, once. The rest depends on who counts them.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Two bodies early for station, crew and artifact lords."
+          },
+          {
+            "step": "After a Conquest Mission",
+            "play": "Three bodies for two mana: the card, its token and the Mission's token."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Go-wide fuel. Two artifact creatures, only one of them nontoken."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 2,
+            "note": "A sweep for 1 takes both bodies."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two crew members on the turn they land",
+          "explanation": "Station, crew and \"tap three untapped artifact creatures\" don't use the {T} symbol, so summoning-sick creatures can pay.",
+          "rules": [
+            "302.6",
+            "602.5a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One card, one nontoken artifact",
+          "explanation": "The card counts for \"nontoken artifact\". Its token does not.",
+          "rules": [
+            "111.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Sacrifice the token, keep the trigger",
+          "explanation": "Feed the 1/1 token to a sacrifice cost. The card stays, and a blink or bounce uses its enters ability again."
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Borg don't count for Federation",
+          "explanation": "Both bodies are Borg. Federation looks at non-Borg creatures only."
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Conquest Mission",
+            "score": 91,
+            "reason": "The card is a nontoken artifact, so the Mission adds a third body. Three artifact creatures for two mana.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Collation Trimatrix",
+            "score": 88,
+            "reason": "The Specialist, its token and Trimatrix itself are the three artifact creatures it taps to draw a card. All three can pay on the turn they arrive.",
+            "rules": [
+              "302.6",
+              "602.5a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dusk Rose Reliquary",
+            "score": 84,
+            "reason": "The Reliquary asks for an artifact or creature as an extra cost. The token is the cheapest one you will ever pay.",
+            "rules": [
+              "601.2b"
+            ],
+            "direction": "i_fix_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Starfleet Academy",
+            "title": "Federation ignores the Borg",
+            "reason": "It counts creature types among non-Borg creatures. Two Borg add nothing."
+          }
+        ]
+      }
+    },
+    "TRK-005": {
+      "name": "Brad Boimler, Eager Ensign",
+      "oracleHash": "22730ff2",
+      "telemetry": {
+        "ceilingReason": "For a whole turn every kind of counter you place gets one extra, and tapping him again adds another. He scales with everything else you do.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast him. Lifelink already helps in a race."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast a cheap Spacecraft and station with him at once. His 2 power becomes three charge counters."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Tap him first. Then do everything that places counters: station, loyalty, +1/+1, quest."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Side value. It keeps you alive while the counters pile up."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The multiplier. Switch it on before anything else that places counters."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 3,
+            "note": "The whole plan hangs on a 2/2, and two-damage burn is everywhere."
+          }
+        ],
+        "tempoLag": [
+          {
+            "flag": "summoning_sick_tap_delay",
+            "severity": 1,
+            "note": "Only his attack has to wait. A cost can tap him on the turn he lands (rule 302.6)."
+          }
+        ],
+        "resourceTaxes": [
+          {
+            "flag": "amplifies_own_drawback_counters",
+            "severity": 3,
+            "note": "The bonus is mandatory. -1/-1, stun, blight and time counters on your side grow too."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "only_this_turn",
+            "severity": 1,
+            "note": "The bonus ends with the turn. Counters placed on an opponent's turn need him tapped again."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Station with him first",
+          "explanation": "Tapping him is the cost, so his trigger lands on the stack above the station ability and resolves first. The ship then gets two counters plus one, and every later station, loyalty or +1/+1 counter this turn gets one more as well.",
+          "rules": [
+            "603.3",
+            "702.184a",
+            "614.16"
+          ],
+          "replaces": "tapped_is_tapped"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tap him early, the whole turn is covered",
+          "explanation": "\"If one or more counters would be put\" describes the bonus. It is not a condition on the trigger. He can be tapped long before the first counter shows up.",
+          "rules": [
+            "614.1",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two taps, two extra",
+          "explanation": "Each time the trigger resolves it adds its own plus one. Untap him, tap him again, and a single counter becomes three.",
+          "rules": [
+            "616.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Costs count, not only effects",
+          "explanation": "A planeswalker's plus ability puts loyalty counters on as a cost. His text doesn't say \"an effect\", so a +1 becomes +2.",
+          "rules": [
+            "606.4",
+            "614.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Skip a chapter's wait",
+          "explanation": "Tap him in your upkeep by crewing a Vehicle. The lore counter that arrives as your main phase starts becomes two, and two chapters trigger in one turn.",
+          "rules": [
+            "715.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "You choose the order with doublers",
+          "explanation": "With Geordi La Forge or a level 3 Innkeeper's Talent, add his extra counter first and double afterwards: one counter becomes four.",
+          "rules": [
+            "616.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He can't pick which counters",
+          "explanation": "The bonus covers every kind, wanted or not. Moonshadow would enter with seven -1/-1 counters and die. A card cast for impending waits one turn longer.",
+          "rules": [
+            "614.1",
+            "704.5f"
+          ],
+          "replaces": "mandatory_counter_mult"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Vigilance switches him off",
+          "explanation": "An attacker with vigilance doesn't tap, so there is no trigger. Command Subadjunct is safe: it only touches artifact creatures, and he is none.",
+          "rules": [
+            "702.20b",
+            "508.1f"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "be_tapped",
+            "src": 2,
+            "weight": 3,
+            "effect": "one extra counter of each kind, all turn"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Conviction",
+            "score": 86,
+            "reason": "A +1/+1 counter on each creature for two mana. Tap him first and everyone gets two.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 88,
+            "reason": "Hexproof and indestructible in response to their removal, plus a +1/+1 counter that makes him a 3/3. With his bonus on, it is two counters.",
+            "rules": [
+              "702.11b",
+              "702.12b"
+            ],
+            "direction": "fixes_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Oberth-Class Starship",
+            "score": 94,
+            "reason": "A two-mana ship that fetches its own land. He stations it for three, and the next 2-power creature makes it six: online.",
+            "rules": [
+              "603.3",
+              "702.184a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "I'm a Doctor, Not a . . .",
+            "score": 88,
+            "reason": "One mana. With his bonus on, the +1/+1 counter is two, and it untaps him so that a second cost can tap him again.",
+            "rules": [
+              "603.2",
+              "701.26"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mossborn Hydra",
+            "score": 89,
+            "reason": "Counters are the shared fuel. Tap him before your land drop: each time the Hydra doubles, it gets one more on top, and the next doubling builds on that.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonshadow",
+            "title": "It dies on arrival",
+            "reason": "With his bonus on, Moonshadow enters with seven -1/-1 counters instead of six. A 7/7 becomes 0/0. Cast it before you tap him, or not at all.",
+            "rules": [
+              "614.1",
+              "704.5f"
+            ]
+          },
+          {
+            "name": "Overlord of the Mistmoors",
+            "title": "Impending takes longer",
+            "reason": "Cast for its impending cost while his bonus is on, it enters with five time counters instead of four. It becomes a creature one turn later.",
+            "rules": [
+              "614.1"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-006": {
+      "name": "Captain Benjamin Sisko",
+      "oracleHash": "1f8737d9",
+      "telemetry": {
+        "ceilingReason": "Turns every choice into a body, and late in the game casts a handful of free spells every turn.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast him only if you can follow up with cheap modal spells. He does nothing until you choose something."
+          },
+          {
+            "step": "Turns 3 to 5",
+            "play": "One modal spell a turn is one Officer a turn. Cast them on your own turn, because he counts at your end step."
+          },
+          {
+            "step": "Seven mana",
+            "play": "Use his second ability in the main phase. Modal spells you cast free are dilemmas too, so the end step pays you again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It counts dilemmas from the whole turn, spells and abilities alike."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The late game. Instant speed, but {T} means he must have been in play since your turn began."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "mana_sink_3plus_tax",
+            "severity": 3,
+            "note": "{2}{W}{U}{B}{R}{G} asks for all five colors. In a two-color deck this half of the card is blank."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "only_your_turn_counts",
+            "severity": 2,
+            "note": "The trigger looks at this turn, at your end step. A modal spell on an opponent's turn gives him nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Late dilemmas still count",
+          "explanation": "He counts when the trigger resolves. With it on the stack at your end step, cast a modal instant and you still get the Officer. A modal ability that triggers at your end step counts as well, because its mode is chosen as it goes on the stack.",
+          "rules": [
+            "608.2h",
+            "603.3c",
+            "700.17"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Casting is enough",
+          "explanation": "You face the dilemma while you choose, so a countered spell still counts. Two modes chosen at once are one dilemma.",
+          "rules": [
+            "700.17"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Free spells refill the engine",
+          "explanation": "Modal spells he casts for free are dilemmas. They make Officers at the end step, and more Officers raise the mana value limit next turn.",
+          "rules": [
+            "700.17"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The limit is never zero",
+          "explanation": "He is an Officer himself. Picard's and Kobayashi Maru's tokens count, and so does any changeling.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "What a free spell can't do",
+          "explanation": "X is 0, and you can't swap in another alternative cost such as flashback. Kicker and other additional costs can be paid on top, and mandatory ones must be.",
+          "rules": [
+            "118.9a",
+            "118.9d",
+            "107.3"
+          ],
+          "replaces": "free_cast_x"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Now or never",
+          "explanation": "The free spells are cast while the ability resolves. Whatever you skip stays in exile, and lands are not spells."
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Set Phasers to . . .",
+            "score": 96,
+            "reason": "One mana, always useful, and a dilemma. It is an instant, so you can cast it with his trigger already on the stack.",
+            "rules": [
+              "700.17",
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Command Decision",
+            "score": 94,
+            "reason": "A dilemma that is never a dead card: kill something with power 4 or more, or draw. Either way you also get an Officer.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kobayashi Maru Scenario",
+            "score": 88,
+            "reason": "A dilemma in each of your upkeeps, and one of its modes makes two Officers. Get rid of it before the fourth upkeep: by then the only mode left loses you the game.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Jett Reno, Problem Solver",
+            "score": 87,
+            "reason": "The same choices grow her and crew him. Each dilemma is a +1/+1 counter for her and an Officer for him.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Jean-Luc Picard",
+            "score": 90,
+            "reason": "They feed each other. Sisko makes the Officers Picard taps, and Picard's Officers raise the limit for Sisko's free spells.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Highly Illogical",
+            "title": "Kicker is not a mode",
+            "reason": "It looks like a choice, but kicker is an extra cost. No dilemma, no Officer. It is still a fine free cast, because you may pay the kicker on top.",
+            "rules": [
+              "700.17",
+              "118.9d"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-007": {
+      "name": "Captain Jean-Luc Picard",
+      "oracleHash": "12ba05a9",
+      "telemetry": {
+        "ceilingReason": "Every creature or Spacecraft you cast brings a second body that is already 2/2, and seven Officers fetch the biggest ship in the deck for no mana.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast him. If you can, wait until you have a cheap creature to follow in the same turn."
+          },
+          {
+            "step": "Turns 4 and 5",
+            "play": "Chain cheap creatures. Each is two bodies, and one of the two is an Officer."
+          },
+          {
+            "step": "Seven Officers",
+            "play": "Tap them all, the new ones and Picard included, and put a Spacecraft into play with seven charge counters."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Anthem for everyone else. It also makes every station tap worth one more."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Token engine. It pays when you cast, not when the creature enters."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Finisher. No mana, no {T}, instant speed, and no limit per turn."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 3,
+            "note": "When he goes, the whole team shrinks and the chain stops."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_seven_officers",
+            "severity": 3,
+            "note": "Seven untapped Officers take several turns of casting, or cards that make two or three at once."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The newest recruits can pay",
+          "explanation": "The cost taps creatures without using {T}. Officers made this turn count, and so does Picard himself.",
+          "rules": [
+            "302.6",
+            "602.5a"
+          ],
+          "replaces": "tap_cost_no_sickness"
+        },
+        {
+          "kind": "loophole",
+          "title": "The token arrives before the spell",
+          "explanation": "He triggers on casting. The Officer is in play before the spell resolves, even if it is countered, and it can station the very ship that brought it.",
+          "rules": [
+            "603.3",
+            "702.184a"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "loophole",
+          "title": "Seven counters, seven at once",
+          "explanation": "The ship enters with seven charge counters, so every station line up to seven is online immediately. Deep Space 9 needs nine: Zefram Cochrane adds exactly two.",
+          "rules": [
+            "122.6",
+            "722.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Instant speed changes combat",
+          "explanation": "Nothing limits the ability to your main phase. Attack, see the blocks, then tap the Officers who stayed home and drop a ship with an enters trigger.",
+          "rules": [
+            "602.5d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put into play is not cast",
+          "explanation": "The fetched ship doesn't trigger him. Neither does a creature that is blinked, reanimated or created as a token.",
+          "rules": [
+            "601.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The crew is spent",
+          "explanation": "The seven you tap can't station the new ship in the same turn. Keep another creature back if it still needs counters.",
+          "rules": [
+            "702.184a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Deep Space 9",
+            "score": 95,
+            "reason": "The best thing he can fetch. You skip nine mana, its enters trigger puts up to four permanents into play, and it starts two counters short of its +3/+3.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "U.S.S. Cerritos, Following Up",
+            "score": 87,
+            "reason": "Three Officers from one card: his trigger makes one as you cast it, and the ship brings two.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 87,
+            "reason": "Two mana at instant speed keep the whole engine alive: hexproof, indestructible and a +1/+1 counter for him.",
+            "rules": [
+              "702.11b",
+              "702.12b"
+            ],
+            "direction": "fixes_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 93,
+            "reason": "Spacecraft enter with two more charge counters. Seven becomes nine, which is exactly where Deep Space 9 gives everyone +3/+3.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 90,
+            "reason": "He is an Officer, so tap him as one of the seven. His bonus is live before the ability resolves, and the ship enters with eight.",
+            "rules": [
+              "603.3",
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Benjamin Sisko",
+            "score": 90,
+            "reason": "Both want Officers. Sisko makes them from modal spells, Picard from creatures, and each raises what the other can do.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Troubling Tribbles",
+            "title": "Copies are not cast",
+            "reason": "A new Tribble every upkeep looks like an army of triggers. The copies are created, not cast, so Picard makes no Officers, and a Tribble is no Officer either.",
+            "rules": [
+              "707.2",
+              "601.2"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-008": {
+      "name": "Command Decision",
+      "oracleHash": "4f0e5bb7",
+      "telemetry": {
+        "ceilingReason": "It always does something, once: a kill on a big creature, or a card.",
+        "turnPlan": [
+          {
+            "step": "Nothing big to kill",
+            "play": "Take the card. Two mana for a spell trigger, a dilemma and a fresh card."
+          },
+          {
+            "step": "They land a threat with power 4 or more",
+            "play": "Kill it on your next turn for two mana."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Modal spell. The choice itself is worth something to anyone who counts dilemmas."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Answer to big creatures only."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The reason it is never a dead card."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "sorcery_speed_only",
+            "severity": 2,
+            "note": "Your main phase only. It can't answer an attack or a trick."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "narrow_removal",
+            "severity": 1,
+            "note": "A creature with power 3 or less is safe from it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "The choice is the payoff",
+          "explanation": "You face a dilemma while casting. Sisko, Jett Reno and friends trigger before it resolves, and even if it is countered.",
+          "rules": [
+            "700.17"
+          ],
+          "replaces": "dilemma"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Power is checked twice",
+          "explanation": "The target needs power 4 or more when you cast and again on resolution. If it shrinks in response the spell does nothing, and you can't switch to drawing.",
+          "rules": [
+            "608.2b",
+            "601.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copy brings no new dilemma",
+          "explanation": "A copied spell keeps the mode you already chose, and it isn't cast.",
+          "rules": [
+            "707.10"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Captain Benjamin Sisko",
+            "score": 95,
+            "reason": "The card he is looking for: cheap, never dead, and a dilemma. Each one you cast leaves an Officer behind.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Jett Reno, Problem Solver",
+            "score": 84,
+            "reason": "One dilemma, one +1/+1 counter on a two-drop. At 4 power she draws a card each time she is tapped.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "i_feed_it"
+          }
+        ],
+        "avoid": []
+      }
+    },
+    "TRK-009": {
+      "name": "Command Subadjunct",
+      "oracleHash": "574871cb",
+      "telemetry": {
+        "ceilingReason": "Vigilance adds no damage by itself. It lets every artifact creature attack and still do a second job.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "A 2/1 that attacks and still blocks."
+          },
+          {
+            "step": "Later turns",
+            "play": "Attack with all artifact creatures. After combat, tap the same bodies for station, crew or a tap cost."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Enabler. Attackers stay available as blockers, crew and tap fodder."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 2,
+            "note": "One toughness. Any ping ends the double shift."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_a_tap_cost",
+            "severity": 2,
+            "note": "Without station, crew or another tap cost it is just a 2/1 with vigilance."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Every body works twice",
+          "explanation": "Attacking doesn't tap them. In the second main phase the same creatures can station a ship or pay Collation Trimatrix and Worf. That holds even for a creature that could not attack this turn.",
+          "rules": [
+            "702.20b",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It counts itself",
+          "explanation": "It is an artifact creature, so it has vigilance too, and so do your crewed Vehicles and online Spacecraft."
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It silences tap triggers",
+          "explanation": "An artifact creature that wants to become tapped no longer does so by attacking. Chrome Companion needs a cost to tap it instead.",
+          "rules": [
+            "702.20b",
+            "508.1f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Borg don't count for Federation",
+          "explanation": "It is a Borg, and Federation looks at non-Borg creatures only."
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "loophole_key",
+            "name": "Collation Trimatrix",
+            "score": 92,
+            "reason": "Attack with everything, then tap three of those attackers for a card. Without vigilance you must choose between the two.",
+            "rules": [
+              "702.20b",
+              "602.5a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Worf, Honor-Bound Warrior",
+            "score": 86,
+            "reason": "After combat, every pair of untapped artifacts or creatures puts a +1/+1 counter on him. Vigilance gives you the attack and the counters.",
+            "rules": [
+              "702.20b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Oberth-Class Starship",
+            "score": 78,
+            "reason": "A one-mana body with 2 power that can attack and station in the same turn.",
+            "rules": [
+              "702.184a",
+              "702.20b"
+            ],
+            "direction": "i_fix_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Starfleet Academy",
+            "title": "Federation ignores the Borg",
+            "reason": "It counts creature types among non-Borg creatures, so this body adds nothing."
+          }
+        ]
+      }
+    },
+    "TRK-010": {
+      "name": "Conquest Mission",
+      "oracleHash": "bb151494",
+      "telemetry": {
+        "ceilingReason": "One extra body for every nontoken artifact, and two from the sixth on. It scales with how many cheap artifacts you can cast.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast it. The turn has no body, so do it when you are not under pressure."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Two cheap artifacts are two counters and two Borg."
+          },
+          {
+            "step": "The sixth artifact",
+            "play": "That trigger already makes two Borg, and so does every one after it."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It listens for nontoken artifacts only, and it doesn't care whether they were cast."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "no_impact_on_arrival",
+            "severity": 2,
+            "note": "Three mana and nothing happens until the next artifact."
+          },
+          {
+            "flag": "needs_cheap_artifacts",
+            "severity": 2,
+            "note": "It is only as good as the number of one- and two-mana nontoken artifacts in the deck."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Number six already pays double",
+          "explanation": "The counter goes on first and the check comes after. The trigger that places the sixth quest counter makes two Borg.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The same artifact again",
+          "explanation": "It says enters, not cast. An artifact you blink, or pick up and replay, is a new trigger. Miles O'Brien picks one up and draws a card for it.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It remembers after it is gone",
+          "explanation": "If the enchantment is destroyed in response, its trigger still uses the number of quest counters it last had.",
+          "rules": [
+            "608.2h",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens don't feed it",
+          "explanation": "Its own Borg, Clues, Food and Treasures are tokens. They are never a trigger, so there is no loop.",
+          "rules": [
+            "111.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Borg and Federation pull apart",
+          "explanation": "Everything it makes is a Borg, and Federation counts non-Borg creatures only. Pick one of the two plans."
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "artifact_enters",
+            "src": 1,
+            "weight": 3,
+            "nontoken": true,
+            "effect": "makes a Borg, later two"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Andromedan Automatons",
+            "score": 93,
+            "reason": "One draw, four nontoken artifacts. Cast them over a few turns for four counters and four Borg.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Emergency Medical Hologram",
+            "score": 88,
+            "reason": "One mana for an artifact creature, a +1/+1 counter, a life and a Borg.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 86,
+            "reason": "It replaces itself, so the quest counter and the Borg cost you no card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 94,
+            "reason": "With his bonus on, each artifact places two quest counters. Three artifacts do the work of six.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Miles O'Brien, Transporter Ops",
+            "score": 80,
+            "reason": "Return a cheap artifact to your hand, cast it again for another trigger, and he draws you a card at the end step.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Starfleet Academy",
+            "title": "Federation ignores the Borg",
+            "reason": "It counts creature types among non-Borg creatures. Your whole army is Borg."
+          },
+          {
+            "name": "Captain Jonathan Archer",
+            "title": "Federation ignores the Borg",
+            "reason": "His bonus counts creature types among non-Borg creatures, and this enchantment makes nothing else."
+          }
+        ]
+      }
+    }
+  }
+}

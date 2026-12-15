@@ -1,0 +1,4662 @@
+{
+  "spec": "v2.0-codex-signals",
+  "layer": "curated",
+  "set": "TRK",
+  "about": "Hand-written deep dives for Star Trek. #001 to #010 are in seed_overrides.json. This file has the build-arounds of #011 to #045 (white) and #046 to #090 (blue), and one more partner for #005. Add to it with: node curate_codex.js merge patch.json",
+  "author": "Claude, Milestones C2 and C3",
+  "authoredOn": "2026-12-15",
+  "cards": {
+    "TRK-005": {
+      "name": "Brad Boimler, Eager Ensign",
+      "oracleHash": "22730ff2",
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 84,
+            "reason": "Attack with him first, then cast a ship in your second main phase. It enters with three charge counters instead of two, and a ship that needs 6 is already halfway there.",
+            "rules": [
+              "122.6",
+              "616.1"
+            ],
+            "direction": "feeds_me"
+          }
+        ]
+      }
+    },
+    "TRK-011": {
+      "name": "Deanna Troi, Psychic Counsel",
+      "oracleHash": "d3129659",
+      "telemetry": {
+        "ceilingReason": "Every creature that arrives after her is one size bigger for good, tokens included. The more bodies you make, the more she is worth.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast her before anything else. She only helps creatures that enter after her."
+          },
+          {
+            "step": "Turns 3 to 5",
+            "play": "Play cards that bring two or three bodies at once. Three 1/1 tokens arrive as three 2/2s."
+          },
+          {
+            "step": "With Isilu in play",
+            "play": "A creature with persist comes back with no -1/-1 counter left on it. Add a free sacrifice outlet and it can die as often as you like."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It hands out real counters, so the size stays when she dies."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2 toughness. The counters she has already handed out stay when she goes."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "order_matters",
+            "severity": 2,
+            "note": "Creatures that were in play before her get nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Persist without an end",
+          "explanation": "Persist returns a creature with a -1/-1 counter, and she adds a +1/+1 counter. The two cancel before anyone can act. So the creature has no -1/-1 counter the next time it dies, and persist works again. Isilu gives every other nontoken creature persist. Bartolomé del Presidio sacrifices for free and grows each time.",
+          "rules": [
+            "702.79a",
+            "704.5q",
+            "122.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Entering with counters is placing them",
+          "explanation": "A creature that enters with a counter has had it put on, so effects that raise the number apply. With Boimler's bonus active each newcomer arrives with two.",
+          "rules": [
+            "122.6",
+            "614.16"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Moonshadow arrives bigger",
+          "explanation": "It enters with six -1/-1 counters and her one +1/+1 counter. One pair cancels at once. Moonshadow starts as a 2/2 and needs five triggers, not six.",
+          "rules": [
+            "122.3",
+            "704.5q"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Ships and Vehicles get nothing",
+          "explanation": "The game looks at what a permanent is as it enters. A Spacecraft or Vehicle enters as a plain artifact, so it gets no counter, even if it becomes a creature later.",
+          "rules": [
+            "614.12"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "She has to be there first",
+          "explanation": "Creatures that enter at the same time as she does get nothing, and she never helps herself.",
+          "rules": [
+            "614.12"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "creature_bodies",
+            "src": 1,
+            "weight": 3,
+            "effect": "an extra +1/+1 counter on each"
+          }
+        ],
+        "squad": {
+          "engines": [
+            {
+              "id": "creatures_entering",
+              "weight": 3
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 92,
+            "reason": "Three bodies for three mana. With her in play they arrive as three 2/2s: six power from one card.",
+            "rules": [
+              "614.12"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Conquest Mission",
+            "score": 88,
+            "reason": "Every nontoken artifact brings a Borg, and with her each Borg is a 2/2.",
+            "rules": [
+              "614.12"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Troubling Tribbles",
+            "score": 87,
+            "reason": "Each copy arrives as a 1/2. Now the Tribbles can attack for damage, survive a ping and add charge to a ship.",
+            "rules": [
+              "614.12",
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 85,
+            "reason": "Two mana at instant speed save her: hexproof, indestructible and a +1/+1 counter that puts her out of range of the next 2-damage burn.",
+            "rules": [
+              "702.11b",
+              "702.12b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight",
+            "score": 95,
+            "reason": "Pay {B} to turn Eirdu into Isilu, and every other nontoken creature you control has persist. With Deanna no return leaves a -1/-1 counter behind, so your nontoken creatures come back every time.",
+            "rules": [
+              "702.79a",
+              "704.5q"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bartolomé del Presidio",
+            "score": 91,
+            "reason": "The missing third card of the persist loop. He sacrifices a creature for no mana and gets a counter, as often as you want. Without Isilu he still turns spare tokens into size.",
+            "rules": [
+              "702.79a",
+              "704.5q"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 90,
+            "reason": "Tap him first. For the rest of the turn every creature that enters gets two counters, not one.",
+            "rules": [
+              "122.6",
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Benjamin Sisko",
+            "score": 86,
+            "reason": "He makes Officers at every end step, she makes each of them a 2/2. Removing one of the two doesn't stop the other.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Rhys, the Evermore",
+            "title": "Only one round trip",
+            "reason": "He gives persist to one creature for one turn. The creature that comes back is a new object without it, so nothing repeats. He saves a creature once, no more.",
+            "rules": [
+              "400.7",
+              "702.79a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-012": {
+      "name": "DOT-7 Repair Squad",
+      "oracleHash": "fa7e8591",
+      "telemetry": {
+        "ceilingReason": "Two mana a turn buy a second use of your best tapped creature. It is worth exactly as much as that creature's tap.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Cast it. A 3/3 flier for four holds the air while you find something worth untapping."
+          },
+          {
+            "step": "Turn 5 and later",
+            "play": "Tap a creature for its job, pay {1}{W} to untap it, and do the job again in the same main phase."
+          },
+          {
+            "step": "After combat",
+            "play": "With nothing better to do, untap an attacker in your second main phase so it can block."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Evasion. It keeps attacking while the ground is blocked."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Either main phase, once each turn."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "sorcery_speed_only",
+            "severity": 2,
+            "note": "Main phases only. It can't untap a blocker in the middle of combat."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_a_good_tap",
+            "severity": 2,
+            "note": "Without a creature that does something when it is tapped, this is a 3/3 flier and little more."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Station twice in one turn",
+          "explanation": "Stationing taps a creature but is no {T} ability, so even a creature that arrived this turn can do it. Tap it for the ship, untap it, tap it again. A 7-power Kalakscion adds 14 charge counters in one turn.",
+          "rules": [
+            "702.184a",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "It may repair itself",
+          "explanation": "It is a creature, so it can be its own target. Attack for 3 in the air, pay {1}{W} after combat, and your flier is back as a blocker.",
+          "rules": [
+            "701.26b",
+            "505.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A robot, not a Borg",
+          "explanation": "It is an artifact creature, so Primary Unimatrix Adjunct gives it double strike: 6 damage in the air each turn. Because it is no Borg, Federation counts it too.",
+          "rules": [
+            "702.4b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Stun counters eat the untap",
+          "explanation": "If the creature has a stun counter, the untap removes one of those and the creature stays tapped.",
+          "rules": [
+            "122.1d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No endless mana",
+          "explanation": "A creature that taps for a lot of mana does not go infinite with it. The ability works once each turn, whoever controls it.",
+          "rules": [
+            "602.5b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Primary Unimatrix Adjunct",
+            "score": 84,
+            "reason": "The Adjunct wants artifact creatures that connect, and this one flies. With double strike it deals 6 a turn over the top.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 92,
+            "reason": "Tap him, untap him, tap him again. His bonus adds up, so for the rest of the turn one counter becomes three.",
+            "rules": [
+              "603.2e",
+              "614.16"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 88,
+            "reason": "Seven power for three mana and nothing else to do. Station with it, untap it, station again: 14 charge counters. Only two Spacecraft ask for more.",
+            "rules": [
+              "702.184a",
+              "302.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sulu, Space Swashbuckler",
+            "score": 86,
+            "reason": "On a turn in which a ship or an Equipment arrived, each tap draws a card. The untap makes that two.",
+            "rules": [
+              "603.2e",
+              "603.4"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Picard, Leading by Example",
+            "score": 83,
+            "reason": "Two orders in one turn: +X/+X on two attackers, or twice on the same one.",
+            "rules": [
+              "602.5a"
+            ],
+            "direction": "i_am_the_key"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Command Subadjunct",
+            "title": "Nothing left to untap",
+            "reason": "It gives your artifact creatures vigilance. They attack without tapping, so the repair has no work. Build around one of the two.",
+            "rules": [
+              "702.20b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-013": {
+      "name": "Dr. Beverly Crusher",
+      "oracleHash": "3d921942",
+      "telemetry": {
+        "ceilingReason": "Every life-gain trigger you control happens twice, her own included. Each gain is two counters on her and double value everywhere else.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Put a small, steady life source into play. One that sees creatures enter is best."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast her. If the source sees her arrive you gain 1 life, and she is a 4/4 at once."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Each extra gain is +2/+2 for her. Split the gains over the turn rather than taking one big one."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The multiplier. It covers every permanent you control, herself included."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It counts how often you gain life, not how much."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "A 2/2 when she lands. Have a life source ready, so that she grows before they untap."
+          }
+        ],
+        "combatBlockers": [
+          {
+            "flag": "chump_blocked_no_evasion",
+            "severity": 3,
+            "note": "She gets very big, and a 1/1 still stops her."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_a_steady_life_source",
+            "severity": 2,
+            "note": "A big life-gain spell is one trigger. A source that gains 1 life every turn, or several times a turn, is worth far more."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Count the gains, not the life",
+          "explanation": "Gaining 1 life or 10 is one event. Two creatures with lifelink that connect at the same time are two events, so she gets four counters.",
+          "rules": [
+            "702.15e",
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The first time also counts twice",
+          "explanation": "An ability that looks for your first life gain of the turn still triggers an additional time. Cat Collector makes two Cats.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once each turn means once",
+          "explanation": "Bloombrute and Kwia Vigorbloom say that they trigger only once each turn. She can't add a second trigger to that.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The end step is not a life gain",
+          "explanation": "Cards that check at the end step whether you gained life trigger because the end step began. Gaining life didn't cause it, so she doesn't double them.",
+          "rules": [
+            "603.2d",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The counters come too late in a fight",
+          "explanation": "Damage and lifelink happen together. If that damage is lethal to her, she dies before her triggers resolve.",
+          "rules": [
+            "510.2",
+            "704.5g"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 94,
+            "reason": "One mana, and every creature you play afterwards is a life gain. Crusher herself is the first: she enters and becomes a 4/4.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 90,
+            "reason": "The same steady source with wings. It chips in for 1 in the air while she grows on the ground.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Unflinching Courage",
+            "score": 88,
+            "reason": "Trample takes her past chump blockers, and lifelink makes each hit two more counters. The price is a green splash, and an Aura dies with her.",
+            "rules": [
+              "702.19b",
+              "702.15b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Ajani Resolute",
+            "score": 90,
+            "reason": "His 0 ability gains 1 life, and with her that is two loyalty counters. Every other gain adds two more.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Cat Collector",
+            "score": 87,
+            "reason": "Its first gain of your turn makes two Cats with her in play, and it brings a Food to start the first one.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ajani's Pridemate",
+            "score": 92,
+            "reason": "Two counters for each gain on a two-drop. They must deal with both or lose to either.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Unflinching Hortimancer",
+            "score": 88,
+            "reason": "The common version of the same plan, and ward {1} makes their removal clumsy.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Bloombrute",
+            "title": "Only once each turn",
+            "reason": "It draws a card when you gain life, but the card says the ability triggers only once each turn. Her extra trigger never happens.",
+            "rules": [
+              "603.2d"
+            ]
+          },
+          {
+            "name": "Resplendent Angel",
+            "title": "The end step asks, not the life",
+            "reason": "It triggers at the end step and only checks that you gained 5 life. She has nothing to double there.",
+            "rules": [
+              "603.4"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-014": {
+      "name": "Dr. McCoy, Surly Surgeon",
+      "oracleHash": "bdb5e6e0",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Every +1/+1 counter becomes a spare life, and counters can be replaced. The more ways you have to add them, the longer your team refuses to die.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 and 3",
+            "play": "Play creatures first. He protects the others, not himself."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast him beside another creature. It gets the counter and the protection in the same moment."
+          },
+          {
+            "step": "Later",
+            "play": "With a counter on each of your creatures, destroy every creature in play. Theirs die, yours stay."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A counter for someone else, so the shield is up at once."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It replaces the destruction: no trigger, no cost, no limit per turn."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2 toughness for four mana, and his ability says \"another creature\". Kill him first and the shields are gone."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_counters",
+            "severity": 2,
+            "note": "A creature without a +1/+1 counter gets nothing from him."
+          },
+          {
+            "flag": "takes_every_counter",
+            "severity": 2,
+            "note": "He removes all of them, not one. One giant with nine counters loses nine."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Your sweeper is one-sided",
+          "explanation": "\"Destroy all creatures\" tries to destroy each creature on its own. Yours lose their counters and stay. He has no shield himself, so he goes with the rest.",
+          "rules": [
+            "701.8b",
+            "614.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Saved in the middle of combat",
+          "explanation": "Regeneration would tap the creature and take it out of combat. He does neither. A blocker saved from first-strike damage still deals its own damage a moment later.",
+          "rules": [
+            "701.19a",
+            "701.69a",
+            "510.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Lethal damage is destruction too",
+          "explanation": "So is any damage from deathtouch. The creature is healed on the spot and doesn't die again when the game looks a second time.",
+          "rules": [
+            "704.5g",
+            "704.5h",
+            "701.69a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "What he can't treat",
+          "explanation": "Exile, bounce, sacrifice and -X/-X are not destruction. A creature with 0 toughness dies, counters or not.",
+          "rules": [
+            "701.8b",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Some patients are all counters",
+          "explanation": "A creature with 0 printed toughness has nothing left once the counters are gone. It is saved from the damage and dies to its own size.",
+          "rules": [
+            "704.5f"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "counters_placed",
+            "src": 2,
+            "weight": 3,
+            "effect": "more creatures to save",
+            "counter": "+1/+1",
+            "on": "your creatures"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Deanna Troi, Psychic Counsel",
+            "score": 93,
+            "reason": "Every creature that arrives after her already carries the counter he needs.",
+            "rules": [
+              "614.12",
+              "701.69a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Conviction",
+            "score": 90,
+            "reason": "Two mana put a counter on the whole team, so every shield is up again after each save.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 83,
+            "reason": "He can't treat himself. This keeps him alive and leaves a counter on him.",
+            "rules": [
+              "702.11b",
+              "702.12b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Day of Judgment",
+            "score": 94,
+            "reason": "Four mana: their whole board dies, and each of your creatures pays with its counters. Only he needs replacing.",
+            "rules": [
+              "701.8b",
+              "614.1"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Pyroclasm",
+            "score": 84,
+            "reason": "The two-mana version. 2 damage to everything is destruction for small creatures, and yours are healed.",
+            "rules": [
+              "704.5g",
+              "701.69a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tactical Officer",
+            "score": 82,
+            "reason": "A common that puts a counter on himself with every big attack, so he can lose one life in each combat and grow it back in the next.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Mossborn Hydra",
+            "title": "Nothing underneath",
+            "reason": "It is 0/0 without its counters. He removes them all to save it, and then it has 0 toughness and dies anyway.",
+            "rules": [
+              "704.5f"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-016": {
+      "name": "Excalbian Gamemaster",
+      "oracleHash": "4c706f31",
+      "telemetry": {
+        "ceilingReason": "Each creature of yours that dies makes another one bigger, and he brings the first batch of volunteers himself.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 5",
+            "play": "Play lands with different names. Every name is one more Officer."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Cast him: a 6/6 with three to five Officers, depending on your lands."
+          },
+          {
+            "step": "From then on",
+            "play": "Attack with everyone or feed the Officers to a sacrifice outlet. Whatever dies leaves a counter behind."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The crew. How many come is fixed once, as the ability resolves."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It sees his own death as well."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "If he is destroyed his own trigger still leaves one counter. Exile leaves nothing but the Officers."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "six_mana",
+            "severity": 2,
+            "note": "Six mana is turn 6 at the earliest, and a counterspell stops the crew too."
+          },
+          {
+            "flag": "needs_land_names",
+            "severity": 2,
+            "note": "With nothing but Plains he brings a single Officer."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A mass death is a mass payout",
+          "explanation": "If he and five Officers die at once, all six deaths are seen and each leaves a counter. You need one creature that survives to receive them.",
+          "rules": [
+            "603.10a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A second crew for one mana",
+          "explanation": "The Officers come from entering. Daydream exiles him and returns him at once with a +1/+1 counter and a new set of Officers, and its flashback does it again.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Counters go where the fight is",
+          "explanation": "The trigger targets as it goes on the stack. Sacrifice a blocked Officer before damage and an unblocked attacker gets the counter in time.",
+          "rules": [
+            "603.3",
+            "510.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Later lands don't help",
+          "explanation": "X is counted once, when his first ability resolves.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Leaving is not dying",
+          "explanation": "A creature that is exiled, returned to hand or used to pay for beam me up doesn't die. No counter."
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bartolomé del Presidio",
+            "score": 93,
+            "reason": "Sacrifices for no mana, as often as you like. Each Officer is a counter on Bartolomé and another one from the Gamemaster.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vanguard of the Rose",
+            "score": 82,
+            "reason": "The white outlet: {1} and a creature. Use it when an Officer is about to die anyway.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Daydream",
+            "score": 90,
+            "reason": "One mana for a full second crew, and three more for a third from the graveyard.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 85,
+            "reason": "With his bonus active each death leaves two counters, not one.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Troubling Tribbles",
+            "score": 84,
+            "reason": "An army that doubles every upkeep and is good for nothing but dying. Here each of them is a counter.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": []
+      }
+    },
+    "TRK-024": {
+      "name": "Miles O'Brien, Transporter Ops",
+      "oracleHash": "1a64daca",
+      "telemetry": {
+        "ceilingReason": "One card on every turn in which something of yours comes home, on your end step and on theirs. He supplies the first return himself.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Return a cheap creature with an enters bonus or a one-mana artifact. You draw at the end step, so he has replaced himself."
+          },
+          {
+            "step": "Turns 4 and later",
+            "play": "Aim for one return each turn: a beam me up spell, a flash creature, an Equipment that goes home by itself."
+          },
+          {
+            "step": "On their turn",
+            "play": "A return at instant speed draws at their end step as well."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Value on arrival. Up to one target, so it is never forced on you."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Every end step, yours and theirs, one card each."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_bolt_3dmg",
+            "severity": 2,
+            "note": "3 toughness. If he dies before the end step there is no card."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_more_returns",
+            "severity": 2,
+            "note": "Once his own trigger is spent, he waits for other cards that bring your permanents home."
+          },
+          {
+            "flag": "one_card_per_turn",
+            "severity": 1,
+            "note": "Three returns in one turn still draw a single card."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Both end steps pay",
+          "explanation": "It says each end step. Bring something home on an opponent's turn and you draw there too.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Tokens can pay the transporter",
+          "explanation": "A token returned to your hand really was returned, even though it vanishes right afterwards. Pay for beam me up with a 1/1 Officer and you still draw.",
+          "rules": [
+            "111.7",
+            "702.196"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He can beam himself",
+          "explanation": "Return Miles to pay for beam me up, cast him again, and his first ability picks up something else.",
+          "rules": [
+            "702.196",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their bounce spell draws you a card",
+          "explanation": "He doesn't ask who returned it. If an opponent sends your permanent back to your hand, you draw at the end step.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late once the end step has begun",
+          "explanation": "He checks as the step begins. A permanent that comes home during the end step doesn't count.",
+          "rules": [
+            "603.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Sunpearl Kirin",
+            "score": 91,
+            "reason": "Flash it in on their turn. The return draws a card at their end step, and if you pick up a token the Kirin draws one as well.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pure Energy",
+            "score": 89,
+            "reason": "Two counters now. Later, for {2}{W}, you return a creature and cast it again: two more counters, its enters bonus, and a card from him.",
+            "rules": [
+              "702.196"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Emergency Medical Hologram",
+            "score": 85,
+            "reason": "The right thing to pick up. One mana, and each time it arrives it is a counter and a life.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Trusty Boomerang",
+            "score": 93,
+            "reason": "An Equipment that goes home each time it is used. Equip it on your turn, tap their best attacker on theirs, draw at the end step, and cast it again for {1}.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Dour Port-Mage",
+            "score": 88,
+            "reason": "It draws as your creature leaves, he draws at the end step. One return, two cards, and the Port-Mage can repeat it every turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Conquest Mission",
+            "score": 80,
+            "reason": "Pick up a cheap artifact and cast it again: another quest counter, another Borg, and a card from him.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Ghost of Illyria",
+            "title": "Blinked is not returned",
+            "reason": "It exiles a permanent and puts it back into play. Nothing ever reaches your hand, so he draws nothing.",
+            "rules": [
+              "603.4"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-027": {
+      "name": "Peace in Our Time",
+      "oracleHash": "b492379e",
+      "telemetry": {
+        "ceilingReason": "Twelve counters win the game, and each one you take on your own turn is also a card. Effects that place extra counters cut the wait in half or better.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "finisher"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Cast it before combat. It triggers the same turn: take the card, stay home, first counter."
+          },
+          {
+            "step": "Your later turns",
+            "play": "Take the card every time. The creatures that stay home can station a ship or block."
+          },
+          {
+            "step": "Their turns",
+            "play": "They choose: a card and no attack, or an attack and no counter. Keep blockers back, so that attacking hurts."
+          },
+          {
+            "step": "Twelve counters",
+            "play": "The win is checked at the start of your next upkeep."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. A card each turn at the price of your attack, and a counter with it."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The finish. It looks for twelve as your upkeep begins and once more as it resolves."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "delayed_upkeep_or_end_step",
+            "severity": 2,
+            "note": "After the twelfth counter they still have until your upkeep to answer."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "slow_clock",
+            "severity": 3,
+            "note": "On your own turns alone it is one counter each, so twelve turns. Without extra counters this is card draw, not a win."
+          },
+          {
+            "flag": "gives_opponent_value",
+            "severity": 2,
+            "note": "On their turn the card is theirs. It costs them the attack and gives you a counter."
+          },
+          {
+            "flag": "no_attack_this_turn",
+            "severity": 2,
+            "note": "Once you take the card, none of your creatures can attack this turn."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Every combat counts, even an empty one",
+          "explanation": "It triggers at the beginning of each combat, with or without attackers. An extra combat phase is another card and another counter. Full Throttle makes it three in one turn.",
+          "rules": [
+            "500.8"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Add first, then double",
+          "explanation": "With Boimler's bonus and Innkeeper's Talent at level 3 you choose the order. One counter becomes two, and two become four. That is twelve counters in three combats.",
+          "rules": [
+            "616.1",
+            "616.1f"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Boimler works on their turn too",
+          "explanation": "Crew a Vehicle with him while the trigger is on the stack. The counter is only placed as it resolves, so it already gets the bonus.",
+          "rules": [
+            "702.122a",
+            "614.16"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Staying home is not doing nothing",
+          "explanation": "The price is the attack and nothing else. The same creatures can station, crew or pay any other tap cost.",
+          "rules": [
+            "702.184a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Removing it in response is too late",
+          "explanation": "Once the upkeep trigger is on the stack, destroying the enchantment doesn't stop it. Its last number of counters is used.",
+          "rules": [
+            "603.4",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Combats that must be earned",
+          "explanation": "Many extra combats ask you to attack first. After taking the card you can't, so those cards do nothing here.",
+          "rules": [
+            "508.3a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "combat",
+            "repeat": "repeatable",
+            "n": 1
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 95,
+            "reason": "Tap him before combat, by stationing or crewing, and each combat places two counters. Twelve takes six turns, not twelve.",
+            "rules": [
+              "614.16",
+              "702.184a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Innkeeper's Talent",
+            "score": 88,
+            "reason": "At level 2 the enchantment has ward {1}, because it has counters on it. At level 3 every counter is doubled.",
+            "rules": [
+              "616.1"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 86,
+            "reason": "Always on, no tapping needed: two counters each time, on either player's turn. His mana helps you hold the ground while you wait.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Full Throttle",
+            "score": 80,
+            "reason": "Two extra combats that ask for no attack. With the regular one that is three cards and three counters in a turn.",
+            "rules": [
+              "500.8"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Oberth-Class Starship",
+            "score": 81,
+            "reason": "Your creatures stay home anyway, so let them station. The ship is the attacker for the turns when you don't take the card.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Aurelia, the Warleader",
+            "title": "You can't attack for it",
+            "reason": "Her extra combat needs an attack. If you took the card you can't attack, and if you attack you give up the counter.",
+            "rules": [
+              "508.3a"
+            ]
+          },
+          {
+            "name": "Raph & Leo, Sibling Rivals",
+            "title": "You can't attack for it",
+            "reason": "The same trap for three mana: no attack, no second combat, no second counter.",
+            "rules": [
+              "508.3a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-029": {
+      "name": "Picard, Leading by Example",
+      "oracleHash": "59b861fc",
+      "telemetry": {
+        "ceilingReason": "Every point of power he gains is handed to someone else each turn. A counter on him is worth two.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "station_spacecraft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast him. {T} abilities have to wait until your next turn."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Pay {1}: your one-drop attacks with +2/+2, and two mana are left for another creature."
+          },
+          {
+            "step": "Later",
+            "play": "Put counters and Equipment on him and keep him home. Give the bonus to a creature with flying, trample or double strike."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. Main phase only, so the bonus is on the table before they block."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2 toughness. If he dies in response, the bonus still arrives with the power he had."
+          }
+        ],
+        "tempoLag": [
+          {
+            "flag": "summoning_sick_tap_delay",
+            "severity": 2,
+            "note": "His ability has {T} in its cost, so it has to wait a turn (rule 302.6)."
+          },
+          {
+            "flag": "sorcery_speed_only",
+            "severity": 2,
+            "note": "They see the bonus before they declare blockers."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_a_second_creature",
+            "severity": 2,
+            "note": "\"Another target creature\". Alone he does nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Pump him in response",
+          "explanation": "X is read as the ability resolves. With it on the stack, give Picard +2/+2 at instant speed and the other creature gets the 2 as well.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A stronger hand on the ship",
+          "explanation": "The bonus lasts all turn and charge counters follow power. Pump a creature that just arrived, then station with it: that ignores summoning sickness.",
+          "rules": [
+            "702.184a",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Total power 8, made to order",
+          "explanation": "The bonus is there before attackers are declared, so it counts for Tactical Officer, Hologram Janeway and Una Chin-Riley.",
+          "rules": [
+            "508.3d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The order outlives the captain",
+          "explanation": "If he leaves in response, X is the power he had when he was last in play.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One answer stops everything",
+          "explanation": "If the target leaves before the ability resolves, the turn's bonus is lost. He can't choose another.",
+          "rules": [
+            "608.2b"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "counters_placed",
+            "src": 1,
+            "weight": 2,
+            "effect": "more power to hand out",
+            "counter": "+1/+1",
+            "on": "itself"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 90,
+            "reason": "Double strike, so every point he gives counts twice: a 3/3 double striker on turn 4 hits for 6. The Axe it brings goes on Picard and raises X.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Healer's Hawk",
+            "score": 87,
+            "reason": "A one-mana flier with lifelink. With his order it hits for 3 in the air and gains 3.",
+            "rules": [
+              "702.15b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tactical Officer",
+            "score": 86,
+            "reason": "The bonus before combat lifts the team to 8 total power, and the Officer gets his counter and his untap.",
+            "rules": [
+              "508.3d"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 84,
+            "reason": "Saves him for two mana, and the +1/+1 counter raises X for the rest of the game.",
+            "rules": [
+              "702.11b",
+              "702.12b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "DOT-7 Repair Squad",
+            "score": 85,
+            "reason": "Untap him for {1}{W} and he gives a second order in the same main phase.",
+            "rules": [
+              "701.26b",
+              "602.5a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Jean-Luc Picard",
+            "score": 78,
+            "reason": "His +1/+1 for everyone is +1 for X as well, so the bonus creature gets two more.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": []
+      }
+    },
+    "TRK-030": {
+      "name": "Primary Unimatrix Adjunct",
+      "oracleHash": "0f8e9838",
+      "telemetry": {
+        "ceilingReason": "Every artifact creature strikes twice, this one included. Each body you add and each point of power counts double.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Cheap artifact creatures, and at least one that flies."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast it before combat. Creatures that were already in play have double strike at once."
+          },
+          {
+            "step": "Later",
+            "play": "Crew a Vehicle or finish a ship's station line. Both are artifact creatures then, so both strike twice."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It covers whatever is an artifact creature at that moment."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_bolt_3dmg",
+            "severity": 2,
+            "note": "3 toughness for four mana."
+          },
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "Lose it and the whole team is back to single strikes."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "ground_bodies_get_blocked",
+            "severity": 2,
+            "note": "Double strike only pays when damage gets through. Fliers are the best carriers."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Ships and Vehicles join in",
+          "explanation": "A crewed Vehicle and a Spacecraft past its station line are artifact creatures. The Enterprise-A then deals 5 twice in the air and gains 10 life.",
+          "rules": [
+            "702.122a",
+            "702.184a",
+            "702.15b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Damage triggers pay twice",
+          "explanation": "An ability that triggers on combat damage triggers on both strikes. Antagonist Incorporator may ask for {1} twice and make two Borg for each attacker that connects.",
+          "rules": [
+            "702.4b",
+            "510.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It has to survive the first strike",
+          "explanation": "If it dies between the two damage steps, your creatures have lost double strike and deal no regular damage.",
+          "rules": [
+            "702.4c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A second one adds nothing",
+          "explanation": "Several instances of double strike are redundant. Draw two and keep one in hand.",
+          "rules": [
+            "702.4e"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "DOT-7 Repair Squad",
+            "score": 92,
+            "reason": "A common with flying and 3 power. With double strike it is 6 damage a turn that ground creatures can't stop.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Andromedan Automatons",
+            "score": 89,
+            "reason": "One draw, four bodies with 3 power. Each one that connects deals 6.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Conquest Mission",
+            "score": 82,
+            "reason": "A steady stream of 1/1 artifact creatures, each worth 2 damage.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Antagonist Incorporator",
+            "score": 95,
+            "reason": "Both strikes trigger it. Two creatures that connect are up to four Borg for {4}, and the new ones strike twice next turn.",
+            "rules": [
+              "702.4b",
+              "510.4"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "U.S.S. Enterprise-A, Free Spirit",
+            "score": 89,
+            "reason": "At six charge counters it is a 5/5 flier with lifelink. With double strike one attack is a swing of 20.",
+            "rules": [
+              "702.184a",
+              "702.15b"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Careening Mine Cart",
+            "score": 80,
+            "reason": "A crewed Vehicle is an artifact creature: 6 damage and a Treasure from an attacker that dodges sorcery-speed removal.",
+            "rules": [
+              "702.122a"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Locutus, the One Who Speaks",
+            "score": 90,
+            "reason": "+1/+1 for every artifact creature, and the Adjunct counts the extra power twice.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Assault Drone",
+            "score": 80,
+            "reason": "The common version: +1/+0 each, which is 2 more damage per creature.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Starfleet Academy",
+            "title": "Federation ignores the Borg",
+            "reason": "It counts creature types among non-Borg creatures, and most of this team is Borg. Its big ability makes next to no mana here."
+          }
+        ]
+      }
+    },
+    "TRK-037": {
+      "name": "Sulu, Space Swashbuckler",
+      "oracleHash": "7a64ce5b",
+      "telemetry": {
+        "ceilingReason": "On a turn in which a ship or an Equipment arrives, every tap is a card. One new piece of gear each turn is one card each turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast him. A 2/2 with first strike attacks well on the early turns."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Play a one-mana Equipment first, then attack. The tap draws a card."
+          },
+          {
+            "step": "Turns 4 and later",
+            "play": "Cast a ship and tap Sulu to station it. He draws without attacking, even on the turn he arrives."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Lets him attack into 2-toughness blockers without risk."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Any tap counts, as often as it happens."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2 toughness. First strike helps in combat, not against burn."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_fresh_gear",
+            "severity": 3,
+            "note": "The Equipment or ship must have arrived this turn. Last turn's ship draws nothing, so the deck needs a lot of cheap ones."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The ship pays its pilot",
+          "explanation": "Cast a Spacecraft, then tap Sulu to station it. He becomes tapped and a ship arrived this turn, so you draw. Stationing is no {T} ability: it works on the turn he arrives.",
+          "rules": [
+            "302.6",
+            "702.184a",
+            "603.4"
+          ],
+          "replaces": "tapped_is_tapped"
+        },
+        {
+          "kind": "loophole",
+          "title": "Tap your own pilot",
+          "explanation": "Skateboard enters and taps any permanent. Aim it at Sulu: the Equipment is already in play, so one mana draws a card without an attack.",
+          "rules": [
+            "603.4",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Arriving is enough",
+          "explanation": "The gear doesn't have to be there any more. A ship that was destroyed or an Equipment that went back to your hand still counts for this turn.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "First the gear, then the tap",
+          "explanation": "The game checks at the moment he becomes tapped. Flash in an Equipment after attackers are declared and you draw nothing.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Vehicle is no ship",
+          "explanation": "Crewing taps him, but a Vehicle that arrives is neither an Equipment nor a Spacecraft.",
+          "rules": [
+            "702.122a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Squire's Lightblade",
+            "score": 88,
+            "reason": "One mana, and it attaches itself. Cast it before attackers are declared and the attack draws a card.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tricorder",
+            "score": 82,
+            "reason": "A one-mana Equipment to start the engine, and from then on each attack surveils 1.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Skateboard",
+            "score": 95,
+            "reason": "One mana: it arrives, taps Sulu and draws a card. Equipping it later costs only {1}.",
+            "rules": [
+              "603.4",
+              "603.6a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Trusty Boomerang",
+            "score": 92,
+            "reason": "Cast it, equip it, use it: {3} in total. The cost taps Sulu, so you draw, their best creature is tapped, and the Equipment is back in your hand for next turn.",
+            "rules": [
+              "603.4",
+              "602.5a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Oberth-Class Starship",
+            "score": 91,
+            "reason": "Two mana: it finds a Plains, Sulu stations it, and you draw. Two cards from a common on the turn you cast it.",
+            "rules": [
+              "702.184a",
+              "603.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "DOT-7 Repair Squad",
+            "score": 84,
+            "reason": "Untap him after the first card and tap him for a second one.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 83,
+            "reason": "Both want to be tapped by a cost. One ship, stationed by both, is a card and extra charge counters.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Adelbert Steiner",
+            "score": 80,
+            "reason": "The same cheap Equipment makes him bigger for each piece, with lifelink, while Sulu draws the next one.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Burner Rocket",
+            "title": "A Vehicle is no ship",
+            "reason": "He can crew it and becomes tapped, but a Vehicle is neither an Equipment nor a Spacecraft. No card.",
+            "rules": [
+              "702.122a",
+              "603.4"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-038": {
+      "name": "Tactical Officer",
+      "oracleHash": "df7ba7ad",
+      "telemetry": {
+        "ceilingReason": "Each attack with 8 total power makes him bigger and gives him back untapped, so he does two jobs a turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A 2/1 for two. He has nothing to do yet."
+          },
+          {
+            "step": "Turns 3 and 4",
+            "play": "Add power quickly. Creatures that stay home count toward the 8 as well."
+          },
+          {
+            "step": "From then on",
+            "play": "Attack every turn. He grows, untaps, and can still station, crew or block."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Growth and a free untap. You have to attack, he doesn't."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 3,
+            "note": "1 toughness until the first counter."
+          }
+        ],
+        "combatBlockers": [
+          {
+            "flag": "chump_blocked_no_evasion",
+            "severity": 2,
+            "note": "He grows on the ground. Use him as crew once they start to chump block."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_total_power_8",
+            "severity": 3,
+            "note": "Until your creatures add up to 8 power he is a plain 2/1."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two shifts at the station",
+          "explanation": "Tap him for a ship in the first main phase, then attack with the others. The trigger gives him a counter and untaps him, and after combat he stations again with one more power.",
+          "rules": [
+            "508.3d",
+            "702.184a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ships count toward the 8",
+          "explanation": "A Spacecraft past its station line is a creature, so its power is part of the total. So is the power of a crewed Vehicle.",
+          "rules": [
+            "702.184a",
+            "702.122a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Untapped and still attacking",
+          "explanation": "Untapping doesn't take him out of combat. He deals his damage and can block on their turn.",
+          "rules": [
+            "506.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The total is read once",
+          "explanation": "It is checked as you declare attackers. Removal afterwards doesn't stop the counter, and a pump spell afterwards doesn't earn it.",
+          "rules": [
+            "508.3d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Picard, Leading by Example",
+            "score": 88,
+            "reason": "His bonus arrives before attackers are declared. Officer, Picard and any creature with 2 power already make 8 with the +2/+2.",
+            "rules": [
+              "508.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 86,
+            "reason": "Seven power for three mana. With the Officer's 2 that is 9 on turn 3.",
+            "rules": [
+              "508.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pet Sehlat",
+            "score": 84,
+            "reason": "Four power for three mana at common. It can't attack alone, and here it never has to.",
+            "rules": [
+              "508.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 85,
+            "reason": "Attack with both and put Boimler's trigger on top. It resolves first, so the Officer gets two counters.",
+            "rules": [
+              "603.3b",
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Hologram Janeway",
+            "score": 91,
+            "reason": "The same 8 power switches both on: a counter wherever you like from her and one on himself from him.",
+            "rules": [
+              "508.3d"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Una Chin-Riley, Number One",
+            "score": 83,
+            "reason": "Four power toward the total, and the same attack gives one attacker +2/+0 and first strike.",
+            "rules": [
+              "508.3d"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": []
+      }
+    },
+    "TRK-041": {
+      "name": "Troubling Tribbles",
+      "oracleHash": "8c332990",
+      "telemetry": {
+        "ceilingReason": "They double every upkeep: 1, 2, 4, 8, 16. Anything that counts creatures arriving or dying wins the game with them.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          },
+          {
+            "laneId": "aristocrats",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast it and keep it alive for one turn."
+          },
+          {
+            "step": "Turns 4 to 6",
+            "play": "Two, four, eight. Spend your mana on cards that pay for each of them."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Sixteen Tribbles. With Impact Tremors in play since turn 2 that is 16 damage without an attack."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The price. They never defend you."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Every copy has this ability as well, so the number doubles."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 3,
+            "note": "1 toughness. One effect that deals 1 damage to each creature undoes five turns of waiting."
+          }
+        ],
+        "tempoLag": [
+          {
+            "flag": "delayed_upkeep_or_end_step",
+            "severity": 2,
+            "note": "Nothing happens until your next upkeep, so they get one full turn to answer."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "combat_restriction",
+            "severity": 3,
+            "note": "Power 0 and no blocking. Alone they neither win nor defend."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "They double, they don't add",
+          "explanation": "Each token has the upkeep ability too. One Tribble on turn 3 is sixteen by turn 7, and a second one on turn 4 makes that twenty-four.",
+          "rules": [
+            "707.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Killing it in response is too late",
+          "explanation": "Once the upkeep trigger is on the stack, the copy is made even if the original is gone. Its last known values are used.",
+          "rules": [
+            "608.2h",
+            "707.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Small hands still count as hands",
+          "explanation": "Costs that count bodies don't ask for power: sacrifice, convoke, tapping untapped creatures. New Tribbles can pay the moment they arrive.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Eight Tribbles can't fly a ship",
+          "explanation": "Station and crew add up power, and a Tribble has none. Not one charge counter.",
+          "rules": [
+            "702.184a",
+            "702.122a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Copies are born without luggage",
+          "explanation": "The token copies the printed card, not its counters, Auras or Equipment.",
+          "rules": [
+            "707.2"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "tokens",
+            "src": 2,
+            "window": "upkeep_delayed",
+            "repeat": "repeatable",
+            "n": "X",
+            "power": 0,
+            "toughness": 1,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Tribble"
+            ]
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 2,
+            "repeat": "repeatable",
+            "n": "X",
+            "what": "tokens",
+            "types": [
+              "creature"
+            ]
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Impact Tremors",
+            "score": 96,
+            "reason": "Two mana at common. Each new Tribble deals 1 damage: 16 in total by your turn 7, and 32 by turn 8.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Raphael, Tough Turtle",
+            "score": 88,
+            "reason": "The same damage on a 1/3 body that can block while you wait.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bartolomé del Presidio",
+            "score": 87,
+            "reason": "Turns any number of Tribbles into +1/+1 counters, at instant speed and for free.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 82,
+            "reason": "One life for each arrival. The doubling then buys the time that the doubling needs.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Deanna Troi, Psychic Counsel",
+            "score": 93,
+            "reason": "Every new copy arrives as a 1/2. They survive a ping, attack for real damage and can station.",
+            "rules": [
+              "614.12",
+              "702.184a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Exalted Sunborn",
+            "score": 90,
+            "reason": "Each trigger makes two tokens, so the number triples every upkeep.",
+            "rules": [
+              "614.1"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Roaming Throne",
+            "score": 89,
+            "reason": "Name Tribble and each one makes two copies: 1, 3, 9, 27. Any colors, and a 4/4 with ward {2} to hide behind.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 88,
+            "reason": "Power 0 is 2 or less, so every Tribble triggers twice. Creatures with power 3 or more can't block them either.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Excalbian Gamemaster",
+            "score": 82,
+            "reason": "When the big creatures come, let the Tribbles die. Each one leaves a +1/+1 counter behind.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Oberth-Class Starship",
+            "title": "No power, no charge",
+            "reason": "A ship looks like the perfect job for creatures that can't fight. Station counts power, and a Tribble adds 0.",
+            "rules": [
+              "702.184a"
+            ]
+          },
+          {
+            "name": "U.S.S. Cerritos, Following Up",
+            "title": "No power, no charge",
+            "reason": "The same trap: its own two Officers can station it, the Tribbles can't.",
+            "rules": [
+              "702.184a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-047": {
+      "name": "The Caretaker",
+      "oracleHash": "a1f0ccf4",
+      "telemetry": {
+        "ceilingReason": "Every turn with a dilemma in it ends with a free spell from the opponent's library. Yours and theirs both count, so it can be two spells a round.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 5",
+            "play": "Play cards that ask you to choose more than once: Elven Raft-Steerer, Kobayashi Maru Scenario, or Tea, Earl Grey, Hot kept for later."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Cast him in a turn that has a dilemma anyway, such as a land drop with Elven Raft-Steerer in play. He pays out at this very end step."
+          },
+          {
+            "step": "Their turn",
+            "play": "Cast a modal instant or sacrifice the Tea before their end step. That is the second free spell."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 3,
+          "strategicRole": "The engine. One free spell at each end step that follows a dilemma."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "delayed_upkeep_or_end_step",
+            "severity": 2,
+            "note": "Six mana, and the first payoff waits for the end step."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_a_dilemma_each_turn",
+            "severity": 2,
+            "note": "A turn without a choice of modes pays nothing. Spread your modal cards over several turns."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two free spells a round",
+          "explanation": "It says each end step, not your end step. A modal instant on the opponent's turn sets it off there as well.",
+          "rules": [
+            "700.17",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The choice may come first",
+          "explanation": "He only asks whether you faced a dilemma this turn. One from your upkeep counts, even if he was cast after it.",
+          "rules": [
+            "603.4",
+            "700.17"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An Elemental with friends",
+          "explanation": "His type line says Elemental. Twinflame Travelers makes his ability trigger a second time, so each end step gives two spells.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Now or never",
+          "explanation": "You cast the card while the ability resolves, even a creature or a sorcery. X is 0, and no other casting cost can replace the free one, but kicker may be paid on top.",
+          "rules": [
+            "608.2g",
+            "107.3b",
+            "118.9a",
+            "118.9d"
+          ],
+          "replaces": "free_cast_x"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The end step is too late",
+          "explanation": "If you have not faced a dilemma when the end step begins, the ability does not trigger. A modal instant cast during that step does nothing for him.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Blinking him costs the spell",
+          "explanation": "Test of Priorities can save him from removal, but he comes back after the end step has begun. He was not there to trigger.",
+          "rules": [
+            "603.2",
+            "513.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Elven Raft-Steerer",
+            "score": 92,
+            "reason": "Each land you play is a dilemma, and it is down three turns before he is. One land a turn is one free spell a turn.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kobayashi Maru Scenario",
+            "score": 88,
+            "reason": "Three upkeeps in a row begin with a dilemma, and the free spell follows at the end of the same turn.",
+            "rules": [
+              "700.17",
+              "603.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 85,
+            "reason": "It draws a card and then waits. Sacrifice it on their turn for two mana: a dilemma at instant speed.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Priorities",
+            "score": 84,
+            "reason": "Two mana on their turn for a card, a surveil and the dilemma that gives you their spell.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Twinflame Travelers",
+            "score": 91,
+            "reason": "He is an Elemental, so the Travelers double his trigger: two free spells at each end step that pays.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Seven of Nine",
+            "score": 86,
+            "reason": "The same dilemma draws a card for her and casts a spell for him.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Melkotian Adjudicator",
+            "score": 82,
+            "reason": "A common flier that grows with every dilemma you make for him.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Highly Illogical",
+            "title": "Kicker is not a mode",
+            "reason": "You choose whether to pay kicker, but there is no list of modes. That is no dilemma, so he stays silent.",
+            "rules": [
+              "700.17",
+              "702.33a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-054": {
+      "name": "Dominion Saboteur",
+      "oracleHash": "e845e0a4",
+      "telemetry": {
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 2,
+        "ceilingReason": "It is a second copy of the best artifact or creature in play, with all its counters and without the legend rule. Its ceiling is the ceiling of what it copies.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Before turn 5",
+            "play": "Put something worth copying into play: a ship with charge counters, a legend, a creature full of counters."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Copy a ship that is past its line. The copy is past it too, and flies next turn."
+          },
+          {
+            "step": "When you are behind",
+            "play": "Copy the opponent's best artifact or creature. It does not have to be yours."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The whole card. You choose as it enters, so nobody can answer the choice."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_something_worth_copying",
+            "severity": 2,
+            "note": "On an empty board it is a 3/3 for five mana."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The ship comes fully charged",
+          "explanation": "Copy a Spacecraft with eight charge counters and yours enters with eight. It is an artifact creature from the first moment. Only summoning sickness holds it back a turn.",
+          "rules": [
+            "707.5",
+            "614.12",
+            "722.2b",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two of the same legend",
+          "explanation": "The copy is not legendary, so the legend rule never looks at it. Two Mr. Spocks turn every draw into four cards.",
+          "rules": [
+            "704.5j",
+            "707.9b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It brings the arrival along",
+          "explanation": "It enters as the copy, so \"when this enters\" abilities of the original trigger for you.",
+          "rules": [
+            "707.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It never targets",
+          "explanation": "Ward and hexproof do not stop it, and neither does the cloak of a Romulan Bird-of-Prey.",
+          "rules": [
+            "115.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It copies the card, not its day",
+          "explanation": "Printed values are copied, and then the counters are added. Equipment, a pump spell or the crew of a Vehicle do not come along.",
+          "rules": [
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Bad counters come too",
+          "explanation": "It takes every kind of counter. A copy of a stunned creature has its stun counters, and -1/-1 counters arrive as well.",
+          "rules": [
+            "122.1d",
+            "704.5f"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Enterprise NX-01",
+            "score": 87,
+            "reason": "At six counters the copy is a 4/3 flier with vigilance at once, and its arrival taps and stuns another creature.",
+            "rules": [
+              "707.5",
+              "722.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Suurok-Class Science Vessel",
+            "score": 84,
+            "reason": "The common version: at five counters the copy draws a card and flies next turn.",
+            "rules": [
+              "707.5",
+              "722.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Mr. Spock, Science Officer",
+            "score": 95,
+            "reason": "A second Spock that the legend rule ignores. One draw becomes four cards.",
+            "rules": [
+              "704.5j",
+              "614.5"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lt. Cmdr. Geordi La Forge",
+            "score": 92,
+            "reason": "The copied charge counters are put on your artifact, so they double. Copy a ship with six and yours enters with twelve.",
+            "rules": [
+              "122.6",
+              "614.12",
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "H.M.S. Bounty, Unlikely Timeship",
+            "score": 90,
+            "reason": "The copy fetches another Whale and has the same charge. Both hit in one turn, and each hit adds its own extra turn.",
+            "rules": [
+              "707.5",
+              "500.7"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Data, New Life",
+            "score": 86,
+            "reason": "A Data with six counters becomes two Datas with six, and both keep growing with each card you draw.",
+            "rules": [
+              "707.5",
+              "704.5j"
+            ],
+            "direction": "i_am_the_key"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonshadow",
+            "title": "It would get both sets",
+            "reason": "The copy enters with its own six -1/-1 counters and one more for each that is still on the original. With even one left it dies on arrival.",
+            "rules": [
+              "122.6",
+              "704.5f"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-061": {
+      "name": "Gwyndala, the Progeny",
+      "oracleHash": "b7ba9a59",
+      "telemetry": {
+        "ceilingReason": "For {2} the Heirloom becomes your best Equipment, already attached, at instant speed and as often as you can pay. Nobody ever pays the equip cost.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "hero"
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast her. With the Heirloom on she is a 2/2."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Play a one-mana Equipment such as Vibranium Energy Daggers and keep {2}. After blocks the Heirloom becomes a second pair: 3/3."
+          },
+          {
+            "step": "Later",
+            "play": "Pay the Heirloom's own equip {2} once to move it to a flier. From then on that flier carries your best Equipment each turn for {2}."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Two cards in one: the body and the token that changes shape."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It changes every Equipment token at once, and they stay attached."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 2,
+            "note": "1 toughness, 2 with the Heirloom. With {2} open she can grow in response to burn."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_a_second_equipment",
+            "severity": 2,
+            "note": "Without a real Equipment in play the second ability has nothing to copy."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Skip the equip cost",
+          "explanation": "The token stays attached while it changes. As a copy of Doc Ock's Tentacles it gives +4/+4 for {2}, and the equip {5} is never paid.",
+          "rules": [
+            "707.4",
+            "301.5b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Wait for the blocks",
+          "explanation": "The ability has no timing limit. The opponent blocks a 2/2 and meets a double striker.",
+          "rules": [
+            "117.1b",
+            "510.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every token changes",
+          "explanation": "A second Equipment token, such as the Axe of Iron Hills Blacksmith, becomes a copy for the same {2}. One that arrives later in the turn stays as it is.",
+          "rules": [
+            "611.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Legendary Equipment pays with its life",
+          "explanation": "A copy of a legendary Equipment has the same name and is legendary too. You keep one, and the other goes to the graveyard.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Nothing enters",
+          "explanation": "The token changes on the battlefield. \"When this Equipment enters\" does nothing, and job select makes no second Hero.",
+          "rules": [
+            "707.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Counters stay on the original",
+          "explanation": "Only the printed card is copied. A growing Equipment such as Chainsaw gives the token nothing.",
+          "rules": [
+            "707.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Vibranium Energy Daggers",
+            "score": 94,
+            "reason": "One mana and indestructible. Their equip costs {3}, and Gwyndala never pays it: +2/+2 after blocks for {2}.",
+            "rules": [
+              "707.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fireshrieker",
+            "score": 90,
+            "reason": "Its own equip is slow. Through Gwyndala double strike arrives after blockers are chosen.",
+            "rules": [
+              "117.1b",
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spider-Suit",
+            "score": 88,
+            "reason": "The uncommon twin of the Daggers: one mana to cast, +2/+2 for each {2}.",
+            "rules": [
+              "707.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thief's Knife",
+            "score": 86,
+            "reason": "Nobody blocked? Turn the Heirloom into the Knife and the hit draws a card.",
+            "rules": [
+              "117.1b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Ock's Tentacles",
+            "score": 93,
+            "reason": "+4/+4 for one mana, held back only by equip {5}. The token wears it for {2}.",
+            "rules": [
+              "707.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Genji Glove",
+            "score": 90,
+            "reason": "Make the copy before attacks. The wearer strikes twice, untaps and gets a second combat, every turn for {2}.",
+            "rules": [
+              "707.4",
+              "508.1m"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Iron Hills Blacksmith",
+            "score": 84,
+            "reason": "A 1/1 with double strike that brings its own Axe token. One activation upgrades both tokens.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Excalibur II",
+            "title": "Legendary, and empty",
+            "reason": "The copy has none of its charge counters, so it adds nothing. And the legend rule then costs you one of the two.",
+            "rules": [
+              "707.2",
+              "704.5j"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-063": {
+      "name": "H.M.S. Bounty, Unlikely Timeship",
+      "oracleHash": "aba7f8a6",
+      "telemetry": {
+        "ceilingReason": "Each hit draws a card, and the first turn in which it connects ends with an extra turn. If it hits more than once in that turn, you take one for each hit.",
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Cast it and fetch a Whale: Starbreach Whale for speed, Humpback Whales for power. Station at once with whatever is untapped."
+          },
+          {
+            "step": "The turn it reaches eight",
+            "play": "Cast Starbreach Whale for its warp cost before combat. You control a Whale, and that is all the ability asks."
+          },
+          {
+            "step": "With Fireshrieker on",
+            "play": "Both strikes trigger before an extra turn has begun. That is two cards and two extra turns."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It finds the Whale that the last line asks for."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "The payoff. It stands behind the 8+ line, so below eight counters it does not exist."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "requires_station_charge_8",
+            "severity": 3,
+            "note": "Nothing happens below eight counters. One Humpback Whales is five of them."
+          },
+          {
+            "flag": "one_lucky_turn_per_game",
+            "severity": 1,
+            "note": "As soon as an extra turn has begun, the clause is used up for the rest of the game."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two hits, two extra turns",
+          "explanation": "The ability asks whether an extra turn has begun, not whether one is waiting. Two triggers in the same turn both find that none has begun, and each adds a turn.",
+          "rules": [
+            "608.2c",
+            "500.7",
+            "702.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Whale for two mana",
+          "explanation": "Starbreach Whale has warp {1}{U}. It leaves at the next end step, long after combat damage.",
+          "rules": [
+            "702.185a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Whales work twice",
+          "explanation": "Humpback Whales have vigilance. Attack with them first and station for five after combat.",
+          "rules": [
+            "702.20b",
+            "702.184a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The Whale must still be there",
+          "explanation": "You need it when the trigger resolves. If they remove your only Whale in response, you still draw, but the extra turn is gone.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A borrowed body is not enough",
+          "explanation": "An effect that turns the ship into a creature lets it attack. The card and the extra turn still need eight counters.",
+          "rules": [
+            "722.2a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Starbreach Whale",
+            "score": 95,
+            "reason": "A common that the Bounty finds by itself. For {1}{U} it is the Whale you need on the turn you hit.",
+            "rules": [
+              "702.185a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Humpback Whales",
+            "score": 89,
+            "reason": "Also a common to fetch. Five power with vigilance: attack, then station for five.",
+            "rules": [
+              "702.20b",
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lt. Cmdr. Geordi La Forge",
+            "score": 87,
+            "reason": "One station with Humpback Whales puts on ten. The ship is ready after a single tap.",
+            "rules": [
+              "702.184a",
+              "614.16"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 86,
+            "reason": "It enters with two counters, so six more are enough.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "requires_station_charge_8"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Fireshrieker",
+            "score": 94,
+            "reason": "Past eight counters the ship is a creature and can wear it. Two strikes are two cards and two extra turns.",
+            "rules": [
+              "702.4b",
+              "500.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Genji Glove",
+            "score": 92,
+            "reason": "Double strike and a second combat: up to four hits in one turn, and so up to four extra turns.",
+            "rules": [
+              "702.4b",
+              "500.7",
+              "500.8"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Dominion Saboteur",
+            "score": 88,
+            "reason": "A second ship with the same charge that the legend rule ignores. Each of the two brings its own extra turn.",
+            "rules": [
+              "707.5",
+              "500.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Cetacean Ops",
+            "score": 82,
+            "reason": "A common Whale that grows with every noncreature spell until it fills half a ship alone.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Synthesizer Labship",
+            "title": "It flies, but it doesn't pay",
+            "reason": "The Labship makes it a 2/2 flier for a turn. Below eight counters a hit draws nothing and gives no extra turn.",
+            "rules": [
+              "722.2a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-067": {
+      "name": "Jett Reno, Problem Solver",
+      "oracleHash": "e6d39ac9",
+      "telemetry": {
+        "ceilingReason": "Every tap is a look at your next card, and from 4 power on it is a card. Any reason to tap counts: an attack, a ship, a Vehicle, even mana.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast her. With a ship or Springleaf Drum in play she can be tapped the same turn."
+          },
+          {
+            "step": "Turns 3 to 5",
+            "play": "Tap her once each turn and play cards that ask you to choose. Three dilemmas make her a 4/5."
+          },
+          {
+            "step": "From 4 power on",
+            "play": "Each tap draws a card. Now untap her with Elven Raft-Steerer or D'Vana Tendi and do it twice."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It does not care why she is tapped."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The fuse. Three counters turn the surveil into a card."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2 toughness until the first dilemma. In response to burn, a modal instant saves her."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "one_tap_a_turn",
+            "severity": 1,
+            "note": "She untaps only in your untap step, unless something helps."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Tapped to pay is tapped",
+          "explanation": "Station, crew and Springleaf Drum all tap her as a cost. None of them uses a {T} on her, so she can pay on the turn she arrives.",
+          "rules": [
+            "603.2e",
+            "302.6"
+          ],
+          "replaces": "tapped_is_tapped"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The power check comes late",
+          "explanation": "Her power counts when the ability resolves. Tap her at 3 power, answer with a modal instant, and the surveil becomes a card.",
+          "rules": [
+            "608.2h",
+            "603.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "She still draws when they kill her",
+          "explanation": "If she leaves in response, her last power counts. With 4 or more you draw.",
+          "rules": [
+            "608.2h",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two choices, one dilemma",
+          "explanation": "One spell or ability is one dilemma, however many modes you choose. One counter.",
+          "rules": [
+            "700.17"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Springleaf Drum",
+            "score": 92,
+            "reason": "It taps her every turn for mana you keep, and she surveils or draws on the side.",
+            "rules": [
+              "603.2e",
+              "302.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cargo Ship",
+            "score": 87,
+            "reason": "She crews it alone: a 2/3 flier with vigilance each turn, and her trigger with it.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Priorities",
+            "score": 85,
+            "reason": "A counter for her, a surveil and a card for two mana at instant speed.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Elven Raft-Steerer",
+            "score": 94,
+            "reason": "Each land is a dilemma, so she gets a counter. Choose the mode that untaps her and tap her again.",
+            "rules": [
+              "700.17",
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "D'Vana Tendi, Optimistic Ensign",
+            "score": 88,
+            "reason": "Two hybrid mana symbols, so blue alone casts her. She untaps Jett every turn for a second trigger.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Nanoform Sentinel",
+            "score": 86,
+            "reason": "A common with 3 power. Tap it for a ship, its trigger untaps Jett, and Jett taps again.",
+            "rules": [
+              "603.2e",
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 84,
+            "reason": "Both want to be tapped. With his bonus on, each dilemma gives her two counters.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Melkotian Adjudicator",
+            "score": 83,
+            "reason": "The same dilemmas make a common flier grow beside her.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Wesley Crusher, Starfleet Cadet",
+            "title": "Choose two, get one",
+            "reason": "He chooses two modes, but it is one ability and one dilemma. Jett gets a single counter for four mana.",
+            "rules": [
+              "700.17"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-068": {
+      "name": "Kobayashi Maru Scenario",
+      "oracleHash": "67053401",
+      "telemetry": {
+        "ceilingReason": "Three mana buys two cards, two bodies and a bounce over three turns. Then it has to go, and if it goes to your opponent, it wins you the game.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "finisher"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast it. Nothing happens until your next upkeep."
+          },
+          {
+            "step": "Your next three upkeeps",
+            "play": "Two cards, two Officers, one bounce, in the order you need them. Abandon Ship can wait until it is the only one left."
+          },
+          {
+            "step": "The turn of the third mode",
+            "play": "It must be gone before your next upkeep. Give it away with Rules of Acquisition, and Abandon Ship is the only mode your opponent can choose."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A dilemma in every upkeep, and it remembers what was chosen, whoever controls it."
+        },
+        {
+          "abIndex": 5,
+          "strategicRole": "The bomb. The only question is who holds it."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "delayed_upkeep_or_end_step",
+            "severity": 2,
+            "note": "The turn you cast it, it does nothing."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "can_lose_you_the_game",
+            "severity": 3,
+            "note": "In your fourth upkeep with it you lose. Plan the exit before you cast it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Hand over the last mode",
+          "explanation": "The chosen modes stay with the enchantment. Give it away after the third one. In their upkeep your opponent must choose Abandon Ship and loses.",
+          "rules": [
+            "700.2b",
+            "109.5",
+            "104.3e"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "T'Pol defuses it for good",
+          "explanation": "With Abandon Ship on the stack, flash in Subcommander T'Pol and counter it. The mode still counts as chosen. No mode is left, so it never does anything again.",
+          "rules": [
+            "700.2b",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A fresh list",
+          "explanation": "If it leaves and comes back, it is a new object and all four modes are open again. Fear of Isolation picks it up as a cost and adds a 2/3 flier.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hail without a target",
+          "explanation": "It says up to one target. You can choose the mode with nothing to bounce, just to buy a turn.",
+          "rules": [
+            "700.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late in the upkeep",
+          "explanation": "Once Abandon Ship is on the stack, removing the enchantment does not help. The ability resolves without it.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two of them, two clocks",
+          "explanation": "Each copy keeps its own list. Two in play give you double value and two bombs.",
+          "rules": [
+            "700.2b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Jett Reno, Problem Solver",
+            "score": 83,
+            "reason": "Three upkeeps are three dilemmas. That alone makes her a 4/5 that draws with every tap.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Fear of Isolation",
+            "score": 91,
+            "reason": "Its extra cost returns the Scenario to your hand. You get a 2/3 flier now and a new list for three mana.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "fixes_me",
+            "flaw": "can_lose_you_the_game"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Ice Out",
+            "score": 88,
+            "reason": "Bargain away the spent Scenario: a counterspell for {U}{U}, and the bomb is gone.",
+            "rules": [
+              "601.2b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "can_lose_you_the_game"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Get Out",
+            "score": 84,
+            "reason": "Two mana at instant speed return it to your hand at the end of any turn before the fourth upkeep.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "fixes_me",
+            "flaw": "can_lose_you_the_game"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rules of Acquisition",
+            "score": 97,
+            "reason": "Follow the 98th Rule: your opponent gets the Scenario with one mode left, and you draw three cards. Their next upkeep ends the game.",
+            "rules": [
+              "109.5",
+              "700.2b",
+              "104.3e"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Stiltzkin, Moogle Merchant",
+            "score": 92,
+            "reason": "For {2} he gives it away at instant speed and draws a card, for example at the end of your own turn.",
+            "rules": [
+              "109.5",
+              "104.3e"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Harmless Offering",
+            "score": 90,
+            "reason": "The three-mana version in red. It leaves mana for a second spell in the same turn.",
+            "rules": [
+              "109.5",
+              "104.3e"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Subcommander T'Pol",
+            "score": 88,
+            "reason": "She counters Abandon Ship on the stack. After that the Scenario is harmless for the rest of the game.",
+            "rules": [
+              "113.7a",
+              "700.2b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Demonic Pact",
+            "score": 85,
+            "reason": "The same contract in black, with its own deadly last line. Every card that gives one away also gives away the other.",
+            "rules": [
+              "700.2b",
+              "104.3e"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Consider the Prime Directive",
+            "title": "It counters spells only",
+            "reason": "Abandon Ship is a triggered ability. Interfere can't touch it, however much mana you have.",
+            "rules": [
+              "113.7a"
+            ]
+          },
+          {
+            "name": "Shifting Grift",
+            "title": "It needs their enchantment",
+            "reason": "It exchanges two enchantments. Against a deck without one there is no second target, and the Scenario stays with you.",
+            "rules": [
+              "601.2c"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-069": {
+      "name": "Lieutenant Commander Data",
+      "oracleHash": "2895b754",
+      "telemetry": {
+        "ceilingReason": "He grows with every noncreature spell, theirs included, and turns any three counters into a card. Counters that hurt you are as good as the others.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast him, best with a one-mana spell to follow."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Keep {1} open. If they try to remove him, take his counters off three at a time and draw."
+          },
+          {
+            "step": "With a weighed-down creature",
+            "play": "Pay {1} and take three -1/-1 counters off Encumbered Reejerey. You draw a card and own a 5/4."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. Every player feeds it."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The bank. It takes counters of any kind from any of your creatures."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2/2 on arrival. Their removal spell is a noncreature spell, so he is a 3/3 before it resolves."
+          },
+          {
+            "flag": "no_innate_protection",
+            "severity": 1,
+            "note": "Removal costs you the body, but with {1} for each three counters you keep the value."
+          }
+        ],
+        "combatBlockers": [
+          {
+            "flag": "chump_blocked_no_evasion",
+            "severity": 2,
+            "note": "One small blocker stops him. Pym Particles or a flying grant solves it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Pay with the bad counters",
+          "explanation": "The cost takes any three counters from creatures you control, from one or from several. -1/-1 counters and stun counters are fine.",
+          "rules": [
+            "602.1a",
+            "122.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Nothing is lost",
+          "explanation": "The counters are a cost, so you can spend them in response to removal. Nine counters and {3} are three cards before he dies.",
+          "rules": [
+            "602.1a",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their spells feed him first",
+          "explanation": "It says a player. Their Shock triggers him, and the counter arrives before the damage: a 3/3 survives.",
+          "rules": [
+            "603.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Ships can be grounded",
+          "explanation": "Charge counters pay only while the Spacecraft is a creature. Take three from a ship at eight and it drops below its line.",
+          "rules": [
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Some bodies live on counters",
+          "explanation": "A creature with 0 printed toughness dies when you take its last +1/+1 counter.",
+          "rules": [
+            "704.5f"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Pym Particles",
+            "score": 88,
+            "reason": "One mana: a counter, a card, and an attack that can't be blocked.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Open Communications",
+            "score": 85,
+            "reason": "One card, cast twice, so two counters. The second cast can pick up a creature with a good arrival.",
+            "rules": [
+              "603.3",
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Encumbered Reejerey",
+            "score": 94,
+            "reason": "Two mana for a 5/4 that arrives with three -1/-1 counters. One activation draws a card and frees it.",
+            "rules": [
+              "602.1a",
+              "122.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Moonshadow",
+            "score": 93,
+            "reason": "Six -1/-1 counters are two activations: two cards and a 7/7 with menace for three mana in all.",
+            "rules": [
+              "602.1a",
+              "122.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Creakwood Safewright",
+            "score": 92,
+            "reason": "The black version: {1} turns a 2/2 into a 5/5 and draws a card.",
+            "rules": [
+              "602.1a",
+              "122.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Loch Mare",
+            "score": 87,
+            "reason": "The all-blue version: a two-mana 4/5 once {1} has taken its three counters.",
+            "rules": [
+              "602.1a",
+              "122.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Cetacean Ops",
+            "score": 85,
+            "reason": "A common with the same trigger. Its counters are his as well when he needs three.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Test of Priorities",
+            "title": "It saves the body, not the counters",
+            "reason": "Exiled and returned, he is a new 2/2 without a single counter. If you have {1}, cash the counters in first.",
+            "rules": [
+              "122.2",
+              "400.7"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-070": {
+      "name": "Lt. Cmdr. Geordi La Forge",
+      "oracleHash": "d53ecdfe",
+      "telemetry": {
+        "ceilingReason": "Every charge counter counts twice, from a station, from a spell and from the moment a ship enters. Your ships need half the crew.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "seat": "hero"
+          },
+          {
+            "laneId": "counters_scale",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A cheap ship: Wurmwall Sweeper, or Romulan Bird-of-Prey."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast him and station with him at once. 3 power becomes six counters, enough for most of the cheap ships."
+          },
+          {
+            "step": "Later ships",
+            "play": "Keep him in play when you cast them. Counters that a ship enters with are doubled too."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It only asks that you put charge counters on an artifact of yours."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2 toughness. The counters he has doubled stay on the ships when he goes."
+          },
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "He has no protection of his own, so station before they untap."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Arriving with counters counts",
+          "explanation": "A ship that enters with charge counters has them put on. Zefram's two become four, and the seven from Picard become fourteen.",
+          "rules": [
+            "122.6",
+            "614.12"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Borrowed counters that stay",
+          "explanation": "Point Systems Override at your own ship. It puts on ten and takes ten away later. With him it puts on twenty, so ten remain.",
+          "rules": [
+            "614.16",
+            "603.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Add first, then double",
+          "explanation": "With Boimler's bonus on, you choose the order. One counter becomes two, and then four.",
+          "rules": [
+            "616.1",
+            "616.1f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Planets are lands",
+          "explanation": "He only doubles counters on artifacts. Uthros and the other Planets are lands and fill up at normal speed.",
+          "rules": [
+            "205.3i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Don't lend it to the enemy",
+          "explanation": "Systems Override on their ship doubles as well. They get it back with ten counters they did not have.",
+          "rules": [
+            "614.16"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Suurok-Class Science Vessel",
+            "score": 90,
+            "reason": "A common that draws a card. Three power gives six counters, and five are enough to fly.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Enterprise NX-01",
+            "score": 88,
+            "reason": "It stuns a creature as it enters. Geordi alone, tapped once, puts on the six counters it needs.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Drill Too Deep",
+            "score": 86,
+            "reason": "Five counters become ten at instant speed, for two mana. Nearly every ship is ready then.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Warp Core",
+            "score": 85,
+            "reason": "Four counters every turn for {1}, and it brings a land when it enters.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Galvanizing Sawship",
+            "score": 84,
+            "reason": "One creature with 2 power puts on four, and three are enough: 6/5 with flying and haste, attacking at once.",
+            "rules": [
+              "702.184a",
+              "722.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Systems Override",
+            "score": 91,
+            "reason": "On your own ship it leaves ten counters behind, and the ship attacks this turn.",
+            "rules": [
+              "614.16",
+              "603.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 89,
+            "reason": "Tap Boimler first. His extra counter is added before Geordi doubles, so 3 power gives eight.",
+            "rules": [
+              "616.1",
+              "616.1f"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 93,
+            "reason": "Each ship enters with four counters, and Zefram finds the next ship on top of your library.",
+            "rules": [
+              "122.6",
+              "614.16"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Uthros, Titanic Godcore",
+            "title": "A Planet is no artifact",
+            "reason": "It has station, but it is a land. His bonus skips it.",
+            "rules": [
+              "205.3i"
+            ]
+          },
+          {
+            "name": "Engineered Explosives",
+            "title": "It overshoots",
+            "reason": "Each color of mana gives two counters now. You can only hit even mana values, and one mana never hits 1.",
+            "rules": [
+              "702.44a",
+              "122.6"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-074": {
+      "name": "Mr. Spock, Science Officer",
+      "oracleHash": "4919c60a",
+      "telemetry": {
+        "ceilingReason": "Every card you draw is two. Your draw step, each cantrip and each loot are a card better for the rest of the game.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "seat": "hero"
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Cast him. If he lives until your next draw step, he has already paid for himself."
+          },
+          {
+            "step": "Turn 5",
+            "play": "With five mana, add a one-mana cantrip in the same turn: {U} for two cards."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Cards that wait for your second draw trigger in your draw step, without any help. Keep an eye on your library."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It replaces each single draw, so \"draw two cards\" becomes four."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "Four mana and nothing at once. With five mana, cast a cantrip in the same turn."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "library_runs_out",
+            "severity": 1,
+            "note": "Two cards each turn at least, and you can't say no."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The second card is free",
+          "explanation": "Your draw step is now two draws. Everything that says \"your second card each turn\" triggers there, every turn.",
+          "rules": [
+            "121.2",
+            "614.11"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two of him make four",
+          "explanation": "Dominion Saboteur copies him without the legend rule. Each effect changes a draw once, so one becomes two and two become four.",
+          "rules": [
+            "614.5",
+            "616.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Loot turns into profit",
+          "explanation": "\"Draw a card, then discard a card\": he doubles the draw and leaves the discard alone.",
+          "rules": [
+            "614.11a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Taking is not drawing",
+          "explanation": "A card put into your hand without the word draw is not doubled.",
+          "rules": [
+            "121.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It is not optional",
+          "explanation": "With few cards left, your own draw step can lose the game. Two cards a turn empty a library twice as fast.",
+          "rules": [
+            "104.3c",
+            "704.5b"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "weight": 3,
+            "effect": "two cards for each"
+          }
+        ],
+        "squad": {
+          "engines": [
+            {
+              "id": "drawing_cards",
+              "weight": 3
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 92,
+            "reason": "Your draw step alone makes a 1/1 flier every turn. A cantrip on their turn makes another.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Open Communications",
+            "score": 90,
+            "reason": "{U} for two cards, and later {2}{U} for two more. The creature you return can draw again when it comes down.",
+            "rules": [
+              "121.2",
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Anthropological Mission",
+            "score": 88,
+            "reason": "Each noncreature spell draws two and discards one. From the third counter on it only draws.",
+            "rules": [
+              "614.11a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pond Prophet",
+            "score": 87,
+            "reason": "Two blue mana, a body and two cards. It is also the best creature to pick up again.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Erudite Wizard",
+            "score": 82,
+            "reason": "The common version: +1/+1 every turn from the draw step alone.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Dominion Saboteur",
+            "score": 95,
+            "reason": "A second Spock that is not legendary. One draw becomes four cards.",
+            "rules": [
+              "614.5",
+              "704.5j"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Data, New Life",
+            "score": 90,
+            "reason": "Each card is its own draw, so he gets two counters in every draw step.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Clinquant Skymage",
+            "score": 88,
+            "reason": "A flier that grows by two each turn, and by two more with every cantrip.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hoshi Sato, Exolinguist",
+            "title": "She does not draw",
+            "reason": "She looks at your top cards and puts one into your hand. Without the word draw there is nothing to double.",
+            "rules": [
+              "121.5"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-077": {
+      "name": "Romulan Bird-of-Prey",
+      "oracleHash": "8c5b8d29",
+      "telemetry": {
+        "primaryWindow": "instant_any",
+        "ceilingTier": 2,
+        "ceilingReason": "Four noncreature spells make a 4/4 flier for two mana, and no creature has to tap for it. Until then your opponents can't target it.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "seat": "hero"
+          },
+          {
+            "laneId": "spellslinger",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast it. From now on each noncreature spell puts on two counters."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Warp Core is a spell and a battery: two counters for casting it, two more for {1}."
+          },
+          {
+            "step": "The turn it reaches eight",
+            "play": "It has been in play since turn 2, so it attacks at once: 4 damage in the air."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The shield. It lasts exactly as long as the ship is not a creature."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Your spells are the crew."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "requires_station_charge_8",
+            "severity": 2,
+            "note": "Eight counters are four noncreature spells, or two and a creature with 4 power."
+          },
+          {
+            "flag": "cloak_drops_at_eight",
+            "severity": 2,
+            "note": "As a creature it has no hexproof, and the counters never go away again."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Finish it on their turn",
+          "explanation": "Stop at six. An instant at the end of their turn makes it a creature when sorceries are too late, and it attacks in your turn.",
+          "rules": [
+            "722.2b",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No crew needed",
+          "explanation": "The trigger works without station, so creature removal can't slow it down. Still, one station by a creature with 4 power saves two spells.",
+          "rules": [
+            "702.184a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The cloak is gone for good",
+          "explanation": "From eight counters on it is always a creature. Hold a one-mana hexproof spell for the first removal.",
+          "rules": [
+            "722.2b",
+            "702.11b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No ninth counter",
+          "explanation": "The trigger checks twice, when you cast and when it resolves. If the ship is a creature at either time, nothing happens.",
+          "rules": [
+            "603.4"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "noncreature_spell",
+            "src": 2,
+            "weight": 3,
+            "effect": "two charge counters"
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "cheap_noncreature_spells",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Warp Core",
+            "score": 94,
+            "reason": "Casting it gives two counters, and {1} gives two more the same turn. With one more spell the Bird attacks on turn 4.",
+            "rules": [
+              "603.3",
+              "722.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lt. Cmdr. Geordi La Forge",
+            "score": 91,
+            "reason": "Each spell puts on four. Two spells and it flies.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Open Communications",
+            "score": 86,
+            "reason": "One card, two spells: half the ship, and two cards on the way.",
+            "rules": [
+              "603.3",
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 87,
+            "reason": "It enters with two counters, so three spells are enough. The artifacts he casts off the library count as well.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "requires_station_charge_8"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shore Up",
+            "score": 83,
+            "reason": "One mana at instant speed: hexproof for the first removal after the cloak has dropped.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "cloak_drops_at_eight"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lieutenant Commander Data",
+            "score": 86,
+            "reason": "The same spells feed both, and Data also counts those of your opponent.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Cetacean Ops",
+            "score": 84,
+            "reason": "A common that grows with the same spells, and with 4 power it stations for four.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Synthesizer Labship",
+            "title": "An early attack costs the cloak",
+            "reason": "For one turn the ship is a 2/2 creature. Your opponents can target it, and your spells put no counters on it.",
+            "rules": [
+              "603.4",
+              "702.11b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-079": {
+      "name": "Scotty, Miracle Worker",
+      "oracleHash": "2e7feba5",
+      "telemetry": {
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 3,
+        "ceilingReason": "Every instant and sorcery in your graveyard is a card in hand again. The price is its normal cost and a creature to pick up, and a creature with a good arrival makes even that a gain.",
+        "archetypeLanes": [
+          {
+            "laneId": "beam_me_up",
+            "seat": "hero"
+          },
+          {
+            "laneId": "spellslinger",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Cheap creatures with a good arrival, cheap instants and sorceries."
+          },
+          {
+            "step": "Turn 4 or later",
+            "play": "Cast him with mana to spare. His ability works at once, so a one-mana spell comes back the same turn."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Pay for the best spell in your graveyard, pick up the best creature, and cast that creature again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It is always on: nothing to tap, nothing to activate, nothing to counter."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_bolt_3dmg",
+            "severity": 2,
+            "note": "3 toughness. Cast him when you can use him in the same turn."
+          },
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "He has no protection of his own, and the plan stands on him."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_a_second_creature",
+            "severity": 2,
+            "note": "He can't pick up himself for this. Without another creature your graveyard stays closed."
+          },
+          {
+            "flag": "main_phase_only",
+            "severity": 1,
+            "note": "Only in your main phase, so an instant from the graveyard is no trick."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A cheaper beam",
+          "explanation": "Open Communications costs {2}{U} from the graveyard. Scotty gives it a second beam me up for its mana cost, {U}. You choose the cheaper one.",
+          "rules": [
+            "702.196a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It need not have been cast",
+          "explanation": "A spell that was discarded or milled can be beamed up like any other. Filling your graveyard is drawing cards.",
+          "rules": [
+            "702.196a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "X and kicker work",
+          "explanation": "You choose X as usual, because it is part of the cost you pay. Kicker can be paid on top.",
+          "rules": [
+            "107.3a",
+            "118.9d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens pay too",
+          "explanation": "Return an Officer token. It ceases to exist, but the cost is paid.",
+          "rules": [
+            "111.7",
+            "601.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He can go for the others",
+          "explanation": "For a card with a beam me up of its own, such as Energize, Scotty himself can be the creature you return.",
+          "rules": [
+            "702.196b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Each spell only once",
+          "explanation": "It is exiled afterwards, even if it is countered.",
+          "rules": [
+            "702.196a"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "creature_to_pick_up",
+            "src": 1,
+            "weight": 3,
+            "effect": "casting it again"
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "picking_up_permanents",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Pond Prophet",
+            "score": 94,
+            "reason": "Two blue mana and it draws a card, every time it comes down. The best creature to pick up.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Open Communications",
+            "score": 90,
+            "reason": "A card for {U}, and from the graveyard {U} again instead of {2}{U}.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spyglass Siren",
+            "score": 87,
+            "reason": "One mana, flying, and a new Map with each arrival.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Energize",
+            "score": 86,
+            "reason": "Two mana to bounce their creature, and through Scotty two mana again instead of four.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Federation Probe",
+            "score": 84,
+            "reason": "A one-mana flier. Each return is another surveil, and that fills the graveyard again.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Priorities",
+            "score": 82,
+            "reason": "It can surveil two spells into the graveyard and draws a card. Later it comes back for two mana itself.",
+            "rules": [
+              "701.25"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Academy Instructor",
+            "score": 92,
+            "reason": "Each spell you beam up makes an Officer, and that Officer pays for the next one. Your real creatures stay in play.",
+            "rules": [
+              "603.3",
+              "111.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Miles O'Brien, Transporter Ops",
+            "score": 88,
+            "reason": "Both live off creatures that go back to your hand. One beam a turn is the spell and a card at the end step.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Highly Illogical",
+            "title": "No counterspell on their turn",
+            "reason": "Scotty works only in your main phase. From the graveyard it can protect your own spell, but on their turn it stays where it is.",
+            "rules": [
+              "702.196a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-090": {
+      "name": "Zefram Cochrane, Warp Pioneer",
+      "oracleHash": "20419010",
+      "telemetry": {
+        "ceilingReason": "One extra artifact from your library each turn, and a head start of two counters for every ship. Both work as long as he stays in play.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          },
+          {
+            "laneId": "station_spacecraft",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast him before your ships. Only ships that enter after him get the counters."
+          },
+          {
+            "step": "Each of your turns",
+            "play": "Look at the top card first. If it is an artifact, cast it from there and keep your hand."
+          },
+          {
+            "step": "When the top card is wrong",
+            "play": "Surveil or shuffle it away: Wurmwall Sweeper, Jett Reno, Warp Core."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "One card more each turn, if the top is an artifact. Build with at least twenty."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The head start. It turns on every 2+ line at once."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_bolt_3dmg",
+            "severity": 2,
+            "note": "3 toughness. The counters on your ships stay when he goes."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_many_artifacts",
+            "severity": 2,
+            "note": "With few artifacts the top card is usually something he can't cast."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Online at once",
+          "explanation": "Two counters are enough for every 2+ line. Synthesizer Labship and Lumen-Class Frigate work from the moment they land.",
+          "rules": [
+            "122.6",
+            "722.2a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Four with Geordi, three with Boimler",
+          "explanation": "Counters that a ship enters with are put on it, so effects that raise the number apply.",
+          "rules": [
+            "122.6",
+            "614.16"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Look, then decide",
+          "explanation": "You may look at any time. Look before you surveil or shuffle, and again after you draw. Only while you are casting a spell is the next card hidden.",
+          "rules": [
+            "401.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One a turn, and only yours",
+          "explanation": "Once during each of your turns, with all costs and timing as usual. Flash does not help on their turn.",
+          "rules": [
+            "601.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Ships in play get nothing",
+          "explanation": "The counters come only as a ship enters.",
+          "rules": [
+            "614.12"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Wurmwall Sweeper",
+            "score": 92,
+            "reason": "Two mana for surveil 2, which sets up his next cast. It enters with half of the four counters it needs.",
+            "rules": [
+              "701.25",
+              "122.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Suurok-Class Science Vessel",
+            "score": 87,
+            "reason": "It takes the top card and shows you the next. With two counters on, one creature with 3 power finishes it.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Jett Reno, Problem Solver",
+            "score": 84,
+            "reason": "Each time she is tapped she surveils, so you choose what he finds on top.",
+            "rules": [
+              "701.25"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Warp Core",
+            "score": 83,
+            "reason": "An artifact to cast off the top. It shuffles a bad top card away and adds two counters each turn.",
+            "rules": [
+              "701.24"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Synthesizer Labship",
+            "score": 91,
+            "reason": "One mana, and its 2+ ability is on at once: another artifact attacks as a 2/2 flier every turn.",
+            "rules": [
+              "722.2a",
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 89,
+            "reason": "Tap him first, and the ship enters with three counters instead of two.",
+            "rules": [
+              "122.6",
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lt. Cmdr. Geordi La Forge",
+            "score": 93,
+            "reason": "Each ship enters with four. A ship with a 6+ line needs one creature with 1 power.",
+            "rules": [
+              "122.6",
+              "614.16"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Uthros, Titanic Godcore",
+            "title": "A Planet is a land",
+            "reason": "It has station, but he can't cast a land off the top, and only Spacecraft get his counters.",
+            "rules": [
+              "205.3i"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
