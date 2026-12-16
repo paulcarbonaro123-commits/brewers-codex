@@ -2,8 +2,8 @@
   "spec": "v2.0-codex-signals",
   "layer": "curated",
   "set": "TRK",
-  "about": "Hand-written deep dives for Star Trek. #001 to #010 are in seed_overrides.json. This file has the build-arounds of #011 to #045 (white), #046 to #090 (blue) and #091 to #136 (black), and one more partner for #005. Add to it with: node curate_codex.js merge patch.json",
-  "author": "Claude, Milestones C2 and C3, Phase 3 batch B1",
+  "about": "Hand-written deep dives for Star Trek. #001 to #010 are in seed_overrides.json. This file has the build-arounds of #011 to #045 (white), #046 to #090 (blue), #091 to #136 (black) and #137 to #181 (red), and one more partner for #005. Add to it with: node curate_codex.js merge patch.json",
+  "author": "Claude, Milestones C2 and C3, Phase 3 batches B1 and B2",
   "authoredOn": "2026-12-15",
   "cards": {
     "TRK-005": {
@@ -7502,6 +7502,3353 @@
             "rules": [
               "122.1h",
               "603.4"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-137": {
+      "name": "Academy Instructor",
+      "oracleHash": "be36b208",
+      "telemetry": {
+        "ceilingReason": "Each noncreature spell is a 1/1 Officer, and each Officer is one more power for the Instructor. The Officer comes even if the spell is countered.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast it. With 3 toughness it holds the ground until the Officers come."
+          },
+          {
+            "step": "Turns 4 and 5",
+            "play": "Two cheap spells a turn: Reckless Impulse, Boarding Action. Each one leaves an Officer behind."
+          },
+          {
+            "step": "The attack",
+            "play": "With four Officers it has 4 power. Crash Through gives the whole team trample and brings one Officer more."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The payoff. It counts tokens only, and it changes the moment an Officer comes or goes."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It triggers as you cast, so the Officer is there before the spell resolves."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_noncreature_spells",
+            "severity": 2,
+            "note": "Creature spells make no Officer. Without cheap noncreature spells it is a 0/3."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A ship is a noncreature spell",
+          "explanation": "A Spacecraft card is an artifact, not a creature card. Cast one and the Officer comes first. You can tap it for the ship as soon as the ship is in play.",
+          "rules": [
+            "722.2b",
+            "702.184a",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Officers pay for the transporter",
+          "explanation": "Beam me up asks you to return a creature to hand. Return an Officer token. It is gone, but the spell you cast brings a new one.",
+          "rules": [
+            "702.196a",
+            "111.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The newcomer shares the spell",
+          "explanation": "The Officer arrives before the spell resolves. A spell that strengthens your whole team reaches it too, and a countered spell still leaves it behind.",
+          "rules": [
+            "603.3",
+            "611.2c"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A copy counts itself",
+          "explanation": "A token that is a copy of the Instructor is an Officer token. It counts itself, and the first Instructor counts it as well.",
+          "rules": [
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Cards are not tokens",
+          "explanation": "Captain Kirk and Starfleet Security are Officers, but they are cards. The bonus counts tokens only.",
+          "rules": [
+            "108.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied spell is not cast",
+          "explanation": "A copy goes straight to the stack and makes no Officer. Only an effect that lets you cast the copy does.",
+          "rules": [
+            "707.10",
+            "707.12"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "subtype_bodies",
+            "src": 1,
+            "remove": true
+          },
+          {
+            "kind": "tokens_made",
+            "src": 1,
+            "weight": 3,
+            "effect": "adds power",
+            "reach": {
+              "sub": [
+                "Officer"
+              ],
+              "token": true
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Boarding Action",
+            "score": 92,
+            "reason": "Two bodies now. From the graveyard it takes an Officer token as payment and brings two more bodies.",
+            "rules": [
+              "702.196a",
+              "111.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Reckless Impulse",
+            "score": 89,
+            "reason": "An Officer and two more cards to cast, for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Impact Tremors",
+            "score": 85,
+            "reason": "It brings an Officer itself. From then on each Officer that arrives deals 1 damage to each opponent.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Crash Through",
+            "score": 94,
+            "reason": "One mana for an Officer, a new card, and trample for the whole team. A chump blocker no longer stops the Instructor.",
+            "rules": [
+              "702.19b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Kindle the Inner Flame",
+            "score": 87,
+            "reason": "The copy has haste and is an Officer token. Both Instructors count it, and the spell brings one Officer more.",
+            "rules": [
+              "707.2",
+              "702.10b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Red Alert!",
+            "score": 84,
+            "reason": "Cast it after blocks: 2 more power from the spell and 1 more from the new Officer.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Wurmwall Sweeper",
+            "score": 82,
+            "reason": "A ship for two mana: an Officer, surveil 2, and someone to station it in the same turn.",
+            "rules": [
+              "702.184a",
+              "302.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tal Shiar Analyst",
+            "score": 88,
+            "reason": "The same spell untaps it for 1 more damage.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Winter, Team Player",
+            "score": 83,
+            "reason": "Officers help to pay for him with convoke. After that each noncreature spell is an Officer and +1/+0 for everyone.",
+            "rules": [
+              "702.51a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Starfleet Security",
+            "title": "An Officer, but no token",
+            "reason": "It costs one mana and it is an Officer. But as a creature spell it makes no token, and as a card it is not counted.",
+            "rules": [
+              "108.2b"
+            ]
+          },
+          {
+            "name": "Loki Laufeyson",
+            "title": "The copy is not cast",
+            "reason": "He copies a spell for {1}. The spell itself makes an Officer, the copy doesn't.",
+            "rules": [
+              "707.10"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-138": {
+      "name": "Beckett Mariner, Impetuous Ensign",
+      "oracleHash": "dd1be7e2",
+      "telemetry": {
+        "ceilingReason": "Every tap is a promotion, and the third one is 2 damage to each opponent. Attacks, ships, Vehicles and Springleaf Drum all tap her.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast her. If Springleaf Drum is in play, tap her for mana at once: that is the first promotion."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Attack while first strike keeps small blockers away. Otherwise tap her for a ship, a Vehicle or the Drum."
+          },
+          {
+            "step": "Every third tap",
+            "play": "2 damage to each opponent, and the count starts again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It makes early attacks safe against blockers with 2 toughness or less."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The count. Any tap adds one, whoever causes it."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The payoff. It looks after the new counter is on her, so the third tap pays at once."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "one_tap_a_round",
+            "severity": 2,
+            "note": "She untaps once a round. On her own that is 2 damage in three turns. More taps or more counters speed her up."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Any tap is a promotion",
+          "explanation": "Station, crew, waterbend and Springleaf Drum tap her as a cost. None of them is a {T} ability of her own, so she can earn a counter on the turn she arrives.",
+          "rules": [
+            "603.2e",
+            "302.6"
+          ],
+          "replaces": "tapped_is_tapped"
+        },
+        {
+          "kind": "loophole",
+          "title": "Their tap counts too",
+          "explanation": "If an opponent taps her to stop an attack, that is one more promotion. She doesn't care who does it.",
+          "rules": [
+            "603.2e"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Twice in one turn",
+          "explanation": "Tap her for the Drum, untap her with another card, then attack. Each change from untapped to tapped is a counter.",
+          "rules": [
+            "701.26a",
+            "603.2e"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Boimler goes first",
+          "explanation": "If she and Brad Boimler attack together, you order the triggers. Let his resolve first, and hers puts on two counters.",
+          "rules": [
+            "603.3b",
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "More than three is waste",
+          "explanation": "All her counters go at once, not only three of them. With four or five on her it is still 2 damage.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No tap, no promotion",
+          "explanation": "An attack with vigilance doesn't tap her. And a creature that enters tapped has not become tapped.",
+          "rules": [
+            "702.20b",
+            "603.2e"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "be_tapped",
+            "src": 2,
+            "weight": 3,
+            "effect": "adds a promotion counter"
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "tapping_creatures",
+              "weight": 3
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Class-F Shuttlecraft",
+            "score": 85,
+            "reason": "She puts two counters on the ship from behind your lines and earns her own. The ship also taps for mana.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sunshot Militia",
+            "score": 82,
+            "reason": "When the table is too crowded to attack, tap both: 1 damage to each opponent and a promotion.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "D'Vana Tendi, Optimistic Ensign",
+            "score": 88,
+            "reason": "She untaps Mariner after the Drum or a ship, and Mariner still attacks. Two promotions a turn.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "one_tap_a_round"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Raph & Leo, Sibling Rivals",
+            "score": 87,
+            "reason": "They untap her in the first combat and add a second one. Two attacks are two promotions.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "one_tap_a_round"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Springleaf Drum",
+            "score": 93,
+            "reason": "One mana and one promotion each turn, with no attack needed. It works on the turn she arrives.",
+            "rules": [
+              "302.6",
+              "603.2e"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 92,
+            "reason": "They attack together. With his trigger first she gets two counters, so every second attack deals 2 damage.",
+            "rules": [
+              "603.3b",
+              "614.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lwaxana Troi, Charming Guest",
+            "score": 86,
+            "reason": "With Mariner chosen, each tap brings two counters, one after the other. None of them is wasted.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Volatile Wanderglyph",
+            "score": 83,
+            "reason": "A red common with the same wish. Each tap trades a spare card for a new one.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Erica Ortegas, Plucky Pilot",
+            "score": 81,
+            "reason": "The same ships and Vehicles serve both: a promotion here, a land there.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Captain America's Shield",
+            "title": "It stops the tapping",
+            "reason": "+0/+8 would keep her alive, but it also gives vigilance. Her attacks no longer tap her.",
+            "rules": [
+              "702.20b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-140": {
+      "name": "Brazen Bluff",
+      "oracleHash": "8e254323",
+      "telemetry": {
+        "ceilingReason": "For {R}{R} they give up their spell, or you cast the most expensive noncreature spell in your hand for nothing, in their own turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "flash_ambush",
+            "seat": "interaction"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "In your hand",
+            "play": "One spell that they can't afford to see. Pinnacle Kill-Ship is a common and does the job."
+          },
+          {
+            "step": "From turn 2 on",
+            "play": "Keep {R}{R} open and wait for a noncreature spell that matters to them."
+          },
+          {
+            "step": "They let you",
+            "play": "Your free spell resolves first. Take out the creature that their spell was meant for."
+          },
+          {
+            "step": "They exile it",
+            "play": "Two mana for their best spell, and your big card stays in your hand for the next Bluff."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Both answers hurt. The opponent has to decide without seeing your hand."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "opponent_chooses",
+            "severity": 2,
+            "note": "They take what hurts less. A weak spell they simply give up."
+          },
+          {
+            "flag": "needs_their_spell",
+            "severity": 2,
+            "note": "Against a deck of creatures it may never find a target."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A ship in their turn",
+          "explanation": "You cast the free spell while Bluff resolves, so its type doesn't matter. Artifacts, enchantments and sorceries come in the opponent's turn too.",
+          "rules": [
+            "608.2g",
+            "117.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "It is no counterspell",
+          "explanation": "They exile the spell themselves. A spell that can't be countered is not protected against that.",
+          "rules": [
+            "701.6a",
+            "701.13a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Yours resolves first",
+          "explanation": "The free spell lies on top of theirs. If it removes the only target of their spell, theirs does nothing.",
+          "rules": [
+            "608.2g",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One land can bluff",
+          "explanation": "They see how many cards you hold, not which. A single land in your hand can be enough to make them give up their spell.",
+          "rules": [
+            "402.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "X is 0",
+          "explanation": "A free spell has X = 0, and you can't pay another alternative cost for it. Kicker and other additional costs you may still pay.",
+          "rules": [
+            "107.3b",
+            "118.9a",
+            "118.9d"
+          ],
+          "replaces": "free_cast_x"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Target gone, Bluff gone",
+          "explanation": "If their spell leaves the stack before Bluff resolves, nothing happens. You get no free spell either.",
+          "rules": [
+            "608.2b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Pinnacle Kill-Ship",
+            "score": 95,
+            "reason": "Seven mana for nothing: 10 damage to a creature, and a 7/7 ship that waits for a crew.",
+            "rules": [
+              "608.2g"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Sword",
+            "score": 91,
+            "reason": "It destroys any permanent as it enters, before their spell resolves.",
+            "rules": [
+              "608.2g"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Runaway Boulder",
+            "score": 88,
+            "reason": "6 damage to a creature for free. It is never a dead card: cycle it for {2}, or cast it at instant speed.",
+            "rules": [
+              "702.29a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Academy Instructor",
+            "score": 86,
+            "reason": "Bluff and the free spell are two casts. Two Officers can block in the same turn.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Breaching Dragonstorm",
+            "score": 85,
+            "reason": "One free spell becomes two. As it enters, it casts the next nonland card of your library, up to mana value 8.",
+            "rules": [
+              "608.2g"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tal Shiar Analyst",
+            "score": 83,
+            "reason": "Two spells in their turn can untap it twice. With its own first shot that is 3 damage.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Test of Identity",
+            "score": 80,
+            "reason": "Against a deck of creatures, discard Bluff to it and draw two new cards, at instant speed.",
+            "direction": "fixes_me",
+            "flaw": "needs_their_spell"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Infinite Diversity",
+            "score": 90,
+            "reason": "Nine mana for nothing. Bluff is still on the stack then, so have another instant or sorcery in your graveyard.",
+            "rules": [
+              "608.2n",
+              "601.2c"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Khaaaaaaaaaaaannn!",
+            "title": "No damage for free",
+            "reason": "It grows with X, and X is 0 in a free spell. It would deal no damage at all.",
+            "rules": [
+              "107.3b"
+            ]
+          },
+          {
+            "name": "Horta",
+            "title": "Big, but a creature",
+            "reason": "The free spell has to be a noncreature spell. A 7/6 in your hand is no threat to them."
+          }
+        ]
+      }
+    },
+    "TRK-142": {
+      "name": "Captain James T. Kirk",
+      "oracleHash": "aa2fcbd0",
+      "telemetry": {
+        "ceilingReason": "With an empty hand each arrival and each attack gives you everything: a card, an Officer, and +1/+0 for the whole team.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Cheap cards that leave your hand and stay useful: Clockwork Percussionist, Impact Tremors."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast him. With cards in hand take the Officer, or trade a surplus land for a new card."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Play your land and your spells first. Then attack with an empty hand and take all three."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. You choose the modes as the trigger goes on the stack, so your hand has to be empty at that moment."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "With an empty hand nothing is discarded, and you still draw."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "One more body for each trigger."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "It happens last, so the new Officer gets it too."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "full_hand_one_mode",
+            "severity": 2,
+            "note": "With even one card in hand he gives only one mode. Slow cards and extra draws work against him."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A card for nothing",
+          "explanation": "With an empty hand you can't discard, but you still draw. The first mode is then simply a card.",
+          "rules": [
+            "609.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Exile is not your hand",
+          "explanation": "You may play the cards that Reckless Impulse exiles, but they are not in your hand. He still gives you all three modes.",
+          "rules": [
+            "400.1",
+            "406.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Officer is in time",
+          "explanation": "The modes happen in the printed order. The Officer is there before the bonus, so it gets +1/+0 as well.",
+          "rules": [
+            "608.2c",
+            "611.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "All three are one dilemma",
+          "explanation": "Choosing modes is facing a dilemma. It happens as the trigger goes on the stack, and three modes at once still count as one.",
+          "rules": [
+            "700.17",
+            "603.3c"
+          ],
+          "replaces": "dilemma"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empty it before, not after",
+          "explanation": "The modes are chosen as the trigger goes on the stack. Casting your last card in response is too late.",
+          "rules": [
+            "603.3c",
+            "700.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Late creatures miss the bonus",
+          "explanation": "+1/+0 goes to the creatures that are in play as the trigger resolves. One that arrives later in the turn gets nothing.",
+          "rules": [
+            "611.2c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Clockwork Percussionist",
+            "score": 86,
+            "reason": "One mana, so it leaves your hand early. When it dies, the next card waits in exile and not in your hand.",
+            "rules": [
+              "406.1"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Impact Tremors",
+            "score": 85,
+            "reason": "His arrival deals 1 damage, and so does each Officer that he makes.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Boarding Action",
+            "score": 83,
+            "reason": "It leaves your hand now and is still a play later. Beam Kirk up for it, and he can arrive once more.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Reckless Impulse",
+            "score": 94,
+            "reason": "Two more cards to play, and none of them is in your hand.",
+            "rules": [
+              "400.1",
+              "406.1"
+            ],
+            "direction": "fixes_me",
+            "flaw": "full_hand_one_mode"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 90,
+            "reason": "Haste and ward {1}. He enters and attacks in the same turn, and that is two triggers.",
+            "rules": [
+              "702.10b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lwaxana Troi, Charming Guest",
+            "score": 88,
+            "reason": "Two triggers in each attack, each with its own modes. Draw with only one of them, or the second discards that card.",
+            "rules": [
+              "603.2d",
+              "603.3c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Windcrag Siege",
+            "score": 84,
+            "reason": "On Mardu each attack triggers him twice.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Academy Instructor",
+            "score": 87,
+            "reason": "His Officers are tokens, so each of them is +1 power for the Instructor.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Benjamin Sisko",
+            "score": 82,
+            "reason": "Each attack is a dilemma. At your end step Sisko adds an Officer for it.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Impolite Entrance",
+            "title": "A card at the wrong moment",
+            "reason": "Haste for {R}, but it also draws a card. Unless you can play that card at once, your hand is no longer empty.",
+            "rules": [
+              "603.3c"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-143": {
+      "name": "Captain Michael Burnham",
+      "oracleHash": "94138c4f",
+      "telemetry": {
+        "ceilingReason": "Each land is 1 damage to each opponent, and the second land in a turn makes her bigger for good. A fetch land is both lands in one card.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast her, and keep a fetch land in your hand."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Play Escape Tunnel and sacrifice it: 2 damage and a +1/+1 counter before she attacks."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Look for two lands a turn. In the opponent's turn two fetch lands do the same."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It puts the counters to use: a small blocker no longer stops her."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It counts how often it has resolved this turn, and the count starts again with each turn."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_two_lands_a_turn",
+            "severity": 2,
+            "note": "One land a turn is only 1 damage. To grow she needs a second one in the same turn."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "One card, two lands",
+          "explanation": "A fetch land enters, and the basic land that it finds enters as well. One land drop is 2 damage and the counter.",
+          "rules": [
+            "603.6a",
+            "305.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Their turn is a new turn",
+          "explanation": "The count starts again each turn. Sacrifice two fetch lands in the opponent's turn, and she grows before she blocks.",
+          "rules": [
+            "117.1b",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Put is as good as played",
+          "explanation": "Any land that enters counts, also one that Erica Ortegas or Will Riker puts into play. Those are not limited to one a turn.",
+          "rules": [
+            "305.4",
+            "701.18a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The third land is only damage",
+          "explanation": "The counter comes with the second resolution and never with a later one in the same turn.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It has to resolve",
+          "explanation": "The ability counts resolutions. If an opponent counters the first trigger, the next land is still the first.",
+          "rules": [
+            "608.2",
+            "701.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A new Burnham starts over",
+          "explanation": "If she leaves and comes back in the same turn, she is a new object. The lands before that don't count.",
+          "rules": [
+            "400.7"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 95,
+            "reason": "Two lands from one land drop: 2 damage and the counter, before she attacks.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Evolving Wilds",
+            "score": 90,
+            "reason": "The same trick under another name, so you can play eight of them.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Naked Time",
+            "score": 82,
+            "reason": "Its first chapter puts a Mountain into play. With your land drop that is the second land on turn 4.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Genesis Effect",
+            "score": 80,
+            "reason": "6 damage to a creature, and its Planet is a land that enters, even in the middle of combat.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Erica Ortegas, Plucky Pilot",
+            "score": 91,
+            "reason": "Your land drop and her attack are two lands each turn. One goes back to your hand, ready for the next turn.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_two_lands_a_turn"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Will Riker, First in the Field",
+            "score": 93,
+            "reason": "Two lands at the beginning of each combat: 2 damage and the counter before blockers.",
+            "rules": [
+              "603.2b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lwaxana Troi, Charming Guest",
+            "score": 87,
+            "reason": "With Burnham chosen, one land is two resolutions: 2 damage and the counter from a single land drop.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Sabotender",
+            "score": 89,
+            "reason": "A two-mana common that deals 1 more damage for each land.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Koth, the Geomancer",
+            "score": 88,
+            "reason": "Each land deals 1 more damage, and each Mountain adds {R}.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Planetary Patrol",
+            "score": 83,
+            "reason": "The same two lands make it a 4/4 for the attack.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Cave of Two Lovers",
+            "title": "No land enters",
+            "reason": "It finds a Mountain, but for your hand. Then it animates a land that you already have. Neither of them is a land that enters.",
+            "rules": [
+              "603.6a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-145": {
+      "name": "D-7 Battle Cruiser",
+      "oracleHash": "6464b522",
+      "telemetry": {
+        "ceilingReason": "From three counters on it makes a hasty 2/1 in each of your turns, and that Klingon can charge the ship itself. Below eight no creature removal can hit it.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast Tiger-Dillo or Munitions Enthusiast. For a ship only power counts."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast the ship and tap the creature for it: three or four counters. The first Klingon attacks this turn."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Tap the creature again. With Tiger-Dillo that makes eight, and the ship attacks as a 3/3 flier."
+          },
+          {
+            "step": "Every turn after",
+            "play": "The Klingon attacks, charges a ship or pays for something. At the end step it is gone in any case."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The charger. Only in your main phase, but also with a creature that has just arrived."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It asks for three counters as combat begins."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "From here on the ship is a creature and attacks itself."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_a_crew",
+            "severity": 2,
+            "note": "Someone has to put on the first three counters. Without a creature it does nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Charged on arrival",
+          "explanation": "Creature and ship may both be new, because station is no {T} ability of the creature. Three counters before combat bring the first Klingon at once.",
+          "rules": [
+            "702.184a",
+            "302.6"
+          ],
+          "replaces": "station_math"
+        },
+        {
+          "kind": "loophole",
+          "title": "It charges itself",
+          "explanation": "Keep the Klingon at home and tap it in your second main phase. That is two more counters each turn, just before you would lose it.",
+          "rules": [
+            "702.184a",
+            "505.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A free victim each turn",
+          "explanation": "The Klingon is sacrificed at the end step anyway. Attack with it first, then give it to any card that asks for a sacrifice.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It attacks as it wakes",
+          "explanation": "A ship that came in an earlier turn can attack in the very turn in which it reaches eight.",
+          "rules": [
+            "302.6",
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late is a whole turn",
+          "explanation": "The ship looks for three counters as combat begins. If the third one comes after combat, you wait until your next turn.",
+          "rules": [
+            "603.2b",
+            "722.2a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Below eight it is no creature",
+          "explanation": "Equipment and team bonuses pass it by. In return, creature removal can't hit it either.",
+          "rules": [
+            "722.2b",
+            "301.5"
+          ]
+        }
+      ],
+      "signals": {
+        "acts": {
+          "descend": 0
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tiger-Dillo",
+            "score": 95,
+            "reason": "Four counters for two mana, and eight after the second tap. It can't attack yet anyway.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Munitions Enthusiast",
+            "score": 89,
+            "reason": "Three power for two mana: one tap, and the first Klingon comes.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tyrox, Saurid Tyrant",
+            "score": 86,
+            "reason": "A 4/1 that rarely survives an attack. At home it is four counters a turn.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Impact Tremors",
+            "score": 83,
+            "reason": "Each Klingon deals 1 damage before it even attacks.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Boarding Action",
+            "score": 81,
+            "reason": "One more Klingon. Tap it at once for two counters, or let it attack.",
+            "rules": [
+              "702.184a",
+              "302.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Warp Core",
+            "score": 88,
+            "reason": "Two counters a turn for {1}, without any creature. Any tap with 1 power adds the third.",
+            "rules": [
+              "722.2a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_a_crew"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Snowslope Hunter",
+            "score": 93,
+            "reason": "Once in each of your turns it turns a creature into a card. The Klingon attacks first and would be gone anyway.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sarcophagus, Ship of the Dead",
+            "score": 91,
+            "reason": "With it the Klingon has 3 power, and each one that dies puts a counter on the second ship.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Targ Wrangler",
+            "score": 90,
+            "reason": "A 5/3 with menace, and its price is free here. After an attack it wants a sacrifice at your end step: let its trigger resolve first and give it the Klingon.",
+            "rules": [
+              "603.3b",
+              "701.21a"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "General Chang, Cold Warrior",
+            "score": 84,
+            "reason": "For {1} each Klingon is a +1/+1 counter on all your other Klingons.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Slumbering Cerberus",
+            "title": "The Klingon dies too late",
+            "reason": "It has 4 power, but it untaps only if a creature has already died as the end step begins. The Klingon is sacrificed one moment later.",
+            "rules": [
+              "603.4",
+              "603.2b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-149": {
+      "name": "Erica Ortegas, Plucky Pilot",
+      "oracleHash": "d1057d84",
+      "telemetry": {
+        "ceilingReason": "Each tap puts a land from your hand into play beside your land drop: one more mana and one more landfall. At the end step a land of your choice comes back.",
+        "archetypeLanes": [
+          {
+            "laneId": "self_bounce",
+            "remove": true
+          },
+          {
+            "laneId": "landfall",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Play your land, cast her and attack at once. The land that she puts into play is a fifth mana after combat."
+          },
+          {
+            "step": "At the end step",
+            "play": "Return a land that has done its work: a tapped one, or one that does something as it enters."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Keep one land in your hand for her. The land that came back is the next one."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "She can attack on the turn she arrives, and that is the first tap."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. You may decline, and you choose the land to return only at the end step."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_a_land_in_hand",
+            "severity": 2,
+            "note": "Without a land card in your hand the tap brings nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "It is no land drop",
+          "explanation": "The land is put into play, not played. You can still play your land for the turn, before or after.",
+          "rules": [
+            "305.4",
+            "701.18a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Tap her in their end step",
+          "explanation": "Crew a Vehicle with her in the opponent's end step. The land stays until the end step of your own turn, so you are one land ahead.",
+          "rules": [
+            "513.2",
+            "702.122a"
+          ],
+          "replaces": "tapped_is_tapped"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any land may go home",
+          "explanation": "It need not be the land that came. Return a tapped one, or one that does something as it enters, and play it again.",
+          "rules": [
+            "608.2d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Save one of Riker's lands",
+          "explanation": "Will Riker's two lands are sacrificed at the same end step. Let her trigger resolve first, and one of them returns to your hand.",
+          "rules": [
+            "603.3b",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One has to go back",
+          "explanation": "If you put a land in, a land returns at the end step, even if she has left play by then.",
+          "rules": [
+            "603.7",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Vigilance switches her off",
+          "explanation": "An attack with vigilance doesn't tap her. No tap, no land.",
+          "rules": [
+            "702.20b",
+            "603.2e"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "be_tapped",
+            "src": 2,
+            "weight": 3,
+            "effect": "puts a land into play"
+          },
+          {
+            "kind": "enters_value",
+            "src": 2,
+            "remove": true
+          }
+        ],
+        "acts": {
+          "warp": 0
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 92,
+            "reason": "She puts it in, you sacrifice it, and a second land enters. At the end step return any tapped land.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Abraded Bluffs",
+            "score": 84,
+            "reason": "1 damage whenever it enters. She can return it each turn and put it in again.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Horta",
+            "score": 80,
+            "reason": "Discard it for {2}, and you have the land that she needs. Late in the game it is a 7/6.",
+            "rules": [
+              "702.29e"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_a_land_in_hand"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Will Riker, First in the Field",
+            "score": 90,
+            "reason": "Each turn she can take one of his two lands back to your hand before it is sacrificed.",
+            "rules": [
+              "603.3b",
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Careening Mine Cart",
+            "score": 87,
+            "reason": "Crew 1 at any time. Tapped for it in the opponent's end step, she brings a land for your whole turn.",
+            "rules": [
+              "702.122a",
+              "513.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Springleaf Drum",
+            "score": 83,
+            "reason": "It taps her for mana without an attack, and the land comes on top.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Michael Burnham",
+            "score": 93,
+            "reason": "Land drop and tap are two lands a turn: 2 damage and a +1/+1 counter every time.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Exploratory Mission",
+            "score": 86,
+            "reason": "Her land is one more card to play and one more quest counter.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Beckett Mariner, Impetuous Ensign",
+            "score": 81,
+            "reason": "Both want to be tapped, by the same ships and Vehicles.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Arid Archway",
+            "title": "One land too many goes home",
+            "reason": "It returns a land as it enters, and she returns another at the end step. You finish the turn with one land less in play.",
+            "rules": [
+              "603.6a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-150": {
+      "name": "Exploratory Mission",
+      "oracleHash": "5e9a8c4f",
+      "telemetry": {
+        "ceilingReason": "Every land brings a nonland card that you may play this turn. From the fifth counter on it also brings {R}{R} to pay for it.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Cast it when you are not under attack. It does nothing until a land enters."
+          },
+          {
+            "step": "From turn 5 on",
+            "play": "Play your land before anything else. You see the extra card before you spend your mana."
+          },
+          {
+            "step": "With a fetch land",
+            "play": "Two lands, two cards. Keep enough mana for both."
+          },
+          {
+            "step": "From the fifth counter on",
+            "play": "Each land pays {R}{R}. Sacrifice your fetch lands in a main phase, one at a time."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. A counter, a card, and from five counters on the mana, all in one resolution."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "no_board_on_arrival",
+            "severity": 2,
+            "note": "Four mana that do nothing on the spot. You need time, or a land drop left for the same turn."
+          },
+          {
+            "flag": "play_it_or_lose_it",
+            "severity": 2,
+            "note": "A card that you don't play this turn stays in exile."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The fifth land pays at once",
+          "explanation": "The counter goes on first, then the enchantment counts. The fifth land already adds {R}{R}.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "It pays after its own end",
+          "explanation": "If it is destroyed with the trigger on the stack, you still get the card. For the mana the last number of counters is used.",
+          "rules": [
+            "608.2h",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It never stops at a land",
+          "explanation": "It digs until it finds a nonland card. However many lands you play, each landfall is a real card.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The mana doesn't wait",
+          "explanation": "{R}{R} comes from a normal trigger, not from a mana ability. It is gone when the phase ends, so let the land enter in a main phase.",
+          "rules": [
+            "605.1b",
+            "500.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Timing stays normal",
+          "explanation": "You play the card under the usual rules. A sorcery that comes up in the opponent's turn is lost.",
+          "rules": [
+            "117.1a",
+            "505.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only the last card is yours",
+          "explanation": "Lands that it exiles on the way can't be played. They are gone for good.",
+          "rules": [
+            "406.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 94,
+            "reason": "One land drop, two lands, two cards.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Evolving Wilds",
+            "score": 90,
+            "reason": "Four more copies of the same trick. From five counters on each of them brings {R}{R} twice.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Arid Archway",
+            "score": 86,
+            "reason": "As it enters it returns a land to your hand, even itself. You never miss a land drop again.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Erica Ortegas, Plucky Pilot",
+            "score": 85,
+            "reason": "One more land each turn, and one comes back for the next.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Will Riker, First in the Field",
+            "score": 87,
+            "reason": "Two cards at each combat, and his two lands help to pay for them afterwards.",
+            "rules": [
+              "603.2b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 84,
+            "reason": "Attack with him, then play your land: two quest counters at once. The fifth comes on the third turn.",
+            "rules": [
+              "614.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 81,
+            "reason": "Each land puts on two counters, so the third land already pays.",
+            "rules": [
+              "614.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Michael Burnham",
+            "score": 89,
+            "reason": "The same lands deal damage and make her bigger while you find more cards.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Koth, the Geomancer",
+            "score": 86,
+            "reason": "Each Mountain deals 1 damage and adds {R} for the card that comes up.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Territorial Bruntar",
+            "score": 82,
+            "reason": "A 6/6 with the same line. With both in play each land is two cards.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Fountainport Bell",
+            "title": "The land on top is lost",
+            "reason": "It puts a basic land on top of your library. The next landfall exiles that land on the way to a nonland card.",
+            "rules": [
+              "608.2c"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-153": {
+      "name": "Infinite Diversity",
+      "oracleHash": "4af7e17b",
+      "telemetry": {
+        "ceilingReason": "One instant or sorcery from your graveyard, cast once for each creature type you have, and all of it for free. Seven types and a burn spell for 3 end the game.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "seat": "finisher"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Early",
+            "play": "Cheap creatures with three types each. Masked Meower, Raphael and Worf cost five mana together and are nine types."
+          },
+          {
+            "step": "Before it",
+            "play": "Cast Plasma Cascade on something that has to die. Then it lies in your graveyard."
+          },
+          {
+            "step": "With nine mana or Brazen Bluff",
+            "play": "Nine types are nine free Cascades: 27 damage."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The finisher. X is counted once, as it resolves, and you cast each copy for itself."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "nine_mana",
+            "severity": 3,
+            "note": "Nine mana. Make Treasures early, or let Brazen Bluff cast it."
+          },
+          {
+            "flag": "needs_types_and_a_spell",
+            "severity": 2,
+            "note": "Without creatures X is 0, and without an instant or sorcery in your graveyard it has no target."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The copies are cast",
+          "explanation": "Each copy is a spell that you cast. Cards that wait for a cast spell trigger once for each of them.",
+          "rules": [
+            "707.12",
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Nine mana for {R}{R}",
+          "explanation": "Brazen Bluff can cast it in the opponent's turn. Bluff is still on the stack then, so you need another card in your graveyard.",
+          "rules": [
+            "608.2g",
+            "608.2n"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A target for each copy",
+          "explanation": "You cast the copies one by one and choose the target of each as you go. Kill a blocker with one and send the rest at the player.",
+          "rules": [
+            "707.12",
+            "601.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Take only what you need",
+          "explanation": "You decide for each copy whether you cast it. Copies that you leave cease to exist.",
+          "rules": [
+            "707.12a",
+            "704.5e"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A changeling adds nothing",
+          "explanation": "A changeling is every creature type, and Borg is one of them. Federation skips it with all its types.",
+          "rules": [
+            "702.73a"
+          ],
+          "replaces": "federation_changeling"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "X spells come out empty",
+          "explanation": "X is 0 in each copy. Additional costs have to be paid for every copy as well.",
+          "rules": [
+            "107.3b",
+            "118.9d"
+          ],
+          "replaces": "free_cast_x"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Types, not creatures",
+          "explanation": "Ten Officer tokens are still one type. And X is counted on resolution, so a sweeper in response leaves you with nothing.",
+          "rules": [
+            "205.3m",
+            "608.2h"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Plasma Cascade",
+            "score": 93,
+            "reason": "3 damage to any target. With seven types that is 21, and each copy can trade a card as well.",
+            "rules": [
+              "707.12"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Masked Meower",
+            "score": 89,
+            "reason": "Spider, Cat and Hero for one mana.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Raphael, Tough Turtle",
+            "score": 87,
+            "reason": "Mutant, Ninja and Turtle for two mana. Each creature that follows him is 1 damage.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Worf, Honor-Bound Warrior",
+            "score": 86,
+            "reason": "Klingon, Warrior and Officer for two mana.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Curious Farm Animals",
+            "score": 82,
+            "reason": "Boar, Elk, Bird and Ox: four types for one white mana.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Brazen Bluff",
+            "score": 94,
+            "reason": "It pays all nine mana, and at instant speed.",
+            "rules": [
+              "608.2g",
+              "118.9"
+            ],
+            "direction": "fixes_me",
+            "flaw": "nine_mana"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Savvy Profiteer",
+            "score": 79,
+            "reason": "First a mana each turn, later a Treasure each turn. It also brings Ferengi and Rogue.",
+            "direction": "fixes_me",
+            "flaw": "nine_mana"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Academy Instructor",
+            "score": 88,
+            "reason": "Each copy is cast, so seven copies are seven Officers. They arrive before the copies resolve.",
+            "rules": [
+              "601.2i",
+              "603.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Tomik, Izzet Sparkmage",
+            "score": 85,
+            "reason": "1 more damage for each copy that hits an opponent. He is a Human and a Wizard, too.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Feisty Spikeling",
+            "title": "Every type, and still none",
+            "reason": "It is every creature type, so it is also a Borg. Federation leaves it out completely.",
+            "rules": [
+              "702.73a"
+            ]
+          },
+          {
+            "name": "Khaaaaaaaaaaaannn!",
+            "title": "Copies without damage",
+            "reason": "It deals twice X damage, and X is 0 in a free copy.",
+            "rules": [
+              "107.3b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-157": {
+      "name": "Lwaxana Troi, Charming Guest",
+      "oracleHash": "157acda8",
+      "telemetry": {
+        "activationMana": 2,
+        "manaHungry": false,
+        "primaryWindow": "instant_any",
+        "ceilingTier": 3,
+        "ceilingReason": "Pay {2} once and leave her tapped: every triggered ability of one creature happens twice for the rest of the game.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          },
+          {
+            "laneId": "landfall",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "dilemma_modal",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast her. She can't use her ability before your next turn."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast the creature that she will serve: Academy Instructor, Captain Burnham or Quark."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Pay {2} and choose it. Then play a land or a spell and count everything twice."
+          },
+          {
+            "step": "From then on",
+            "play": "Leave her tapped. Untap her only to choose a better creature."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The lock. You decide anew in each of your untap steps."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "One payment. The creature has to be in play already."
+        },
+        {
+          "abIndex": 3,
+          "conditionIf": "a triggered ability of that creature triggers",
+          "effectRightOfColon": "That ability triggers an additional time.",
+          "limitsAndTiming": {
+            "text": "For as long as Lwaxana Troi remains tapped"
+          },
+          "strategicRole": "The doubling. It costs nothing more, and it ends the moment she untaps or leaves."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_shock_2dmg",
+            "severity": 2,
+            "note": "2 toughness. When she dies, the doubling is over."
+          },
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "No ward and no hexproof, and the whole effect hangs on her."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "helps_one_creature",
+            "severity": 1,
+            "note": "One creature at a time, and only its own triggered abilities."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Pay once, keep it all game",
+          "explanation": "You may leave her tapped in your untap step. The effect lasts as long as she stays tapped, so {2} is enough for the whole game.",
+          "rules": [
+            "611.2b",
+            "502.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two triggers, two choices",
+          "explanation": "The ability isn't copied, it triggers again. Each trigger has its own modes and its own targets.",
+          "rules": [
+            "603.2d",
+            "603.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Change your mind",
+          "explanation": "Let her untap in any of your untap steps and choose another creature. The old choice ends, and the new one costs {2} again.",
+          "rules": [
+            "502.3",
+            "611.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Even a moment is too long",
+          "explanation": "If she untaps before her ability resolves, the effect never starts, even if you tap her again at once.",
+          "rules": [
+            "611.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "She comes after the arrival",
+          "explanation": "She can only choose a creature that is in play. What it did as it entered is over and isn't doubled.",
+          "rules": [
+            "115.1",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Follow-ups stay single",
+          "explanation": "She doubles only the abilities that the creature has. A \"when you do\" or \"at the next end step\" that comes out of one of them is not doubled again.",
+          "rules": [
+            "603.2d",
+            "603.12"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "trigger_multiplier",
+            "src": 3,
+            "what": "a triggered ability of the chosen creature triggers: that ability triggers an additional time."
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 83,
+            "reason": "With haste she can choose on the turn she arrives, and ward {1} helps her to stay.",
+            "rules": [
+              "702.10c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Academy Instructor",
+            "score": 92,
+            "reason": "Two Officers for each noncreature spell, and +2 power with them.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Captain Michael Burnham",
+            "score": 91,
+            "reason": "One land is two resolutions: 2 damage and her +1/+1 counter, every turn.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Captain James T. Kirk",
+            "score": 90,
+            "reason": "Two sets of modes in each attack. With an empty hand that is two Officers and two bonuses.",
+            "rules": [
+              "603.2d",
+              "603.3c"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Will Riker, First in the Field",
+            "score": 89,
+            "reason": "Four lands at each combat instead of two.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Quark, Humble Proprietor",
+            "score": 88,
+            "reason": "Two Treasures at each upkeep, four in a round.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Beckett Mariner, Impetuous Ensign",
+            "score": 87,
+            "reason": "Two promotions for each tap. The second tap already deals 2 damage.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sabotender",
+            "score": 86,
+            "reason": "2 damage to each opponent for every land, from a two-mana common.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Shocking Sharpshooter",
+            "score": 84,
+            "reason": "Each creature that enters is 2 damage instead of 1.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Planetary Patrol",
+            "score": 82,
+            "reason": "+2/+2 for every land instead of +1/+1.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "i_am_the_key"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Tal Shiar Analyst",
+            "title": "The damage is no trigger",
+            "reason": "Its damage is an activated ability with {T}. Only the untapping is a trigger, and to untap twice gains nothing.",
+            "rules": [
+              "602.1",
+              "603.2d"
+            ]
+          },
+          {
+            "name": "D-7 Battle Cruiser",
+            "title": "No creature to choose",
+            "reason": "A second Klingon each turn would be fine. But below eight counters the ship is no creature, and she can only choose a creature.",
+            "rules": [
+              "722.2b",
+              "115.1"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-165": {
+      "name": "Q, Stacking the Deck",
+      "oracleHash": "45168e69",
+      "telemetry": {
+        "primaryWindow": "etb_immediate",
+        "ceilingTier": 2,
+        "ceilingReason": "The card that he exiles is yours to cast again and again. Each card in your hand, surplus lands too, is one more copy, even after he has left play.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Before the game",
+            "play": "Any nonland card in your deck can be the one. Leave out what you would not cast three times."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast him. You get a 4/4, and you learn which card you will copy."
+          },
+          {
+            "step": "From turn 5 on",
+            "play": "Turn surplus lands into copies. If the card draws, each copy pays for the next."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The start. The engine itself sits on the exiled card, so he may leave."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "random_card",
+            "severity": 2,
+            "note": "He shuffles first and takes the first nonland card. You can't choose it."
+          },
+          {
+            "flag": "a_card_for_a_card",
+            "severity": 2,
+            "note": "Each copy costs a card from your hand and its normal mana."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "He may leave",
+          "explanation": "The exiled card has gained the ability for good. If Q dies or goes back to your hand, you can still use it.",
+          "rules": [
+            "611.2a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Any kind of card in combat",
+          "explanation": "You cast the copy while the ability resolves, so its type doesn't matter. In your own turn a creature can arrive after blocks.",
+          "rules": [
+            "608.2g",
+            "707.12"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "X is yours to choose",
+          "explanation": "The copy is not free. You pay its mana cost, so with an X spell you choose X as usual.",
+          "rules": [
+            "107.3a",
+            "707.12"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Each arrival is another card",
+          "explanation": "Return him to your hand and cast him again. A second card gains the ability, and the first one keeps it.",
+          "rules": [
+            "603.6a",
+            "611.2a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Now or never",
+          "explanation": "You have to cast the copy at once. Without the mana the card from your hand is spent and the copy is gone.",
+          "rules": [
+            "608.2g",
+            "704.5e"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Permanents come as tokens",
+          "explanation": "The copy of a permanent card enters as a token. If it returns to your hand, it is gone.",
+          "rules": [
+            "608.3f",
+            "111.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Legends copy badly",
+          "explanation": "A copy of a legend is the same legend. Of two in play you keep only one.",
+          "rules": [
+            "704.5j",
+            "707.2"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "cast_elsewhere",
+            "src": 1,
+            "repeat": "repeatable",
+            "zone": "exile",
+            "how": "impulse"
+          }
+        ],
+        "acts": {
+          "second_spell": 2,
+          "elsewhere": 2
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Playful Shove",
+            "score": 90,
+            "reason": "If he takes it, each card in your hand becomes 1 damage and a new card for {1}{R}.",
+            "rules": [
+              "707.12"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Flick a Coin",
+            "score": 89,
+            "reason": "If he takes it, each copy is a new card, a Treasure and 1 damage. You never run out of cards to exile.",
+            "rules": [
+              "707.12"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 87,
+            "reason": "If he takes it, each copy draws a card for {2} and stays in play. Later it can turn {2} more into 2 damage.",
+            "rules": [
+              "608.3f"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Academy Instructor",
+            "score": 85,
+            "reason": "If he takes a noncreature card, each copy is one more noncreature spell and one more Officer.",
+            "rules": [
+              "707.12",
+              "601.2i"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shadow of the Goblin",
+            "score": 83,
+            "reason": "Each copy is cast from exile, and each one is 1 damage to each opponent.",
+            "rules": [
+              "707.12"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tal Shiar Analyst",
+            "score": 81,
+            "reason": "If he takes a noncreature card, each copy untaps it for 1 more damage.",
+            "rules": [
+              "707.12",
+              "603.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Boarding Action",
+            "score": 84,
+            "reason": "Beam him up and cast him again: a second card gains the ability.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "random_card"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Khan, Vengeful Heart",
+            "score": 93,
+            "reason": "Exile him to pay for a copy. He can be cast from exile, so the payment costs you nothing.",
+            "rules": [
+              "113.6b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain James T. Kirk",
+            "score": 84,
+            "reason": "Turn the last cards in your hand into copies before combat. Then Kirk attacks with an empty hand and gives you everything.",
+            "rules": [
+              "603.3c"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Insatiable Avarice",
+            "title": "He shuffles it away",
+            "reason": "It puts the best card on top of your library. But he shuffles before he looks.",
+            "rules": [
+              "701.24a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-166": {
+      "name": "Quark, Humble Proprietor",
+      "oracleHash": "367c5616",
+      "telemetry": {
+        "ceilingReason": "Two Treasures in every round. He won't let you sacrifice them, but you can tap them and count them, and once he is gone they are all mana.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast him. The first Treasure comes in the opponent's next upkeep."
+          },
+          {
+            "step": "Turns 4 and 5",
+            "play": "Put them to work without spending them: Sunshot Militia, Tangle Tumbler, Machinesmith Automaton."
+          },
+          {
+            "step": "The big turn",
+            "play": "Beam him up with Boarding Action. Now all the Treasures are mana, and you can cast him again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The lock. It ends as soon as he leaves play."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It works in every upkeep, theirs too."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "delayed_upkeep_or_end_step",
+            "severity": 1,
+            "note": "The first Treasure comes in the opponent's next upkeep, not at once."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "treasures_are_locked",
+            "severity": 2,
+            "note": "While he is in play the Treasures give no mana and pay for no sacrifice."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Send him home, then spend",
+          "explanation": "Beam me up returns him to your hand as part of the cost. From then on the Treasures are mana, enough to cast him again.",
+          "rules": [
+            "702.196a",
+            "601.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Tapping is no sacrifice",
+          "explanation": "A cost that taps an untapped artifact takes a Treasure and leaves it in play. It untaps in your next untap step and pays again.",
+          "rules": [
+            "701.26a",
+            "502.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Water runs on Treasure",
+          "explanation": "For waterbend and improvise you tap artifacts instead of paying generic mana. Each Treasure is worth {1} there, turn after turn.",
+          "rules": [
+            "701.67a",
+            "702.126a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No price in Treasure",
+          "explanation": "You can't sacrifice one for any cost or effect, and that includes its own mana. A card that wants an artifact needs another one.",
+          "rules": [
+            "101.2",
+            "118.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "An edict finds something else",
+          "explanation": "If an opponent makes you sacrifice an artifact and you have another one, a Treasure can't take its place.",
+          "rules": [
+            "101.2",
+            "608.2d"
+          ]
+        }
+      ],
+      "signals": {
+        "acts": {
+          "expend": 0,
+          "warp": 0,
+          "sacrifice": 0,
+          "own_leaves": 0
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Sunshot Militia",
+            "score": 94,
+            "reason": "Every two Treasures are 1 damage to each opponent, in each of your turns. None of them is used up.",
+            "rules": [
+              "701.26a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tangle Tumbler",
+            "score": 91,
+            "reason": "Tap two Treasures, and a 6/6 with vigilance attacks. Tap two more in their turn, and it blocks.",
+            "rules": [
+              "701.26a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Weftstalker Ardent",
+            "score": 89,
+            "reason": "Each Treasure deals 1 damage to each opponent as it arrives, 2 in a round.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Machinesmith Automaton",
+            "score": 87,
+            "reason": "A +1/+1 counter for each Treasure, two in a round, on a body with trample.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Grand Nagus Zek",
+            "score": 84,
+            "reason": "He grows by +1/+1 for each Treasure, and he only counts them.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Boarding Action",
+            "score": 92,
+            "reason": "From the graveyard it sends him back to your hand, and every Treasure is mana at once.",
+            "rules": [
+              "702.196a",
+              "601.2h"
+            ],
+            "direction": "fixes_me",
+            "flaw": "treasures_are_locked"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dahar Master",
+            "score": 83,
+            "reason": "As it enters, sacrifice Quark himself: 2 damage to any target, and the Treasures are unlocked.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "treasures_are_locked"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lwaxana Troi, Charming Guest",
+            "score": 86,
+            "reason": "With Quark chosen it is two Treasures at each upkeep.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Geyser Leaper",
+            "score": 81,
+            "reason": "Four Treasures pay for its waterbend in each turn: draw a card, then discard one.",
+            "rules": [
+              "701.67a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "The Misty Mountains Cold",
+            "score": 82,
+            "reason": "It makes Treasures as well. With four of them it sacrifices itself, not them, and you get a 6/6 flier.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Snowslope Hunter",
+            "title": "It wants what you can't give",
+            "reason": "It turns an artifact into a card each turn. A Treasure won't do while Quark is in play.",
+            "rules": [
+              "101.2"
+            ]
+          },
+          {
+            "name": "Crime Novelist",
+            "title": "Nothing to write about",
+            "reason": "It grows and adds {R} when you sacrifice an artifact. Quark forbids exactly that.",
+            "rules": [
+              "101.2"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-170": {
+      "name": "Sarcophagus, Ship of the Dead",
+      "oracleHash": "b2811074",
+      "telemetry": {
+        "ceilingReason": "+1/+0 for your whole team from the turn it lands, a counter for every creature that dies, and at ten counters a 4/4 flier on top.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Small creatures that are worth something when they die: Starfleet Security, Munitions Enthusiast."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast it before combat. Every attacker hits for one more at once."
+          },
+          {
+            "step": "After combat",
+            "play": "Tap those that stayed home. The ship's own bonus counts, so a 1/1 puts on two counters."
+          },
+          {
+            "step": "At ten counters",
+            "play": "It attacks as a 4/4 flier, if it came in an earlier turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The bonus. It needs no counters and works from the first turn."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The second charger. Their creatures count as well as yours."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Only in your main phase. The power counts with the ship's own bonus."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "The goal. From here on deaths add no more counters."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "requires_station_charge_10",
+            "severity": 2,
+            "note": "Ten counters. Deaths, and one more power for each tap, get you there sooner than it looks."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Its own bonus charges it",
+          "explanation": "Station counts power, and the ship gives each creature one more. Five 1/1 creatures put on all ten counters.",
+          "rules": [
+            "702.184a",
+            "613.4c"
+          ],
+          "replaces": "station_math"
+        },
+        {
+          "kind": "loophole",
+          "title": "A sweeper is a charge",
+          "explanation": "The ship is no creature yet, so a sweeper passes it by. Each creature that dies, yours or theirs, puts a counter on it.",
+          "rules": [
+            "722.2b",
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Awake and ready",
+          "explanation": "If it came in an earlier turn, it can attack in the same turn in which it reaches ten.",
+          "rules": [
+            "302.6",
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It asks twice",
+          "explanation": "The ship must not be a creature when the other one dies, nor when the trigger resolves. From ten counters on deaths add nothing.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only the dead count",
+          "explanation": "A creature that is exiled or returned to hand has not died. No counter comes.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "From ten on it can die",
+          "explanation": "As a creature it can be destroyed like any other. Don't wake it just before a sweeper.",
+          "rules": [
+            "722.2b",
+            "704.5g"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "creature_dies",
+            "src": 2,
+            "weight": 2,
+            "effect": "charges the ship"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Starfleet Security",
+            "score": 90,
+            "reason": "One mana and haste, with 2 power under the ship. When it dies in your turn, you get a Clue and a counter.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Munitions Enthusiast",
+            "score": 87,
+            "reason": "4 power and trample for two mana. Its death is 1 damage and a counter.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Boarding Action",
+            "score": 86,
+            "reason": "Two Klingons from one card, each with 3 power under the ship.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Snowslope Hunter",
+            "score": 85,
+            "reason": "It turns a creature into a card each turn, and the ship gets a counter.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "War Effort",
+            "score": 84,
+            "reason": "+1/+0 once more, and in each attack a Warrior that dies at the end step.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tal Shiar Analyst",
+            "score": 83,
+            "reason": "It has 4 power under the ship, and each noncreature spell untaps it for four more counters.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Warp Core",
+            "score": 80,
+            "reason": "Two counters a turn for {1}, without tapping a creature.",
+            "rules": [
+              "722.2a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "requires_station_charge_10"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "D-7 Battle Cruiser",
+            "score": 92,
+            "reason": "Its Klingon comes each turn, hits for 3 and dies at the end step: a counter every turn.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lithobraking",
+            "score": 82,
+            "reason": "2 damage to each creature at instant speed. Everything that dies charges the ship, and the ship stays.",
+            "rules": [
+              "603.2c",
+              "722.2b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Khaaaaaaaaaaaannn!",
+            "title": "Exile is no death",
+            "reason": "It removes the biggest creature, but it exiles what would die. The ship gets no counter.",
+            "rules": [
+              "614.1a",
+              "700.4"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-174": {
+      "name": "Tal Shiar Analyst",
+      "oracleHash": "a71e9578",
+      "telemetry": {
+        "ceilingReason": "1 damage a round for nothing, and 1 more for each noncreature spell, in their turn as well as in yours.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Cast it. Or wait for turn 4 and add Impolite Entrance, so that it shoots at once."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Tap it for damage, cast a spell, and tap it again. Two cheap spells are 3 damage."
+          },
+          {
+            "step": "In their turn",
+            "play": "Keep a cheap instant. It untaps the Analyst for 1 more damage, or to block."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The damage. It costs no mana and works in either turn, but not on the turn it arrives."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It untaps before your spell resolves."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_cheap_spells",
+            "severity": 2,
+            "note": "Without noncreature spells it is 1 damage a round and no more."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Tap before you cast",
+          "explanation": "It untaps before your spell resolves, even if the spell is countered. Tap it first, so that the untap isn't lost.",
+          "rules": [
+            "603.3",
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Three counters for a spell",
+          "explanation": "Station counts power, and it has 3. Each noncreature spell in your main phase can put three more counters on a ship.",
+          "rules": [
+            "702.184a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Attack and shoot",
+          "explanation": "Untapping doesn't take it out of combat. Attack for 3, cast an instant, and tap it for 1 more.",
+          "rules": [
+            "506.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Haste lets it shoot at once",
+          "explanation": "The {T} ability has to wait a turn, unless the Analyst has haste. Impolite Entrance gives it and draws a card.",
+          "rules": [
+            "702.10c",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The untap can't be saved",
+          "explanation": "If it is still untapped as the trigger resolves, nothing happens. It doesn't wait for later.",
+          "rules": [
+            "701.26b",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only what you cast",
+          "explanation": "A copied spell is not cast, and a creature spell doesn't count. Both leave it tapped.",
+          "rules": [
+            "707.10"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "noncreature_spell",
+            "src": 2,
+            "weight": 3,
+            "effect": "untaps it for 1 more damage"
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "cheap_noncreature_spells",
+              "weight": 3
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Might of the Meek",
+            "score": 90,
+            "reason": "One mana at instant speed: a new card and 1 more damage, in their turn as well.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Reckless Impulse",
+            "score": 87,
+            "reason": "1 damage now and two more cards. Each of them may be the next untap.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Boarding Action",
+            "score": 82,
+            "reason": "Two casts from one card: two untaps, and two Klingons in front of it.",
+            "rules": [
+              "702.196a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Impolite Entrance",
+            "score": 88,
+            "reason": "Haste for {R} and a new card. It shoots on the turn it arrives.",
+            "rules": [
+              "702.10c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Tomik, Izzet Sparkmage",
+            "score": 93,
+            "reason": "Every shot deals 2 instead of 1, and the same spells make him bigger.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sarcophagus, Ship of the Dead",
+            "score": 85,
+            "reason": "4 power for station. Three taps with two spells in between put on twelve counters.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Academy Instructor",
+            "score": 89,
+            "reason": "The same spells make Officers.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Heartfire Immolator",
+            "score": 81,
+            "reason": "Another body that wants cheap spells. When it is in trouble, it turns into removal.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Lwaxana Troi, Charming Guest",
+            "title": "Untapped twice is once",
+            "reason": "She doubles triggers. Here the trigger only untaps, and the damage is an activated ability that she doesn't touch.",
+            "rules": [
+              "602.1",
+              "603.2d"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-179": {
+      "name": "Will Riker, First in the Field",
+      "oracleHash": "c03c624c",
+      "telemetry": {
+        "ceilingReason": "Two lands from your library at each of your combats: two landfalls, two more mana after combat, and two lands to trade for something before the end step takes them.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Cast him before combat. The two lands come at once and are two mana after combat."
+          },
+          {
+            "step": "After combat",
+            "play": "Spend the mana, then sell the lands: Slagdrill Scrapper, Highway Robbery. At the end step they are gone anyway."
+          },
+          {
+            "step": "Every turn after",
+            "play": "Two more lands. A fetch land among them brings a basic land that stays."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It comes before attackers are declared, and he doesn't have to attack."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "lands_are_borrowed",
+            "severity": 2,
+            "note": "Both lands are sacrificed at your end step. Use them before that."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Fetch lands are for keeps",
+          "explanation": "If he finds Escape Tunnel, sacrifice it yourself. The basic land that it fetches is not one of his two, so it stays.",
+          "rules": [
+            "603.7c",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Sell what is lost anyway",
+          "explanation": "At the end step both lands go. Sacrifice them to another card first, and they are worth a card each.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two mana after combat",
+          "explanation": "The lands enter untapped unless they say otherwise. Tap them in your second main phase, already on the turn he arrives.",
+          "rules": [
+            "110.5b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Home before the end step",
+          "explanation": "A land that returns to your hand is a new object. His trigger no longer finds it, and you keep it.",
+          "rules": [
+            "400.7",
+            "603.7c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana in combat runs out",
+          "explanation": "Mana that you make as combat begins is gone when that step ends. Spend it on an instant, or wait for the main phase.",
+          "rules": [
+            "500.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not before combat",
+          "explanation": "The lands come as combat begins. A spell in your first main phase can't be paid with them.",
+          "rules": [
+            "603.2b"
+          ]
+        }
+      ],
+      "signals": {
+        "acts": {
+          "warp": 0
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Captain Michael Burnham",
+            "score": 94,
+            "reason": "Two lands at once: 2 damage and her +1/+1 counter, before blockers.",
+            "rules": [
+              "603.2b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 91,
+            "reason": "If he finds it, sacrifice it: a third land enters, and that one stays.",
+            "rules": [
+              "603.7c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sabotender",
+            "score": 90,
+            "reason": "2 damage to each opponent in each combat, from a two-mana common.",
+            "rules": [
+              "603.2b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Planetary Patrol",
+            "score": 85,
+            "reason": "+2/+2 before you declare attackers.",
+            "rules": [
+              "603.2b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Slagdrill Scrapper",
+            "score": 93,
+            "reason": "His lands pay the {2}, and one of them is the sacrifice. A card each turn from a one-mana common.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "lands_are_borrowed"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Highway Robbery",
+            "score": 88,
+            "reason": "Two mana from his lands, then sacrifice one of them: two cards.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "lands_are_borrowed"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Arid Archway",
+            "score": 86,
+            "reason": "Play it after combat and return one of his lands to your hand.",
+            "rules": [
+              "400.7",
+              "603.7c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "lands_are_borrowed"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Genesis Effect",
+            "score": 84,
+            "reason": "6 damage to a creature. It also destroys a land of yours: take one of his, and the new Planet stays.",
+            "rules": [
+              "603.7c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "lands_are_borrowed"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Erica Ortegas, Plucky Pilot",
+            "score": 89,
+            "reason": "She attacks, and at the end step she takes one of his lands back to your hand.",
+            "rules": [
+              "603.3b",
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Exploratory Mission",
+            "score": 87,
+            "reason": "Two cards in each combat, and his lands pay for one of them afterwards.",
+            "rules": [
+              "603.2b"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Naked Time",
+            "title": "It asks too early",
+            "reason": "Its third chapter wants a land before combat. His lands are not there yet, so you lose one of your own.",
+            "rules": [
+              "715.3c",
+              "603.2b"
             ]
           }
         ]
