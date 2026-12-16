@@ -7014,6 +7014,17 @@
             "direction": "feeds_me"
           },
           {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 90,
+            "reason": "Haste and ward {1}. With the Boots in play, five mana are enough: she attacks on the turn she arrives and exiles a card from your graveyard. The first Romulan is there before their next turn.",
+            "rules": [
+              "702.10b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
             "channel": "loophole_key",
             "name": "Khan, Vengeful Heart",
             "score": 92,
@@ -9744,6 +9755,288 @@
             "rules": [
               "722.2b",
               "115.1"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-159": {
+      "name": "The Naked Time",
+      "oracleHash": "b9b7cd7b",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A land more on turn 3, and every creature that arrives in that turn is a size bigger and attacks at once. If the Saga leaves before its last chapter, the extra land stays for good.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast it. Chapter I puts a basic Mountain into play, on top of your land for the turn."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Four mana, and each creature that arrives has haste and a +1/+1 counter. Savvy Profiteer gives one mana back at once, and Targ Wrangler attacks for 6."
+          },
+          {
+            "step": "End of turn 3",
+            "play": "Get rid of the Saga. Targ Wrangler takes it at the end step, Dahar Master as he arrives. Then chapter III never comes."
+          },
+          {
+            "step": "Turn 4, if it is still there",
+            "play": "Let chapter III trigger, tap one land for mana and sacrifice that one. Then play your land: five mana this turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The ramp. The Mountain is put into play, so you still have your land drop."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The jump. It works for the whole turn, even if the Saga is gone by then."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The bill. It comes on turn 4, before you play a land."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "takes_a_land_back",
+            "severity": 2,
+            "note": "Chapter III costs you a land on turn 4. If your hand is empty by then, you are behind."
+          },
+          {
+            "flag": "one_turn_to_use_it",
+            "severity": 2,
+            "note": "Chapter II lasts one turn. Keep two creatures or a strong four-drop for turn 3, or it does nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Pay with the Saga, keep the land",
+          "explanation": "The last lore counter comes as your next main phase starts. Sacrifice the Saga on turn 3 to a card that asks for a permanent, and chapter III never triggers.",
+          "rules": [
+            "715.3c",
+            "715.2b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Tap it before you lose it",
+          "explanation": "Chapter III uses the stack. Tap a land for mana in response and sacrifice that one. The mana stays until the main phase ends, and your land drop is still to come.",
+          "rules": [
+            "605.3a",
+            "500.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Haste is for tapping, too",
+          "explanation": "With haste a creature may use an ability with {T} at once. Savvy Profiteer costs two mana on turn 3 and gives one of them back.",
+          "rules": [
+            "702.10c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The promise outlives the Saga",
+          "explanation": "Chapter II sets up a trigger for the whole turn. Sacrifice the Saga in between, and a creature that arrives later still gets the counter and haste.",
+          "rules": [
+            "603.7",
+            "603.7b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every return is a Mountain",
+          "explanation": "It starts again whenever it enters. Pick it up on turn 3, cast it once more, and chapter I finds the next basic Mountain.",
+          "rules": [
+            "715.3a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "In response is too late",
+          "explanation": "Once chapter III has triggered, it no longer needs the Saga. Sacrifice the Saga now, and you lose a land all the same.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only a basic Mountain",
+          "explanation": "Blood Crypt and Stomping Ground have the land type, but they are not basic. Without enough basic Mountains in the deck chapter I finds nothing.",
+          "rules": [
+            "205.4c"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "counters",
+            "src": 2,
+            "on": "that"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Targ Wrangler",
+            "score": 96,
+            "reason": "Three mana for a 6/4 with menace that attacks on turn 3. At the end step it wants a nonland permanent, and you give it the Saga.",
+            "rules": [
+              "702.10b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Molten Man, Inferno Incarnate",
+            "score": 94,
+            "reason": "Cast on turn 3 with four Mountains in play, he finds a fifth one and attacks as a 6/6.",
+            "rules": [
+              "702.10b",
+              "305.4"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Zuko, Exiled Prince",
+            "score": 92,
+            "reason": "Four mana on turn 3, and he attacks as a 5/4. His firebending pays the {3}, and you may play the card that it exiles.",
+            "rules": [
+              "702.10b",
+              "702.189a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dragon Fodder",
+            "score": 90,
+            "reason": "Two Goblins for two mana, each a 2/2 that attacks at once. Two copies on turn 3 are 8 damage from commons.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Savvy Profiteer",
+            "score": 88,
+            "reason": "It taps for {R} on the turn it arrives, so turn 3 has five mana. Later it turns {3} into a Treasure.",
+            "rules": [
+              "702.10c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 86,
+            "reason": "One card, four Dogs, and all of them attack on turn 3 as 2/2 creatures. That is 8 damage again.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Enterprising Scallywag",
+            "score": 82,
+            "reason": "If a land has to go after all, you have descended this turn. The Scallywag replaces it with a Treasure.",
+            "rules": [
+              "701.21a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dahar Master",
+            "score": 95,
+            "reason": "A common for turn 3: he takes the Saga, deals 2 damage to any target and attacks as a 5/4. The land stays with you.",
+            "rules": [
+              "603.12"
+            ],
+            "direction": "fixes_me",
+            "flaw": "takes_a_land_back"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Disturbing Mirth",
+            "score": 91,
+            "reason": "Two mana on turn 3: the Saga goes, two cards come, and no land is lost.",
+            "direction": "fixes_me",
+            "flaw": "takes_a_land_back"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Sunpearl Kirin",
+            "score": 89,
+            "reason": "After chapter II it is a 3/2 flier with haste, and it picks up the Saga. Two more mana cast the Saga again, for the next Mountain.",
+            "rules": [
+              "715.3a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "takes_a_land_back"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 84,
+            "reason": "Tap him for a ship first. Then the Saga enters with two lore counters, and the Mountain and the haste come in the same turn.",
+            "rules": [
+              "614.16",
+              "715.2b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain Michael Burnham",
+            "score": 86,
+            "reason": "Cast her on turn 3 before your land. The land is 1 damage, and she attacks at once as a 4/4 with trample.",
+            "rules": [
+              "702.10b"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Long-Bodied Grey Dog",
+            "title": "Too early in the upkeep",
+            "reason": "Chapter II triggers as your main phase starts. A creature that you flash in before that gets neither haste nor the counter.",
+            "rules": [
+              "715.3c",
+              "603.6a"
+            ]
+          },
+          {
+            "name": "Escape Tunnel",
+            "title": "It can't pay the bill",
+            "reason": "Sacrificing it for its own ability is not what chapter III asks for. One more land has to go.",
+            "rules": [
+              "608.2c",
+              "701.21a"
             ]
           }
         ]
@@ -18053,6 +18346,2828 @@
             "reason": "They enter tapped and attacking, so they can't pay for a counter. At the end step they are gone.",
             "rules": [
               "118.3"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-260": {
+      "name": "Combadge",
+      "oracleHash": "439b8908",
+      "telemetry": {
+        "activationMana": 4,
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 2,
+        "ceilingReason": "Two Equipment for three mana. With one on each of two creatures neither of them can be blocked any more, attack after attack.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "A small creature that has a job at home, such as tapping for mana. It will wear the second badge."
+          },
+          {
+            "step": "Turn 3",
+            "play": "April, or any other creature that pays you for a hit."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast Combadge. The copy arrives first, then the card itself. One mana is left for a trick."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Four mana put one badge on each. From now on nobody can block the one that attacks."
+          }
+        ],
+        "modes": [
+          {
+            "src": 3,
+            "label": "equip",
+            "remove": true
+          },
+          {
+            "src": 3,
+            "label": "equip both",
+            "mana": 4,
+            "window": "precombat_main"
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Two for the price of one. The second badge is a token."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The payoff. It asks for a second wearer, not for a second attacker."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Two creatures to equip. Plan four mana for that turn."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_two_wearers",
+            "severity": 2,
+            "note": "One wearer alone gets nothing. If they remove one of the two before the attack, the other one can be blocked."
+          },
+          {
+            "flag": "four_mana_for_both",
+            "severity": 2,
+            "note": "Each equip costs {2}, so the first safe attack costs four mana on top of the three."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The other one may stay at home",
+          "explanation": "The game asks whether another creature wears a Communicator, not whether it attacks. A mana creature or a tapped one will do.",
+          "rules": [
+            "508.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "After the attack it is too late",
+          "explanation": "The check is made once, as the creature attacks. If they destroy the other wearer in response, the attacker still can't be blocked.",
+          "rules": [
+            "603.2",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A counterspell gets only one",
+          "explanation": "The copy is made as you cast the card, and it resolves first. Even if they counter the card itself, you have a badge.",
+          "rules": [
+            "603.3",
+            "707.10f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two arrivals from one card",
+          "explanation": "Two nonland permanents enter in one turn, the token and the card. Each of them triggers what waits for an artifact, and celebration is on.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A token that nobody created",
+          "explanation": "The copy was a spell and became a token as it resolved. Effects that double the tokens you create don't see it.",
+          "rules": [
+            "608.3f",
+            "701.7b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Alone without a cast",
+          "explanation": "Put into play from the library or the graveyard, it brings no copy. The first line works only when you cast it.",
+          "rules": [
+            "601.2i"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "copies_spells",
+            "src": 1,
+            "remove": true
+          },
+          {
+            "kind": "grant",
+            "src": 2,
+            "gate": {
+              "on": "control",
+              "sub": [
+                "Communicator"
+              ],
+              "other": true,
+              "self": true,
+              "when": "another creature of yours has a Communicator"
+            },
+            "to": "attached"
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 1,
+            "repeat": "one_shot",
+            "n": 1,
+            "what": "artifact tokens",
+            "types": [
+              "artifact"
+            ]
+          }
+        ],
+        "acts": {
+          "two_enter": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "April, Reporter of the Weird",
+            "score": 94,
+            "reason": "Each hit draws as many cards as she deals damage, and you discard one. Now nobody can block her.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "SP//dr, Piloted by Peni",
+            "score": 92,
+            "reason": "A creature with an Equipment is modified. Both wearers get through, and each hit is a card.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Virulent Silencer",
+            "score": 91,
+            "reason": "Two nontoken artifact creatures that nobody can block are four poison counters in each attack. The third attack wins.",
+            "rules": [
+              "104.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Oroku Saki, Shredder Rising",
+            "score": 87,
+            "reason": "A common that draws a card with each hit, for 1 life.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dwarven Mauler",
+            "score": 90,
+            "reason": "An equip ability that targets it costs {2} less. Its badge goes on for nothing.",
+            "rules": [
+              "702.6a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "four_mana_for_both"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Blacksmith's Talent",
+            "score": 85,
+            "reason": "From level 2 on it attaches an Equipment at each combat for no mana. Its own Sword is for a third creature.",
+            "direction": "fixes_me",
+            "flaw": "four_mana_for_both"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Weapons Vendor",
+            "score": 82,
+            "reason": "It draws a card. In each combat it attaches an Equipment for {1}, and the Vendor can be the second wearer.",
+            "rules": [
+              "507.1"
+            ],
+            "direction": "fixes_me",
+            "flaw": "four_mana_for_both"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Gwyndala, the Progeny",
+            "score": 88,
+            "reason": "Her own Equipment token is already on her. For {2} it becomes a copy of Combadge for the turn, and she is the second wearer.",
+            "rules": [
+              "707.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Adelbert Steiner",
+            "score": 89,
+            "reason": "+1/+1 for each Equipment you control. One Combadge makes him a 4/3 with lifelink, and he is glad to wear it.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Donatello, Way with Machines",
+            "score": 84,
+            "reason": "Two artifacts enter, so he gets two +1/+1 counters from one card.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Magnetic Snuffler",
+            "title": "Only one comes back",
+            "reason": "It returns Combadge from the graveyard and wears it. But nobody has cast the card, so there is no second one.",
+            "rules": [
+              "601.2i"
+            ]
+          },
+          {
+            "name": "Whiplash, Vengeful Engineer",
+            "title": "Both badges on one chest",
+            "reason": "His drain counts every Equipment on him. But if he wears both, no other creature has one, and he can be blocked.",
+            "rules": [
+              "301.5"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-261": {
+      "name": "Crystalline Entity",
+      "oracleHash": "ca7cf43c",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "One sweep that spares artifact creatures, and a 7/7 flier to finish the game. It happens once for each time that you cast the card.",
+        "archetypeLanes": [
+          {
+            "laneId": "borg_swarm",
+            "seat": "finisher"
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "finisher"
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "skies_tempo",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Guidelight Optimizer. It pays one blue mana for every artifact spell."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Oaken Siren and one more cheap artifact creature, such as Assembly Specialist."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Voyager Quickwelder, with mana to spare. From now on artifacts cost one less."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Five lands, two mana creatures and the discount are eight. Their board dies, yours stays."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The clock. Seven damage in the air, often against an empty board."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The sweep. It comes only if you have cast the card. What you paid for it doesn't matter."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "eight_mana",
+            "severity": 3,
+            "note": "Eight mana without help is turn 8. Mana that is meant for artifact spells brings it down to turn 5."
+          },
+          {
+            "flag": "your_own_flesh_dies",
+            "severity": 2,
+            "note": "Your own creatures die as well if they are no artifacts."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A free cast is a cast",
+          "explanation": "It asks whether you cast it, not what you paid or from where. From the graveyard, from the top of the library or for no mana: the sweep comes.",
+          "rules": [
+            "601.2i",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Dress your team in metal",
+          "explanation": "What counts is the moment when the trigger resolves. Borg, crewed Vehicles and creatures that you have assimilated are artifacts, and they live.",
+          "rules": [
+            "608.2h",
+            "701.72b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Killing it saves nobody",
+          "explanation": "The trigger is already on the stack. If they destroy the Entity in response, their creatures die all the same.",
+          "rules": [
+            "113.7a",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Ships are never hit",
+          "explanation": "Below its station number a Spacecraft is no creature, and above it, it is an artifact creature. Their ship survives your sweep as well as yours.",
+          "rules": [
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put into play it is only a flier",
+          "explanation": "An effect that puts it into play skips the cast. You get the 7/7, and nothing is destroyed.",
+          "rules": [
+            "603.4",
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Destroy has its limits",
+          "explanation": "Indestructible creatures stay, and whatever waits for a death will trigger for each creature that dies.",
+          "rules": [
+            "702.12b",
+            "700.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Guidelight Optimizer",
+            "score": 94,
+            "reason": "A common that pays {U} for artifact spells from turn 3 on. It is an artifact creature, so the sweep spares it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Oaken Siren",
+            "score": 93,
+            "reason": "The same mana on a 1/2 flier. It goes on attacking when everybody else is dead.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Voyager Quickwelder",
+            "score": 92,
+            "reason": "The Entity costs seven now, and each artifact on the way there costs one less as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Steelswarm Operator",
+            "score": 88,
+            "reason": "One more flier for two mana that pays {U} for artifact spells.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Isolinear Processor",
+            "score": 86,
+            "reason": "One mana for artifacts on turn 3, and no creature that could die.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Overflow Submatrix",
+            "score": 84,
+            "reason": "It looks for artifact creatures in your graveyard. You pay the {8}, you have cast the card, and their creatures die.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dr. McCoy, Surly Surgeon",
+            "score": 80,
+            "reason": "Your other creatures with a +1/+1 counter survive the sweep. They only lose their counters.",
+            "rules": [
+              "701.8b",
+              "614.1a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "your_own_flesh_dies"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Overflow Submatrix",
+            "score": 90,
+            "reason": "Discard the Entity early. The Submatrix lets you cast it from the graveyard, and a cast is all it wants.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Holodeck",
+            "score": 85,
+            "reason": "After its death you may cast it again, and then their next board is gone, too.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Assembly Specialist",
+            "score": 87,
+            "reason": "It brings a Borg token along. After the sweep nobody is left to block the two.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Locutus, the One Who Speaks",
+            "score": 84,
+            "reason": "He lives, his Borg live, and the Entity attacks as an 8/8.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Deep Space 9",
+            "title": "A flier, but no sweep",
+            "reason": "The station puts the card into play from exile. Nobody has cast it, so nothing dies.",
+            "rules": [
+              "603.4"
+            ]
+          },
+          {
+            "name": "Builder's Talent",
+            "title": "It returns no creatures",
+            "reason": "Level 3 brings back a noncreature permanent card. The Entity is an artifact, but it is a creature as well, so it stays in the graveyard.",
+            "rules": [
+              "205.2b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-262": {
+      "name": "Cybernetic Specialist",
+      "oracleHash": "bc34fec9",
+      "telemetry": {
+        "primaryWindow": "instant_any",
+        "ceilingTier": 2,
+        "ceilingReason": "For one mana a card leaves your graveyard, once in every round and at any time. Next to a card that waits for that, it is a card, a body or damage each time.",
+        "archetypeLanes": [
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast it. Surveil 1 may already put the first card into your graveyard."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast the card that gets paid: Vash or Fang."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Keep one mana open. Use the ability in the opponent's turn, and let another card do the same in yours."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A better draw, or the first card for the graveyard."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The switch. Each use is one card that leaves your graveyard."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "does_nothing_alone",
+            "severity": 2,
+            "note": "Without a card that pays you for it, you only put an old card under your library."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Once in their turn, too",
+          "explanation": "Vash, Fang and Hologram Stalker pay once each turn, so twice in a round. Use the Specialist in their turn and something else in yours.",
+          "rules": [
+            "603.2",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Under the library and back up",
+          "explanation": "The card goes to the bottom. Shuffle afterwards, with a fetch land for example, and your best spell can be drawn again.",
+          "rules": [
+            "701.24a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Rescue a card from their hate",
+          "explanation": "If they want to exile a card from your graveyard, put it under your library in response. It stays in your deck, and you are paid as well.",
+          "rules": [
+            "608.2b",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A body for artifact plans",
+          "explanation": "It is an artifact creature for two mana. It makes a Borg Cube cheaper, and Resistance Is Futile returns it from the graveyard.",
+          "rules": [
+            "702.41a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not their graveyard",
+          "explanation": "The ability takes a card from your graveyard. It is no answer to a reanimation plan of the opponent.",
+          "rules": [
+            "115.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Human, not Borg",
+          "explanation": "It looks like one, but its types are Human and Scientist. Federation counts both, and a card that looks for a Borg passes it by.",
+          "rules": [
+            "205.3m"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "recursion",
+            "src": 2,
+            "repeat": "once_per_turn",
+            "mana": 1,
+            "to": "library",
+            "what": "card"
+          }
+        ],
+        "wants": [
+          {
+            "kind": "graveyard_fuel",
+            "src": 2,
+            "weight": 1,
+            "effect": "one more exit",
+            "mvMax": 5,
+            "what": "a spare card"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Vash, Freelance Archaeologist",
+            "score": 95,
+            "reason": "One mana in their turn is a card for you. Her own surveil keeps the graveyard filled.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fang, Fearless l'Cie",
+            "score": 94,
+            "reason": "The same in black alone: a card for {1} and 1 life, in each turn in which something leaves.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garrison Excavator",
+            "score": 92,
+            "reason": "Each use is a 2/2 Spirit. There is no limit for each turn, so a second source makes a second one.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hologram Stalker",
+            "score": 90,
+            "reason": "A 3/3 for one mana in each round, and the Stalker brings the Specialist back if it has died.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sela, Tal Shiar Paradox",
+            "score": 89,
+            "reason": "A 2/2 Romulan for one mana, and you needn't attack with her for it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Blastoneuron",
+            "score": 86,
+            "reason": "It drains for 1 each time, in both turns of a round if you have two sources.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spirit Mascot",
+            "score": 84,
+            "reason": "A two-mana common that grows by a +1/+1 counter whenever you use the ability.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "D'Vana Tendi, Optimistic Ensign",
+            "score": 85,
+            "reason": "She untaps the Specialist. One use in your turn and one in theirs, and Vash draws for both.",
+            "rules": [
+              "701.26b",
+              "603.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Barkform Harvester",
+            "score": 91,
+            "reason": "The same for {2}, but without tapping. So it works in every turn, and with a lot of mana several times.",
+            "rules": [
+              "117.1b"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Chrome Companion",
+            "score": 81,
+            "reason": "One more for {2}, and this one can also reach an opponent's graveyard.",
+            "rules": [
+              "115.1"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Kishla Skimmer",
+            "title": "Your own turn only",
+            "reason": "It draws for a card that leaves during your turn. If you use the Specialist in the opponent's turn, the Skimmer draws nothing.",
+            "rules": [
+              "603.2"
+            ]
+          },
+          {
+            "name": "Storied Veteran",
+            "title": "Leave this one alone",
+            "reason": "You can cast it from the graveyard. Under the library it is out of reach, so put another card there.",
+            "rules": [
+              "113.6b"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-263": {
+      "name": "Deep Space 9",
+      "oracleHash": "8b6d0558",
+      "telemetry": {
+        "primaryWindow": "etb_immediate",
+        "ceilingTier": 3,
+        "ceilingReason": "Four cards each turn, and every land, creature and ship among them enters for nothing. The new crew charges the station, and then all of them get +3/+3.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "seat": "finisher"
+          },
+          {
+            "laneId": "tokens_wide",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cloistered Telepath: draw a card and discard the station."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Tune Up returns it for four mana. Its first four cards come at once."
+          },
+          {
+            "step": "Turn 5 and later",
+            "play": "Four more cards in each upkeep. In your main phase tap the newcomers for the station."
+          },
+          {
+            "step": "Nine counters",
+            "play": "Everybody has +3/+3 now. Attack with those who have been there since your last turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It works as the station enters and in each of your upkeeps."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The crew. Creatures that came this turn may tap for it, because they can't attack anyway."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The finish, at nine counters. The station itself never becomes a creature."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "delayed_upkeep_or_end_step",
+            "remove": true
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "nine_mana_by_hand",
+            "severity": 3,
+            "note": "Nine mana the honest way is too late. Build the deck around a card that puts it into play."
+          },
+          {
+            "flag": "spells_stay_in_exile",
+            "severity": 2,
+            "note": "An instant or a sorcery among the four cards is lost. Play almost nothing but permanents."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Any way into play will do",
+          "explanation": "It asks whether it enters, not whether you cast it. Tune Up, seven Officers of Picard or a level 3 Builder's Talent skip the nine mana.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "No warp, no goodbye",
+          "explanation": "A creature that the station puts into play was not cast for its warp cost, so it stays. An Overlord needs no time counters and is a creature at once.",
+          "rules": [
+            "702.185a",
+            "702.176a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Fresh crew, full power",
+          "explanation": "To tap for a station is no {T} ability. The creatures that came in your upkeep can charge it in the same turn, each with all its power.",
+          "rules": [
+            "702.184a",
+            "302.6"
+          ],
+          "replaces": "station_math"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No removal for creatures",
+          "explanation": "It has no power and toughness printed, so it is no creature even at nine counters. Creature removal never touches it, but it can't attack either.",
+          "rules": [
+            "722.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A second one is four more cards",
+          "explanation": "If it exiles its own twin, that one enters and triggers. The legend rule takes one of the two, but the four cards come.",
+          "rules": [
+            "704.5j",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Nothing that asks for a cast",
+          "explanation": "Crystalline Entity enters without its sweep. A creature with {X} in its cost enters with X = 0, and most of those die at once.",
+          "rules": [
+            "603.4",
+            "107.3g"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It never stops",
+          "explanation": "You can't decline the four cards. With your draw that is five a turn, and the library is empty after about nine turns.",
+          "rules": [
+            "104.3c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Cloistered Telepath",
+            "score": 91,
+            "reason": "A common for turn 2. You draw a card and discard the station, and a 2/1 body stays for the crew.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Isolinear Processor",
+            "score": 88,
+            "reason": "For {2} it draws a card and discards the station. Or it pays one of the nine mana itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pinnacle Kill-Ship",
+            "score": 86,
+            "reason": "If the station finds it, you save seven mana and it deals 10 damage to a creature.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "U.S.S. Voyager, Lone Wanderer",
+            "score": 84,
+            "reason": "Found by the station, it brings two lands at once. From your hand it ramps toward the nine mana.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Starbreach Whale",
+            "score": 83,
+            "reason": "Early it is a flier for two mana with warp. Put into play by the station it stays, and surveil 2 sorts the next four cards.",
+            "rules": [
+              "702.185a",
+              "701.25a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tune Up",
+            "score": 96,
+            "reason": "Four mana instead of nine. With the station in your graveyard this is your turn 4.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "nine_mana_by_hand"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Seedship Broodtender",
+            "score": 92,
+            "reason": "It mills three cards on turn 2. For {3}{B}{G} it returns a Spacecraft card to play, and that can be this one.",
+            "direction": "fixes_me",
+            "flaw": "nine_mana_by_hand"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Captain Jean-Luc Picard",
+            "score": 90,
+            "reason": "Seven tapped Officers fetch it for no mana, with seven of the nine counters on it.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "nine_mana_by_hand"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 82,
+            "reason": "One tap of this three-drop is seven of the nine counters.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "requires_station_charge_9"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Dominion Saboteur",
+            "score": 93,
+            "reason": "For five mana a second station that isn't legendary. It has the same counters, exiles four cards as it enters and four in each upkeep.",
+            "rules": [
+              "707.5"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 87,
+            "reason": "It enters with two counters. He can cast it from the top of your library, too, if you ever have nine mana.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Broodguard Elite",
+            "title": "X was never paid",
+            "reason": "Put into play by the station it has no counters, because X is 0. A 0/0 dies at once.",
+            "rules": [
+              "107.3g",
+              "704.5f"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-265": {
+      "name": "The Holodeck",
+      "oracleHash": "a961ca61",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "One card more in each of your turns, from your graveyard or your sideboard, for its normal price. You never run out, but it doesn't grow.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "seat": "hero"
+          },
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 5",
+            "play": "Use your cards up. Tea, Unexplored Territory and Heaped Harvest belong in the graveyard anyway."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Six lands and Isolinear Processor pay for the Holodeck. Then play your land for the turn from the graveyard."
+          },
+          {
+            "step": "Every turn after",
+            "play": "One card from your hand and one from the Holodeck. What sacrifices itself is ready again next turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It gives you one land or one permanent spell in each of your turns."
+        }
+      ],
+      "bottlenecks": {
+        "resourceTaxes": [
+          {
+            "flag": "requires_stocked_graveyard",
+            "remove": true
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "seven_mana_first",
+            "severity": 3,
+            "note": "Seven mana, and on that turn there is little left to use it. Find a way to have it earlier."
+          },
+          {
+            "flag": "cards_cost_the_full_price",
+            "severity": 2,
+            "note": "It saves no mana. Cheap permanents that sacrifice themselves are the best ones for it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The same card turn after turn",
+          "explanation": "A permanent that sacrifices itself is back in the graveyard before your next turn. Tea, Heaped Harvest and the Anomalies never run dry.",
+          "rules": [
+            "701.21a",
+            "601.2a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Your sideboard is open",
+          "explanation": "Outside the game means your sideboard: 15 cards, or 7 in a best-of-one match on MTG Arena. Keep one answer there for every problem.",
+          "rules": [
+            "400.11a",
+            "100.4a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It pays on its first turn",
+          "explanation": "The ability works as soon as the Holodeck is in play. If you still have your land drop, a land from the graveyard costs nothing.",
+          "rules": [
+            "305.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Cards that ask for a cast",
+          "explanation": "You really cast the spell. So Crystalline Entity sweeps once more, and Combadge brings its copy again.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It is your land for the turn",
+          "explanation": "A land that you play this way uses up your land drop. You can't add one from your hand.",
+          "rules": [
+            "305.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile is not outside the game",
+          "explanation": "Exile is a zone of the game. A card that exiled itself, or one that left with a finality counter, is out of reach.",
+          "rules": [
+            "400.1",
+            "122.1h"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "recursion",
+            "src": 1,
+            "repeat": "once_per_turn",
+            "to": "play",
+            "what": "permanent card"
+          }
+        ],
+        "wants": [
+          {
+            "kind": "graveyard_fuel",
+            "src": 1,
+            "weight": 2,
+            "effect": "playing it again",
+            "mvMax": 5,
+            "what": "a permanent card"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 94,
+            "reason": "Four mana in each of your turns: a new card, and then 2 damage or 3 life. Next turn you pour it again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Heaped Harvest",
+            "score": 92,
+            "reason": "One land as it enters and one more when you eat it. Five mana are two lands, every turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 90,
+            "reason": "Play it from the graveyard as your land, sacrifice it, and a basic land enters as well. Two landfalls a turn.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Subspace Anomaly",
+            "score": 88,
+            "reason": "It is your land for the turn. Whenever five more mana are free, it becomes two Officers and a Planet.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Valgavoth's Faithful",
+            "score": 87,
+            "reason": "For five mana in all it returns your best creature to play, and next turn you cast the Faithful again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Engineered Explosives",
+            "score": 85,
+            "reason": "A sweep in each of your turns. Pay with as many colors as the mana value that you want to hit, and then {2}.",
+            "rules": [
+              "702.44a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nutrient Block",
+            "score": 83,
+            "reason": "Three mana each turn for 3 life and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tune Up",
+            "score": 91,
+            "reason": "Discard or mill the Holodeck early, and it is in play on turn 4.",
+            "direction": "fixes_me",
+            "flaw": "seven_mana_first"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Isolinear Processor",
+            "score": 86,
+            "reason": "It pays one of the seven mana, and for {2} it trades a spare permanent in your hand for a new card.",
+            "direction": "fixes_me",
+            "flaw": "seven_mana_first"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Crystalline Entity",
+            "score": 85,
+            "reason": "Each cast is a new sweep that spares your artifact creatures. The first one can come from your sideboard.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Vash, Freelance Archaeologist",
+            "score": 89,
+            "reason": "In each of your turns a card leaves your graveyard, and she draws one for it.",
+            "rules": [
+              "601.2a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Overflow Submatrix",
+            "title": "The second life is the last one",
+            "reason": "A creature that it casts from the graveyard has a finality counter. It is exiled instead of dying, and the Holodeck can't reach it there.",
+            "rules": [
+              "122.1h",
+              "400.1"
+            ]
+          },
+          {
+            "name": "Phoenix Down",
+            "title": "It burns itself",
+            "reason": "Its cost exiles it. Exile is a zone of the game, so the Holodeck doesn't find it again.",
+            "rules": [
+              "400.1"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-267": {
+      "name": "Replicator",
+      "oracleHash": "ee695070",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "For {2} one more of your best token in every round, at any time. It is worth exactly as much as the best token that your deck makes.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast it. The Food is 3 life, and the first token that it could copy."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Make a token worth copying: a Planet with David and Carol Marcus, or a 3/3 with Adversary by Algorithm."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Leave {2} open and copy at the end of the opponent's turn. Your new token untaps right after that."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A start: 3 life for later, or an artifact for a card that wants one."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Creature, land, Treasure or Equipment: any token that you control."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "only_as_good_as_your_tokens",
+            "severity": 2,
+            "note": "One Food each turn is slow. The deck needs tokens that win the game."
+          },
+          {
+            "flag": "copies_arrive_tapped",
+            "severity": 2,
+            "note": "The copy enters tapped. Made in your own turn, it can't block in the next one."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Copy at the end of their turn",
+          "explanation": "The ability works at instant speed. What you make in their end step untaps a moment later, and a creature may attack at once.",
+          "rules": [
+            "117.1b",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The copy has no deadline",
+          "explanation": "Some tokens are sacrificed at the end step. That order belongs to the first token only, so copy it before it goes, and the second one stays.",
+          "rules": [
+            "603.7c",
+            "707.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Arrivals on demand",
+          "explanation": "The copy of a creature enters, so its arrival triggers again. The offspring of Splash Lasher stuns a creature each time.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A land from the machine",
+          "explanation": "New Planet is a token as well. For {2} you get one more each round, on top of your land drop, and landfall sees it.",
+          "rules": [
+            "305.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Counters stay where they are",
+          "explanation": "A copy has only what is printed on the token. An Ooze, a Fractal or an Army that lives on its counters comes as a 0/0 and dies.",
+          "rules": [
+            "707.2",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "An order in its own text",
+          "explanation": "If the token itself says that it is sacrificed, the copy says so as well. Read the token before you pay.",
+          "rules": [
+            "707.9a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Splash Lasher",
+            "score": 95,
+            "reason": "Pay for offspring once. From then on {2} is a 1/1 body and a stun counter on their best creature, in their turn as well.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "David and Carol Marcus, Creators",
+            "score": 93,
+            "reason": "New Planet on turn 3. After that each {2} is one more land that taps for any color.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Adversary by Algorithm",
+            "score": 91,
+            "reason": "A 3/3 for three mana, and then a 3/3 in each round for two.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thornplate Intimidator",
+            "score": 90,
+            "reason": "Pay for its offspring. Each copy costs them 3 life, a permanent or a card, and the whole plan is one common.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dragon Trainer",
+            "score": 88,
+            "reason": "A 4/4 flier as it arrives, and one more for {2} in each round.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Jiang Yanggu, Never Alone",
+            "score": 83,
+            "reason": "At your end step all your tokens untap. So a copy from your own turn can block.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "copies_arrive_tapped"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Blastoneuron",
+            "score": 92,
+            "reason": "Its creature from the graveyard has to go at the end step. Copy that token first, and the second one stays.",
+            "rules": [
+              "603.7c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Gray and Adira, Forever Joined",
+            "score": 89,
+            "reason": "They lend you a copy of your best creature for one turn. For {2} you keep one.",
+            "rules": [
+              "603.7c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Grand Nagus Zek",
+            "score": 84,
+            "reason": "A Treasure in each round, and he is bigger for every one that you keep.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Pactdoll Terror",
+            "score": 81,
+            "reason": "Each artifact token that you copy drains for 1, even a Food.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Slime Against Humanity",
+            "title": "Nothing without its counters",
+            "reason": "The Ooze is a 0/0 with +1/+1 counters, and a copy has none. It dies as it arrives.",
+            "rules": [
+              "707.2",
+              "704.5f"
+            ]
+          },
+          {
+            "name": "Kindle the Inner Flame",
+            "title": "The deadline is copied",
+            "reason": "Its token has the sacrifice in its own text. The copy of that token has to go at the end step, too.",
+            "rules": [
+              "707.9a"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-268": {
+      "name": "Sickbay",
+      "oracleHash": "e523d0eb",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "A +1/+1 counter in each of your turns, and one more for every life that you have gained by then. Each creature you cast is 1 life by itself.",
+        "archetypeLanes": [
+          {
+            "laneId": "lifegain",
+            "seat": "hero"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 4",
+            "play": "Creatures that gain life when others arrive: Hinterland Sanctifier, Lifecreed Duo, Dazzling Angel."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Cast Sickbay before combat. One creature grows in the same turn."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Cast Tinker's Tote with the Duo in play, and sacrifice it for {W}: seven life, so eight counters on a flier."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The fuel. A token is 1 life as well, and all of it has to come before combat."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The payoff. One counter is certain, and each life adds one more."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "life_must_come_first",
+            "severity": 2,
+            "note": "Damage with lifelink comes after the counters. Only what you gain before combat counts."
+          },
+          {
+            "flag": "all_counters_on_one",
+            "severity": 2,
+            "note": "One creature gets everything. If they remove it in response, the counters are lost."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Eat in response",
+          "explanation": "X is read as the trigger resolves. Sacrifice a Food or the Tote while it is on the stack, and each life is one counter more.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second combat pays again",
+          "explanation": "It triggers at the beginning of each combat. In an extra one the life from your first attack counts as well.",
+          "rules": [
+            "500.8",
+            "603.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Losses don't count",
+          "explanation": "It asks how much you gained, not how much you have. Life that you pay or lose in the same turn takes nothing away.",
+          "rules": [
+            "119.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Lands and taps are medicine",
+          "explanation": "Vulcan or any other Planet is 1 life as it enters. Wanderbrine Preacher gains 2 whenever you tap it for a ship.",
+          "rules": [
+            "603.6a",
+            "603.2e"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Lifelink is late",
+          "explanation": "Combat damage comes after the beginning of combat. Lifelink fills X only if the creature deals damage before that.",
+          "rules": [
+            "702.15b",
+            "510.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Big, but not yet free to go",
+          "explanation": "You choose the creature as combat begins. One that came this turn may take the counters, but it can't attack before your next turn.",
+          "rules": [
+            "603.3d",
+            "302.6"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "creature_enters",
+            "src": 1,
+            "weight": 3,
+            "effect": "a life and a bigger counter"
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "creatures_entering",
+              "weight": 2
+            },
+            {
+              "id": "life_gain",
+              "weight": 3
+            },
+            {
+              "id": "counters",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 95,
+            "reason": "With it each creature is 2 life, so each creature is two counters. And it flies, so it can wear them.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tinker's Tote",
+            "score": 93,
+            "reason": "Two Gnomes are 2 life, and {W} adds 3 more at instant speed. A common for six counters.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 91,
+            "reason": "One mana, and from then on every other creature is one life more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dazzling Angel",
+            "score": 89,
+            "reason": "A 2/3 flier that gains the second life for each creature and carries the counters over the blockers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cat Collector",
+            "score": 87,
+            "reason": "Your first life each turn makes a Cat, and the Cat is the next life. Her Food is 3 more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 84,
+            "reason": "Four Dogs are four life, so one creature gets five counters in the same turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 83,
+            "reason": "They answer the trigger with removal, you answer with this. The counters arrive, and one more comes with them.",
+            "rules": [
+              "702.11b",
+              "702.12b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "all_counters_on_one"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Angel of Vitality",
+            "score": 88,
+            "reason": "You gain 1 more each time, so every creature is two counters.",
+            "rules": [
+              "614.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Raph & Leo, Sibling Rivals",
+            "score": 85,
+            "reason": "Their attack adds a second combat, and Sickbay triggers again at its start.",
+            "rules": [
+              "500.8",
+              "603.2b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ajani's Pridemate",
+            "score": 90,
+            "reason": "Every life gain is a counter for it. With Sickbay each creature that you cast makes it bigger, before you attack.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bloombrute",
+            "score": 85,
+            "reason": "It draws for your first life in each turn. Sickbay makes sure that any creature is enough.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonrise Cleric",
+            "title": "One step too late",
+            "reason": "It gains its life as it attacks. By then Sickbay has already counted.",
+            "rules": [
+              "508.3a",
+              "507.1"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-273": {
+      "name": "U.S.S. Enterprise-D, Galaxy-Class",
+      "oracleHash": "9b1c0460",
+      "telemetry": {
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 2,
+        "ceilingReason": "One charge counter in a turn is one card more in that turn. After seven counters it attacks as a 4/5 flier with vigilance, and the cards go on.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Monoist Sentry. It has 4 power and may not attack, so the ship can have it every turn."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast the ship and tap the Sentry for it. Look at the card that it exiles, and only then play your land."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Tap the Sentry again. With eight counters the ship flies and attacks for 4, and you have four mana for the next card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. One counter is enough, so your weakest creature can do the job."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The pump. Go on using it after seven counters, because the cards don't stop."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The finish. With vigilance it attacks, stays untapped and may block."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "play_it_this_turn",
+            "severity": 2,
+            "note": "The exiled card is yours for this turn only. Charge the ship while you still have mana and your land drop."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Station first, land later",
+          "explanation": "If the top card is a land, you want to be able to play it. So charge the ship before you play one from your hand.",
+          "rules": [
+            "305.2a",
+            "305.2b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A scout on the bridge",
+          "explanation": "A creature that surveils when it becomes tapped does so before the station ability resolves. You choose which card the ship finds.",
+          "rules": [
+            "603.3",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The newest recruit can do it",
+          "explanation": "A creature that arrived this turn can't attack, but it can tap for the ship. Its power is read as the ability resolves.",
+          "rules": [
+            "702.184a",
+            "302.6"
+          ],
+          "replaces": "station_math"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A card as it lands",
+          "explanation": "If it enters with charge counters, those are the first ones of the turn. With Zefram Cochrane the first card comes at once.",
+          "rules": [
+            "122.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "More than enough is fine",
+          "explanation": "Station has no upper limit. A ship with seven counters still takes one each turn and still exiles a card.",
+          "rules": [
+            "722.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No power, no card",
+          "explanation": "Station puts on as many counters as the creature has power. A creature with 0 power puts on none, and nothing triggers.",
+          "rules": [
+            "702.184a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One card a turn",
+          "explanation": "Only the first counters of a turn count. After that your other creatures should attack or help another ship.",
+          "rules": [
+            "603.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Monoist Sentry",
+            "score": 96,
+            "reason": "Four counters a turn from a one-mana creature. The ship draws on turn 3 and flies on turn 4.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Warp Core",
+            "score": 92,
+            "reason": "It finds a land, and then {1} a turn is a card without tapping anybody.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Drill Too Deep",
+            "score": 86,
+            "reason": "Five counters for two mana. With one creature of 2 power the ship is ready to fly.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Chrome Companion",
+            "score": 83,
+            "reason": "2 power and 1 life with each tap, from a common that would rather not attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 85,
+            "reason": "A 7/2 for three mana. A single tap of it wakes the ship.",
+            "rules": [
+              "702.184a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "requires_station_charge_7"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Starfighter Pilot",
+            "score": 94,
+            "reason": "Tap it for the ship. Surveil 1 comes first, so a bad card goes to the graveyard and the ship exiles the next one.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Zefram Cochrane, Warp Pioneer",
+            "score": 93,
+            "reason": "The ship enters with two counters and exiles a card right away. He has shown you which one.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jett Reno, Problem Solver",
+            "score": 90,
+            "reason": "She surveils first as well. With 4 power she draws a card, and the ship exiles the next one.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Aurlock, Grizzled Genius",
+            "score": 87,
+            "reason": "Spells from exile cost {2} less, so the card of the turn is often free.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Beckett Mariner, Impetuous Ensign",
+            "score": 86,
+            "reason": "One tap gives her a promotion counter and the ship a card. Both want it once a turn.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Hemmer, Fixing What Is Broken",
+            "score": 84,
+            "reason": "In your turn they can't target the ship, and each tap of his draws a card and discards one.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Interface Ace",
+            "title": "It taps for nothing",
+            "reason": "It untaps after the first tap and looks like a perfect crew. But station counts power, and it has 0.",
+            "rules": [
+              "702.184a"
+            ]
+          },
+          {
+            "name": "Lavaspur Boots",
+            "title": "Nobody there to wear them",
+            "reason": "Equipment goes on creatures. Below seven counters the ship is no creature, so haste can't reach it before it is ready to fly.",
+            "rules": [
+              "722.2b",
+              "301.5"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-274": {
+      "name": "Warp Core",
+      "oracleHash": "7121c9f5",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A basic land for your hand, and then two charge counters in every turn for {1}. Your creatures attack, and the ship is charged all the same.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Cast it and take the basic land that your hand needs."
+          },
+          {
+            "step": "Turn 3",
+            "play": "A two-mana ship such as Wurmwall Sweeper, and {1} for its first two counters."
+          },
+          {
+            "step": "Turn 4",
+            "play": "{1} once more. The Sweeper has its four counters, flies and attacks, and three mana are left for the next ship."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A card for a card. The land goes to your hand."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The battery. An artifact has no summoning sickness, so it works on the turn it arrives."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_ships",
+            "severity": 2,
+            "note": "Without a Spacecraft it is two mana for a land card. Play it with eight ships or more."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Ready on arrival",
+          "explanation": "Only creatures have to wait before they tap. With a ship in play it costs three mana and gives two counters in the same turn.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Pick it up, find another land",
+          "explanation": "The first line works whenever it enters. Return it to your hand with Exosuit Savior, cast it again, and the next land comes.",
+          "rules": [
+            "603.6a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two counters can be enough",
+          "explanation": "Synthesizer Labship and Lumen-Class Frigate wake at two. Use the Core in your first main phase, and the ship works in the same combat.",
+          "rules": [
+            "722.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A shuffle when you want one",
+          "explanation": "The search is optional, and it shuffles. Search if you know that the top card is bad, and leave it if the card is good.",
+          "rules": [
+            "701.24a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Planet is no Spacecraft",
+          "explanation": "Some Planets have station as well, but they are lands. The Core can't charge them.",
+          "rules": [
+            "205.3i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Your main phase only",
+          "explanation": "You activate it only as a sorcery. It can't wake a ship in the opponent's turn or after blocks.",
+          "rules": [
+            "602.5d"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "subtype_bodies",
+            "src": 2,
+            "weight": 3,
+            "effect": "two charge counters a turn",
+            "sub": [
+              "Spacecraft"
+            ]
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "U.S.S. Enterprise-D, Galaxy-Class",
+            "score": 95,
+            "reason": "The first counters of each turn are a card for the Enterprise. With the Core that costs {1} and no creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wurmwall Sweeper",
+            "score": 92,
+            "reason": "Two turns of the Core are all its four counters. Surveil 2 on top, and both cards are commons.",
+            "rules": [
+              "722.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lumen-Class Frigate",
+            "score": 90,
+            "reason": "A single use wakes its first line: +1/+1 for all your other creatures.",
+            "rules": [
+              "722.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Suurok-Class Science Vessel",
+            "score": 89,
+            "reason": "It draws a card. Two turns of the Core and one tap with 1 power, and it flies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Oberth-Class Starship",
+            "score": 87,
+            "reason": "One more land for your hand, and six counters are three turns of the Core.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Galvanizing Sawship",
+            "score": 83,
+            "reason": "Three counters are enough, so the Core and one small creature wake it. It has haste and attacks for 6.",
+            "rules": [
+              "722.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Nanoform Sentinel",
+            "score": 91,
+            "reason": "Use the Core, then tap the Sentinel for the ship. It untaps the Core, and for {1} more that is seven counters in one turn.",
+            "rules": [
+              "603.3",
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lt. Cmdr. Geordi La Forge",
+            "score": 88,
+            "reason": "He doubles it: four counters for {1}.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 84,
+            "reason": "Tap him for the ship first. For the rest of the turn the Core puts on three.",
+            "rules": [
+              "614.16"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Exosuit Savior",
+            "score": 81,
+            "reason": "A 2/2 flier that picks up the Core. You cast it again for another basic land.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Evendo, Waking Haven",
+            "title": "A station that is a land",
+            "reason": "It needs twelve charge counters, but it is a Planet and no Spacecraft. The Core has no target there.",
+            "rules": [
+              "205.3i"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-297": {
+      "name": "Starfleet Academy",
+      "oracleHash": "6c024347",
+      "telemetry": {
+        "activationMana": 5,
+        "ceilingTier": 3,
+        "ceilingReason": "Five mana go in, and one comes out for each creature type. Two commons make nine types, and then you have nine mana of one color on turn 6.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Curious Farm Animals: four creature types for {W}."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Pet Avengers: six types on one 4/4. Both together are nine."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Pay {5} with your other lands. Nine mana of any one color: that casts Infinite Diversity, whatever colors your deck has."
+          }
+        ],
+        "modes": [
+          {
+            "src": 2,
+            "label": "Federation",
+            "mana": 5,
+            "window": "instant_any"
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A land for the early turns. It enters untapped and gives colorless mana."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Seven types are the first gain, because the Academy's own mana goes in as well."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "seven_types_to_gain",
+            "severity": 2,
+            "note": "You put in {5} and the land's own mana. Six types give that back, and with fewer you lose mana."
+          },
+          {
+            "flag": "needs_creatures_in_play",
+            "severity": 2,
+            "note": "It counts the creatures that are there. After a sweep it makes nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The first use pays the second",
+          "explanation": "The mana stays until the phase ends. Untap the Academy with D'Vana Tendi and pay the second {5} out of the first load.",
+          "rules": [
+            "500.5",
+            "701.26b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two copies, two uses",
+          "explanation": "Use the first one and then play the second. The legend rule takes one of them, so let the tapped one go, and pay {5} again.",
+          "rules": [
+            "704.5j",
+            "500.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They can't answer it",
+          "explanation": "It is a mana ability, so it resolves at once. Nobody can kill a creature in between to make the number smaller.",
+          "rules": [
+            "605.1a",
+            "605.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A color you don't play",
+          "explanation": "You choose the color as the ability resolves. Nine red mana in a green and white deck are no problem.",
+          "rules": [
+            "605.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "All types are one too many",
+          "explanation": "A changeling has Borg among its types. Federation leaves the whole creature out, so it adds nothing.",
+          "rules": [
+            "702.73a"
+          ],
+          "replaces": "federation_changeling"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Legendary, but never cast",
+          "explanation": "It is a land, so you play it and don't cast it. Cards that wait for a legendary spell get nothing.",
+          "rules": [
+            "305.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Curious Farm Animals",
+            "score": 96,
+            "reason": "Boar, Elk, Bird and Ox for {W}. Nothing gives more types for one mana.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pet Avengers",
+            "score": 95,
+            "reason": "Dragon, Cat, Dog, Bird, Frog and Hero. Six types, and a 4/4 with reach that holds the ground.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kiora of Fire and Ashes",
+            "score": 89,
+            "reason": "{8} for a 5/5 Dragon with flying, at instant speed. With eight types the Academy pays for one in each turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Biomechan Engineer",
+            "score": 88,
+            "reason": "{8} for two cards and a 2/2 Robot. The Robot is one more type for the next turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wildheart Invoker",
+            "score": 85,
+            "reason": "{8} for +5/+5 and trample. A common that ends the game with the mana of turn 6.",
+            "rules": [
+              "117.1b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Spider-Woman, Secret Agent",
+            "score": 84,
+            "reason": "Spider, Human, Spy and Hero at instant speed. Four types in their end step, and you pass seven for your own turn.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "fixes_me",
+            "flaw": "seven_types_to_gain"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "D'Vana Tendi, Optimistic Ensign",
+            "score": 94,
+            "reason": "Orion and Scientist make eleven types. She untaps the Academy, and the two uses leave you 17 mana.",
+            "rules": [
+              "500.5",
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "North Pole Patrol",
+            "score": 90,
+            "reason": "Human, Soldier and Ally, and the same trick: untap the Academy and use it again.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Infinite Diversity",
+            "score": 92,
+            "reason": "Nine types are nine red mana, and then nine copies. Both cards want the same board.",
+            "rules": [
+              "605.1a"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Sarek, Federation Ambassador",
+            "score": 87,
+            "reason": "He turns the same types into cards at each combat.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Firdoch Core",
+            "title": "Every type, and no mana",
+            "reason": "It taps for mana and can become a creature with all types. Borg is one of them, so for the Academy it counts as nothing.",
+            "rules": [
+              "702.73a"
+            ]
+          },
+          {
+            "name": "Venat, Heart of Hydaelyn // Hydaelyn, the Mothercrystal",
+            "title": "Not a legendary spell",
+            "reason": "She draws a card when you cast a legendary spell. A land is played, so a legendary land gives her nothing.",
+            "rules": [
+              "305.1"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-302": {
+      "name": "Temporal Anomaly",
+      "oracleHash": "60aa4226",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "First a land, and late in the game the best permanent among four cards, without losing a land. It works once, unless another card returns it.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "strange_new_worlds",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 4",
+            "play": "It is a land that enters untapped. Colorless mana is the only price."
+          },
+          {
+            "step": "Turn 5 or later",
+            "play": "Pass the turn with your lands untapped. In the opponent's end step use it, and the Planet untaps with you."
+          },
+          {
+            "step": "Later in the game",
+            "play": "Bring it back with Temporal Conqueror or Marwyn, play it once more and look at four new cards."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "An untapped land from turn 1."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Its second life. A card for your hand, four cards for the graveyard and a land of any color."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "colorless_mana_early",
+            "severity": 2,
+            "note": "Too many lands without a color hurt a deck of two colors. Two or three of these are enough."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "It costs you no land",
+          "explanation": "In the opponent's end step the Anomaly goes and the Planet comes, tapped. Then you untap, and you have as many lands as before.",
+          "rules": [
+            "117.1b",
+            "502.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A landfall in their turn",
+          "explanation": "The Planet is put into play, not played. Make it as they go to combat, and Elven Raft-Steerer taps their best attacker.",
+          "rules": [
+            "305.4",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The land card waits for you",
+          "explanation": "The Anomaly is a card and lies in your graveyard. You have descended, and whatever returns a land card can return it.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The Planet is only a token",
+          "explanation": "A New Planet that is destroyed or returned to your hand is gone. Aftermath Analyst brings back the Anomaly, never the Planet.",
+          "rules": [
+            "111.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It can't pay for itself",
+          "explanation": "The land is tapped and sacrificed as part of the cost. The four mana have to come from four other sources.",
+          "rules": [
+            "602.2b",
+            "118.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "From these four only",
+          "explanation": "You choose among the cards that were just milled. An instant or a sorcery can't be taken, and an older card in the graveyard can't either.",
+          "rules": [
+            "701.17c",
+            "110.4a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Jake Sisko, War Correspondent",
+            "score": 91,
+            "reason": "Your land for the turn and the Planet are two landfalls: 2 life and a Clue.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sabotender",
+            "score": 86,
+            "reason": "Two landfalls in one turn are 2 damage, and one of them can come in the opponent's turn.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Elven Raft-Steerer",
+            "score": 85,
+            "reason": "Use the Anomaly as their combat begins. The Planet is a landfall, and the attacker that worries you is tapped.",
+            "rules": [
+              "507.1"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Marwyn, the Preserver",
+            "score": 95,
+            "reason": "For {2} she returns it to your hand. Play it as your next land, and every turn can be four more cards.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Icetill Explorer",
+            "score": 94,
+            "reason": "Play it again from the graveyard as an extra land. That makes three landfalls in one turn, and each one mills a card.",
+            "rules": [
+              "305.2a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Temporal Conqueror",
+            "score": 92,
+            "reason": "A common that mills three cards and then returns the Anomaly. One more turn, one more look at four cards.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Pothole Mole",
+            "score": 88,
+            "reason": "A second common for the same job: three cards into the graveyard, and the Anomaly in your hand.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Primal Witchstalker",
+            "score": 86,
+            "reason": "It mills four cards and puts the Anomaly straight into play, on top of your land drop.",
+            "rules": [
+              "305.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Aftermath Analyst",
+            "score": 89,
+            "reason": "For {3}{G} all your land cards return at once, and each Anomaly among them can be used again.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Warp Speed",
+            "title": "No Planet and no basic",
+            "reason": "It searches for a basic land card or a Planet card. The Anomaly is neither, only the token that it leaves is a Planet.",
+            "rules": [
+              "205.3i"
+            ]
+          }
+        ]
+      }
+    },
+    "TRK-304": {
+      "name": "The Unicomplex",
+      "oracleHash": "6614b87f",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A black land that also asks you to choose, from your third land on: surveil 1, or a creature back on top of your library. Each copy does it once.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Play other lands. Without two of them it enters tapped, and there is no choice."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast Vash or Elim Garak with the lands you have. Then play the Unicomplex, choose, and use its {B}."
+          },
+          {
+            "step": "With a creature in the graveyard",
+            "play": "Put it on top while Vash or Fang is in play. They draw it in the same moment."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The condition. From your third land on it is met."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The choice, and so a dilemma that costs no mana."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The stronger mode. It sets up a draw, and a card leaves your graveyard."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "The mode for an empty graveyard."
+        },
+        {
+          "abIndex": 5,
+          "strategicRole": "It is still a black land."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "top_card_is_your_draw",
+            "severity": 2,
+            "note": "The creature on top is your next draw and no extra card. Have something that draws at once."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A dilemma in your land drop",
+          "explanation": "To choose here costs no mana and no card. Cards that count your dilemmas get one more whenever you play it untapped.",
+          "rules": [
+            "700.17",
+            "700.2b"
+          ],
+          "replaces": "dilemma"
+        },
+        {
+          "kind": "loophole",
+          "title": "From the graveyard to your hand",
+          "explanation": "The creature leaves your graveyard, and that triggers Vash or Fang. It is on top by then, so it is the card that you draw.",
+          "rules": [
+            "603.3",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Let the ship fetch it",
+          "explanation": "Put the creature on top, then give the Enterprise-D its first counter this turn. The ship exiles that very card, and you may cast it.",
+          "rules": [
+            "122.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Five of a kind",
+          "explanation": "Federation Outpost, Ni'Var Science Academy, Quark's Bar and Q Continuum ask in the same way. Two colors mean eight such lands.",
+          "rules": [
+            "700.17"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Seven of Nine is too fast",
+          "explanation": "Her trigger waits above the ability of the land. She draws first, and the creature goes on top after that.",
+          "rules": [
+            "603.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tapped means silent",
+          "explanation": "If it enters tapped, the choice never comes. That is so for your first two lands, and for effects that put a land into play tapped.",
+          "rules": [
+            "614.1d",
+            "603.6a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "recursion",
+            "src": 3,
+            "repeat": "one_shot",
+            "to": "library",
+            "what": "creature card"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Seven of Nine",
+            "score": 93,
+            "reason": "Each Unicomplex that enters untapped is a card for you, whatever you choose.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Elim Garak, Simple Tailor",
+            "score": 91,
+            "reason": "Your land for the turn drains them for 2.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Obsidian Order Operative",
+            "score": 89,
+            "reason": "A common that drains for 1 with every choice. Here a land drop does it.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Caretaker",
+            "score": 88,
+            "reason": "One choice in a turn is enough: at the end step you cast a card from their library for nothing.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Captain Benjamin Sisko",
+            "score": 86,
+            "reason": "At your end step he makes an Officer for the choice that your land gave you.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Melkotian Adjudicator",
+            "score": 84,
+            "reason": "A flier that gets a +1/+1 counter for your land drop.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Vash, Freelance Archaeologist",
+            "score": 96,
+            "reason": "She draws the creature that you have just put on top. Your land for the turn is a card from the graveyard.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Fang, Fearless l'Cie",
+            "score": 95,
+            "reason": "The same in black alone. The creature is in your hand at once, for 1 life.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Arid Archway",
+            "score": 82,
+            "reason": "It returns the tapped Unicomplex to your hand. Next turn you play it again and choose again.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Quark's Bar",
+            "score": 83,
+            "reason": "The red one of the five: 1 damage to each opponent or surveil 1. Four more land drops with a choice.",
+            "rules": [
+              "700.17"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Riku of Many Paths",
+            "title": "A choice, but no spell",
+            "reason": "He waits until you cast a modal spell. A land is played and never cast, so he doesn't see the choice.",
+            "rules": [
+              "305.1"
+            ]
+          },
+          {
+            "name": "U.S.S. Voyager, Lone Wanderer",
+            "title": "Two lands, no choice",
+            "reason": "It puts the lands into play tapped. The Unicomplex asks you only if it enters untapped.",
+            "rules": [
+              "614.1d"
             ]
           }
         ]
