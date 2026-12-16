@@ -1,18 +1,18 @@
 ====================================================================================================
 BREWER'S CODEX   Milestone C1 results   spec v2.0-codex-signals
 ====================================================================================================
-Cards 5460, ability rows 17421, sets 44, curated cards 49.  Source fingerprint 862c2144-e08a9dee.
+Cards 5460, ability rows 17421, sets 44, curated cards 64.  Source fingerprint 862c2144-e08a9dee.
 Node v22.23.5 on Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
 
 ====================================================================================================
 PASS 1   Whole pool: speed, schema, hero seats
 ====================================================================================================
   PASS  all 5,460 cards compile  (5460 records)
-  PASS  a cold compile in a fresh Node process takes less than 2.5 s  (best of seven 2.13 s, median 2.25 s, slowest 2.39 s)
+  PASS  a cold compile in a fresh Node process takes less than 2.5 s  (best of seven 2.18 s, median 2.27 s, slowest 2.40 s)
         The best run is the cost of the program. Slower runs are other work on the same machine.
   PASS  every card and every curated file fits codex_schema.json  (5460 cards, 3 files)
   PASS  no card with ceilingTier 0 or 1 sits in a hero seat  (0 found)
-        Tiers: 0 flat 286 | 1 one-shot or answer 2951 | 2 multiplier 1958 | 3 compounding 265.  Cards with a hero seat: 1200.
+        Tiers: 0 flat 286 | 1 one-shot or answer 2948 | 2 multiplier 1960 | 3 compounding 266.  Cards with a hero seat: 1204.
   PASS  every tier example in the handoff comes out right without any curated help  (13 of 13)
         Hunted Bonebrute: tier 1, station_spacecraft as enabler, tribal:Skeleton as enabler
         Callous Sell-Sword // Burn Together: tier 1, venom_fight as interaction, control_sweep as interaction, aristocrats as enabler, counters_scale as enabler, raid_burn as enabler
@@ -306,8 +306,8 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
     71  Lavaspur Boots [OTJ uncommon {1}]  fixes_me
         Lavaspur Boots gives Mai ward that stays for 2 mana with the first equip.
     66  Purple Dragon Punks [TMT common {1}{R}]  fixes_me
-        Purple Dragon Punks' mana can only pay for abilities, so it goes straight into Mai's
-        exhaust: 1 of 3 covered.
+        Purple Dragon Punks' mana can only pay for artifact spells and abilities, so it goes
+        straight into Mai's exhaust: 1 of 3 covered.
      spotlight  Ajani's Anguish [FRA rare {X}{R}]
         Ajani's Anguish gives Mai trample for good for 1 mana, so the extra damage runs over a chump
         blocker, twice with double strike. Casting it is a trigger as well.
@@ -457,7 +457,7 @@ BLOCK 5  signals
   squad   counters(3), tapping_creatures(1)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (813 cards in the pool qualify)
+  fuel_timing   (812 cards in the pool qualify)
     86  Test of Conviction [TRK uncommon {1}{W}] *  feeds_me
         A +1/+1 counter on each creature for two mana. Tap him first and everyone gets two. [614.16]
     84  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  feeds_me
@@ -501,7 +501,7 @@ PARTNERS  All-Rarity mode
         Take Up the Shield answers their removal spell for 2 mana (indestructible). [702.12b]
     61  Unidentified Hovership [DSK rare {1}{W}{W}]  i_fix_it
         Brad Boimler crews alone: 2 power for 2 mana.
-  loophole_key   (395 cards in the pool qualify)
+  loophole_key   (394 cards in the pool qualify)
     94  Oberth-Class Starship [TRK common {1}{W}] *  key_to_me
         A two-mana ship that fetches its own land. He stations it for three, and the next 2-power
         creature makes it six: online. [603.3, 702.184a]
@@ -529,7 +529,7 @@ PARTNERS  All-Rarity mode
         Two counter effects on one permanent: you choose the order. Take Brad Boimler's extra one
         first, then double it with Lt. Cmdr. Geordi La Forge, so a single counter becomes four.
         [616.1, 616.1f]
-  shared_fuel_squad   (156 cards in the pool qualify)
+  shared_fuel_squad   (157 cards in the pool qualify)
     89  Mossborn Hydra [FDN rare {2}{G}] *  co_pilot
         Counters are the shared fuel. Tap him before your land drop: each time the Hydra doubles, it
         gets one more on top, and the next doubling builds on that. [614.16]
@@ -559,7 +559,7 @@ PARTNERS  All-Rarity mode
         doesn't end the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (813 cards in the pool qualify)
+  fuel_timing   (812 cards in the pool qualify)
     86  Test of Conviction [TRK uncommon {1}{W}] *  feeds_me
         A +1/+1 counter on each creature for two mana. Tap him first and everyone gets two. [614.16]
     84  Zefram Cochrane, Warp Pioneer [TRK uncommon {2}{U}] *  feeds_me
@@ -614,7 +614,7 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         Hardlight Containment gives Brad Boimler ward that stays for 1 mana.
      spotlight  Unidentified Hovership [DSK rare {1}{W}{W}]
         Brad Boimler crews alone: 2 power for 2 mana.
-  loophole_key   (395 cards in the pool qualify)
+  loophole_key   (394 cards in the pool qualify)
     94  Oberth-Class Starship [TRK common {1}{W}] *  key_to_me
         A two-mana ship that fetches its own land. He stations it for three, and the next 2-power
         creature makes it six: online. [603.3, 702.184a]
@@ -651,7 +651,7 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         Stationing Adagia taps Brad Boimler as a cost, so Brad Boimler's trigger goes on the stack
         above it and resolves first: the charge counters then arrive with one extra, and so does
         every later station this turn.
-  shared_fuel_squad   (156 cards in the pool qualify)
+  shared_fuel_squad   (157 cards in the pool qualify)
     76  Prairie Dog [OTJ uncommon {1}{W}]  co_pilot
         Counters feed both: Brad Boimler (one extra each time) and Prairie Dog (one extra each
         time). Two threats on one fuel, so one removal spell doesn't end the plan.
@@ -1071,13 +1071,11 @@ PARTNERS  All-Rarity mode
     78  Momo, Playful Pet [TLA uncommon {W}]  feeds_me
         Momo makes you choose as it leaves the battlefield. That is one dilemma, so one more body
         from Captain Benjamin Sisko, even if it is countered. [700.17]
-  bottleneck_rescue   (297 cards in the pool qualify)
+  bottleneck_rescue   (304 cards in the pool qualify)
     78  Reroute Systems [EOE uncommon {W}]  fixes_me
         Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
     78  Agatha of the Vile Cauldron [WOE mythic {R}{G}]  fixes_me
         Agatha of the Vile Cauldron makes Captain Benjamin Sisko's ability cheaper.
-    77  Blossoming Defense [ECL uncommon {G}]  fixes_me
-        Blossoming Defense answers their removal spell for 1 mana (hexproof). [702.11b]
     77  Snakeskin Veil [TDM common {G}]  fixes_me
         Snakeskin Veil answers their removal spell for 1 mana (hexproof). [702.11b]
     72  Lavaspur Boots [OTJ uncommon {1}]  fixes_me
@@ -1086,10 +1084,14 @@ PARTNERS  All-Rarity mode
     72  Skateboard [TMT uncommon {1}]  fixes_me
         Skateboard gives Captain Benjamin Sisko haste, so its {T} ability works the turn it lands.
         [302.6]
+    69  Pit Automaton [DFT uncommon {2}]  fixes_me
+        Pit Automaton's mana can only pay for abilities, so it goes straight into Captain Benjamin
+        Sisko's activation: 2 of 7 covered.
+    67  Shang-Chi, Master of Kung Fu [MSH mythic {1}{G}]  fixes_me
+        Shang-Chi's mana can only pay for abilities, so it goes straight into Captain Benjamin
+        Sisko's activation: 2 of 7 covered.
     64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
         Captain Benjamin Sisko supplies tokens to sacrifice to Dusk Rose Reliquary.
-    63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
-        Captain Benjamin Sisko supplies tokens to sacrifice to Vanguard of the Rose.
   loophole_key   (50 cards in the pool qualify)
     72  Delney, Streetwise Lookout [MKM mythic {2}{W}]  i_am_the_key
         Delney makes Captain Benjamin Sisko's trigger happen an additional time. [603.2d]
@@ -1169,11 +1171,9 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
         before the fourth upkeep: by then the only mode left loses you the game.
      spotlight  Captain Jean-Luc Picard [TRK mythic {2}{W}]
         Captain Jean-Luc Picard makes Officers for Captain Benjamin Sisko to count.
-  bottleneck_rescue   (297 cards in the pool qualify)
+  bottleneck_rescue   (304 cards in the pool qualify)
     78  Reroute Systems [EOE uncommon {W}]  fixes_me
         Reroute Systems answers their removal spell for 1 mana (indestructible). [702.12b]
-    77  Blossoming Defense [ECL uncommon {G}]  fixes_me
-        Blossoming Defense answers their removal spell for 1 mana (hexproof). [702.11b]
     77  Snakeskin Veil [TDM common {G}]  fixes_me
         Snakeskin Veil answers their removal spell for 1 mana (hexproof). [702.11b]
     72  Lavaspur Boots [OTJ uncommon {1}]  fixes_me
@@ -1182,13 +1182,16 @@ PARTNERS  Low-Rarity mode (giantKillerRarity)
     72  Skateboard [TMT uncommon {1}]  fixes_me
         Skateboard gives Captain Benjamin Sisko haste, so its {T} ability works the turn it lands.
         [302.6]
-    71  Super Speed [MSH common {R}]  fixes_me
-        Super Speed gives Captain Benjamin Sisko haste, so its {T} ability works the turn it lands.
-        [302.6]
+    69  Pit Automaton [DFT uncommon {2}]  fixes_me
+        Pit Automaton's mana can only pay for abilities, so it goes straight into Captain Benjamin
+        Sisko's activation: 2 of 7 covered.
     64  Dusk Rose Reliquary [LCI uncommon {W}]  i_fix_it
         Captain Benjamin Sisko supplies tokens to sacrifice to Dusk Rose Reliquary.
     63  Vanguard of the Rose [LCI uncommon {1}{W}]  i_fix_it
         Captain Benjamin Sisko supplies tokens to sacrifice to Vanguard of the Rose.
+    57  Purple Dragon Punks [TMT common {1}{R}]  fixes_me
+        Purple Dragon Punks' mana can only pay for artifact spells and abilities, so it goes
+        straight into Captain Benjamin Sisko's activation: 1 of 7 covered.
      spotlight  Agatha of the Vile Cauldron [WOE mythic {R}{G}]
         Agatha of the Vile Cauldron makes Captain Benjamin Sisko's ability cheaper.
      spotlight  Hardlight Containment [EOE rare {W}]
@@ -1356,7 +1359,7 @@ BLOCK 5  signals
   squad   creature_spells(3), tribe:Officer(2)
 
 PARTNERS  All-Rarity mode
-  fuel_timing   (2371 cards in the pool qualify)
+  fuel_timing   (2372 cards in the pool qualify)
     95  Deep Space 9 [TRK mythic {9}] *  feeds_me
         The best thing he can fetch. You skip nine mana, its enters trigger puts up to four
         permanents into play, and it starts two counters short of its +3/+3. [122.6]
@@ -1448,7 +1451,7 @@ PARTNERS  All-Rarity mode
         creatures). Two threats on one fuel, so one removal spell doesn't end the plan.
 
 PARTNERS  Low-Rarity mode (giantKillerRarity)
-  fuel_timing   (2371 cards in the pool qualify)
+  fuel_timing   (2372 cards in the pool qualify)
     87  U.S.S. Cerritos, Following Up [TRK uncommon {5}] *  feeds_me
         Three Officers from one card: his trigger makes one as you cast it, and the ship brings two.
         [603.3]

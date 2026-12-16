@@ -306,7 +306,8 @@
        "additionalProperties": false
       },
       "activationMana": {
-       "type": "number"
+       "type": "number",
+       "description": "Mana for the abilities on the battlefield that the main text waits for, such as the first equip or an exhaust. Sorted out from modes."
       },
       "manaHungry": {
        "type": "boolean"
@@ -443,10 +444,22 @@
           "type": "boolean"
          },
          "replacesCast": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Paid instead of the mana cost: warp, plot, evoke, the other half of a card, or a disguise cost, which follows {3} for the face-down card."
          },
          "x": {
           "type": "boolean"
+         },
+         "worksFrom": {
+          "enum": [
+           "hand",
+           "graveyard"
+          ],
+          "description": "Where the card has to be for this one, when that is not the battlefield, such as cycling or beam me up. It is another way to use the card and never part of activationMana."
+         },
+         "optional": {
+          "type": "boolean",
+          "description": "An ability for {3} or more on a permanent that does its job without it. It stays a place for late mana, but is not part of activationMana."
          },
          "remove": {
           "const": true,
@@ -469,7 +482,8 @@
           ]
          }
         ]
-       }
+       },
+       "description": "Everything you can pay for besides the mana cost, one entry for each printed ability. activationMana adds up those that are paid on the battlefield and needed: no replacesCast, no worksFrom, no optional."
       }
      },
      "additionalProperties": false,
@@ -1632,13 +1646,16 @@
      "additionalProperties": false
     },
     "activationMana": {
-     "type": "number"
+     "type": "number",
+     "description": "Mana for the abilities on the battlefield that the main text waits for, such as the first equip or an exhaust. Sorted out from modes."
     },
     "popOffMana": {
-     "type": "number"
+     "type": "number",
+     "description": "castMv + activationMana: how much mana until the card does what you play it for."
     },
     "manaHungry": {
-     "type": "boolean"
+     "type": "boolean",
+     "description": "activationMana is 2 or more and popOffMana 5 or more."
     },
     "primaryWindow": {
      "enum": [
@@ -1718,9 +1735,24 @@
         "type": "boolean"
        },
        "replacesCast": {
-        "type": "boolean"
+        "type": "boolean",
+        "description": "Paid instead of the mana cost: warp, plot, evoke, the other half of a card, or a disguise cost, which follows {3} for the face-down card."
        },
        "x": {
+        "type": "boolean"
+       },
+       "worksFrom": {
+        "enum": [
+         "hand",
+         "graveyard"
+        ],
+        "description": "Where the card has to be for this one, when that is not the battlefield, such as cycling or beam me up. It is another way to use the card and never part of activationMana."
+       },
+       "optional": {
+        "type": "boolean",
+        "description": "An ability for {3} or more on a permanent that does its job without it. It stays a place for late mana, but is not part of activationMana."
+       },
+       "curated": {
         "type": "boolean"
        }
       },
@@ -1729,7 +1761,8 @@
        "mana"
       ],
       "additionalProperties": false
-     }
+     },
+     "description": "Everything you can pay for besides the mana cost, one entry for each printed ability. activationMana adds up those that are paid on the battlefield and needed: no replacesCast, no worksFrom, no optional."
     },
     "hiddenCastCost": {
      "type": "number"
@@ -2700,6 +2733,18 @@
        "base": {
         "type": "boolean",
         "description": "On subtype_bodies: the count starts above zero, so the card also works without any such card."
+       },
+       "onlyFor": {
+        "type": "string",
+        "description": "On mana_sink: ability_mana, an ability too small or too far off to make mana for, but a home for mana that can only pay for abilities. On be_tapped: the one kind of cost that counts."
+       },
+       "manaAbility": {
+        "type": "boolean",
+        "description": "On mana_sink: the ability makes mana itself and has no target (rule 605.1a), so it never uses the stack and can't be copied (rule 605.3b)."
+       },
+       "called": {
+        "type": "string",
+        "description": "On mana_sink: the name of the ability, such as cycling, swampcycling or craft."
        }
       },
       "required": [
@@ -2899,6 +2944,9 @@
       "leaves_graveyard",
       "graveyard",
       "descend",
+      "colorless_spell",
+      "multicolored_spell",
+      "x_spell",
       "second_spell",
       "second_draw",
       "life_change",
@@ -2925,7 +2973,7 @@
       "storied",
       "no_life"
      ],
-     "description": "Something that has to be done, instead of a kind of card. exhaust to dilemma are named mechanics (warp is void: a permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend look at your graveyard. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about."
+     "description": "Something that has to be done, instead of a kind of card. exhaust to dilemma are named mechanics (warp is void: a nonland permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend (a permanent card was put into it, never a token) look at your graveyard. colorless_spell, multicolored_spell and x_spell are about the spell you cast. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about."
     },
     "other": {
      "type": "boolean",
@@ -3151,6 +3199,27 @@
      ]
     },
     "descend": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "colorless_spell": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "multicolored_spell": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "x_spell": {
      "enum": [
       0,
       1,

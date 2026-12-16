@@ -1,28 +1,28 @@
 ====================================================================================================
-BREWER'S CODEX   The 74 checks of Milestone C2, run on spec v2.2.2-gates-and-prose
+BREWER'S CODEX   The 74 checks of Milestone C2, run on spec v2.2.3-engine-microfix
 ====================================================================================================
-Cards 5460, sets 44, curated cards 49.  Source fingerprint 862c2144-e08a9dee.
+Cards 5460, sets 44, curated cards 64.  Source fingerprint 862c2144-e08a9dee.
 Node v22.23.5, HeadlessChrome/158.0.8127.107 headless, Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
 
 ====================================================================================================
 PASS 1   The page in headless Chrome, from disk and over http
 ====================================================================================================
-  PASS  data/codex_manifest.js is smaller than 2.5 MB  (1,751 KB. The one-file index of Milestone C1
+  PASS  data/codex_manifest.js is smaller than 2.5 MB  (1,830 KB. The one-file index of Milestone C1
         was 12.0 MB)
-  PASS  and smaller than 400 KB compressed  (264 KB)
+  PASS  and smaller than 400 KB compressed  (271 KB)
   PASS  every set has its on-demand script next to its .json file  (44 sets. The largest is TRK.js,
-        933 KB, 146 KB compressed)
-  PASS  codex.html from disk: five blocks and four channels in less than 400 ms  (all best 285,
-        median 310, slowest 339 ms; the five blocks alone best 114, median 133, slowest 157 ms; 9
+        1,011 KB, 165 KB compressed)
+  PASS  codex.html from disk: five blocks and four channels in less than 400 ms  (all best 260,
+        median 292, slowest 317 ms; the five blocks alone best 114, median 122, slowest 132 ms; 9
         loads, each in a fresh browser profile)
   PASS  codex.html#TRK-005 from disk: five blocks and four channels in less than 400 ms  (all best
-        280, median 307, slowest 364 ms; the five blocks alone best 116, median 124, slowest 159 ms;
+        261, median 277, slowest 308 ms; the five blocks alone best 108, median 129, slowest 136 ms;
         9 loads, each in a fresh browser profile)
-  PASS  codex.html over http: five blocks and four channels in less than 400 ms  (all best 292,
-        median 315, slowest 362 ms; the five blocks alone best 133, median 145, slowest 192 ms; 9
+  PASS  codex.html over http: five blocks and four channels in less than 400 ms  (all best 279,
+        median 309, slowest 356 ms; the five blocks alone best 133, median 140, slowest 177 ms; 9
         loads, each in a fresh browser profile)
   PASS  codex.html#TRK-005 over http: five blocks and four channels in less than 400 ms  (all best
-        276, median 305, slowest 351 ms; the five blocks alone best 124, median 146, slowest 167 ms;
+        303, median 326, slowest 355 ms; the five blocks alone best 135, median 151, slowest 157 ms;
         9 loads, each in a fresh browser profile)
         Times run from the start of the navigation and include reading the files. The first search of a visit takes about 100 to 150 ms because the browser still has to compile the matcher.
   PASS  no console message and no page error in any of these 36 loads
@@ -54,14 +54,14 @@ PASS 1   The page in headless Chrome, from disk and over http
   PASS  Enter in the search box opens the first hit
   PASS  the arrow keys step through the set, and / jumps to the search box
   PASS  Next walks through all 306 Star Trek cards in collector order without a miss  (each step
-        best 13, median 27, slowest 78 ms)
+        best 12, median 30, slowest 108 ms)
   PASS  607 cards from all sets open correctly  (median 26 ms each, the set script included)
   PASS  no card shows a raw symbol or a missing value
-  PASS  another set's script loads on demand in less than 30 ms  (best 1, median 4, slowest 25 ms
+  PASS  another set's script loads on demand in less than 30 ms  (best 1, median 3, slowest 36 ms
         for 43 sets)
   PASS  the long visit (933 cards) leaves no console message and no page error
   PASS  pictures are asked for one at a time: six quick steps make 3 requests, and the last card
-        wins  (288 ms, 173 ms, 150 ms apart. A stand-in answered, not Scryfall itself)
+        wins  (303 ms, 198 ms, 150 ms apart. A stand-in answered, not Scryfall itself)
   PASS  without a connection nothing is requested, and the card is drawn from its own text instead
   PASS  if Scryfall can't be reached the page asks once, then pauses, and the drawn card stays  (the
         browser itself logs that one failed request; nothing else)
@@ -70,13 +70,13 @@ PASS 1   The page in headless Chrome, from disk and over http
 PASS 2   Sub-views, Low-Rarity mode, colors, traps, sketchpad
 ====================================================================================================
   PASS  channel 1 opens on Feeds me, and both sub-tabs carry live counts  (Feeds me 425, What I feed
-        108)
+        107)
   PASS  channel 2 opens on Fixes my flaws, with Flaws I fix second  (Fixes my flaws 61, Flaws I fix
         63)
   PASS  a click on the other sub-tab shows the other list, and the directions are never mixed
   PASS  a card that nothing feeds opens on What I feed by itself  (Peace in Our Time: Feeds me 0,
         What I feed 34)
-  PASS  the page shows exactly what the full records say, for 50 cards  (four channels, spotlight
+  PASS  the page shows exactly what the full records say, for 65 cards  (four channels, spotlight
         and traps, name by name)
   PASS  Giant-Killer mode is on from the start: only commons and uncommons in the main lists, two
         rares or mythics apart for each channel  (8 + 2, 8 + 2, 8 + 2, 8 + 2)
@@ -94,8 +94,8 @@ PASS 2   Sub-views, Low-Rarity mode, colors, traps, sketchpad
   PASS  Show more opens the longer list  (8 rows, then 60)
   PASS  the set explorer opens on Star Trek, #001 to #306 in collector order, with all 44 sets to
         choose from
-  PASS  its filters work alone and together  (tier 2 and 3: 132; those at common or uncommon: 65;
-        curated: 48; blue: 67)
+  PASS  its filters work alone and together  (tier 2 and 3: 134; those at common or uncommon: 65;
+        curated: 63; blue: 67)
   PASS  another set lists its own cards, and a click opens one  (BLB, 261 cards)
   PASS  + pins a partner without leaving the sheet  (Pinned 4 Oberth-Class Starship.)
   PASS  copies count toward the limits: two mythics at 2 copies each fill the mythic meter  (Rares 0
@@ -114,7 +114,7 @@ PASS 2   Sub-views, Low-Rarity mode, colors, traps, sketchpad
   PASS  no console message and no page error in all of pass 2
   PASS  on a phone (390 pixels) nothing sticks out sideways  (4 cards)
   PASS  120 random sets of pins all end at 60 cards, 4 rares and 4 mythics at most, pins untouched,
-        and nothing rare added  (best 61, median 215, slowest 686 ms)
+        and nothing rare added  (best 61, median 209, slowest 831 ms)
   PASS  a completed list starts with the pins' own partners and never holds one of their traps  (4
         Oberth-Class Starship, 4 Class-F Shuttlecraft, 4 Test of Conviction, 4 Ajani's Pridemate, 4
         Contested Game Ball)
@@ -131,16 +131,16 @@ PASS 3   Milestone C1 again, the hand-written layer, and the slim manifest
         Swashbuckler, #038 Tactical Officer, #041 Troubling Tribbles. Besides them: one more partner
         for #005 Brad Boimler, Eager Ensign)
   PASS  every one of its values is found again in the finished codex, before and after a rebuild 
-        (3771 of 3771)
+        (5485 of 5485)
   PASS  its card names, channels, seats and card texts are all valid
-  PASS  its rule references are exact section numbers  (149 different sections, cited 722 times)
+  PASS  its rule references are exact section numbers  (187 different sections, cited 1048 times)
   PASS  the files in data are exactly what the build writes now  (90 files)
   PASS  no price, popularity rank or collection count is in any public file
-  PASS  every one of the 5460 cards can be looked up  (137,194 rows, 23 ms per search)
+  PASS  every one of the 5460 cards can be looked up  (140,190 rows, 24 ms per search)
   PASS  and every one of those rows is a complete sentence
-  PASS  eight rules that read only the printed text find no suggestion a card can't keep  (364 rows
+  PASS  eight rules that read only the printed text find no suggestion a card can't keep  (358 rows
         tested, for example: nothing but legendary spells for a card that counts legendary spells)
-  PASS  the slim manifest answers exactly like the full records  (998 searches compared)
+  PASS  the slim manifest answers exactly like the full records  (1028 searches compared)
 
 ====================================================================================================
 THE SCAN   Star Trek #011 to #045, which finishes white

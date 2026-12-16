@@ -1,7 +1,7 @@
 ====================================================================================================
-BREWER'S CODEX   Milestone C3 results   spec v2.2.2-gates-and-prose
+BREWER'S CODEX   Milestone C3 results   spec v2.2.3-engine-microfix
 ====================================================================================================
-Cards 5460, sets 44, curated cards 49.  Source fingerprint 862c2144-e08a9dee.
+Cards 5460, sets 44, curated cards 64.  Source fingerprint 862c2144-e08a9dee.
 Node v22.23.5, HeadlessChrome/158.0.8127.107 headless, Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
 
 ====================================================================================================
@@ -9,8 +9,8 @@ PASS 1   Everything from before, and the Sheet Link window
 ====================================================================================================
   PASS  all 74 checks of Milestone C2 pass, the 49 of Milestone C1 among them  (RESULT 74 of 74
         checks pass. Details: milestone_c2_results.txt and milestone_c1_results.txt)
-  PASS  the whole page stands in less than 400 ms, also with the new window in it  (from disk 310
-        ms, from disk #TRK-005 307 ms, over http 315 ms, over http #TRK-005 305 ms)
+  PASS  the whole page stands in less than 400 ms, also with the new window in it  (from disk 292
+        ms, from disk #TRK-005 277 ms, over http 309 ms, over http #TRK-005 326 ms)
   PASS  no console message and no page error in any of those visits
   PASS  opened from disk, "Sheet Link" shows the example address with <github-user> already selected
         (a real mouse click on the button in the top bar)
@@ -30,8 +30,8 @@ PASS 1   Everything from before, and the Sheet Link window
         press
   PASS  opened from https://example.github.io the address is filled in, and one click copies the
         finished formula  (the browser was given these files under that address; the window opened
-        in 17 ms)
-  PASS  the window opens in less than 400 ms  (17 ms)
+        in 8 ms)
+  PASS  the window opens in less than 400 ms  (8 ms)
   PASS  the folder address that GitHub's "Visit site" opens leads on to codex.html and keeps the
         card  (https://example.github.io/brewers-codex/#TRK-079)
   PASS  on any other web server it takes that server's address
@@ -82,7 +82,7 @@ PASS 3   curate_codex.js, and every hand-written value
   PASS  it also takes sets without collector numbers and single cards by name, and answers a wrong
         call with a hint  (TRK has the numbers 001 to 306. Nothing is in 400-500.)
   PASS  status counts cards, tier 2 and 3 build-arounds and curated sheets for every set  (Star
-        Trek: 306 cards, 132 build-arounds, 48 curated)
+        Trek: 306 cards, 134 build-arounds, 63 curated)
   PASS  status TRK draws the map of all 306 collector numbers, and every sign on it is right
   PASS  taken out and merged in again, in two halves and in either order, the 12 blue sheets give
         the delivered project byte for byte  (merge writes TRK_overrides.json, builds, and the
@@ -114,16 +114,16 @@ PASS 3   curate_codex.js, and every hand-written value
         compared)
   PASS  with all 90 generated files deleted, one build brings them back byte for byte
   PASS  and 100% of the hand-written values are in the rebuilt page data  (C1: 803 values on 11
-        cards, C2 White: 1,124 on 13, C3 Blue: 1,206 on 12, Phase 3 from Black on: 1,441 on 14)
+        cards, C2 White: 1,124 on 13, C3 Blue: 1,206 on 12, Phase 3 from Black on: 3,155 on 29)
   PASS  12 sheets from #046 to #090, all of tier 2 or 3, each with a turn sequence, at least four
         rules notes that name their rule, partners, and a near-miss trap  (#047 The Caretaker, #054
         Dominion Saboteur, #061 Gwyndala, #063 H.M.S. Bounty, #067 Jett Reno, #068 Kobayashi Maru
         Scenario, #069 Lieutenant Commander Data, #070 Lt. Cmdr. Geordi La Forge, #074 Mr. Spock,
         #077 Romulan Bird-of-Prey, #079 Scotty, #090 Zefram Cochrane)
   PASS  every rule number on every hand-written sheet exists in the Comprehensive Rules of
-        2026-11-06  (861 citations of 168 rules)
+        2026-11-06  (1,187 citations of 202 rules)
   PASS  most pinned partners of the new sheets are commons and uncommons  (71 of 90)
-  PASS  and so does every rule number that the program itself can print  (72 rules)
+  PASS  and so does every rule number that the program itself can print  (76 rules)
   PASS  the folder fits GitHub's upload page in two drags, with .nojekyll and index.html in place 
         (data: 97 files, the rest: 24. The limits are 100 files a drag and 25 MB a file; the largest
         is data/engine_pool.js, 4.3 MB)
@@ -138,18 +138,18 @@ PASS 3   curate_codex.js, and every hand-written value
 PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
 ====================================================================================================
   PASS  Southern Air Temple is no engine for Brad Boimler: far below Test of Conviction, and its
-        line names what it needs, a Shrine  (score 64, before 81; place 111 of 659; Test of
+        line names what it needs, a Shrine  (score 64, before 81; place 110 of 659; Test of
         Conviction leads with 86. "Southern Air Temple puts a +1/+1 counter on your whole team. With
         Brad Boimler every one of them gets an extra counter. It only repeats when another Shrine
         you control enters.")
   PASS  Way of the Mentor is no engine for Brad Boimler: far below Test of Conviction, and its line
-        names what it needs, a planeswalker  (score 63, before 77; place 117 of 659; Test of
+        names what it needs, a planeswalker  (score 63, before 77; place 116 of 659; Test of
         Conviction leads with 86. "Way of the Mentor puts a loyalty counter on each planeswalker you
         control each time you gain life. With Brad Boimler 1 becomes 2. Of these two cards only Way
         of the Mentor makes a planeswalker. Brad Boimler attacks with lifelink, so one swing does
         both jobs.")
   PASS  Lyra, Archangel of Dawn is no engine for Brad Boimler: far below Test of Conviction, and its
-        line names what it needs, an Angel  (score 66, before 80; place 91 of 659; Test of
+        line names what it needs, an Angel  (score 66, before 80; place 90 of 659; Test of
         Conviction leads with 86. "Lyra puts a +1/+1 counter on each Angel you control each time you
         gain life. With Brad Boimler 1 becomes 2. Of these two cards only Lyra is an Angel. Brad
         Boimler attacks with lifelink, so one swing does both jobs.")
@@ -161,7 +161,7 @@ PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
         time another Shrine you control enters. With Brad Boimler every one of them gets an extra
         counter.")
   PASS  read a second time by other rules: every trigger that waits for a special kind of card hands
-        that condition to all its offers  (143 such triggers on 140 cards, 162 offers)
+        that condition to all its offers  (143 such triggers on 140 cards, 166 offers)
   PASS  and every bonus that only reaches a special kind of card says so  (136 such lines on 132
         cards)
   PASS  where a bonus names two kinds it is read right: "artifact creature and/or Vehicle" is
@@ -171,13 +171,13 @@ PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
   PASS  all the kinds that the report names are covered  (Shrine 6, Cave 2, Room 16, Town 2, Mount
         8, Lesson 11, Spacecraft 3 cards)
   PASS  where neither card brings the special kind, an engine that waits for it counts for no more
-        than a one-time effect  (46,713 pairs of 237 cards from the whole pool and 225 partners:
-        1,313 handshakes, 581 of them lower than without the condition)
-  PASS  and nobody is told to feed an ability that has nothing to work on  (8,974 pairs with the 45
+        than a one-time effect  (46,945 pairs of 237 cards from the whole pool and 226 partners:
+        1,322 handshakes, 581 of them lower than without the condition)
+  PASS  and nobody is told to feed an ability that has nothing to work on  (9,861 pairs with the 49
         cards whose payoff needs a special kind besides its fuel)
   PASS  where it does, nothing is lost: a Shrine card next to a Shrine scores as if there were no
-        condition  (3,980 pairs, 549 handshakes)
-  PASS  every line that rests on such an ability names the kind of card it needs  (409 of 10,167
+        condition  (4,000 pairs, 539 handshakes)
+  PASS  every line that rests on such an ability names the kind of card it needs  (414 of 10,254
         handshakes rest on one)
   PASS  the Sketchpad completes Boimler, Troi and Tribbles without a Shrine, and without any other
         card that lives on a subtype the pins do not bring  (4 Brad Boimler: 4 Oberth-Class
@@ -207,7 +207,7 @@ PASS 5   Cards that wait for a mechanic or a size, and the words on the sheet (v
         enters" only for permanents that ask as they enter  (247 modal cards on Elim Garak's list:
         154 spells, 20 of them with Spree, 37 permanents that ask as they enter, 32 that ask later)
   PASS  every printed line that waits for a mechanic or a size hands that condition to all its
-        offers  (410 lines, 442 offers. Cards: power 4 and more 25, power 2 and less 10, counters on
+        offers  (410 lines, 453 offers. Cards: power 4 and more 25, power 2 and less 10, counters on
         creatures 20, life gain 45, station 44, discard 10, cards leaving the graveyard 23,
         descended 10, threshold and delirium 31, second card 27, crime 22, second spell 25, scry 7,
         expensive spells 20, total power 10, void 13, expend 10, saddle 27, explore 2, turned face
@@ -233,29 +233,133 @@ PASS 5   Cards that wait for a mechanic or a size, and the words on the sheet (v
         card has an exhaust ability."
   PASS  eerie, a condition since v2.2-gate-fix, still waits for an enchantment or a Room  (14 cards)
   PASS  in the whole pool: where nobody sees to the mechanic, the ability counts for less than a
-        one-time effect  (65,892 pairs of 1000 cards with 551 that wait, 450 lines rest on such an
-        ability. On average they fell from 58 to 29 points)
+        one-time effect  (65,892 pairs of 1000 cards with 555 that wait, 474 lines rest on such an
+        ability. On average they fell from 58 to 28 points)
   PASS  and every one of those lines says in plain words what is missing  ("That only works when
         ..., and neither card ...")
-  PASS  no line says "neither card ..." when the printed text of one of them does just that  (2,311
+  PASS  no line says "neither card ..." when the printed text of one of them does just that  (2,462
         such lines read against both cards)
   PASS  where the deck is built around the same thing, nothing is lost: a crime card next to a crime
-        card scores as if there were no condition  (1,936 pairs, 305 lines)
+        card scores as if there were no condition  (1,936 pairs, 301 lines)
   PASS  and the build finds the cards that supply a mechanic: exhaust, explore and scry agree with
         the second reader on all 5,460 cards  (exhaust 36, explore 26, scry 251)
   PASS  a deck of small tokens gets no payoff for power 4 or greater  (2 Deanna Troi + 2 Troubling
         Tribbles: 4 Kinsbaile Aspirant, 2 Okoye, Dora Milaje Leader, 4 Reroute Systems, 2 Lita,
         Little Orphan Amphibian)
   PASS  120 of 120 random lists hold no card that waits for a mechanic or a size which the deck does
-        not bring  (87 cards that wait for one joined, each with a pin or at least six cards in the
+        not bring  (79 cards that wait for one joined, each with a pin or at least six cards in the
         list that see to it)
   PASS  fresh pages of such cards stand in less than 400 ms in headless Chrome  (36 loads of 12
-        cards: median 251 ms, slowest 284 ms)
+        cards: median 250 ms, slowest 311 ms)
   PASS  on the page, too, every row of those cards shows its outcome in the Effect column  (63
-        cards, 213 rows, median 38 ms a card)
+        cards, 213 rows, median 40 ms a card)
   PASS  without a console message or a page error
   PASS  event_ledger_v06_2.js and codex.html are byte for byte the files of v2.2-gate-fix  (whoever
         changes the page on purpose puts its new fingerprint into this check)
+
+====================================================================================================
+PASS 6   The nine points of v2.2.3: payments, void, descend, life gain, answers, spell kinds, pop-off mana, ability-only mana
+====================================================================================================
+  PASS  an ability is paid for once, however many sentences or modes it has: printed costs and
+        telemetry.modes agree on every card  (1,095 costs on 1,019 cards. Thaumaton Torpedo 1 + 6 =
+        7, Tea, Earl Grey, Hot 2 + 2 = 4, Insidious Fungus 1 + 2 = 3, Phoenix Down 1 + 2 = 3, Three
+        Bowls of Porridge 2 + 2 = 4, Collector's Cage 2 + 1 = 3, Contested Game Ball 2 + 2 = 4,
+        Starport Security 1 + 4 = 5, Raft Security Officer 2 + 2 = 4)
+  PASS  Lwaxana Troi lists her {2} once, beneath the 2 mana that her sheet gives for it  (2 + 2 = 4,
+        one row: activate, 2 mana. Her hand-written sheet is as it was)
+  PASS  and tests/leaves.js knows "remove" in telemetry.modes: quiet when the row is gone, a fault
+        when it is still there  (telemetry.modes[2|activate] is still there)
+  PASS  a card that only sends lands away does not turn on void, whose condition asks for a nonland
+        permanent  (60 such cards. Among them: Demolition Field, Evolving Wilds, Springbloom Druid,
+        Cycle of Renewal, Ripchain Razorkin, Zell Dincht, Highway Robbery, Volatile Fault, Sandworm,
+        Command Bridge)
+  PASS  and every card that makes another permanent leave for certain still does  (488 cards)
+  PASS  a token that is sacrificed or dies is no card, so it does not count for descend (rules
+        108.2b, 111.7)  (529 cards with which only tokens go. Among them: Fountainport, Magda, the
+        Hoardmaster, The Goose Mother, Greta, Sweettooth Scourge, Hardened Tactician, Molten
+        Duplication, Electroduplicate, Salt Road Skirmish)
+  PASS  and every card that mills, surveils, discards or sacrifices other things still does  (451
+        cards)
+  PASS  next to each other such cards now say what is missing, and the Sketchpad no longer counts
+        them for a deck with void  (Magda + Enterprising Scallywag 39: "Enterprising Scallywag makes
+        a Treasure for Magda to sacrifice. That only works if you descended this turn, and neither
+        card puts permanent cards into your graveyard." Hardened Tactician + Broodrage Mycoid 38:
+        "Broodrage Mycoid supplies tokens to sacrifice to Hardened Tactician. That only works if you
+        descended this turn, and neither card puts permanent cards into your graveyard.")
+  PASS  every card that drains a player offers life gain, like every other card that says "you gain
+        life", but not one that only makes your life gain bigger  (68 cards with "loses ... and you
+        gain ...", 360 that gain life in all)
+  PASS  so every card that is paid for life gain finds them on its Feeds Me list  (33 such cards,
+        1,991 lines. Dr. Beverly Crusher: 61, first Restless Fortress 75, Vampire Neonate 69,
+        Agate-Blade Assassin 66. Ajani's Pridemate: 61, first Restless Fortress 75, Vampire Neonate
+        69, Agate-Blade Assassin 66. Left out where the deck does not bring what the drain needs:
+        Dawnhand Eulogist, Doom Reigns Supreme, Eriette of the Charmed Apple, Haunt the Network,
+        Kambal, Profiteering Mayor, Tithing Blade, Valley Rotcaller, Whiplash, Vengeful Engineer)
+  PASS  a card that only speaks of tokens, like Pinecone Strike with "destroy target artifact
+        token", makes none  (93 such cards)
+  PASS  every card that deals damage to a creature counts as an answer to creatures, also when the
+        amount is counted, divided or the power of another creature  (191 cards, with Triumphant
+        Chomp, Rumbling Rockslide, Pinecone Strike, Flourishing Grapple, Volley Veteran, Ureni, the
+        Song Unending, Twin Bolt)
+  PASS  whether a card is a colorless spell, a multicolored one or one with {X} agrees with the cost
+        of each half you can cast  (308 colorless, 869 multicolored, 81 with {X}, read from the
+        table of all 5,720 faces)
+  PASS  every "Whenever you cast a colorless spell", "a multicolored spell" or "a spell with {X}"
+        hands that condition on  (Ugin (colorless), Geometer's Arthropod (x), Lilah (multicolored),
+        Mage Tower Referee (multicolored), Matterbending Mage (x))
+  PASS  where a line rests on such a trigger and neither card is such a spell, it says so and scores
+        less, and it never says so when one of them is  (562 lines of 3 cards next to 5,460. 14 of
+        them wait, 3 have their spell or are played with it.)
+  PASS  and the Sketchpad adds none of them to a deck without such spells  (40 lists around cards of
+        one color. Geometer's Arthropod, Mage Tower Referee, Matterbending Mage join only with a pin
+        or six cards that set them off)
+  PASS  the cards of the request pop off for what they ask for on the battlefield  (Savvy Profiteer
+        2, Seven of Nine 2, Armus 7, Relentless Drednok 1, Boarding Action 2, Pure Energy 2,
+        Energize 2, Federation Resupply 2, Mai 5, Gwyndala 4, Malboro 6, Trumpeting Carnosaur 6)
+  PASS  on all 5,460 cards pop-off mana is the mana cost plus the abilities that are needed on the
+        battlefield, and nothing else  (244 abilities for {3} and more are marked as optional, none
+        of them an equip cost. Block 3 calls their price a nuisance, not what stops the card)
+  PASS  cycling and other abilities from your hand, abilities from your graveyard, flashback, beam
+        me up and the like are listed with their zone and are in no pop-off number  (98 abilities
+        from the hand, 70 from the graveyard, 77 cards that are cast again from there (rules 602.2a,
+        702.29a, 702.34a, 702.196a))
+  PASS  a disguise cost is paid instead of the mana cost, so it only counts for a card that waits
+        for being turned face up  (36 cards, 16 of them do their job face up: Hunted Bonebrute 3,
+        Riftburst Hellion 7, Concealed Weapon 4, Basilica Stalker 6, Crowd-Control Warden 5)
+  PASS  a creature or artifact that taps for mana is ready at its mana cost, and an Equipment needs
+        its first equip  (14 cards tap for mana and have an ability for {3} or more besides. Only
+        The Soul Stone, The Mind Stone wait for it, because the line they are played for has to be
+        harnessed first. 128 Equipment cards)
+  PASS  mana that can only pay for abilities never gets a match without a printed "cost: effect"
+        that takes it  (18 makers next to 5,460 cards)
+  PASS  and nearly every legal one is named, in all zones  (8,479 of 8,674 pairs, 40 more have a
+        better reason. Shang-Chi 540 of 565, Freya Crescent 132 of 134, Flamebraider 17 of 19,
+        Ixalli's Lorekeeper 19 of 21, Sunken Citadel 115 of 127, The Enigma Jewel 969 of 981,
+        Redshift 959 of 979, Steelswarm Operator 330 of 336, Fabrication Foundry 329 of 336, Cargo
+        Ship 327 of 334, Guidelight Optimizer 978 of 998, Oaken Siren 328 of 336, Pit Automaton 975
+        of 988, Woodland Weavemaster 24 of 25, Boommobile 1004 of 1031, Ronin 132 of 134, Purple
+        Dragon Punks 973 of 995, Isolinear Processor 328 of 335. The others ask for more than mana,
+        such as a Food, a legendary card or a Spacecraft, or have the ability on their far side:
+        Sidequest: Play Blitzball, Warp Core, Solitary Cell, Camellia, the Seedmiser, Ragost, Deft
+        Gastronaut, Quina, Qu Gourmet, Postmortem Professor, Dathon, His Heart Open)
+  PASS  Pit Automaton pays for {3}, {T} of Savvy Profiteer, for cycling and landcycling and for {1}
+        in a mana ability, not for triggers, ward or the price of a spell  (Savvy Profiteer,
+        Malboro, Magmakin Artillerist, Armus, Boommobile, Conduit Pylons fit. 390 cards with beam me
+        up, flashback, warp, kicker, spree, offspring, ward or "you may pay" and nothing else to pay
+        for do not. Antagonist Incorporator: "Antagonist Incorporator asks for mana while a trigger
+        resolves. That is not activating an ability, so Pit Automaton's ability-only mana can't pay
+        it.")
+  PASS  Pit Automaton copies exhaust abilities on the stack, and next to one that makes mana the
+        line says that this one can't be copied (rule 605.3b)  (35 cards with exhaust, Loot, the
+        Pathfinder with one that makes mana: "Pit Automaton copies the activation, so one exhaust
+        pays twice. An exhaust that makes mana never uses the stack, so that one can't be copied.")
+  PASS  two made-up cards show the limits: a card whose only exhaust makes mana is a trap, and mana
+        for "abilities that aren't mana abilities" skips mana abilities and nothing else  ("Pit
+        Automaton copies an exhaust ability on the stack. The exhaust of Loot with one exhaust makes
+        mana, so it never goes on the stack and there is nothing to copy.")
+  PASS  in headless Chrome the page shows the new numbers and the zone of each ability in less than
+        400 ms, without a console message or a page error  (36 loads of 12 cards: median 230 ms,
+        slowest 312 ms)
 
 ====================================================================================================
 WHAT WAS TESTED WHERE
@@ -312,7 +416,7 @@ CHANGED AFTER MILESTONE C3, on December 15, 2026
     cost or an "if" asks for, per is the kind that an amount counts, and when is the trigger of a
     bonus whose filter only reaches a special kind. On a want, reach names the kind that the payoff
     goes to, and gate what the payoff takes besides its fuel. codex_schema.json explains all of
-    them. 990 cards have at least one of them.
+    them. 1,003 cards have at least one of them.
   Matcher: a condition counts as met when the card on the page is such a card, makes one or asks
     for them, or when the partner sees to it by itself. Otherwise the steady part is worth nothing,
     only what always works is scored, and the line names the kind of card that is needed. The same
@@ -337,8 +441,8 @@ CHANGED AFTER MILESTONE C3, on December 15, 2026
 CHANGED IN v2.2.2, on December 15, 2026
 ====================================================================================================
   Conditions: gate, per and reach can now also name something you have to do (act: a crime, an
-    exhaust ability, the second spell of a turn and 39 more) or a size (powerMin, powerMax,
-    toughnessMin, totalPower, totalToughness, mvMin). 556 cards have at least one such condition.
+    exhaust ability, the second spell of a turn and 42 more) or a size (powerMin, powerMax,
+    toughnessMin, totalPower, totalToughness, mvMin). 564 cards have at least one such condition.
     signals.acts lists what each card does itself, 1 once and 2 again and again. codex_schema.json
     explains all of it, and a curated sheet can correct it.
   Matcher: when neither of two cards sees to it, the ability counts for about half of a one-time
@@ -367,6 +471,52 @@ CHANGED IN v2.2.2, on December 15, 2026
     crew line was not read. Beastie Beatdown and Longstalk Brawl help one creature, not the whole
     team. "Creatures entering feed both" no longer pairs a payoff for power 4 or greater with one
     for power 2 or less.
+
+====================================================================================================
+CHANGED IN v2.2.3, on December 16, 2026
+====================================================================================================
+  Payments: the later sentences and modes of a printed line share the payment of its first row.
+    Eleven cards were charged two to four times: Thaumaton Torpedo 13 -> 7 mana, Tea, Earl Grey, Hot
+    8 -> 4, Insidious Fungus 9 -> 3, Three Bowls of Porridge 10 -> 4, Starport Security 9 -> 5,
+    Phoenix Down 7 -> 3, Raft Security Officer, Contested Game Ball and Lwaxana Troi 6 -> 4,
+    Collector's Cage and Treasure Map 4 -> 3. Lwaxana's second {2} was made by the build, so her
+    hand-written sheet did not have to change. codex_schema.json now takes hand-written rows in
+    telemetry.modes, and tests/leaves.js understands remove there.
+  Void and descend: acts.warp now means that a nonland permanent leaves, acts.descend that a
+    permanent card goes to your graveyard. 20 cards lost the first (Demolition Field, Ripchain
+    Razorkin, Zell Dincht), 57 the second (makers of Treasure, Food and copies, creatures borrowed
+    from an opponent, instants with cycling). The second reader also found cards that had been
+    missed: 31 for void, such as crafting, "Exile a creature you control" as a cost and divided
+    damage, and 40 for descend, most of them permanents with landcycling.
+  Life gain: 77 cards that take something from an opponent first and gain you life in the same
+    sentence ("each opponent loses 2 life and you gain 2 life") now offer life_gain. One that waits
+    for something, such as a dilemma, stands at the end of the list and says so. The Wind Crystal,
+    Angel of Vitality and Leyline of Hope only make your life gain bigger, so they no longer claim
+    to start it.
+  Answers: damage that is counted, divided or equal to a creature's power now counts as removal.
+    That is new on eleven cards: Triumphant Chomp, Rumbling Rockslide, Molten Note, Volley Veteran,
+    Flourishing Grapple, Twin Bolt, Ureni, Chandra, Flameshaper, Gandalf, Spark Starter, Death to
+    Our Enemies and Fear of Burning Alive, the only card whose tier changed (1 to 2). Pinecone
+    Strike destroys an artifact token and no longer claims to make one.
+  Spells: acts tells whether you cast a card, or one half of it, as a colorless, a multicolored or
+    an {X} spell. gate.act can ask for these three, and the line says "neither card is a
+    multicolored spell" when nobody brings one.
+  Pop-off mana: activationMana is now only what the card asks for on the battlefield before it
+    does its job. Abilities from your hand or graveyard carry worksFrom, and abilities for {3} and
+    more on a permanent that works without them carry optional. Both stay in telemetry.modes and
+    keep their mana_sink signal, and in block 3 their price is a nuisance (severity 1) instead of
+    what stops the card. A disguise cost is paid instead of the mana cost, so it only counts for a
+    card that waits for being turned face up. 501 cards pop off for less, none for more, and 374 are
+    no longer called mana hungry.
+  Mana that can only pay for abilities: every printed "cost: effect" can take it now, also equip,
+    cycling, landcycling, craft, abilities from the graveyard and mana abilities that cost mana.
+    Half of the legal pairs were missing before. A mana ability is never copied, and a mana_sink
+    with onlyFor is too small or too late to make mana for.
+  Seen and left as it is: 51 cards with several separate abilities add up all that count, although
+    one may do (Super-Skrull 22). A card that waits for being turned face up shows its mana cost
+    plus the disguise cost, although the face-down card costs {3}. Craft is no row in
+    telemetry.modes. The Soul Stone and The Mind Stone tap for mana at once, but count the mana to
+    harness them, because that is what they are played for.
 
 ====================================================================================================
 THE TRIAGE   Star Trek #046 to #090, the blue cards
@@ -750,17 +900,17 @@ REFUSED   black.json has 1 problem. Nothing was written.
 ====================================================================================================
 node curate_codex.js status TRK
 ====================================================================================================
-STATUS   TRK, spec v2.2.2-gates-and-prose
+STATUS   TRK, spec v2.2.3-engine-microfix
 
   set    cards  tier 2-3   curated  2-3 curated
-  TRK      306       132        48         33%
+  TRK      306       134        63         44%
 
   TRK by collector number.  C curated   ! tier 2 or 3, automatic sheet   . tier 0 or 1, automatic sheet
 
   #001  CCCCCCCCCC CCCC.C.... !..C..C.CC .!....CC.. C!...!C!..
   #051  .!!C...... C.C...CCCC ..!C!.C.C! ...!..!..C !!!.!C.C!.
-  #101  .C...C.CCC .CC.!..!C! !C.....C!. !C..C!!!.! !!!.!...!!
-  #151  ..!......! ..!..!...! !..!....!. ....!!!!.. ....!!....
+  #101  .C...C.CCC .CC.!..!C! !C.....C!. !C..C!CC.C !CC.C...CC
+  #151  ..C...C..! ..!.CC...C !..C....C. ....!!!!.. ....!!....
   #201  !!.!!!..!. !.!.!!!!.. !...!.!.!. !.!..!!!!! .!!!!.!.!!
   #251  !!.!!!.... ..!.!.!!.. ..!....... .......... ......!...
   #301  ......
@@ -770,8 +920,7 @@ STATUS   TRK, spec v2.2.2-gates-and-prose
             87
   #091-136  Black: 46 cards, 14 curated, 26 of tier 2 or 3, automatic so far: 91, 92, 93, 95, 99, 115, 118,
             120, 121, 129, 131, 136
-  #137-181  Red: 45 cards, 0 curated, 17 of tier 2 or 3, automatic so far: 137, 138, 140, 141, 142, 143,
-            145, 149, 150, 153, 160, 163, 166, 170, 171, 174, 179
+  #137-181  Red: 45 cards, 15 curated, 19 of tier 2 or 3, automatic so far: 141, 160, 163, 171
   #182-225  Green: 44 cards, 0 curated, 20 of tier 2 or 3, automatic so far: 185, 186, 187, 188, 195, 196,
             201, 202, 204, 205, 206, 209, 211, 213, 215, 216, 217, 218, 221, 225
   #226-258  Multicolor: 33 cards, 0 curated, 21 of tier 2 or 3, automatic so far: 227, 229, 231, 233, 236,
@@ -780,5 +929,5 @@ STATUS   TRK, spec v2.2.2-gates-and-prose
   #275-306  Land: 32 cards, 0 curated, 1 of tier 2 or 3, automatic so far: 297
 
 ====================================================================================================
-RESULT   93 of 93 checks pass.
+RESULT   120 of 120 checks pass.
 ====================================================================================================

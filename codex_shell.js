@@ -9,7 +9,7 @@
  * Always true for the result: 60 cards, at most 4 rare and 4 mythic copies (lands included), at most 4 copies of a card, and every card that
  * you did not pin yourself is a common or an uncommon. Near-miss traps of your pins are never added, and neither is a card that lives on
  * something your pins do not bring: a subtype (a Shrine payoff without Shrines) or a rare mechanic (exhaust, explore, turning cards face up).
- * What many decks do (crimes, a second spell, big creatures) has to be in the list often enough first. No randomness, no network.
+ * What many decks do (crimes, a second spell, big creatures, multicolored spells, {X}) has to be in the list often enough first. No randomness, no network.
  * The same file runs in Node, in a page and in Apps Script.
  */
 (function (root) {
@@ -88,8 +88,8 @@
     const has = {}; String(o.colors || "").split("").forEach(x => { if (WUBRG.indexOf(x) >= 0) has[x] = true; }); spells.forEach(p => p.card.colors.split("").forEach(x => { has[x] = true; }));
     // "Whenever another Shrine you control enters" does nothing in a deck without Shrines, however well the engine prices it. A card that lives on a subtype joins
     // only when a pin has, makes or asks for that subtype. One that lives on artifacts, enchantments or tokens joins when the list holds enough of them.
-    // The same goes for what has to happen: exhaust, explore or a dilemma comes from a pin or not at all, while crimes, cheap second spells, a filled graveyard
-    // or creatures with power 4 may also come from six copies in the list.
+    // The same goes for what has to happen: exhaust, explore or a dilemma comes from a pin or not at all, while crimes, cheap second spells, a filled graveyard,
+    // creatures with power 4 and colorless, multicolored or X spells may also come from six copies in the list.
     const core = pins.map(p => p.record), leans = {}, kindOf = name => leans[name] !== undefined ? leans[name] : (leans[name] = recOf[name] && !/Land/.test(recOf[name].typeLine) ? o.match.leansOn(recOf[name], core) : null);
     const deal = { never: name => { const g = kindOf(name); return !!g && (!!g.sub && !g.either || !!g.act && !o.match.isBroad(g)); },
       joins: (c, rows) => { const g = kindOf(c.name); return !g || !deal.never(c.name) && sum(rows.filter(x => x.card.name !== c.name && recOf[x.card.name] && o.match.isKind(g, recOf[x.card.name])), x => x.copies) >= ENOUGH; } };

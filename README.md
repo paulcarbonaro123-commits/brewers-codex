@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.2-gates-and-prose.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.3-engine-microfix.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -31,11 +31,11 @@ git push -u origin main
 
 ## Add hand-written sheets, set by set
 
-Star Trek #001 to #136 is done: white, blue and black. These are the next stops, and `node curate_codex.js status TRK` always shows what is still open. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
+Star Trek #001 to #181 is done: white, blue, black and red. Green is next, and `node curate_codex.js status TRK` always shows what is still open. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
 
 | Star Trek | Cards | Start with |
 | --- | --- | --- |
-| Red | #137 to #181 | `node curate_codex.js scan TRK 137-181` |
+| Red, done | #137 to #181 | `node curate_codex.js scan TRK 137-181` |
 | Green | #182 to #225 | `node curate_codex.js scan TRK 182-225` |
 | Multicolor | #226 to #258 | `node curate_codex.js scan TRK 226-258` |
 | Spacecraft and artifacts | #259 to #274 | `node curate_codex.js scan TRK 259-274` |
@@ -94,7 +94,7 @@ Other sets work the same way: `node curate_codex.js scan BLB`. A single card: `n
 | Field | Meaning |
 | --- | --- |
 | `name`, `oracleHash` | Always needed. The second is a fingerprint of the printed text. The scan prints both |
-| `telemetry` | `ceilingTier` 0 to 3 with its `ceilingReason`. `archetypeLanes` with `laneId` and `seat`: hero, enabler, amplifier, interaction or finisher. `turnPlan` with `step` and `play` |
+| `telemetry` | `ceilingTier` 0 to 3 with its `ceilingReason`. `archetypeLanes` with `laneId` and `seat`: hero, enabler, amplifier, interaction or finisher. `turnPlan` with `step` and `play`. `modes` lists what you can pay for besides the mana cost. `activationMana` adds up what the card needs on the battlefield before it does its job: an equip, a level, an exhaust. Rows with `worksFrom` (from your hand or graveyard) or `optional` (late mana on a card that already works) are listed and not counted. `remove` takes a row out |
 | `clauses` | A note on one line of the text. `abIndex` is the number of the line |
 | `techAndTraps` | `kind` is loophole, hidden_mode or nonbo_trap |
 | `bottlenecks` | `survivalRisks`, `combatBlockers`, `tempoLag`, `resourceTaxes` and `extraHazards`, each with `flag`, `severity` 1 to 3 and `note` |
@@ -118,6 +118,7 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | Sheet Link | The two formulas that open any card from your Google Sheet, ready to paste |
 | Set explorer | Any set, with filters for tier 2 and 3, commons and uncommons, curated cards and colors |
 | Left and right arrow keys | The previous and next card of the set |
+| Pop-off mana | The mana cost plus the abilities that the card needs on the battlefield. Next to it stands every ability with its price. The ones marked (optional), (from hand) or (from graveyard) are not in the number |
 | A bottleneck with rescues | Click it and channel 2 shows only the cards that fix it |
 | Giant-Killer low-rarity mode | On from the start. Commons and uncommons fill the lists, the two best rares or mythics of each channel stand apart |
 | + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
@@ -189,7 +190,7 @@ In a page of your own, two script tags are enough, and they also work from your 
 
 ## Check everything
 
-`node tests/audit_c3.js` runs all three audits in about ten minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about three minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
+`node tests/audit_c3.js` runs all three audits in about 13 minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about five minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
 
 ## Good to know
 
