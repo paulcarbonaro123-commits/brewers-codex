@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 2, Milestone C3, spec v2.2-codex-bridge-cli.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.2-gates-and-prose.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -31,20 +31,19 @@ git push -u origin main
 
 ## Add hand-written sheets, set by set
 
-Star Trek #001 to #090 is done: white and blue. These are the next stops. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
+Star Trek #001 to #136 is done: white, blue and black. These are the next stops, and `node curate_codex.js status TRK` always shows what is still open. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
 
 | Star Trek | Cards | Start with |
 | --- | --- | --- |
-| Black | #091 to #136 | `node curate_codex.js scan TRK 091-136` |
 | Red | #137 to #181 | `node curate_codex.js scan TRK 137-181` |
 | Green | #182 to #225 | `node curate_codex.js scan TRK 182-225` |
 | Multicolor | #226 to #258 | `node curate_codex.js scan TRK 226-258` |
 | Spacecraft and artifacts | #259 to #274 | `node curate_codex.js scan TRK 259-274` |
 | Lands | #275 to #306 | `node curate_codex.js scan TRK 275-306` |
 
-**1. Scan.** The list shows each card with its text, ceiling tier, seats and best partners. Build-arounds of tier 2 and 3 come first, then cards whose wording may hide a rules trick. The rest are one-time effects and plain bodies: leave those, their automatic sheets are enough. To keep the list, add `> black.txt` at the end.
+**1. Scan.** The list shows each card with its text, ceiling tier, seats and best partners. Build-arounds of tier 2 and 3 come first, then cards whose wording may hide a rules trick. The rest are one-time effects and plain bodies: leave those, their automatic sheets are enough. To keep the list, add `> red.txt` at the end.
 
-**2. Write.** Put the new sheets into one file, for example `black.json`. Every card in the list ends with a `patch:` line, and that is how its entry begins. You can also give the list and this chapter to Claude or Gemini and ask for the file. A complete entry looks like this:
+**2. Write.** Put the new sheets into one file, for example `red.json`. Every card in the list ends with a `patch:` line, and that is how its entry begins. You can also give the list and this chapter to Claude or Gemini and ask for the file. A complete entry looks like this one for Elim Garak:
 
 ```json
 {
@@ -80,9 +79,9 @@ Star Trek #001 to #090 is done: white and blue. These are the next stops. The pr
 }
 ```
 
-**3. Check.** `node curate_codex.js merge black.json --dry-run` writes nothing. Every mistake gets its own line: a card name that does not exist, a wrong channel or seat, a rule number that is not in the rulebook, a card listed as its own partner, a card text that has changed since.
+**3. Check.** `node curate_codex.js merge red.json --dry-run` writes nothing. Every mistake gets its own line: a card name that does not exist, a wrong channel or seat, a rule number that is not in the rulebook, a card listed as its own partner, a card text that has changed since.
 
-**4. Add.** `node curate_codex.js merge black.json` puts the sheets into `data/curated/TRK_overrides.json`, builds again, and names the files that changed. If anything is wrong, nothing is written at all.
+**4. Add.** `node curate_codex.js merge red.json` puts the sheets into `data/curated/TRK_overrides.json`, builds again, and names the files that changed. If anything is wrong, nothing is written at all.
 
 **5. Look.** `node curate_codex.js status TRK` shows a map of the set and what is still open. Reload `codex.html` to read the new sheets.
 
@@ -101,7 +100,7 @@ Other sets work the same way: `node curate_codex.js scan BLB`. A single card: `n
 | `bottlenecks` | `survivalRisks`, `combatBlockers`, `tempoLag`, `resourceTaxes` and `extraHazards`, each with `flag`, `severity` 1 to 3 and `note` |
 | `partners.pin` | `channel` and `direction`: fuel_timing (feeds_me, i_feed_it), bottleneck_rescue (fixes_me, i_fix_it), loophole_key (key_to_me, i_am_the_key) or shared_fuel_squad (co_pilot). `score` goes from 1 to 99. `flaw` names the bottleneck that a rescue fixes |
 | `partners.avoid` | Near-miss traps: they look right and are not |
-| `signals` | What the matcher reads on the card. `gate` names the special kind of card that an ability waits for. Change signals only when the automatic reading is wrong |
+| `signals` | What the matcher reads on the card. `gate` on an offer names what that ability waits for: a special kind of card, a size such as power 4 or greater, or a deed such as committing a crime. `acts` lists the deeds that the card does itself, 1 once and 2 again and again. Change signals only when the automatic reading is wrong |
 
 - Write only what you want to change. Everything else stays automatic.
 - A patch adds and changes. It never drops a note that it does not name.
@@ -122,7 +121,7 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | A bottleneck with rescues | Click it and channel 2 shows only the cards that fix it |
 | Giant-Killer low-rarity mode | On from the start. Commons and uncommons fill the lists, the two best rares or mythics of each channel stand apart |
 | + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
-| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. A card that lives on a subtype your pins do not bring, such as a Shrine payoff, never joins |
+| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
 
 | Channel | Question it answers |
 | --- | --- |
@@ -131,7 +130,7 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | `loophole_key` | Which card turns one of its rules quirks into an advantage? |
 | `shared_fuel_squad` | Which second threat runs on the same engine? |
 
-Some abilities wait for a special kind of card: "Whenever another Shrine you control enters", or a bonus that only reaches Angels. They count as an engine when the card on the page is such a card, makes one or asks for them. Otherwise only the part that always works is scored, and the sentence says what the rest waits for.
+Some abilities wait for something special. It can be a kind of card ("Whenever another Shrine you control enters"), a size ("creatures you control with power 4 or greater") or something you have to do ("Whenever you commit a crime", "Whenever you expend 4"). Such an ability counts as an engine only when one of the two cards takes care of that, or when the card on the page is built around the same thing. Otherwise only the part that always works is scored, the card moves far down the list, and the sentence says what is missing: "That only works when you commit a crime, and neither card targets an opponent or something of theirs."
 
 ## After you sync new cards
 

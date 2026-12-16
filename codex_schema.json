@@ -1131,6 +1131,18 @@
            "kw": {
             "type": "string"
            },
+           "powerMin": {
+            "type": "integer",
+            "description": "A creature of this power or more."
+           },
+           "powerMax": {
+            "type": "integer",
+            "description": "A creature of this power or less."
+           },
+           "toughnessMin": {
+            "type": "integer",
+            "description": "A creature of this toughness or more."
+           },
            "other": {
             "type": "boolean",
             "description": "The card that has the ability does not count itself."
@@ -1348,6 +1360,18 @@
            "kw": {
             "type": "string"
            },
+           "powerMin": {
+            "type": "integer",
+            "description": "A creature of this power or more."
+           },
+           "powerMax": {
+            "type": "integer",
+            "description": "A creature of this power or less."
+           },
+           "toughnessMin": {
+            "type": "integer",
+            "description": "A creature of this toughness or more."
+           },
            "other": {
             "type": "boolean",
             "description": "The card that has the ability does not count itself."
@@ -1430,6 +1454,9 @@
          "additionalProperties": false
         }
        ]
+      },
+      "acts": {
+       "$ref": "#/$defs/deeds"
       }
      },
      "additionalProperties": false,
@@ -2417,6 +2444,18 @@
          "kw": {
           "type": "string"
          },
+         "powerMin": {
+          "type": "integer",
+          "description": "A creature of this power or more."
+         },
+         "powerMax": {
+          "type": "integer",
+          "description": "A creature of this power or less."
+         },
+         "toughnessMin": {
+          "type": "integer",
+          "description": "A creature of this toughness or more."
+         },
          "other": {
           "type": "boolean",
           "description": "The card that has the ability does not count itself."
@@ -2629,6 +2668,18 @@
          "kw": {
           "type": "string"
          },
+         "powerMin": {
+          "type": "integer",
+          "description": "A creature of this power or more."
+         },
+         "powerMax": {
+          "type": "integer",
+          "description": "A creature of this power or less."
+         },
+         "toughnessMin": {
+          "type": "integer",
+          "description": "A creature of this toughness or more."
+         },
          "other": {
           "type": "boolean",
           "description": "The card that has the ability does not count itself."
@@ -2724,6 +2775,9 @@
        "additionalProperties": false
       }
      ]
+    },
+    "acts": {
+     "$ref": "#/$defs/deeds"
     }
    },
    "required": [
@@ -2733,7 +2787,7 @@
     "squad"
    ],
    "additionalProperties": false,
-   "description": "Block 5. Objects, not strings: two cards shake hands only when window, size, type and side of the table fit."
+   "description": "Block 5. Objects, not strings: two cards shake hands only when window, size, type and side of the table fit. acts lists the deeds."
   },
   "gate": {
    "type": "object",
@@ -2772,6 +2826,13 @@
       "type": "string"
      }
     },
+    "notTypes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "None of these types, such as a noncreature spell."
+    },
     "all": {
      "type": "boolean",
      "description": "It has to be all of these types at once, such as an artifact creature."
@@ -2795,6 +2856,77 @@
     "kw": {
      "type": "string"
     },
+    "powerMin": {
+     "type": "integer",
+     "description": "A creature of this power or more."
+    },
+    "powerMax": {
+     "type": "integer",
+     "description": "A creature of this power or less."
+    },
+    "toughnessMin": {
+     "type": "integer",
+     "description": "A creature of this toughness or more."
+    },
+    "totalPower": {
+     "type": "integer",
+     "description": "Your creatures need this much power together."
+    },
+    "totalToughness": {
+     "type": "integer",
+     "description": "Your creatures need this much toughness together."
+    },
+    "mvMin": {
+     "type": "integer",
+     "description": "A card of this mana value or more, or a spell that this much mana is spent on."
+    },
+    "act": {
+     "enum": [
+      "exhaust",
+      "explore",
+      "crime",
+      "expend",
+      "warp",
+      "saddle",
+      "crew",
+      "station",
+      "face_down",
+      "evidence",
+      "forage",
+      "gift",
+      "bend",
+      "dilemma",
+      "leaves_graveyard",
+      "graveyard",
+      "descend",
+      "second_spell",
+      "second_draw",
+      "life_change",
+      "life_gain",
+      "life_loss",
+      "scry",
+      "anyone_discards",
+      "discard",
+      "sacrifice",
+      "tap_theirs",
+      "burn",
+      "own_target",
+      "aimed_spell",
+      "elsewhere",
+      "their_turn",
+      "pick_up",
+      "own_leaves",
+      "two_enter",
+      "counters",
+      "any_counter",
+      "built_up",
+      "modified",
+      "grown",
+      "storied",
+      "no_life"
+     ],
+     "description": "Something that has to be done, instead of a kind of card. exhaust to dilemma are named mechanics (warp is void: a permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend look at your graveyard. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about."
+    },
     "other": {
      "type": "boolean",
      "description": "The card that has the ability does not count itself."
@@ -2809,11 +2941,11 @@
     },
     "n": {
      "type": "integer",
-     "description": "How many of them, when it takes more than one."
+     "description": "How many of them, when it takes more than one. With act: how much of it, such as 8 for expend 8."
     },
     "when": {
      "type": "string",
-     "description": "The condition in plain words, such as another Shrine you control enters."
+     "description": "The condition in plain words, such as another Shrine you control enters, or you commit a crime."
     },
     "also": {
      "type": "array",
@@ -2828,7 +2960,7 @@
     "when"
    ],
    "additionalProperties": false,
-   "description": "The special kind of card that an ability waits for: a subtype, a rare card type, a token, a legend. Creatures, lands, instants, sorceries and your own steps are no gate, because every deck has them. On a want it is what the payoff takes besides its fuel."
+   "description": "What an ability waits for: a special kind of card (a subtype, a rare card type, a token, a legend), a size (power 4 or greater, total power 8, a spell of mana value 4) or a deed (act). Creatures, lands, instants, sorceries, attacks and your own steps are no gate, because every deck has them. On a want it is what the payoff takes besides its fuel."
   },
   "per": {
    "type": "object",
@@ -2875,6 +3007,18 @@
     "kw": {
      "type": "string"
     },
+    "powerMin": {
+     "type": "integer",
+     "description": "A creature of this power or more."
+    },
+    "powerMax": {
+     "type": "integer",
+     "description": "A creature of this power or less."
+    },
+    "toughnessMin": {
+     "type": "integer",
+     "description": "A creature of this toughness or more."
+    },
     "other": {
      "type": "boolean",
      "description": "The card that has the ability does not count itself."
@@ -2890,6 +3034,307 @@
    ],
    "additionalProperties": false,
    "description": "The amount counts this special kind of card, so one copy alone does very little."
+  },
+  "deeds": {
+   "type": "object",
+   "properties": {
+    "exhaust": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "explore": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "crime": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "expend": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "warp": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "saddle": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "crew": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "station": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "face_down": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "evidence": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "forage": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "gift": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "bend": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "dilemma": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "leaves_graveyard": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "graveyard": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "descend": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "second_spell": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "second_draw": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "life_change": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "life_gain": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "life_loss": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "scry": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "anyone_discards": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "discard": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "sacrifice": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "tap_theirs": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "burn": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "own_target": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "aimed_spell": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "elsewhere": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "their_turn": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "pick_up": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "own_leaves": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "two_enter": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "counters": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "any_counter": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "built_up": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "modified": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "grown": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "storied": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "no_life": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "additionalProperties": false,
+   "description": "What this card does itself of the deeds that other cards wait for (act in gate): 1 once, 2 again and again. A curated sheet can correct it, and 0 takes a deed away."
   },
   "partners": {
    "type": "object",

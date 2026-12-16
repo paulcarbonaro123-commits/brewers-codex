@@ -1,7 +1,7 @@
 ====================================================================================================
-BREWER'S CODEX   Milestone C3 results   spec v2.2-codex-bridge-cli
+BREWER'S CODEX   Milestone C3 results   spec v2.2.2-gates-and-prose
 ====================================================================================================
-Cards 5460, sets 44, curated cards 35.  Source fingerprint 862c2144-e08a9dee.
+Cards 5460, sets 44, curated cards 49.  Source fingerprint 862c2144-e08a9dee.
 Node v22.23.5, HeadlessChrome/158.0.8127.107 headless, Intel(R) Xeon(R) Processor @ 2.10GHz, 2 cores.
 
 ====================================================================================================
@@ -9,8 +9,8 @@ PASS 1   Everything from before, and the Sheet Link window
 ====================================================================================================
   PASS  all 74 checks of Milestone C2 pass, the 49 of Milestone C1 among them  (RESULT 74 of 74
         checks pass. Details: milestone_c2_results.txt and milestone_c1_results.txt)
-  PASS  the whole page stands in less than 400 ms, also with the new window in it  (from disk 269
-        ms, from disk #TRK-005 261 ms, over http 271 ms, over http #TRK-005 267 ms)
+  PASS  the whole page stands in less than 400 ms, also with the new window in it  (from disk 310
+        ms, from disk #TRK-005 307 ms, over http 315 ms, over http #TRK-005 305 ms)
   PASS  no console message and no page error in any of those visits
   PASS  opened from disk, "Sheet Link" shows the example address with <github-user> already selected
         (a real mouse click on the button in the top bar)
@@ -30,8 +30,8 @@ PASS 1   Everything from before, and the Sheet Link window
         press
   PASS  opened from https://example.github.io the address is filled in, and one click copies the
         finished formula  (the browser was given these files under that address; the window opened
-        in 19 ms)
-  PASS  the window opens in less than 400 ms  (19 ms)
+        in 17 ms)
+  PASS  the window opens in less than 400 ms  (17 ms)
   PASS  the folder address that GitHub's "Visit site" opens leads on to codex.html and keeps the
         card  (https://example.github.io/brewers-codex/#TRK-079)
   PASS  on any other web server it takes that server's address
@@ -82,7 +82,7 @@ PASS 3   curate_codex.js, and every hand-written value
   PASS  it also takes sets without collector numbers and single cards by name, and answers a wrong
         call with a hint  (TRK has the numbers 001 to 306. Nothing is in 400-500.)
   PASS  status counts cards, tier 2 and 3 build-arounds and curated sheets for every set  (Star
-        Trek: 306 cards, 128 build-arounds, 34 curated)
+        Trek: 306 cards, 132 build-arounds, 48 curated)
   PASS  status TRK draws the map of all 306 collector numbers, and every sign on it is right
   PASS  taken out and merged in again, in two halves and in either order, the 12 blue sheets give
         the delivered project byte for byte  (merge writes TRK_overrides.json, builds, and the
@@ -114,22 +114,22 @@ PASS 3   curate_codex.js, and every hand-written value
         compared)
   PASS  with all 90 generated files deleted, one build brings them back byte for byte
   PASS  and 100% of the hand-written values are in the rebuilt page data  (C1: 803 values on 11
-        cards, C2 White: 1,124 on 13, C3 Blue: 1,206 on 12)
+        cards, C2 White: 1,124 on 13, C3 Blue: 1,206 on 12, Phase 3 from Black on: 1,441 on 14)
   PASS  12 sheets from #046 to #090, all of tier 2 or 3, each with a turn sequence, at least four
         rules notes that name their rule, partners, and a near-miss trap  (#047 The Caretaker, #054
         Dominion Saboteur, #061 Gwyndala, #063 H.M.S. Bounty, #067 Jett Reno, #068 Kobayashi Maru
         Scenario, #069 Lieutenant Commander Data, #070 Lt. Cmdr. Geordi La Forge, #074 Mr. Spock,
         #077 Romulan Bird-of-Prey, #079 Scotty, #090 Zefram Cochrane)
   PASS  every rule number on every hand-written sheet exists in the Comprehensive Rules of
-        2026-11-06  (588 citations of 123 rules)
+        2026-11-06  (861 citations of 168 rules)
   PASS  most pinned partners of the new sheets are commons and uncommons  (71 of 90)
   PASS  and so does every rule number that the program itself can print  (72 rules)
   PASS  the folder fits GitHub's upload page in two drags, with .nojekyll and index.html in place 
         (data: 97 files, the rest: 24. The limits are 100 files a drag and 25 MB a file; the largest
         is data/engine_pool.js, 4.3 MB)
-  PASS  the README has the five publishing steps and the scan, merge and status commands for #091 to
+  PASS  the README has the five publishing steps and the scan, merge and status commands for #137 to
         #306, and every file it names exists
-  PASS  every command in the README runs  (16 commands)
+  PASS  every command in the README runs  (15 commands)
   PASS  no price, popularity rank or collection count is in any public file
   PASS  the deck engine event_ledger_v06_2.js is the frozen file, byte for byte
   PASS  and all these tests left the project itself untouched
@@ -138,18 +138,18 @@ PASS 3   curate_codex.js, and every hand-written value
 PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
 ====================================================================================================
   PASS  Southern Air Temple is no engine for Brad Boimler: far below Test of Conviction, and its
-        line names what it needs, a Shrine  (score 64, before 81; place 125 of 660; Test of
+        line names what it needs, a Shrine  (score 64, before 81; place 111 of 659; Test of
         Conviction leads with 86. "Southern Air Temple puts a +1/+1 counter on your whole team. With
         Brad Boimler every one of them gets an extra counter. It only repeats when another Shrine
         you control enters.")
   PASS  Way of the Mentor is no engine for Brad Boimler: far below Test of Conviction, and its line
-        names what it needs, a planeswalker  (score 63, before 77; place 132 of 660; Test of
+        names what it needs, a planeswalker  (score 63, before 77; place 117 of 659; Test of
         Conviction leads with 86. "Way of the Mentor puts a loyalty counter on each planeswalker you
         control each time you gain life. With Brad Boimler 1 becomes 2. Of these two cards only Way
         of the Mentor makes a planeswalker. Brad Boimler attacks with lifelink, so one swing does
         both jobs.")
   PASS  Lyra, Archangel of Dawn is no engine for Brad Boimler: far below Test of Conviction, and its
-        line names what it needs, an Angel  (score 66, before 80; place 101 of 660; Test of
+        line names what it needs, an Angel  (score 66, before 80; place 91 of 659; Test of
         Conviction leads with 86. "Lyra puts a +1/+1 counter on each Angel you control each time you
         gain life. With Brad Boimler 1 becomes 2. Of these two cards only Lyra is an Angel. Brad
         Boimler attacks with lifelink, so one swing does both jobs.")
@@ -162,7 +162,7 @@ PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
         counter.")
   PASS  read a second time by other rules: every trigger that waits for a special kind of card hands
         that condition to all its offers  (143 such triggers on 140 cards, 162 offers)
-  PASS  and every bonus that only reaches a special kind of card says so  (135 such lines on 131
+  PASS  and every bonus that only reaches a special kind of card says so  (136 such lines on 132
         cards)
   PASS  where a bonus names two kinds it is read right: "artifact creature and/or Vehicle" is
         special, "creature or Vehicle" is anybody  (29 lines)
@@ -171,17 +171,17 @@ PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
   PASS  all the kinds that the report names are covered  (Shrine 6, Cave 2, Room 16, Town 2, Mount
         8, Lesson 11, Spacecraft 3 cards)
   PASS  where neither card brings the special kind, an engine that waits for it counts for no more
-        than a one-time effect  (48,064 pairs of 237 cards from the whole pool and 230 partners:
-        1,361 handshakes, 617 of them lower than without the condition)
-  PASS  and nobody is told to feed an ability that has nothing to work on  (8,933 pairs with the 45
+        than a one-time effect  (46,713 pairs of 237 cards from the whole pool and 225 partners:
+        1,313 handshakes, 581 of them lower than without the condition)
+  PASS  and nobody is told to feed an ability that has nothing to work on  (8,974 pairs with the 45
         cards whose payoff needs a special kind besides its fuel)
   PASS  where it does, nothing is lost: a Shrine card next to a Shrine scores as if there were no
-        condition  (4,140 pairs, 505 handshakes)
-  PASS  every line that rests on such an ability names the kind of card it needs  (443 of 10,950
+        condition  (3,980 pairs, 549 handshakes)
+  PASS  every line that rests on such an ability names the kind of card it needs  (409 of 10,167
         handshakes rest on one)
   PASS  the Sketchpad completes Boimler, Troi and Tribbles without a Shrine, and without any other
         card that lives on a subtype the pins do not bring  (4 Brad Boimler: 4 Oberth-Class
-        Starship, 4 Ajani's Pridemate, 4 Class-F Shuttlecraft; 4 Deanna Troi: 4 Dalkovan Packbeasts,
+        Starship, 4 Ajani's Pridemate, 4 Contested Game Ball; 4 Deanna Troi: 4 Dalkovan Packbeasts,
         3 Release the Dogs, 4 Envoy of Okinec Ahau; 4 Troubling Tribbles: 4 Kinsbaile Aspirant, 4
         Vanguard of the Rose, 4 Reroute Systems; 2 Deanna Troi + 2 Troubling Tribbles: 4 Kinsbaile
         Aspirant, 2 Okoye, Dora Milaje Leader, 4 Reroute Systems)
@@ -192,6 +192,70 @@ PASS 4   Cards that wait for a Shrine, an Angel or another special kind of card
   PASS  in Chrome, Boimler's page shows none of the three, in Giant-Killer mode or without it, and
         its 60-card list has no Shrine  (first in the list: Test of Conviction, Zefram Cochrane,
         Warp Pioneer, Ajani's Pridemate, Unflinching Hortimancer)
+
+====================================================================================================
+PASS 5   Cards that wait for a mechanic or a size, and the words on the sheet (v2.2.2)
+====================================================================================================
+  PASS  no row of Block 2 says just "Then.", and no outcome is left inside a condition  (11,959 rows
+        of 5,460 cards)
+  PASS  every condition and every effect is a piece of the printed text, and no condition stops in
+        the middle of a sentence  (643 conditions)
+  PASS  put back together, condition and effect give the printed sentence again, for every "Then if
+        ..." in the pool  (43 sentences on 42 cards, such as Fabled Passage, Brass's Tunnel-Grinder,
+        Claim Jumper)
+  PASS  a modal card is described as it is played: spells and Spree cards as you cast them, "as it
+        enters" only for permanents that ask as they enter  (247 modal cards on Elim Garak's list:
+        154 spells, 20 of them with Spree, 37 permanents that ask as they enter, 32 that ask later)
+  PASS  every printed line that waits for a mechanic or a size hands that condition to all its
+        offers  (410 lines, 442 offers. Cards: power 4 and more 25, power 2 and less 10, counters on
+        creatures 20, life gain 45, station 44, discard 10, cards leaving the graveyard 23,
+        descended 10, threshold and delirium 31, second card 27, crime 22, second spell 25, scry 7,
+        expensive spells 20, total power 10, void 13, expend 10, saddle 27, explore 2, turned face
+        up 5, exhaust 4, dilemma 7, evidence 2)
+  PASS  and a Vehicle that pays out in an attack waits for its crew  (10 Vehicles)
+  PASS  mechanics that neither card brings are no engine any more, and the sentence names what is
+        missing  (Tactical Officer for Brad Boimler 77 -> 45, Hologram Janeway for Brad Boimler 75
+        -> 39, Wilderland Scrounger for Brad Boimler 71 -> 37, Blazing Bomb for Brad Boimler 62 ->
+        34, Vadmir for Brad Boimler 61 -> 33, Adrenaline Jockey for Brad Boimler 58 -> 30, Nicanzil
+        for Brad Boimler 45 -> 20, Insatiable Skittermaw for Brad Boimler 60 -> 29, Byway Barterer
+        for One Last Job 44 -> 25, Kavaron for Cauldron of Essence 73 -> 32, Seraphic Steed for
+        Cauldron of Essence 73 -> 32, Careening Mine Cart for Gold Rush 79 -> 40, Irreverent Gremlin
+        for Captain Howler 72 -> 33, Cosmogrand Zenith for Elim Garak 76 -> 30)
+        Brad Boimler + Tactical Officer: "Tactical Officer puts a +1/+1 counter on itself. With Brad
+        Boimler 1 becomes 2. Attacking taps Brad Boimler, and you stack the triggers so its bonus
+        comes first. That only works when you attack while creatures you control have total power 8
+        or greater, and neither card brings much power."
+        Brad Boimler + Vadmir: "Vadmir puts a +1/+1 counter on itself. With Brad Boimler 1 becomes
+        2. That only works when you commit a crime, and neither card targets an opponent or
+        something of theirs."
+        Brad Boimler + Adrenaline Jockey: "Adrenaline Jockey puts a +1/+1 counter on itself. With
+        Brad Boimler 1 becomes 2. That only works when you activate an exhaust ability, and neither
+        card has an exhaust ability."
+  PASS  eerie, a condition since v2.2-gate-fix, still waits for an enchantment or a Room  (14 cards)
+  PASS  in the whole pool: where nobody sees to the mechanic, the ability counts for less than a
+        one-time effect  (65,892 pairs of 1000 cards with 551 that wait, 450 lines rest on such an
+        ability. On average they fell from 58 to 29 points)
+  PASS  and every one of those lines says in plain words what is missing  ("That only works when
+        ..., and neither card ...")
+  PASS  no line says "neither card ..." when the printed text of one of them does just that  (2,311
+        such lines read against both cards)
+  PASS  where the deck is built around the same thing, nothing is lost: a crime card next to a crime
+        card scores as if there were no condition  (1,936 pairs, 305 lines)
+  PASS  and the build finds the cards that supply a mechanic: exhaust, explore and scry agree with
+        the second reader on all 5,460 cards  (exhaust 36, explore 26, scry 251)
+  PASS  a deck of small tokens gets no payoff for power 4 or greater  (2 Deanna Troi + 2 Troubling
+        Tribbles: 4 Kinsbaile Aspirant, 2 Okoye, Dora Milaje Leader, 4 Reroute Systems, 2 Lita,
+        Little Orphan Amphibian)
+  PASS  120 of 120 random lists hold no card that waits for a mechanic or a size which the deck does
+        not bring  (87 cards that wait for one joined, each with a pin or at least six cards in the
+        list that see to it)
+  PASS  fresh pages of such cards stand in less than 400 ms in headless Chrome  (36 loads of 12
+        cards: median 251 ms, slowest 284 ms)
+  PASS  on the page, too, every row of those cards shows its outcome in the Effect column  (63
+        cards, 213 rows, median 38 ms a card)
+  PASS  without a console message or a page error
+  PASS  event_ledger_v06_2.js and codex.html are byte for byte the files of v2.2-gate-fix  (whoever
+        changes the page on purpose puts its new fingerprint into this check)
 
 ====================================================================================================
 WHAT WAS TESTED WHERE
@@ -248,7 +312,7 @@ CHANGED AFTER MILESTONE C3, on December 15, 2026
     cost or an "if" asks for, per is the kind that an amount counts, and when is the trigger of a
     bonus whose filter only reaches a special kind. On a want, reach names the kind that the payoff
     goes to, and gate what the payoff takes besides its fuel. codex_schema.json explains all of
-    them. 447 cards have at least one of them.
+    them. 990 cards have at least one of them.
   Matcher: a condition counts as met when the card on the page is such a card, makes one or asks
     for them, or when the partner sees to it by itself. Otherwise the steady part is worth nothing,
     only what always works is scored, and the line names the kind of card that is needed. The same
@@ -268,6 +332,41 @@ CHANGED AFTER MILESTONE C3, on December 15, 2026
     Kruphix, Mornsong Aria, Bandit's Talent, Lord Skitter's Blessing). Inspired Tethermage counts
     loyalty counters and shares nothing with a +1/+1 counter deck, and Hare Apparent counts only
     other copies of itself.
+
+====================================================================================================
+CHANGED IN v2.2.2, on December 15, 2026
+====================================================================================================
+  Conditions: gate, per and reach can now also name something you have to do (act: a crime, an
+    exhaust ability, the second spell of a turn and 39 more) or a size (powerMin, powerMax,
+    toughnessMin, totalPower, totalToughness, mvMin). 556 cards have at least one such condition.
+    signals.acts lists what each card does itself, 1 once and 2 again and again. codex_schema.json
+    explains all of it, and a curated sheet can correct it.
+  Matcher: when neither of two cards sees to it, the ability counts for about half of a one-time
+    effect, never as an engine, and the sentence says what is missing. When the card on the page is
+    built around the same thing, nothing changes. The channels for rescues, loopholes and shared
+    fuel leave such an ability out altogether. A payoff that is only met by one of the two cards
+    says so as well ("Explorer's Cache works only if that creature has a +1/+1 counter on it").
+  Sketchpad: a card that waits for a rare mechanic (exhaust, explore, turning cards face up,
+    dilemmas, evidence, forage, gifts, bending, tapping their creatures) joins only when a pin
+    brings it. One that waits for something common joins when a pin or at least six cards in the
+    list see to it.
+  Block 2: every "Then if ..." is split where the condition ends, so the Effect column holds the
+    outcome. The same goes for lines behind an ability word ("Descend 4", flavor names), for
+    triggers that were cut at a comma inside a card's name or a number (The Millennium Calendar),
+    and for four Spacecraft whose trigger stood in the Effect column (D-7 Battle Cruiser, Dawnsire,
+    Entropic Battlecruiser, Synthesizer Labship).
+  Modal cards: the sentence says when you choose. Spells and Spree cards as you cast them,
+    permanents as they enter only if their text says so. Momo, Playful Pet asks as it leaves the
+    battlefield, and three cards ask when you use an ability.
+  Twelve cards changed their tier with that. Up to 2: Beckett Mariner, D-7 Battle Cruiser,
+    Dawnsire, Malamet Veteran, Spider-Man India, Starving Revenant, Stinging Cave Crawler,
+    Synthesizer Labship and Wanderwine Farewell. Up to 3: Omnivorous Flytrap and Turtle Van. Down to
+    2: Sothera, which goes away when it pays out.
+  Found on the way: Infinite Guideline Station lost its station ability and the card Manifest
+    Dread its whole effect, because both share words with their own name. Luxurious Locomotive's
+    crew line was not read. Beastie Beatdown and Longstalk Brawl help one creature, not the whole
+    team. "Creatures entering feed both" no longer pairs a payoff for power 4 or greater with one
+    for power 2 or less.
 
 ====================================================================================================
 THE TRIAGE   Star Trek #046 to #090, the blue cards
@@ -651,16 +750,16 @@ REFUSED   black.json has 1 problem. Nothing was written.
 ====================================================================================================
 node curate_codex.js status TRK
 ====================================================================================================
-STATUS   TRK, spec v2.2-codex-bridge-cli
+STATUS   TRK, spec v2.2.2-gates-and-prose
 
   set    cards  tier 2-3   curated  2-3 curated
-  TRK      306       128        34         23%
+  TRK      306       132        48         33%
 
   TRK by collector number.  C curated   ! tier 2 or 3, automatic sheet   . tier 0 or 1, automatic sheet
 
   #001  CCCCCCCCCC CCCC.C.... !..C..C.CC .!....CC.. C!...!C!..
-  #051  .!!C...... C.C...CCCC ..!C!.C.C! ...!..!..C !!!.!!.!!.
-  #101  .!...!.!!! .!!.!..!.! !!.....!!. !...!!!..! !!!.....!!
+  #051  .!!C...... C.C...CCCC ..!C!.C.C! ...!..!..C !!!.!C.C!.
+  #101  .C...C.CCC .CC.!..!C! !C.....C!. !C..C!!!.! !!!.!...!!
   #151  ..!......! ..!..!...! !..!....!. ....!!!!.. ....!!....
   #201  !!.!!!..!. !.!.!!!!.. !...!.!.!. !.!..!!!!! .!!!!.!.!!
   #251  !!.!!!.... ..!.!.!!.. ..!....... .......... ......!...
@@ -669,10 +768,10 @@ STATUS   TRK, spec v2.2-codex-bridge-cli
   #001-045  White: 45 cards, 22 curated, 21 of tier 2 or 3, automatic so far: 21, 32, 42
   #046-090  Blue: 45 cards, 12 curated, 21 of tier 2 or 3, automatic so far: 46, 48, 52, 53, 73, 75, 80, 84,
             87
-  #091-136  Black: 46 cards, 0 curated, 24 of tier 2 or 3, automatic so far: 91, 92, 93, 95, 96, 98, 99,
-            102, 106, 108, 109, 110, 112, 113, 115, 118, 120, 121, 122, 128, 129, 131, 135, 136
-  #137-181  Red: 45 cards, 0 curated, 15 of tier 2 or 3, automatic so far: 137, 140, 141, 142, 143, 149,
-            150, 153, 160, 163, 166, 170, 171, 174, 179
+  #091-136  Black: 46 cards, 14 curated, 26 of tier 2 or 3, automatic so far: 91, 92, 93, 95, 99, 115, 118,
+            120, 121, 129, 131, 136
+  #137-181  Red: 45 cards, 0 curated, 17 of tier 2 or 3, automatic so far: 137, 138, 140, 141, 142, 143,
+            145, 149, 150, 153, 160, 163, 166, 170, 171, 174, 179
   #182-225  Green: 44 cards, 0 curated, 20 of tier 2 or 3, automatic so far: 185, 186, 187, 188, 195, 196,
             201, 202, 204, 205, 206, 209, 211, 213, 215, 216, 217, 218, 221, 225
   #226-258  Multicolor: 33 cards, 0 curated, 21 of tier 2 or 3, automatic so far: 227, 229, 231, 233, 236,
@@ -681,5 +780,5 @@ STATUS   TRK, spec v2.2-codex-bridge-cli
   #275-306  Land: 32 cards, 0 curated, 1 of tier 2 or 3, automatic so far: 297
 
 ====================================================================================================
-RESULT   74 of 74 checks pass.
+RESULT   93 of 93 checks pass.
 ====================================================================================================
