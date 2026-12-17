@@ -1,0 +1,4627 @@
+{
+  "spec": "v2.0-codex-signals",
+  "layer": "curated",
+  "set": "FRA",
+  "about": "Hand-written notes for FRA. Entries here win over seed_overrides.json and over the automatic layer. Add to them with: node curate_codex.js merge patch.json",
+  "cards": {
+    "FRA-blossom-blessed-angel": {
+      "name": "Blossom-Blessed Angel // Seed Suture",
+      "oracleHash": "b3d48a96",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 2/4 flier with vigilance that brings a second spell along: one mana for a +1/+1 counter and 1 life. The spell is there once for each time that she gets prepared.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "lifegain",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Danitha or Lyra. Both are paid for what the Angel brings along."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast the Angel. With vigilance she attacks and still blocks."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Seed Suture for one mana on a creature of yours: a counter, 1 life, and with Danitha a card. Four mana are left."
+          },
+          {
+            "step": "After that",
+            "play": "Send her away and back, or pay for Skycoach Waypoint. Each time the spell is there again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 3,
+          "strategicRole": "The second spell. She arrives with it, and you may pay for it in any later main phase."
+        },
+        {
+          "abIndex": 4,
+          "face": "back",
+          "strategicRole": "One mana, white or green. Cast it when it pays twice."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "one_spell_per_arrival",
+            "severity": 2,
+            "note": "The spell is there once. After that she is a plain 2/4 flier until something prepares her again."
+          },
+          {
+            "flag": "the_spell_leaves_with_her",
+            "severity": 1,
+            "note": "If she leaves before you cast it, Seed Suture is gone."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Away and back is a new spell",
+          "explanation": "Exile her and return her, or pick her up and cast her again. She is a new object and enters prepared, so Seed Suture is there once more.",
+          "rules": [
+            "400.7",
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A real cast from exile",
+          "explanation": "You cast the copy, you don't just get its effect. So it counts for cards that wait for a spell, for a second spell, or for a spell from exile.",
+          "rules": [
+            "723.3c",
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A token copy comes prepared, too",
+          "explanation": "A token that enters as a copy of her enters prepared as well, and the small spell is copied with her. It brings its own Seed Suture.",
+          "rules": [
+            "707.2",
+            "723.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One spell at a time",
+          "explanation": "While she is prepared, nothing can prepare her again. Cast Seed Suture first, and only then use Skycoach Waypoint.",
+          "rules": [
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "There is no trigger to double",
+          "explanation": "\"Enters prepared\" is not a triggered ability. A card that repeats triggers brings no second spell.",
+          "rules": [
+            "603.6d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the Angel. Unlike an Adventure, the small spell is never cast from there.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Whoever has her has the spell",
+          "explanation": "If they kill her before you cast it, the copy in exile is gone. If they steal her, only they may cast it.",
+          "rules": [
+            "723.3c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Danitha, Sword of Hope",
+            "score": 93,
+            "reason": "Seed Suture is a spell that targets your creature. For one mana you get a counter, 1 life and a card.",
+            "rules": [
+              "601.2c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lyra, Archangel of Dawn",
+            "score": 91,
+            "reason": "Seed Suture gives one Angel a counter, and the 1 life puts one more on each Angel you control.",
+            "rules": [
+              "119.9"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Flickering Hound",
+            "score": 90,
+            "reason": "Each creature spell sends her away and back. Seed Suture is ready again for one mana.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Colleen Wing, Street Samurai",
+            "score": 88,
+            "reason": "Each Seed Suture on a creature of yours is a +1/+1 counter on her and a scry.",
+            "rules": [
+              "601.2c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 87,
+            "reason": "A land that prepares her for {3}. With Seed Suture that is four mana for a counter and 1 life, every turn.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Daydream",
+            "score": 86,
+            "reason": "One mana: she comes back prepared and with a +1/+1 counter. Flashback does it a second time.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Graduation Day",
+            "score": 84,
+            "reason": "Any sorcery that targets a creature is one more counter. Seed Suture is one of them.",
+            "rules": [
+              "115.1a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Youthful Valkyrie",
+            "score": 83,
+            "reason": "Each time she comes back another Angel arrives, and the Valkyrie grows.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rescue Girl, First Responder",
+            "score": 81,
+            "reason": "She returns the Angel to your hand each turn. Five mana cast both parts again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Biblioplex Tomekeeper",
+            "score": 78,
+            "reason": "A common that prepares her as it arrives. Cast Seed Suture before that.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Emergency Phytomedic // Seed Suture",
+            "score": 89,
+            "reason": "The same small spell on a creature for one mana. Two copies of it are two counters and 2 life.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Lwaxana Troi, Charming Guest",
+            "title": "Nothing that she could repeat",
+            "reason": "She makes a triggered ability trigger again. \"Enters prepared\" is none, so there is no second spell.",
+            "rules": [
+              "603.6d"
+            ]
+          },
+          {
+            "name": "Doc Aurlock, Grizzled Genius",
+            "title": "Nothing left to save",
+            "reason": "With him a spell from exile costs {2} less. But Seed Suture costs one colored mana, and he takes away generic mana only.",
+            "rules": [
+              "118.7a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-enlightened-confidant": {
+      "name": "Enlightened Confidant",
+      "oracleHash": "0b481d94",
+      "telemetry": {
+        "primaryWindow": "end_step",
+        "ceilingTier": 2,
+        "ceilingReason": "One card more in each of your turns in which you gain life. A land always comes along, and any other card does if its mana value is no greater than the life you gained.",
+        "archetypeLanes": [
+          {
+            "laneId": "lifegain",
+            "seat": "hero"
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Hinterland Sanctifier."
+          },
+          {
+            "step": "Turn 2",
+            "play": "The Confidant. The Sanctifier gains 1 life as it arrives, so it looks at the first card at the end of this very turn."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Two creatures are 2 life. A land or a card for up to two mana goes to your hand."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Let it attack when that is safe. Lifelink adds 2 life, and cards for three or four mana come along as well."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The fuel. Each hit pays for the second line."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Any life that you gained in your turn turns it on, and the amount decides how big the card may be."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 3,
+            "note": "One toughness, and it wins long games. They will aim at it first."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_life_every_turn",
+            "severity": 2,
+            "note": "Without life that you gained in your own turn nothing happens at the end of it."
+          },
+          {
+            "flag": "small_life_small_card",
+            "severity": 1,
+            "note": "With 1 life only lands and one-drops come along. Leave a better card on top, or bury it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A land always fits",
+          "explanation": "A land has mana value 0, so 1 life is enough. With 24 lands in 60 cards that is two looks out of five.",
+          "rules": [
+            "202.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Gain more in response",
+          "explanation": "The size is checked as the ability resolves. If you have gained 1 life already, eat a Food while it waits, and a bigger card fits.",
+          "rules": [
+            "603.4",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An X costs nothing there",
+          "explanation": "In the graveyard X counts as 0. Guiding Hydra has mana value 1 there, so 1 life brings it to your hand.",
+          "rules": [
+            "202.3e",
+            "107.3g"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Down and up again",
+          "explanation": "The card goes to your graveyard and leaves it at once. Cards that wait for either of the two are paid in each of your turns.",
+          "rules": [
+            "701.25a",
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Blocked is fine, too",
+          "explanation": "Lifelink counts damage to a blocker as well. The Confidant gains 2 life even if it never gets through.",
+          "rules": [
+            "702.15b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not at the end of their turn",
+          "explanation": "It looks at your end step only. Life that you gain in their turn doesn't count for it.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late is too late",
+          "explanation": "If you have gained no life as your end step begins, the ability doesn't trigger at all. Life that comes after that doesn't help.",
+          "rules": [
+            "603.4"
+          ]
+        }
+      ],
+      "signals": {
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "life_gain",
+              "weight": 3
+            }
+          ]
+        },
+        "acts": {
+          "leaves_graveyard": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 95,
+            "reason": "One mana on turn 1, and every creature after it is 1 life. The Confidant looks at a card from turn 2 on.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani Resolute",
+            "score": 92,
+            "reason": "His first ability gains 1 life in each of your turns. So the Confidant never sleeps.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Compassionate Healer",
+            "score": 90,
+            "reason": "Attack with it: 1 life and scry 1. You see the top card before the Confidant does, and a bad one goes to the bottom.",
+            "rules": [
+              "701.22a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 88,
+            "reason": "1 life for each creature that arrives, on a flier for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Moment of Triumph",
+            "score": 83,
+            "reason": "One mana in an attack: the Confidant hits for 4, and together that is 6 life. Nearly every card fits then.",
+            "rules": [
+              "702.15b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spirit Mascot",
+            "score": 80,
+            "reason": "Each card that the Confidant puts into your hand has left your graveyard. That is a +1/+1 counter in each of your turns.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shardmage's Rescue",
+            "score": 89,
+            "reason": "One mana with flash: hexproof for the turn, and from then on the Confidant is a 3/2.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Medic's Kitesail",
+            "score": 86,
+            "reason": "It flies over the blockers, and each attack is 1 life by itself. So the life comes even on a slow turn.",
+            "direction": "fixes_me",
+            "flaw": "needs_life_every_turn"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Angel of Vitality",
+            "score": 90,
+            "reason": "Each gain is 1 greater. One creature next to the Sanctifier is 2 life then, and two-drops come along.",
+            "rules": [
+              "119.10"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ajani's Pridemate",
+            "score": 88,
+            "reason": "The same small life gains make it bigger each time, so they have two threats to answer.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lyra, Archangel of Dawn",
+            "score": 87,
+            "reason": "What feeds the Confidant feeds her. Each life gain is a counter on every Angel you control.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Dryad Militant",
+            "title": "Your own spells go to exile",
+            "reason": "It exiles every instant and sorcery on the way to a graveyard. The Confidant never put that card there, so it stays in exile.",
+            "rules": [
+              "614.6"
+            ]
+          },
+          {
+            "name": "Rest in Peace",
+            "title": "No graveyard, no card",
+            "reason": "Whatever you surveil away goes to exile instead. The Confidant puts nothing into your hand any more.",
+            "rules": [
+              "614.6"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Confidant is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-flickering-hound": {
+      "name": "Flickering Hound",
+      "oracleHash": "aa4f8228",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each creature spell after it repeats the arrival of a creature that you already have. Cheap creatures pay best, because every single one counts.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Helpful Hunter: a card now, and the best target for later."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Inspiring Overseer: 1 life and one more card."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast the Hound. Its own arrival triggers nothing yet."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Starfield Shepherd for {1}{W}: the Hound repeats the Hunter, and the Shepherd finds a one-drop. Cast that one for {W}: the Shepherd comes back, finds the next one, and now it stays."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It triggers as you cast, so the new creature is still on its way and can't be the target."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_a_board_first",
+            "severity": 2,
+            "note": "It needs another creature with a good arrival. On an empty table it is a 2/2 for four mana."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A warped creature stays",
+          "explanation": "Cast a creature for its warp cost, then cast one more. The Hound returns the first one as a new object, and the order to exile it at the end step finds nothing.",
+          "rules": [
+            "702.185a",
+            "603.7c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Out of reach of their removal",
+          "explanation": "Cast a creature with flash in response to a removal spell. The Hound blinks the creature that they aim at, and the spell has nothing left to hit.",
+          "rules": [
+            "400.7",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "First the old one, then the new one",
+          "explanation": "The trigger resolves before the creature spell does, and it comes even if they counter that spell. The new creature is not in play yet.",
+          "rules": [
+            "603.3",
+            "601.2i"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Prepared once more",
+          "explanation": "A creature that enters prepared comes back prepared. Emergency Phytomedic has its Seed Suture ready again for one mana.",
+          "rules": [
+            "723.3c",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Blocked, but nobody bleeds",
+          "explanation": "Cast a creature with flash after blocks and blink your own blocker. It has left combat, but the attacker stays blocked and deals no damage without trample.",
+          "rules": [
+            "506.4",
+            "510.1c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens are gone for good",
+          "explanation": "A token that is exiled doesn't come back. Choose a creature card, or no target at all.",
+          "rules": [
+            "111.8"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Everything on it is lost",
+          "explanation": "The creature comes back without its counters, Auras and Equipment.",
+          "rules": [
+            "400.7"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "flicker",
+            "src": 1,
+            "what": {
+              "types": [
+                "creature"
+              ]
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Helpful Hunter",
+            "score": 94,
+            "reason": "A card for each creature spell that you cast.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hare Apparent",
+            "score": 91,
+            "reason": "Each further Hare blinks one that is there already. It counts the others again and makes that many Rabbits.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspiring Overseer",
+            "score": 90,
+            "reason": "1 life and a card each time, and the body flies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nurturing Pixie",
+            "score": 88,
+            "reason": "Blinked, it picks up another small creature and grows. Cast that one again, and the next round starts.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 86,
+            "reason": "With flash you get the blink in their turn, too, and two bodies on top.",
+            "rules": [
+              "702.8a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Novice Inspector",
+            "score": 84,
+            "reason": "One mana for the trigger, and a Clue each time that the Hound repeats it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Emergency Phytomedic // Seed Suture",
+            "score": 82,
+            "reason": "One white mana for a creature that is prepared again after each blink.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Teyo, Lightshield Expert",
+            "score": 91,
+            "reason": "He is a creature spell with flash. The Hound saves another creature, and Teyo gives the Hound hexproof and a counter.",
+            "rules": [
+              "702.8a",
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Starfield Shepherd",
+            "score": 95,
+            "reason": "It finds a one-drop. Cast that one, and the Shepherd comes back, finds the next one and stays in play. That goes on for {W} each.",
+            "rules": [
+              "702.185a",
+              "603.7c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Knight Luminary",
+            "score": 89,
+            "reason": "Two mana with warp: a 3/2 and a Soldier. Blink it, and it stays and brings one more Soldier.",
+            "rules": [
+              "702.185a",
+              "603.7c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mighty Mutanimals",
+            "score": 87,
+            "reason": "Each blink is an arrival, so a +1/+1 counter. Blink the Mutanimals themselves for one more 2/2.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Guiding Hydra",
+            "title": "The second time X is 0",
+            "reason": "It comes back without being cast, so it has no counters. A 1/0 dies at once.",
+            "rules": [
+              "107.3m",
+              "704.5f"
+            ]
+          },
+          {
+            "name": "Overlord of the Mistmoors",
+            "title": "Not a creature yet",
+            "reason": "Cast for its impending cost it is no creature while it has time counters. The Hound can't target it before the last one is gone.",
+            "rules": [
+              "702.176a"
+            ]
+          },
+          {
+            "name": "Leonardo, Leader in Blue",
+            "title": "Nobody sneaked him in",
+            "reason": "His bonus asks whether his sneak cost was paid. The Hound returns him without a cast, so nothing happens.",
+            "rules": [
+              "400.7",
+              "603.4"
+            ]
+          },
+          {
+            "name": "Sun-Blessed Healer",
+            "title": "The kicker is gone",
+            "reason": "It returns a card only if it was kicked. The Hound returns it without a cast, so nobody paid the kicker.",
+            "rules": [
+              "400.7",
+              "603.4"
+            ]
+          },
+          {
+            "name": "Triceraton Commander",
+            "title": "No X, no Dinosaurs",
+            "reason": "It brings X of them. The Hound returns it without a cast, so X is 0.",
+            "rules": [
+              "107.3m"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Hound is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-germinate-recruits": {
+      "name": "Germinate Recruits",
+      "oracleHash": "d273508d",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Three mana for a 2/2 for each life that you have gained in the turn, at any time. With 4 life that is 8 power at instant speed.",
+        "archetypeLanes": [
+          {
+            "laneId": "lifegain",
+            "seat": "finisher"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Hinterland Sanctifier."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Lifecreed Duo."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Tinker's Tote. Its two Gnomes are 4 life with both of them in play."
+          },
+          {
+            "step": "Turn 4, in their end step",
+            "play": "Sacrifice the Tote for {W}: 3 life. Germinate Recruits makes three Cadets, and those are 6 life more."
+          },
+          {
+            "step": "Turn 5",
+            "play": "The Cadets attack at once."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The finish. X is read as the spell resolves, so everything that you gain before that counts."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_life_first",
+            "severity": 3,
+            "note": "Without life that you gained in the same turn it does nothing. Plan the life and the spell together."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Nothing is taken off",
+          "explanation": "It counts what you gained, not what is left of it. Gain 4 and lose 6 in the same turn, and you still get four Cadets.",
+          "rules": [
+            "119.3",
+            "608.2i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Eat in response",
+          "explanation": "Cast it first. While it waits, sacrifice Tinker's Tote or a Food, and the new life counts as well.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second one is twice as big",
+          "explanation": "With Hinterland Sanctifier in play every Cadet is 1 life. After 3 life the first spell makes three, and a second one in the same turn makes six.",
+          "rules": [
+            "603.2c",
+            "608.2i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "After the damage",
+          "explanation": "Attack with lifelink and cast it after the damage. The Cadets are untapped and can block in their turn.",
+          "rules": [
+            "702.15b",
+            "510.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A surprise before blocks",
+          "explanation": "Cast it in their turn, after they have declared attackers. Each life that you gained in that turn is a 2/2 blocker.",
+          "rules": [
+            "117.1a",
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Zero life, zero Cadets",
+          "explanation": "If you have gained nothing in this turn, the spell resolves and makes nothing.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Each turn counts by itself",
+          "explanation": "Life from your own turn is worth nothing in theirs. Gain it and cast the spell in the same turn.",
+          "rules": [
+            "608.2i"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tinker's Tote",
+            "score": 95,
+            "reason": "{W} and the Tote are 3 life at any time. So four mana make three Cadets, and its two Gnomes are there already.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Battle Menu",
+            "score": 94,
+            "reason": "4 life for two mana, as an instant. Together that is four Cadets for five mana, in their turn if you like.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 92,
+            "reason": "1 life for each creature that arrives. The Cadets themselves are the life for the next copy.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 89,
+            "reason": "1 life for each creature, on a flier. Next to the Sanctifier each creature is 2 life.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Carrot Cake",
+            "score": 86,
+            "reason": "Sacrifice it for {2}: 3 life, and one more Rabbit arrives. With a Sanctifier that is 4 life.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani's Pridemate",
+            "score": 85,
+            "reason": "With a Sanctifier in play each Cadet is a life gain of its own, and a counter on the Pridemate.",
+            "rules": [
+              "603.2c",
+              "119.9"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gideon's Memorial",
+            "score": 82,
+            "reason": "Every Cadet is a 3/2 with vigilance.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Restoration Magic",
+            "score": 88,
+            "reason": "With {1} more it gains 3 life and saves a creature of yours, all at instant speed.",
+            "direction": "fixes_me",
+            "flaw": "needs_life_first"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Angel of Vitality",
+            "score": 90,
+            "reason": "Each gain is 1 greater. One creature next to the Sanctifier is 2 life then. With many small gains X is twice as high.",
+            "rules": [
+              "119.10"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Resplendent Angel",
+            "score": 84,
+            "reason": "5 life in one turn are five Cadets and a 4/4 Angel as well.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Beza, the Bounding Spring",
+            "title": "Only if you are behind",
+            "reason": "Its 4 life come only while an opponent has more life than you. A deck that gains life is seldom behind.",
+            "rules": [
+              "608.2h"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-guiding-hydra": {
+      "name": "Guiding Hydra",
+      "oracleHash": "b0c7d6aa",
+      "telemetry": {
+        "activationMana": 2,
+        "ceilingTier": 3,
+        "ceilingReason": "Each counter that the Hydra gives up is a counter on every other creature you control, in each of your combats. Feed it one counter a turn, and it never stops.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Cheap bodies: Hinterland Sanctifier, Carrot Cake, Hop to It."
+          },
+          {
+            "step": "Turn 4",
+            "play": "The Hydra with X = 3, before combat. It gives up a counter at once, and the other five creatures are a size bigger for good."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Loxodon Battle Priest. From now on its counter goes on the Hydra, and the Hydra passes it on to everybody else."
+          }
+        ],
+        "modes": [
+          {
+            "src": 1,
+            "label": "X = 2",
+            "mana": 2,
+            "window": "precombat_main"
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The stock. It is the Hydra's toughness as well, so each round makes it smaller."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It asks for no attack and no tap, so it works in the turn the Hydra arrives."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "dies_to_1dmg_ping",
+            "severity": 2,
+            "note": "Its toughness is the number of its counters, and it loses one in each of your combats."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "runs_dry",
+            "severity": 2,
+            "note": "Without help it works X times. Then it is a 1/0 and dies."
+          },
+          {
+            "flag": "needs_other_bodies",
+            "severity": 2,
+            "note": "On its own it only shrinks. Each creature beside it is one more counter in every round."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two Hydras never run dry",
+          "explanation": "Let the bigger one go first. Each gives up a counter and puts one on the other, so both stay as big as they are. Everybody else gets two counters in each combat.",
+          "rules": [
+            "603.3b",
+            "122.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Feed it first",
+          "explanation": "Loxodon Battle Priest triggers at the same moment. Let its counter go on the Hydra first, and the Hydra passes it on right away.",
+          "rules": [
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Ready on arrival",
+          "explanation": "The trigger needs no attack and no tap. Cast the Hydra before combat, and the first round comes in the same turn.",
+          "rules": [
+            "603.2b",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The last counter counts, too",
+          "explanation": "Take the last one if you like. Everybody else gets a counter first, and only then the Hydra dies as a 1/0.",
+          "rules": [
+            "704.3",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The gift stays",
+          "explanation": "The counters stay on your creatures when the Hydra leaves. It is no bonus that goes away with it.",
+          "rules": [
+            "122.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only a cast brings an X",
+          "explanation": "Blinked, returned from the graveyard or copied, it has X = 0. It arrives as a 1/0 and dies.",
+          "rules": [
+            "107.3m",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Latecomers wait a turn",
+          "explanation": "The round comes as combat begins. A creature that you cast after combat gets its first counter in your next turn.",
+          "rules": [
+            "603.2b",
+            "608.2h"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "counters_placed",
+            "src": 2,
+            "weight": 2,
+            "effect": "more counters to hand out",
+            "counter": "+1/+1",
+            "on": "itself"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Loxodon Battle Priest",
+            "score": 96,
+            "reason": "At each of your combats it puts a counter on the Hydra, just in time. The Hydra hands it to everybody else and never shrinks.",
+            "rules": [
+              "603.3b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 91,
+            "reason": "Three bodies for three mana. In your next combat the Hydra makes 2/2 creatures of them.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Carrot Cake",
+            "score": 89,
+            "reason": "Two Rabbits from one card, one now and one later. Each of them grows in every round.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hare Apparent",
+            "score": 88,
+            "reason": "The more Hares, the more Rabbits. A wide table is all that the Hydra asks for.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 87,
+            "reason": "Four bodies from one card. In your next combat the Hydra makes 2/2 creatures of all four.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Emergency Medical Hologram",
+            "score": 86,
+            "reason": "One mana for a counter on the Hydra and 1 life. In combat that counter becomes one for each other creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Costume Closet",
+            "score": 85,
+            "reason": "It moves its counters onto the Hydra, one in each turn. That is two rounds more, and it refills when a creature with a counter leaves.",
+            "rules": [
+              "122.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Exemplar of Light",
+            "score": 84,
+            "reason": "The Hydra gives it a counter in each of your turns, and it draws a card for that.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Take Up the Shield",
+            "score": 90,
+            "reason": "It saves the Hydra and puts a counter on it. So the answer is one more round as well.",
+            "rules": [
+              "702.12b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Yoshimaru, Beloved Companion",
+            "score": 97,
+            "reason": "The Hydra enters with one counter more, and in each round every other creature gets two instead of one.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Dr. McCoy, Surly Surgeon",
+            "score": 88,
+            "reason": "After one round everybody has a counter, and McCoy saves each of them from one destruction.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Inspiring Paladin",
+            "score": 87,
+            "reason": "From the first round on your whole team has first strike in your turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Flickering Hound",
+            "title": "A second arrival kills it",
+            "reason": "It returns the Hydra without a cast, so X is 0. A 1/0 dies at once.",
+            "rules": [
+              "107.3m",
+              "704.5f"
+            ]
+          },
+          {
+            "name": "Dalkovan Packbeasts",
+            "title": "Too late for the round",
+            "reason": "The three Warriors arrive with the attack, after the Hydra has handed out its counters. At the end of the turn they are gone.",
+            "rules": [
+              "603.2b",
+              "702.181a"
+            ]
+          },
+          {
+            "name": "Delney, Streetwise Lookout",
+            "title": "Too big for her help",
+            "reason": "She repeats triggers of creatures with power 2 or less. The Hydra has that only with its last counter, and then the second trigger finds none.",
+            "rules": [
+              "603.2d"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Hydra is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-repurposed-enforcer": {
+      "name": "Repurposed Enforcer",
+      "oracleHash": "8154bd36",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each attack gives Jace one loyalty for every creature you control. With three creatures one attack pays for a card, and that costs no mana at all.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "A creature for one mana, such as Novice Inspector."
+          },
+          {
+            "step": "Turn 2",
+            "play": "The Enforcer."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Hop to It before combat, then attack. Five creatures are five loyalty for Jace."
+          },
+          {
+            "step": "Still turn 3",
+            "play": "After combat Jace takes three of it and draws a card. Two are left."
+          },
+          {
+            "step": "Turn 4 and later",
+            "play": "Attack again. Jace gets more than he spends, so you draw a card in every turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. The number is counted as the ability resolves, the Enforcer included."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "has_to_attack",
+            "severity": 2,
+            "note": "It has to attack as a 3/2 in every turn. One good blocker stops the plan."
+          },
+          {
+            "flag": "jace_draws_attacks",
+            "severity": 1,
+            "note": "They will attack Jace. Keep one creature at home for him."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Attack first, draw second",
+          "explanation": "Jace needs a main phase. Attack, let him have the loyalty, and use him after combat in the same turn.",
+          "rules": [
+            "606.3",
+            "508.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Three loyalty is a card",
+          "explanation": "Jace can do more than surveil: for three loyalty he draws a card. With three creatures one attack pays for it.",
+          "rules": [
+            "701.71a",
+            "606.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Bodies first",
+          "explanation": "If another attack trigger makes creatures, let it resolve first. With Dalkovan Packbeasts that is three more loyalty.",
+          "rules": [
+            "603.3b",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Killing it comes too late",
+          "explanation": "Once the Enforcer has attacked, the ability no longer needs it. If they kill it in response, Jace still gets one loyalty for each creature that is left.",
+          "rules": [
+            "113.7a",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Doubled, but not twice as good",
+          "explanation": "A card that doubles tokens makes two Jaces, and only one gets the loyalty. The other has 0 and is gone at once.",
+          "rules": [
+            "701.71a",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only the token",
+          "explanation": "A Jace that you cast from a card gets nothing. The loyalty goes on a Jace token, and if you have none, one arrives.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put into the attack is no attack",
+          "explanation": "A creature that enters attacking has never attacked. Nothing triggers then.",
+          "rules": [
+            "508.4"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "once_per_turn",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 94,
+            "reason": "Three bodies for three mana on turn 3. With a one-drop in play the first attack is five loyalty, and after combat Jace draws a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 92,
+            "reason": "It attacks along and brings three Warriors. Let them arrive first, and X is at least five.",
+            "rules": [
+              "603.3b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Healer",
+            "score": 91,
+            "reason": "Jace makes a Cadet for two loyalty. Each attack pays for a new body, and the next attack is worth more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Carrot Cake",
+            "score": 88,
+            "reason": "A Rabbit now and one later. Each of them is one more loyalty in every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 87,
+            "reason": "Four bodies from one card. With the Enforcer X is at least five.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Novice Inspector",
+            "score": 84,
+            "reason": "A body on turn 1, and a Clue for later.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Annex",
+            "score": 78,
+            "reason": "With Jace in play it enters untapped, so white and blue fit together.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Academic Ascent",
+            "score": 89,
+            "reason": "For a turn the Enforcer flies as a 5/4, and Jace gets two loyalty more.",
+            "direction": "fixes_me",
+            "flaw": "has_to_attack"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 86,
+            "reason": "Only one creature can attack Jace in each combat. One blocker at home is enough then.",
+            "rules": [
+              "508.1c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "jace_draws_attacks"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Windcrag Siege",
+            "score": 82,
+            "reason": "Choose Mardu, and the trigger comes twice. Three creatures are six loyalty from one attack.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Saheeli, Consul of Oversight",
+            "score": 85,
+            "reason": "Jace surveils for one loyalty, and she makes a Thopter. That is one more body for the next attack.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Inspired Tethermage",
+            "score": 83,
+            "reason": "Whenever Jace gets loyalty, the Tethermage gets a +1/+1 counter.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Theorist, Jace Beleren",
+            "title": "The card is not the token",
+            "reason": "Empower Jace puts its counters on a Jace token. The Theorist is a card, so he gets nothing.",
+            "rules": [
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Exalted Sunborn",
+            "title": "Two Jaces, one survivor",
+            "reason": "It makes two tokens, but only one of them gets the loyalty. The other has 0 and goes to the graveyard.",
+            "rules": [
+              "701.71a",
+              "704.5i"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Enforcer is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-ajani-resolute": {
+      "name": "Ajani Resolute",
+      "oracleHash": "670c4083",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Each life gain is a loyalty for him and a +1/+1 counter on every Pridemate that he has made. His first ability gains 1 life by itself, so he grows in each turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Liliana the Faultless. With Hinterland Sanctifier, a common, all of this comes a turn later."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Ajani. She sees him arrive, and that is 1 life. Use his 0, and he has four loyalty."
+          },
+          {
+            "step": "Turn 3",
+            "play": "A creature first: five loyalty. Then take four for a Pridemate. It arrives as a 3/3, and Ajani is back at two."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Each creature is a loyalty and a counter on every Pridemate. About every second turn the next one arrives."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It counts life gains, not life, and it works in their turn as well."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "In truth a plus one. The 1 life triggers his first line."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The payoff. The token grows with the same life that feeds Ajani."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "The finish. They can't remove an emblem."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "two_loyalty_on_arrival",
+            "severity": 2,
+            "note": "He starts with two loyalty and makes no blocker at first. Have a creature in play before him."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Zero is a plus one",
+          "explanation": "His 0 gains 1 life, and that life puts a loyalty counter on him. So he grows in each turn without any help.",
+          "rules": [
+            "606.4",
+            "119.9"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Each source is its own event",
+          "explanation": "Two creatures with lifelink that hit together are two life gains: two loyalty for Ajani, and two counters on each Pridemate.",
+          "rules": [
+            "702.15e",
+            "119.9"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Pick him up, use him twice",
+          "explanation": "Use him, return him to your hand and cast him again. He is a new object, so he may act once more in the same turn.",
+          "rules": [
+            "400.7",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two Ajanis get along",
+          "explanation": "The legend rule looks at the full name. Ajani, Caller of the Pride may stand beside him.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The emblem stays for good",
+          "explanation": "+2/+2 for all your creatures, from the command zone. No removal spell can reach it there.",
+          "rules": [
+            "114.4",
+            "114.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Life first, then the four",
+          "explanation": "He acts only once in a turn, and never in response. Cast your creatures, let the life come, and take the four after that.",
+          "rules": [
+            "606.3",
+            "606.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late in a fight",
+          "explanation": "If they deal his last damage while your creature with lifelink hits, he is gone before the new loyalty arrives.",
+          "rules": [
+            "704.3",
+            "704.5i"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Liliana the Faultless",
+            "score": 96,
+            "reason": "She sees planeswalkers, too. Ajani's arrival is 1 life, and with his 0 he has four loyalty on turn 2.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 94,
+            "reason": "One mana on turn 1, and each creature after it is a loyalty. A new Pridemate counts as well.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 90,
+            "reason": "A flier with the line of the Sanctifier. With both in play each creature is two loyalty.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Paradox",
+            "score": 88,
+            "reason": "Using a loyalty ability gains 1 life. So his 0 is two life gains and two loyalty.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cat Collector",
+            "score": 87,
+            "reason": "His 0 is the first life gain of each of your turns, and that is a 1/1 Cat every time.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Loyal Tutor",
+            "score": 80,
+            "reason": "It finds Ajani for {W}. He goes on top of your library, so the Tutor itself is a card less for you.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Teyo, Lightshield Expert",
+            "score": 91,
+            "reason": "Flash: hexproof and a loyalty counter for Ajani, and a body that can block for him.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "two_loyalty_on_arrival"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 88,
+            "reason": "Only one creature can attack Ajani in each combat. One blocker is enough to keep him.",
+            "rules": [
+              "508.1c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "two_loyalty_on_arrival"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Way of the Mentor",
+            "score": 93,
+            "reason": "It gives him a second loyalty for the same life. His 0 is a plus two then, and Jace grows along.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 86,
+            "reason": "When he attacks, each counter in that turn brings one more. His lifelink is two loyalty for Ajani.",
+            "rules": [
+              "702.15b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Innkeeper's Talent",
+            "score": 74,
+            "reason": "From level 3 on every counter is two: two loyalty for each life gain, and two counters on each Pridemate.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 72,
+            "reason": "One more of every counter: two loyalty for each life gain, and two counters on each Pridemate.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ajani's Pridemate",
+            "score": 92,
+            "reason": "The card is the same Cat as his token. One life gain feeds all of them at once.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Unflinching Hortimancer",
+            "score": 88,
+            "reason": "A common for two mana that grows with the same life and has ward {1}.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Angel of Vitality",
+            "title": "More life, same loyalty",
+            "reason": "She makes each gain 1 greater, but it is still a single gain. Ajani gets one counter for it.",
+            "rules": [
+              "119.9",
+              "119.10"
+            ]
+          },
+          {
+            "name": "Clarion Conqueror",
+            "title": "It silences him as well",
+            "reason": "It stops activated abilities of planeswalkers, and loyalty abilities are just that. Yours are no exception.",
+            "rules": [
+              "606.2"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-danitha-sword-of-hope": {
+      "name": "Danitha, Sword of Hope",
+      "oracleHash": "1c4c3b5a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A card for the first Equipment in each turn, or the first spell that targets a creature of yours. With one cheap trick in your turn and one in theirs that is two cards a round.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "hero"
+          },
+          {
+            "laneId": "spellslinger",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Danitha."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Dig Site Inventory for {W} on any creature of yours: a counter and a card. Three mana are left for the next creature."
+          },
+          {
+            "step": "In their turn",
+            "play": "Answer their removal with Reroute Systems. She lives, and you draw again."
+          },
+          {
+            "step": "Turn 5",
+            "play": "The flashback for {W}, or Honor: the next card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "She holds the ground. A first striker with a counter or two is hard to attack into."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Once in each turn, so once in yours and once in theirs."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "one_card_per_turn",
+            "severity": 1,
+            "note": "The second trick in the same turn draws nothing. Keep it for their turn."
+          },
+          {
+            "flag": "needs_cheap_spells",
+            "severity": 2,
+            "note": "She draws nothing by herself. Play ten or more cheap spells that aim at your own creatures."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Once in their turn, too",
+          "explanation": "The limit starts over with every turn. An instant, or an Aura or Equipment with flash, draws the second card of the round.",
+          "rules": [
+            "117.1a",
+            "702.8a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Any creature of yours will do",
+          "explanation": "She draws as you cast the spell, whichever creature of yours it targets. If they counter it, the card is yours all the same.",
+          "rules": [
+            "601.2i",
+            "603.3"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "loophole",
+          "title": "From other places as well",
+          "explanation": "Flashback, an Adventure and a prepared spell are all cast. Seed Suture from exile draws a card for one mana.",
+          "rules": [
+            "702.34a",
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every Aura aims",
+          "explanation": "An Aura spell always has a target. Cast on your own creature, it draws before it arrives.",
+          "rules": [
+            "303.4a",
+            "115.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One for you, one for them",
+          "explanation": "If a spell has two targets, one creature of yours among them is enough.",
+          "rules": [
+            "601.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Abilities don't count",
+          "explanation": "To equip is an ability, and so is \"when this creature enters\". Only the spell that you cast can draw.",
+          "rules": [
+            "702.6a",
+            "115.1d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copy is not cast",
+          "explanation": "If a spell is copied, you draw for the one that you cast and for no other.",
+          "rules": [
+            "707.10"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "any_spell",
+            "src": 2,
+            "weight": 3,
+            "effect": "draws cards",
+            "aimsAt": "yours",
+            "oncePerTurn": true
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "targeting_your_own",
+              "weight": 3
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Dig Site Inventory",
+            "score": 95,
+            "reason": "{W} now and {W} again from the graveyard. Two turns, two counters, two cards.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Honor",
+            "score": 94,
+            "reason": "One mana for a counter and two cards.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Trusty Boomerang",
+            "score": 92,
+            "reason": "When it taps a creature, it comes back to your hand. Cast it again in the next turn for one more card. To cast, to equip and to tap cost {1} each.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Squire's Lightblade",
+            "score": 90,
+            "reason": "An Equipment with flash for {W}. In their turn it draws the second card of the round and gives first strike.",
+            "rules": [
+              "702.8a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Blossom-Blessed Angel // Seed Suture",
+            "score": 87,
+            "reason": "Seed Suture is cast from exile and has a target. For one mana she draws.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Well-Worn Spatula",
+            "score": 84,
+            "reason": "One mana of any color: an Equipment, 2 life and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "White Mage's Staff",
+            "score": 82,
+            "reason": "Two mana for a body, an Equipment and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Restoration Magic",
+            "score": 92,
+            "reason": "One mana in response to a removal spell: the creature is safe, and you draw a card.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shardmage's Rescue",
+            "score": 90,
+            "reason": "Flash, +1/+1 and hexproof for {W}. It is an Aura, so it draws as well.",
+            "rules": [
+              "303.4a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Nurturing Pixie",
+            "score": 85,
+            "reason": "It picks up a cheap Equipment. Cast that one again in the next turn for another card.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Colleen Wing, Street Samurai",
+            "score": 89,
+            "reason": "Each of these spells is a counter on her and a scry, and for her there is no limit per turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Adelbert Steiner",
+            "score": 88,
+            "reason": "The same Equipment makes him bigger, and he has lifelink.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Emergency Medical Hologram",
+            "title": "The ability aims, not the spell",
+            "reason": "Its target is chosen when it enters. The spell that you cast had none, so there is no card.",
+            "rules": [
+              "115.1d",
+              "603.3d"
+            ]
+          },
+          {
+            "name": "Combadge",
+            "title": "Two badges, one card",
+            "reason": "You cast one Equipment spell and get a copy. She draws for the first one only.",
+            "rules": [
+              "707.10"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact. So it gives Danitha no ward, and it draws a card only if you cast it on an artifact creature.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-ghalta-the-immovable": {
+      "name": "Ghalta the Immovable",
+      "oracleHash": "6bac6257",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "With Caelorna on turn 2 Ghalta costs one white mana on turn 3, and Caelorna hits for 8 in the same turn. Every creature with more toughness than power deals damage with its toughness.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "seat": "hero"
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "tribal:Dinosaur",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Aegis Turtle, a 0/5 for {U}."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Caelorna, a 0/8 for {1}{U}."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Ghalta for {W}. The Turtle and Caelorna attack for 13 in the same turn, and two mana are left."
+          },
+          {
+            "step": "Turn 4",
+            "play": "All three attack for 20."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The discount. Your toughest creature pays for her, and {W} is the lowest price."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Walls may attack now. They still have defender."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The payoff. It looks at each creature by itself: more toughness than power, or no change."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_a_tough_creature",
+            "severity": 3,
+            "note": "Without a creature of toughness 5 or more she is far too expensive."
+          },
+          {
+            "flag": "falls_apart_without_her",
+            "severity": 2,
+            "note": "If they remove Ghalta, your walls have no power again, and they can only block."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Eight toughness, one mana",
+          "explanation": "The greatest toughness among your creatures comes off her price, but only off the generic part. Caelorna pays all eight of it.",
+          "rules": [
+            "601.2f",
+            "118.7a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The price is fixed",
+          "explanation": "You set the price as you cast her, and they can't respond to that. If they kill Caelorna now, Ghalta gets no more expensive.",
+          "rules": [
+            "601.2f"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "She needn't attack herself",
+          "explanation": "Creatures that have been there since your last turn may attack in the turn she arrives. Their toughness counts at once.",
+          "rules": [
+            "302.6",
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Blockers hit, too",
+          "explanation": "She changes combat damage, not attacks. Your 0/8 deals 8 to whatever runs into it, in their turn as well.",
+          "rules": [
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Their power is still 0",
+          "explanation": "Only combat damage changes. Crewing, stationing and fighting go by power as before.",
+          "rules": [
+            "702.122a",
+            "702.184a",
+            "701.14a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "More power does nothing",
+          "explanation": "A 0/8 with +3/+0 still deals 8. Add toughness instead: +0/+4 is 4 more damage.",
+          "rules": [
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "If she leaves in combat",
+          "explanation": "Walls that attack already stay in the fight. But their damage is their power again, and that is 0.",
+          "rules": [
+            "506.4a",
+            "510.1a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Caelorna, Coral Tyrant",
+            "score": 98,
+            "reason": "A 0/8 for two mana. It takes all eight generic mana off Ghalta's price and hits for 8 from turn 3 on.",
+            "rules": [
+              "118.7a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aegis Turtle",
+            "score": 93,
+            "reason": "0/5 for one mana. Alone it brings her down to {3}{W}, and next to Caelorna it is 5 more damage.",
+            "rules": [
+              "118.7a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 88,
+            "reason": "A 0/4 with vigilance that attacks for 4 now, brings three Warriors and still blocks.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rune-Sealed Wall",
+            "score": 87,
+            "reason": "A 0/6 for three mana. With Ghalta it may attack, and at home it surveils.",
+            "rules": [
+              "609.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Armored Armadillo",
+            "score": 86,
+            "reason": "White, one mana, 0/4 and ward {1}. With Ghalta it attacks for 4 without any help.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Interface Ace",
+            "score": 84,
+            "reason": "0/4 for two mana. It untaps when it attacks, so it blocks in their turn as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gleaming Barrier",
+            "score": 82,
+            "reason": "A 0/4 for any deck. With Ghalta it attacks for 4, and if it dies, you get a Treasure.",
+            "rules": [
+              "609.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Divine Resilience",
+            "score": 87,
+            "reason": "{W} saves her from destruction. With the kicker it saves the whole team.",
+            "rules": [
+              "702.12b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "falls_apart_without_her"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Battle Menu",
+            "score": 90,
+            "reason": "+0/+4 counts twice. With a Turtle in play she costs {W} on turn 3, and the Turtle hits for 9 in the same turn.",
+            "rules": [
+              "601.2f"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Walls of Ba Sing Se",
+            "score": 74,
+            "reason": "A 0/30 for eight mana. With Ghalta it may attack, and a single hit is 30 damage.",
+            "rules": [
+              "609.4",
+              "510.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tapestry Warden",
+            "score": 86,
+            "reason": "The same rule on a second body. If they remove Ghalta, your walls still hit, and they can charge a ship as well.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bedrock Tortoise",
+            "score": 80,
+            "reason": "A 0/6 with the same rule, and your creatures have hexproof in your turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Oberth-Class Starship",
+            "title": "A 0/8 charges nothing",
+            "reason": "To station counts power. If Caelorna taps for the ship, it gets 0 charge counters.",
+            "rules": [
+              "702.184a"
+            ]
+          },
+          {
+            "name": "Type-2 Phaser",
+            "title": "Three power for nothing",
+            "reason": "As long as the toughness is greater, the damage is the toughness. The extra power is wasted.",
+            "rules": [
+              "510.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Ghalta is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-liliana-the-faultless": {
+      "name": "Liliana the Faultless",
+      "oracleHash": "d152e03e",
+      "telemetry": {
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 2,
+        "ceilingReason": "1 life for each creature and each planeswalker that arrives after her. She costs one mana, so nearly the whole deck pays for the cards that count life gains.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Liliana."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Ajani Resolute has four loyalty at once, or Ajani's Pridemate arrives as a 3/3."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Two creatures, or one that brings a token. Each body is 1 life."
+          },
+          {
+            "step": "Later",
+            "play": "Keep {1} and a card that likes your graveyard. Her shield answers one removal spell in every round."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine for everybody else. It sees tokens and planeswalkers as well."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The shield. It costs a card, so bring cards that want to be discarded."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "does_little_alone",
+            "severity": 2,
+            "note": "1 life at a time wins nothing. She needs a card that is paid for it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Jace counts as well",
+          "explanation": "A Jace token is a planeswalker. The first time you empower Jace he arrives, and that is 1 life. After that he only gets loyalty.",
+          "rules": [
+            "603.6a",
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Discard what works from there",
+          "explanation": "From the graveyard Campus Crier gives Jace two loyalty, and Stone Docent gains 2 life. So her shield costs you almost nothing.",
+          "rules": [
+            "113.6b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Each arrival by itself",
+          "explanation": "Four tokens are four triggers, so four life gains. Ajani's Pridemate gets four counters.",
+          "rules": [
+            "603.2c",
+            "119.9"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ajani is safe, too",
+          "explanation": "Hexproof works on planeswalkers. Use it in response, and the removal spell has lost its target.",
+          "rules": [
+            "702.11b",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Never for herself",
+          "explanation": "She protects another creature, not herself. A 1/1 for one mana is often their first target.",
+          "rules": [
+            "115.1c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Hexproof is no wall",
+          "explanation": "It stops spells and abilities with a target. Creatures may still attack Ajani, and a sweeper hits everybody.",
+          "rules": [
+            "702.11b"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "creature_enters",
+            "src": 1,
+            "weight": 2,
+            "effect": "gains life"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani Resolute",
+            "score": 96,
+            "reason": "She sees him arrive: 1 life. With his 0 he has four loyalty on turn 2.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani's Pridemate",
+            "score": 94,
+            "reason": "Its own arrival is 1 life already, so on turn 2 it is a 3/3.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unflinching Hortimancer",
+            "score": 91,
+            "reason": "A common that is a 3/2 with ward {1} on turn 2, because its own arrival counts.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lyra, Archangel of Dawn",
+            "score": 90,
+            "reason": "She arrives as a 4/4, and after that each creature makes every Angel bigger.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hare Apparent",
+            "score": 89,
+            "reason": "With two Hares in play the third one brings two Rabbits: three arrivals, 3 life.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 87,
+            "reason": "Four Dogs are four life gains from one card.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Campus Crier",
+            "score": 86,
+            "reason": "Discard it to her shield. From the graveyard it gives Jace two loyalty for {1}, and a new Jace is 1 life.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stone Docent",
+            "score": 84,
+            "reason": "Discard it, and for {W} it is 2 life and a surveil.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Teyo, Lightshield Expert",
+            "score": 87,
+            "reason": "Flash, hexproof and a counter for her, and his own arrival is 1 life.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 84,
+            "reason": "With haste her shield works in the turn she arrives, and ward {1} protects her.",
+            "rules": [
+              "702.10c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Starfield Shepherd",
+            "score": 83,
+            "reason": "For {1}{W} it finds any creature that costs one mana: Liliana herself, or the next one like her.",
+            "rules": [
+              "702.185a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Hinterland Sanctifier",
+            "score": 92,
+            "reason": "Her line for the same mana, and it isn't legendary. With both in play each creature is two life gains.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lifecreed Duo",
+            "score": 88,
+            "reason": "Her line on a flier. Each copy is a life gain of its own for every creature that arrives.",
+            "rules": [
+              "119.9"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Spotcycle Scouter",
+            "title": "No creature as it arrives",
+            "reason": "A Vehicle enters as an artifact only. It becomes a creature when you crew it, and that is no arrival.",
+            "rules": [
+              "301.7",
+              "603.6a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Liliana is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-lyra-archangel-of-dawn": {
+      "name": "Lyra, Archangel of Dawn",
+      "oracleHash": "f6813f24",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each life gain is a +1/+1 counter on every Angel you control. Cheap Angels that gain life themselves make a flying team that grows with each arrival.",
+        "archetypeLanes": [
+          {
+            "laneId": "tribal:Angel",
+            "seat": "hero"
+          },
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Hinterland Sanctifier."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Youthful Valkyrie."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Lyra. Her arrival is 1 life, so she is a 4/4 at once. The Valkyrie has two counters by then."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Dazzling Angel and a one-drop: three life gains. Lyra and the Valkyrie attack for 14 in the air."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A 3/3 flier for three mana. Each counter makes the clock faster."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It counts life gains, not life, and every Angel that is there as it resolves gets a counter."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_life_gain",
+            "severity": 2,
+            "note": "Without life gain she is a plain 3/3 flier."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Angels that feed themselves",
+          "explanation": "Dazzling Angel, Inspiring Overseer and Holy Cow are commons, they are Angels, and they gain life. They get a counter for it themselves.",
+          "rules": [
+            "603.6a",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Each source is its own event",
+          "explanation": "Two Angels with lifelink that hit together are two life gains, so two counters on each Angel.",
+          "rules": [
+            "702.15e",
+            "119.9"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two Lyras get along",
+          "explanation": "The legend rule looks at the full name. Lyra Dawnbringer gives your other Angels lifelink, and each hit of each of them is a life gain of its own.",
+          "rules": [
+            "704.5j",
+            "702.15e"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every changeling is an Angel",
+          "explanation": "Changeling Wayfinder and Flock Impostor have every creature type. They grow with the others.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late for a fight",
+          "explanation": "An Angel that takes its last damage at the same moment you gain life dies before the counter comes.",
+          "rules": [
+            "704.3",
+            "510.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A big gain is one counter",
+          "explanation": "4 life from one source is a single life gain. Look for many small ones.",
+          "rules": [
+            "119.9"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Dazzling Angel",
+            "score": 96,
+            "reason": "An Angel for three mana, and each creature after her is 1 life, so a counter on every Angel.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 94,
+            "reason": "One mana on turn 1. Lyra arrives as a 4/4, and each creature after her helps all Angels.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspiring Overseer",
+            "score": 92,
+            "reason": "A common Angel with a card and 1 life. Both of them get a counter as it arrives.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Holy Cow",
+            "score": 90,
+            "reason": "It is an Angel, too. With flash it gains 2 life in their turn: a counter on each Angel, itself included.",
+            "rules": [
+              "702.8a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Blossom-Blessed Angel // Seed Suture",
+            "score": 85,
+            "reason": "One more common Angel. Seed Suture is a counter on one of them and then one on each.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 84,
+            "reason": "1 life for each creature. It flies along, but it is no Angel.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Restoration Magic",
+            "score": 93,
+            "reason": "With {1} more it saves her and gains 3 life. That is a counter on each Angel as well.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Yoshimaru, Beloved Companion",
+            "score": 89,
+            "reason": "Each life gain is two counters on every Angel instead of one.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Changeling Wayfinder",
+            "score": 80,
+            "reason": "A changeling is an Angel as well. It grows, and it finds a land.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Youthful Valkyrie",
+            "score": 93,
+            "reason": "An Angel for two mana. She grows when an Angel arrives, and with every life gain.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Exemplar of Light",
+            "score": 86,
+            "reason": "Each life gain is two counters for it, its own and Lyra's. It draws a card for that in each turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ajani's Pridemate",
+            "score": 85,
+            "reason": "No Angel, but the same life gain makes it bigger, too.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Leyline of Hope",
+            "title": "More life, not more counters",
+            "reason": "It makes each gain 1 greater. But it is still one gain, so each Angel gets one counter.",
+            "rules": [
+              "119.9",
+              "119.10"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Lyra is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-rescue-girl-first-responder": {
+      "name": "Rescue Girl, First Responder",
+      "oracleHash": "fb245787",
+      "telemetry": {
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 2,
+        "ceilingReason": "One permanent comes back to your hand in each of your turns, and you cast it again for its arrival. With an artifact that draws for two mana that is a card every turn.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Tea, Earl Grey, Hot, or Clay-Fired Bricks. The first card comes at once."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Rescue Girl."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Tap her, pick the artifact up and cast it again. Two mana are left for a creature."
+          },
+          {
+            "step": "Turn 5 and later",
+            "play": "Now the big ones. Teeming Dragonstorm is two 2/2 Soldiers in every turn, Way of the Mentor five loyalty for Jace."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A flier that could attack for 1. Her ability is worth more."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Pick up, cast again, and the arrival pays once more."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "full_price_again",
+            "severity": 2,
+            "note": "You pay the whole cost each time. Cheap permanents with a good arrival are the best ones."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A land is a free target",
+          "explanation": "Tap a land for mana, pick it up and play it again. If it enters untapped, you are one mana ahead. But it is your land for the turn.",
+          "rules": [
+            "305.2a",
+            "106.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Warp without the goodbye",
+          "explanation": "Cast Knight Luminary for {1}{W} and pick it up before the turn ends. It is never exiled, and next turn you warp it again.",
+          "rules": [
+            "702.185a",
+            "603.7c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Hit first, then go home",
+          "explanation": "Let a creature attack, and pick it up after the damage. Cast it again in the second main phase, and it stands there untapped as a blocker.",
+          "rules": [
+            "506.4",
+            "510.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A better prisoner",
+          "explanation": "Pick up Memory Trap, and their permanent comes back. Cast it again and take the best one that they have by now.",
+          "rules": [
+            "610.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only in your own turn",
+          "explanation": "She can't save anything from a removal spell in their turn. Use her in yours.",
+          "rules": [
+            "602.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens are gone",
+          "explanation": "A token that returns to your hand ceases to exist. Pick up cards only.",
+          "rules": [
+            "111.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not while its trigger waits",
+          "explanation": "Pick Memory Trap up before its first ability has resolved, and nothing is exiled at all.",
+          "rules": [
+            "610.3b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tea, Earl Grey, Hot",
+            "score": 94,
+            "reason": "Two mana of any color for a card, in every one of your turns. In the end it is 3 life or 2 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spring-Loaded Sawblades // Bladewheel Chariot",
+            "score": 93,
+            "reason": "Flash and 5 damage to a tapped creature for {1}{W}. Pick it up in each turn, and cast it again after they have attacked.",
+            "rules": [
+              "702.8a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Instant Ramen",
+            "score": 90,
+            "reason": "A card for two mana, and with flash. Pick it up in your turn and cast it in theirs, when your mana is idle.",
+            "rules": [
+              "702.8a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Teeming Dragonstorm",
+            "score": 89,
+            "reason": "Two 2/2 Soldiers for four mana, turn after turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Mentor",
+            "score": 88,
+            "reason": "Each time it is five loyalty for Jace. That is a card for three of it, with two to spare.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Clay-Fired Bricks // Cosmium Kiln",
+            "score": 87,
+            "reason": "Two mana for a Plains and 2 life. You never miss a land again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Helpful Hunter",
+            "score": 86,
+            "reason": "A body and a card. Attack with it first, then pick it up and cast it again.",
+            "rules": [
+              "506.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Adventurer's Inn",
+            "score": 83,
+            "reason": "It enters untapped and gains 2 life each time you play it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 86,
+            "reason": "With haste she picks something up in the turn she arrives, and ward {1} protects her.",
+            "rules": [
+              "702.10c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Knight Luminary",
+            "score": 91,
+            "reason": "Warp it for {1}{W} and pick it up before the end step. That is a Soldier in every turn, and it is never exiled.",
+            "rules": [
+              "702.185a",
+              "603.7c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Miles O'Brien, Transporter Ops",
+            "score": 90,
+            "reason": "He draws a card at the end of each turn in which something came back to your hand. She does that in every turn of yours.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ambrosia Whiteheart",
+            "score": 83,
+            "reason": "With flash she picks up a permanent as well. Pick her up and use her again.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Dusk Rose Reliquary",
+            "title": "A sacrifice each time",
+            "reason": "To cast it again you have to sacrifice another artifact or creature. That costs more than it brings.",
+            "rules": [
+              "118.8"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, so it gives her no ward. But she can pick it up, and you cast it again on their best creature by then.",
+            "rules": [
+              "303.4a",
+              "610.3"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-saheeli-consul-of-oversight": {
+      "name": "Saheeli, Consul of Oversight",
+      "oracleHash": "3e4e0cc4",
+      "telemetry": {
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/1 flying Thopter in each turn in which you scry or surveil, and their turn counts as well. Two Thopters in every round are hard to race.",
+        "archetypeLanes": [
+          {
+            "laneId": "skies_tempo",
+            "seat": "hero"
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "ramp_stompy",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Way of the Mentor or Rune-Sealed Wall. Each of them can surveil in every turn."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Saheeli first, then Jace: he surveils for one loyalty, and the first Thopter is there at once."
+          },
+          {
+            "step": "In their turn",
+            "play": "Tap Rune-Sealed Wall or pay for Lunatic Pandora. That is the second Thopter of the round."
+          },
+          {
+            "step": "Turn 6",
+            "play": "She attacks for 4 in the air, and the Thopters come along."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A 4/4 flier for five mana can end the game by herself."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It asks for the scry or the surveil, not for what you do with the card."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "one_thopter_per_turn",
+            "severity": 1,
+            "note": "A second scry in the same turn makes nothing. Spread them over both turns."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Once in their turn, too",
+          "explanation": "The limit is one Thopter in each turn, not one in each round. An instant or a {T} ability in their turn makes the second one.",
+          "rules": [
+            "117.1b",
+            "701.25d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Jace works for no mana",
+          "explanation": "The Jace token surveils for one loyalty in each of your turns. Five loyalty are five Thopters.",
+          "rules": [
+            "606.3",
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "To look is enough",
+          "explanation": "Leave the card on top or put it away, it makes no difference. Even with an empty library the trigger comes.",
+          "rules": [
+            "701.25d",
+            "701.22d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "She sees your lands",
+          "explanation": "A land that scries or surveils as it enters is a Thopter. Play her first and the land after that.",
+          "rules": [
+            "603.6a",
+            "701.25d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Explore is something else",
+          "explanation": "To explore, connive, mill or look at the top card is neither scry nor surveil. She waits for one of these two words.",
+          "rules": [
+            "701.44a",
+            "701.17a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Zero is nothing",
+          "explanation": "If a card tells you to scry 0 or surveil 0, you have done neither, and no Thopter comes.",
+          "rules": [
+            "701.22b",
+            "701.25c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Rune-Sealed Wall",
+            "score": 94,
+            "reason": "{T}: Surveil 1, at any time. Use it in their turn, and let another card do it in yours.",
+            "rules": [
+              "117.1b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Healer",
+            "score": 92,
+            "reason": "For two loyalty Jace makes a Cadet and surveils: a 2/2 and a Thopter in one go.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lunatic Pandora",
+            "score": 88,
+            "reason": "A common for one mana of any color. {2} in their turn is a surveil, and that is a Thopter.",
+            "rules": [
+              "117.1b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eye of Jace",
+            "score": 87,
+            "reason": "It surveils in each of your upkeeps for no mana. It lasts until seven cards are in your graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Repurposed Enforcer",
+            "score": 86,
+            "reason": "Each attack gives Jace more loyalty than he needs, so a surveil in every turn is free.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Your Fate Ends Here",
+            "score": 85,
+            "reason": "Their best creature dies in their own turn, and you surveil. The Thopter comes on top.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Compassionate Healer",
+            "score": 84,
+            "reason": "Attack with it: scry 1, 1 life and a Thopter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "University Campus",
+            "score": 80,
+            "reason": "A land for white and blue that surveils for {4} in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Prudent Fateseer // Peer Review",
+            "score": 89,
+            "reason": "The same surveil gives your team +1/+0. And its prepared spell makes a Cadet and surveils.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Matoya, Archon Elder",
+            "score": 84,
+            "reason": "The same scry or surveil draws a card, and for her there is no limit per turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Kinjalli's Dawnrunner",
+            "title": "It explores",
+            "reason": "To explore looks at the top card, too, but it is neither scry nor surveil. There is no Thopter.",
+            "rules": [
+              "701.44a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Saheeli is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-tomik-orzhov-lawmage": {
+      "name": "Tomik, Orzhov Lawmage",
+      "oracleHash": "588276f8",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each planeswalker of yours can be attacked by only one creature, so one blocker keeps it in play. And in every turn one creature with a +1/+1 counter flies.",
+        "archetypeLanes": [
+          {
+            "laneId": "skies_tempo",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Hinterland Sanctifier."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Tomik, or Unflinching Hortimancer if you want to attack early."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Way of the Mentor. Jace has five loyalty, and they may send only one creature at him."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Tap Tomik before blocks, and your biggest creature with a +1/+1 counter flies."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A 2/1 flier for two mana."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The shield. It counts for each planeswalker by itself."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The wings. Use them before blocks, in your turn or in theirs."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_one_of_two_plans",
+            "severity": 2,
+            "note": "Without a planeswalker and without +1/+1 counters he is just a small flier."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "One blocker is enough",
+          "explanation": "Only one creature may attack each planeswalker in a combat. Keep one good blocker untapped, and they need a flier or a trick.",
+          "rules": [
+            "508.1c",
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Wings for a blocker",
+          "explanation": "He can tap in their turn. Give your big creature flying before blocks, and it stops their flier.",
+          "rules": [
+            "117.1b",
+            "702.9b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A hole in the shield",
+          "explanation": "Creatures that enter attacking were never declared as attackers. With mobilize they can still gang up on your planeswalker.",
+          "rules": [
+            "508.4c",
+            "702.181a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "You are still open",
+          "explanation": "The shield is for planeswalkers, not for you. What can't attack Jace may attack you.",
+          "rules": [
+            "508.1c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late after blocks",
+          "explanation": "Flying matters as they choose blockers. A creature that is blocked already stays blocked.",
+          "rules": [
+            "702.9b",
+            "509.1h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only +1/+1 counters count",
+          "explanation": "Loyalty, charge and shield counters don't help, and the bonus from an Equipment is no counter.",
+          "rules": [
+            "122.1a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Mentor",
+            "score": 92,
+            "reason": "Jace arrives with five loyalty. With one attacker at most he lives long enough to draw a card again and again.",
+            "rules": [
+              "508.1c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani's Pridemate",
+            "score": 91,
+            "reason": "It grows with each life gain but has no way past a blocker. Tomik gives it wings.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unflinching Hortimancer",
+            "score": 90,
+            "reason": "A common with ward {1} that grows with each life gain. With Tomik it flies over the blockers.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani Resolute",
+            "score": 89,
+            "reason": "He starts with two loyalty and needs a turn or two. Tomik gives him that time.",
+            "rules": [
+              "508.1c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Healer",
+            "score": 87,
+            "reason": "Jace makes a Cadet, and the Cadet stops the only attacker that may come.",
+            "rules": [
+              "508.1c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Guiding Hydra",
+            "score": 85,
+            "reason": "After one round everybody has a counter, and Tomik lets the biggest one fly.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Emergency Medical Hologram",
+            "score": 84,
+            "reason": "One mana puts a counter on any creature. From then on he can give it wings.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Graft Surgeon",
+            "score": 80,
+            "reason": "A 3/3 for three mana that has its counter from the start and passes it on when it dies.",
+            "rules": [
+              "122.8"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Yuriko, Blade of the Mighty",
+            "score": 88,
+            "reason": "Her lone attacker has double strike, and his wings get it through. Tap him before combat, because during combat he can't.",
+            "rules": [
+              "101.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Teyo, Lightshield Expert",
+            "score": 82,
+            "reason": "Hexproof, and a loyalty or a +1/+1 counter, whichever you need.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Burdened Stoneback",
+            "title": "The wrong kind of counter",
+            "reason": "A 4/4 for two mana, but with -1/-1 counters on it. Tomik needs a +1/+1 counter, so it stays on the ground.",
+            "rules": [
+              "122.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Tomik is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-healer": {
+      "name": "Way of the Healer",
+      "oracleHash": "69e92bc4",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Jace arrives with five loyalty and makes a 2/2 for two of it, at once and again next turn, with a surveil each time. Every other planeswalker of yours learns the same.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          },
+          {
+            "laneId": "enchantments",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "A creature that blocks well, or one that gains life when others arrive."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cast it. Jace has five loyalty. Take two for the first Cadet, and it blocks for him."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Two more for the second Cadet. One loyalty is left."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Surveil with the last one, or cast a spare copy first: five loyalty more."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The start. If you have a Jace token already, that one gets the loyalty."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. It costs loyalty and no mana, and each planeswalker may do it once in a turn."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "loyalty_runs_out",
+            "severity": 2,
+            "note": "Five loyalty are two Cadets and a surveil. Then Jace needs more of it."
+          },
+          {
+            "flag": "jace_draws_attacks",
+            "severity": 2,
+            "note": "They will attack Jace. Make the Cadet first, so that he has a guard."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A spare copy is five loyalty",
+          "explanation": "Cast a second one. You keep only one of the two, but the new one has arrived, and Jace gets five more.",
+          "rules": [
+            "704.5j",
+            "603.6a",
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Or draw a card",
+          "explanation": "Jace keeps his own abilities. For three loyalty he draws a card, and with five he can do that at once.",
+          "rules": [
+            "701.71a",
+            "606.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ajani learns it, too",
+          "explanation": "Each planeswalker you control has the new ability. Ajani Resolute gets the loyalty for a Cadet from two life gains.",
+          "rules": [
+            "606.2",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Cadet is a real arrival",
+          "explanation": "Each one enters as a creature token. It triggers whatever waits for a creature, and the surveil comes on top.",
+          "rules": [
+            "603.6a",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One ability in each turn",
+          "explanation": "Jace knows three abilities now, but he may use only one of them in a turn.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No Way, no Cadets",
+          "explanation": "If they destroy the enchantment, Jace stays with his loyalty. But he can't make Cadets any more.",
+          "rules": [
+            "613.1f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two Cadets, but one Jace",
+          "explanation": "A card that doubles tokens gives you two Cadets each time. A second Jace gets no loyalty, and with 0 he is gone.",
+          "rules": [
+            "701.71a",
+            "704.5i"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Saheeli, Consul of Oversight",
+            "score": 93,
+            "reason": "Each Cadet comes with a surveil. With her that is a Thopter on top.",
+            "rules": [
+              "701.25d"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Repurposed Enforcer",
+            "score": 89,
+            "reason": "Each Cadet makes X greater, and each attack gives Jace the loyalty for the next one.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rescue Girl, First Responder",
+            "score": 87,
+            "reason": "She picks the Way up. Cast it again for four mana, and Jace gets five loyalty more.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani Resolute",
+            "score": 86,
+            "reason": "A second planeswalker that makes Cadets. Two life gains pay for one.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 84,
+            "reason": "Each Cadet is 1 life.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Case File Auditor",
+            "score": 82,
+            "reason": "It looks at six cards for an enchantment. So it finds the Way, or the spare copy.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Keeper of the Quiet Hour",
+            "score": 81,
+            "reason": "A common for any deck: a 3/2, and two more loyalty are one more Cadet.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Annex",
+            "score": 79,
+            "reason": "With Jace in play it enters untapped, so white and blue fit together.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Way of the Mentor",
+            "score": 92,
+            "reason": "Each life gain is a loyalty for Jace. With two creatures like Hinterland Sanctifier every Cadet pays for itself.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "loyalty_runs_out"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 90,
+            "reason": "Only one creature can attack Jace in each combat, and the Cadet blocks that one.",
+            "rules": [
+              "508.1c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "jace_draws_attacks"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Teyo, Lightshield Expert",
+            "score": 85,
+            "reason": "A loyalty for Jace at any time, hexproof, and one more blocker.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "jace_draws_attacks"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Gideon's Memorial",
+            "title": "The wrong kind of mana",
+            "reason": "Its mana pays only for planeswalker spells. The Way is an enchantment, and Jace is a token that nobody casts.",
+            "rules": [
+              "106.6"
+            ]
+          },
+          {
+            "name": "Replicator",
+            "title": "A copy without loyalty",
+            "reason": "Counters are not copied. The copy of Jace arrives with 0 loyalty and is gone at once.",
+            "rules": [
+              "707.2",
+              "306.5b",
+              "704.5i"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-mentor": {
+      "name": "Way of the Mentor",
+      "oracleHash": "988fa36f",
+      "telemetry": {
+        "primaryWindow": "precombat_main",
+        "ceilingTier": 2,
+        "ceilingReason": "Jace draws a card in the turn he arrives and has two loyalty left. After that each life gain is one more for every planeswalker you control.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Hinterland Sanctifier."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Ajani Resolute or Lifecreed Duo."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Cast it. Jace has five loyalty: take three and draw a card. Then use Ajani's 0, and both of them grow."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Creatures first, Jace last. Three life gains in a turn are a card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The start. Five loyalty are enough for a card right now."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. 1 life is as good as 10, so look for many small gains."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_many_small_gains",
+            "severity": 2,
+            "note": "A card costs three loyalty, so three life gains. With one in a turn Jace can only surveil."
+          },
+          {
+            "flag": "jace_draws_attacks",
+            "severity": 2,
+            "note": "They will attack Jace. Have a blocker in play before you cast it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A card right away",
+          "explanation": "Five loyalty are enough for his −3. So for three mana you draw a card and still have a Jace with two loyalty.",
+          "rules": [
+            "701.71a",
+            "606.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Ajani counts twice",
+          "explanation": "One life gain triggers Ajani's own line and the Way. His 0 is a plus two then.",
+          "rules": [
+            "603.2c",
+            "606.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A spare copy is not dead",
+          "explanation": "You keep only one, but the second one has arrived: five more loyalty for three mana.",
+          "rules": [
+            "704.5j",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Loyalty in their turn",
+          "explanation": "Planeswalkers act only in your turn, but they grow in every turn. Flash in a creature next to the Sanctifier, and Jace survives an attack.",
+          "rules": [
+            "606.3",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copy of Jace is born with nothing",
+          "explanation": "He isn't legendary, so you may have two. But a copy has no loyalty counters, and with 0 loyalty it is gone at once. Only Sanctum Lurker keeps it in play.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Don't spend his last loyalty",
+          "explanation": "With 0 loyalty he is gone before any trigger can help. Let the life come first, and pay after that.",
+          "rules": [
+            "704.3",
+            "704.5i"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "once_per_turn",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 95,
+            "reason": "One mana on turn 1. Each creature after it is a loyalty for every planeswalker you control.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Liliana the Faultless",
+            "score": 92,
+            "reason": "She sees Jace arrive. That is 1 life, so he starts with six loyalty.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 90,
+            "reason": "A flier with the line of the Sanctifier. With both in play two creatures are four loyalty, enough for a card.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Paradox",
+            "score": 89,
+            "reason": "Each loyalty ability gains 1 life. So Jace surveils for nothing, as long as he has two loyalty.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rescue Girl, First Responder",
+            "score": 87,
+            "reason": "Pick it up and cast it again: five loyalty for three mana in each turn. That alone is a card a turn.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dazzling Angel",
+            "score": 85,
+            "reason": "A 2/3 flier that blocks for Jace and gains life with each creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Annex",
+            "score": 79,
+            "reason": "With Jace in play it enters untapped, so white and blue fit together.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 91,
+            "reason": "Only one creature can attack Jace in each combat. One blocker is enough to keep him.",
+            "rules": [
+              "508.1c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "jace_draws_attacks"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Teyo, Lightshield Expert",
+            "score": 84,
+            "reason": "Flash, hexproof and one more loyalty for Jace, and a body in front of him.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "jace_draws_attacks"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 86,
+            "reason": "When he attacks, each counter in that turn brings one more. His lifelink is two loyalty for every planeswalker.",
+            "rules": [
+              "702.15b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ajani Resolute",
+            "score": 96,
+            "reason": "The same life gain is two loyalty for him and one for Jace. His own 0 is such a life gain in every turn.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Healer",
+            "score": 90,
+            "reason": "Now Jace makes a Cadet for two loyalty. With the Sanctifier in play each Cadet gives one back.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Inspired Tethermage",
+            "score": 83,
+            "reason": "It gets a +1/+1 counter whenever a planeswalker gets loyalty. With Ajani and Jace one life gain is three of them.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Loyal Tutor",
+            "title": "It finds neither of them",
+            "reason": "It looks for a planeswalker card. The Way is an enchantment, and Jace is a token, not a card. Without another planeswalker in the deck it finds nothing.",
+            "rules": [
+              "111.6"
+            ]
+          },
+          {
+            "name": "Exalted Sunborn",
+            "title": "Two Jaces, one survivor",
+            "reason": "It makes two tokens, but only one of them gets the loyalty. The other has 0 and goes to the graveyard.",
+            "rules": [
+              "701.71a",
+              "704.5i"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-yoshimaru-beloved-companion": {
+      "name": "Yoshimaru, Beloved Companion",
+      "oracleHash": "e78ed2ee",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Each time +1/+1 counters land on a creature of yours, one more lands with them. Small counters on many creatures profit most.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Ajani's Pridemate or Dockworker Drone."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Yoshimaru."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Felidar Savior: two counters on each of two creatures. Or Guiding Hydra with X = 3: it has four, and in combat everybody else gets two."
+          },
+          {
+            "step": "Late in the game",
+            "play": "{6} are two counters on a legendary creature. He may choose himself."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. It adds one for each creature, so many small gifts are worth more than a big one."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "For late turns. His own first line makes two counters of it."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "does_nothing_alone",
+            "severity": 2,
+            "note": "He is a plain 2/2 until another card places counters."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Spread them out",
+          "explanation": "He adds one for each creature. Three counters on one creature are four, but one on each of three creatures are six.",
+          "rules": [
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "They arrive with one more",
+          "explanation": "A creature that enters with +1/+1 counters gets one more as well. Guiding Hydra with X = 2 has three.",
+          "rules": [
+            "122.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "First plus one, then times two",
+          "explanation": "If another card doubles counters, you choose the order. Take his extra one first, and one counter becomes four, not three.",
+          "rules": [
+            "616.1e",
+            "616.1f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "To pass them on is a profit",
+          "explanation": "Dockworker Drone enters with two counters. When it dies, you put two on another creature, and he makes three of them.",
+          "rules": [
+            "122.8"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He counts himself in",
+          "explanation": "He is a creature you control, so he gets the extra counter as well. And he is legendary, so his own ability may target him.",
+          "rules": [
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only +1/+1, only on creatures",
+          "explanation": "Loyalty and charge counters stay single. Counters on an artifact get no bonus until they move to a creature.",
+          "rules": [
+            "122.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One more, not twice as many",
+          "explanation": "Five counters at once are six, not ten. He adds one for the whole gift.",
+          "rules": [
+            "614.1a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Guiding Hydra",
+            "score": 96,
+            "reason": "It enters with one counter more, and in each combat every other creature gets two.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Felidar Savior",
+            "score": 93,
+            "reason": "A common that puts two counters on each of two creatures.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Predictive Preparations",
+            "score": 91,
+            "reason": "Two targets, so four counters for two mana. The flashback does the same again.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dig Site Inventory",
+            "score": 90,
+            "reason": "Two counters for {W}, and two more from the graveyard for {W}.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani's Pridemate",
+            "score": 89,
+            "reason": "Each life gain is two counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Emergency Medical Hologram",
+            "score": 88,
+            "reason": "One mana for two counters and 1 life.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dockworker Drone",
+            "score": 87,
+            "reason": "It enters as a 3/3 for two mana, and when it dies, three counters go on another creature.",
+            "rules": [
+              "122.8"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Conviction",
+            "score": 86,
+            "reason": "Two counters on each of your creatures for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unflinching Hortimancer",
+            "score": 85,
+            "reason": "Two counters for each life gain, on a common with ward {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Costume Closet",
+            "score": 82,
+            "reason": "Its own two counters get no bonus. But each one that moves to a creature becomes two.",
+            "rules": [
+              "122.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 86,
+            "reason": "It saves him, and the counter that it brings becomes two.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 87,
+            "reason": "He adds one, too, once he has attacked. In that turn a single counter becomes three.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lyra, Archangel of Dawn",
+            "score": 84,
+            "reason": "Each life gain is two counters on every Angel.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Way of the Mentor",
+            "title": "The wrong counters",
+            "reason": "It puts loyalty counters on planeswalkers. Yoshimaru adds only to +1/+1 counters, and only on creatures.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Yoshimaru is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-yuriko-blade-of-the-mighty": {
+      "name": "Yuriko, Blade of the Mighty",
+      "oracleHash": "7db3534d",
+      "telemetry": {
+        "primaryWindow": "combat",
+        "ceilingTier": 2,
+        "ceilingReason": "In each of your turns one attacker deals its damage twice, from the turn she arrives. And nobody can answer during combat: no trick, no removal, no blocker with flash.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "seat": "hero"
+          },
+          {
+            "laneId": "suitup_heroic",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Adelbert Steiner, or any creature that will wear an Equipment."
+          },
+          {
+            "step": "Turn 3",
+            "play": "A flier, such as Tempest Hawk."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Yuriko before combat. Send only the Hawk: two hits are 4 damage and two more Hawks for your hand."
+          },
+          {
+            "step": "From turn 5 on",
+            "play": "Make one creature big before combat and attack with it alone."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The lock. It lasts for the whole combat, in their turn as well as in yours."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The payoff. One attacker for each player. Creatures that attack a planeswalker don't count."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "No ward and no hexproof. They can't answer her during combat, but they can before it."
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "one_blocker_stops_it",
+            "severity": 2,
+            "note": "A single blocker is enough to stop a lone attacker. Give it flying, or make it unblockable."
+          },
+          {
+            "flag": "everything_before_combat",
+            "severity": 2,
+            "note": "Your own tricks are locked as well. Equip, crew and pump in the main phase."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Alone against the player",
+          "explanation": "Your other creatures may attack a planeswalker at the same time. Only one attacks the player, so it has double strike all the same.",
+          "rules": [
+            "506.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "They have to act too early",
+          "explanation": "Once combat begins, nobody can cast a spell. To kill your attacker they must act in your main phase, before they know who attacks.",
+          "rules": [
+            "506.1",
+            "101.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two hits, two payments",
+          "explanation": "With double strike a creature deals its combat damage two times. What is paid for a hit is paid twice.",
+          "rules": [
+            "702.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Triggers still work",
+          "explanation": "She stops spells and activated abilities. Attack triggers, damage triggers and mana abilities go on as before.",
+          "rules": [
+            "603.2a",
+            "605.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Your blocks are safe, too",
+          "explanation": "In their attack no trick can come either. So you know before you block which creature survives.",
+          "rules": [
+            "101.2",
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "\"You may cast\" doesn't help",
+          "explanation": "If a trigger lets you cast a spell during combat, you still can't. What can't happen wins over what may happen.",
+          "rules": [
+            "101.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana with nowhere to go",
+          "explanation": "The mana from firebending lasts until the end of combat. With her in play there is hardly anything to spend it on.",
+          "rules": [
+            "702.189a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "grant",
+            "src": 2,
+            "to": "that"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tempest Hawk",
+            "score": 94,
+            "reason": "A common flier that finds another Hawk with each hit. With double strike you get two.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Agents of S.H.I.E.L.D.",
+            "score": 92,
+            "reason": "The lone attacker gets +1/+1 before it strikes twice, so that is 2 more damage in each attack.",
+            "rules": [
+              "506.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Team Avatar",
+            "score": 90,
+            "reason": "The lone attacker gets +1/+1 for each creature you control. With four creatures that is 8 more damage.",
+            "rules": [
+              "506.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Adelbert Steiner",
+            "score": 89,
+            "reason": "Each Equipment makes him bigger, and lifelink counts both hits.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Agent 13, Sharon Carter",
+            "score": 87,
+            "reason": "A Clue for each lone attack.",
+            "rules": [
+              "506.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Luke Cage, Power Man",
+            "score": 86,
+            "reason": "Alone he attacks as an indestructible 4/5. With her that is 8 damage, and no blocker kills him.",
+            "rules": [
+              "506.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "April, Reporter of the Weird",
+            "score": 84,
+            "reason": "Each hit draws as many cards as she deals damage, and now she hits twice.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 93,
+            "reason": "For {2} nobody can block your attacker. Use it before combat. And a spare copy of Yuriko is two cards.",
+            "direction": "fixes_me",
+            "flaw": "one_blocker_stops_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Rogue's Passage",
+            "score": 88,
+            "reason": "A land that makes your attacker unblockable for {4}. Use it before combat.",
+            "direction": "fixes_me",
+            "flaw": "one_blocker_stops_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Medic's Kitesail",
+            "score": 86,
+            "reason": "Flying, +1/+0 and 1 life for each attack. Equip it before combat.",
+            "direction": "fixes_me",
+            "flaw": "one_blocker_stops_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 87,
+            "reason": "He gives a creature with a +1/+1 counter flying for the turn. Tap him before combat, because during combat he can't.",
+            "rules": [
+              "101.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "S.H.I.E.L.D. Spy Kit",
+            "score": 83,
+            "reason": "+1/+1 for one mana. After a lone attack its wearer untaps and can block.",
+            "rules": [
+              "506.5"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Crowd of True Believers",
+            "title": "Locked out by her",
+            "reason": "Its ability wants a creature that is attacking alone. So it works only during combat, and there nobody can activate it.",
+            "rules": [
+              "101.2"
+            ]
+          },
+          {
+            "name": "Leonardo, Leader in Blue",
+            "title": "No sneaking with her",
+            "reason": "Sneak is paid while blockers are declared. With her in play no spell can be cast then.",
+            "rules": [
+              "702.190a",
+              "101.2"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Yuriko is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
