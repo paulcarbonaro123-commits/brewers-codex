@@ -4,7 +4,9 @@
  *
  * 1. Your pins stay, with the copies you chose. If none of them has a colored mana cost (artifacts, Spacecraft, lands) and you chose no colors, the list
  *    gets the two colors that bring the best partners along. A pin that needs green mana for its ability, or makes it, always gets a deck with green in it.
- * 2. The commons and uncommons that reach out to your pins on the four channels come next (codex_match.js, the same partners the page shows).
+ *    A land next to a colored pin adds the colors that its abilities cost, unless you chose the colors.
+ * 2. The commons and uncommons that reach out to your pins on the four channels come next (codex_match.js, the same partners the page shows). A card whose
+ *    ability costs a color that the deck does not have stays out.
  * 3. The frozen deck engine (event_ledger_v06_2.js, used exactly as it is) fills the rest: removal, card flow and the curve. Its allocateLands() deals the lands.
  *
  * Always true for the result: 60 cards, at most 4 rare and 4 mythic copies (lands included), at most 4 copies of a card, and every card that
@@ -76,8 +78,9 @@
     return out;
   }
 
-  // the colored mana that a card's own abilities cost: green for "{3}{G}, {T}, Sacrifice this land"
-  const abilityColors = r => r.signals.wants.filter(w => w.kind === "mana_sink").reduce((a, w) => a.concat(w.colors || []), []);
+  // the colored mana that a card's own abilities cost: green for "{3}{G}, {T}, Sacrifice this land". "{1}{W/B}" is paid with either of the two
+  const paidWith = r => r.signals.wants.filter(w => w.kind === "mana_sink" && (w.colors || []).length), abilityColors = r => paidWith(r).reduce((a, w) => a.concat(w.colors), []);
+  const canPay = (r, cols) => paidWith(r).every(w => w.hybrid ? w.colors.some(x => cols.indexOf(x) >= 0) : w.colors.every(x => cols.indexOf(x) >= 0));
   // Pins without a colored mana cost leave the colors open. need: the colors such a card cannot do without, because an ability or its other half costs them, or because it makes that mana.
   // among: the colors it gets along with. A land for three colors is fine with two of them, and one that "enters tapped unless you control an Island or a Swamp" wants one of these beside its
   // own color. pays: what it costs in colored mana, so that the lands are dealt for that as well. A card for all five colors asks for nothing.
@@ -120,6 +123,8 @@
 
     // colors: yours plus those of the pins. With pins of one color and no choice of yours, the color that brings the best partners joins in. Without any color, openColors() chooses
     const has = {}; String(o.colors || "").split("").forEach(x => { if (WUBRG.indexOf(x) >= 0) has[x] = true; }); spells.forEach(p => p.card.colors.split("").forEach(x => { has[x] = true; }));
+    // A land next to a colored pin has a say as well: Temporal Anomaly costs green mana to use, so beside a white card the deck is white and green. Colors that you chose yourself stay as they are
+    const dyers = spells.some(p => p.card.colors) ? landPins.map(tint).filter(t => t.pays) : [], asked = o.colors ? [] : dyers.filter(t => t.pays.split("").some(x => !has[x])), news = WUBRG.split("").filter(x => !has[x] && asked.some(t => t.pays.indexOf(x) >= 0)); news.forEach(x => { has[x] = true; });
     // "Whenever another Shrine you control enters" does nothing in a deck without Shrines, however well the engine prices it. A card that lives on a subtype joins
     // only when a pin has, makes or asks for that subtype. One that lives on artifacts, enchantments or tokens joins when the list holds enough of them.
     // The same goes for what has to happen: exhaust, explore or a dilemma comes from a pin or not at all, while crimes, cheap second spells, a filled graveyard,
@@ -130,12 +135,13 @@
     // whose partners come along? Those of the spells. When no pin has a colored mana cost, the lands speak, too
     const open = pins.length > 0 && !spells.some(p => p.card.colors), guests = open ? pins : spells;
     const traps = {}, reach = guests.length ? reachOut(o, guests, traps, open) : [], value = {}; reach.forEach(f => { value[f.name] = f.value; }); const link = {}; reach.forEach(f => { link[f.name] = f.best; });
-    // in an open list a partner also has to fit with its abilities: the engine never picks a card whose ability costs a color that the deck does not have
-    const payable = (f, cols) => abilityColors(recOf[f.name]).every(x => cols.indexOf(x) >= 0), castable = (f, cols) => { const c = lib.byName[f.name]; return !!c && low(c) && !isLand(c) && !traps[f.name] && c.colors.split("").every(x => cols.indexOf(x) >= 0) && payable(f, cols); };
-    const choose = cols => choosePartners(open ? reach.filter(f => payable(f, cols)) : reach, lib, cols, traps, room, spells, deal).map(x => Object.assign(x, { value: value[x.card.name] }));
+    // a partner also has to fit with its abilities: the engine never picks a card whose ability costs a color that the deck does not have
+    const payable = (f, cols) => canPay(recOf[f.name], cols), castable = (f, cols) => { const c = lib.byName[f.name]; return !!c && low(c) && !isLand(c) && !traps[f.name] && c.colors.split("").every(x => cols.indexOf(x) >= 0) && payable(f, cols); };
+    const choose = cols => choosePartners(reach.filter(f => payable(f, cols)), lib, cols, traps, room, spells, deal).map(x => Object.assign(x, { value: value[x.card.name] }));
     const auto = open && !o.colors ? openColors(pins, reach, choose, castable) : null; let colors = auto ? auto.cols : WUBRG.split("").filter(x => has[x]), partners = auto ? auto.partners : choose(colors);
-    if (open && !auto) {
-      const none = WUBRG.split("").filter(x => colors.indexOf(x) < 0 && pins.some(p => tint(p).need.indexOf(x) >= 0)), who = pins.map(tint).filter(t => none.some(x => t.need.indexOf(x) >= 0));
+    if (news.length) notes.push("Added " + inWords(news) + ", because " + (asked.length > 1 ? "the abilities of " + asked.map(t => t.name).join(", ").replace(/, ([^,]*)$/, " and $1") + " cost" : "an ability of " + asked[0].name + " costs") + " that mana. Choose the deck colors yourself to change that.");
+    if (!auto) {
+      const T = open ? pins.map(tint) : dyers.map(t => ({ name: t.name, need: t.pays })), none = WUBRG.split("").filter(x => colors.indexOf(x) < 0 && T.some(t => t.need.indexOf(x) >= 0)), who = T.filter(t => none.some(x => t.need.indexOf(x) >= 0));
       if (none.length) notes.push((who.length > 1 ? "Some of your pins need " : who[0].name + " needs ") + inWords(none) + " mana, and your colors have none.");
     }
     if (colors.length === 1 && !o.colors && !open) {
@@ -188,8 +194,8 @@
     more(false);                                                   // then more copies of the rest
     const rows = spells.map(p => ({ card: p.card, copies: p.copies })).concat(partners, fill), lands = [], spare = landCount - nLandPins + Math.max(0, left);
     if (left > 0) notes.push("The engine ran out of good cards in these colors, so " + plural(left, "extra land") + " fill the deck. Add a color to get better cards.");
-    // the lands are dealt by the mana symbols in the list. Without a colored cost on your pins, the colors of their abilities count as well
-    const mana = rows.concat(open ? pins.map(p => ({ card: { pips: WUBRG.split("").reduce((a, x) => { a[x] = colors.indexOf(x) >= 0 && tint(p).pays.indexOf(x) >= 0 ? 1 : 0; return a; }, {}) }, copies: p.copies })) : []);
+    // the lands are dealt by the mana symbols in the list. Without a colored cost on your pins, the colors of their abilities count as well, and so do those of a pinned land
+    const mana = rows.concat((open ? pins : landPins).map(p => ({ card: { pips: WUBRG.split("").reduce((a, x) => { a[x] = colors.indexOf(x) >= 0 && tint(p).pays.indexOf(x) >= 0 ? 1 : 0; return a; }, {}) }, copies: p.copies })));
     if (spare > 0) o.engine.allocateLands(mana, sub.filter(c => !pinned[c.name]), spare, "giant_killer").lands.forEach(l => lands.push({ name: l.basic || l.card.name, copies: l.copies, basic: !!l.basic, rarity: l.card ? l.card.rarity : "common", why: short(l.why) }));
 
     const row = (x, part, more) => Object.assign({ name: x.card.name, copies: x.copies, rarity: x.card.rarity, mv: x.card.mv, part: part }, more);

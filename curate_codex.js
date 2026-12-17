@@ -214,9 +214,9 @@ function twistsOf(r) { const t = ((r.oracle || "") + "\n" + ((r.back || {}).orac
 const numberedSet = list => list.length > 0 && list.filter(r => r.number).length > list.length / 2;
 function part(codex, set, range) {
   const all = codex.records.filter(r => r.set === set), numbered = numberedSet(all); all.sort((a, b) => numbered && (a.number || 9999) - (b.number || 9999) || (a.key < b.key ? -1 : 1));
-  if (!range) return { list: all, numbered: numbered, all: all }; const m = /^#?(\d+)(?:\s*(?:-|–|\s)\s*#?(\d+))?$/.exec(range);
-  if (!m) { const list = all.filter(r => r.name.toLowerCase().indexOf(range.toLowerCase()) >= 0); return list.length ? { list: list, numbered: numbered, all: all } : { error: "\"" + range + "\" is no range and no part of a card name of " + set + ". Write a range like 046-090, one number, or a name" }; }
-  const a = +m[1], b = +(m[2] || m[1]); return { list: numbered ? all.filter(r => r.number >= a && r.number <= b) : all.slice(a - 1, b), numbered: numbered, all: all };
+  if (!range) return { list: all, numbered: numbered, all: all }; const runs = range.split(",").map(x => /^\s*#?(\d+)(?:\s*(?:-|–|\s)\s*#?(\d+))?\s*$/.exec(x));   // "2-24,195-210": each color of Reality Fracture stands in two places
+  if (!runs.every(Boolean)) { const list = all.filter(r => r.name.toLowerCase().indexOf(range.toLowerCase()) >= 0); return list.length ? { list: list, numbered: numbered, all: all } : { error: "\"" + range + "\" is no range and no part of a card name of " + set + ". Write a range like 046-090, one number, or a name" }; }
+  const spans = runs.map(m => [+m[1], +(m[2] || m[1])]); return { list: all.filter((r, i) => spans.some(([a, b]) => { const n = numbered ? r.number : i + 1; return n >= a && n <= b; })), numbered: numbered, all: all };
 }
 function scan(set, range) {
   const codex = K.build(), sets = {}; codex.records.forEach(r => { sets[r.set] = (sets[r.set] || 0) + 1; }); set = String(set || "").toUpperCase();

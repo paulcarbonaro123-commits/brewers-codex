@@ -1,5 +1,9 @@
+//# allFunctionsCalledOnLoad
 /* =====================================================================
  * BREWER'S CODEX  -  codex_match.js              spec v2.2-codex-bridge-cli
+ * The line above this box is for Chrome: it compiles the whole file while
+ * the page loads, on a second thread. For everyone else it is a comment.
+ *
  * The part of the Codex that a page needs: the slim card directory and
  * the four handshake channels. build_codex_signals.js uses the same file,
  * so the command line and codex.html can never disagree about a partner.
@@ -75,25 +79,26 @@ function Look(q) {
   this.equipCost = q.equipCost; this.equipPips = q.equipPips; this.moves = q.moves; this.freeFor = q.freeFor; this.trig = q.trig; this.asksFor = q.asksFor; this.freeCopy = q.freeCopy; this.once = q.once; this.extra = q.extra; this.less = q.less; this.xCost = q.xCost; this.o = q.o; this.w = q.w; this.late = q.late; this.flags = q.flags;
   this.creature = q.creature; this.artifact = q.artifact; this.land = q.land; this.enchantment = q.enchantment; this.walker = q.walker; this.spell = q.spell; this.instant = q.instant; this.equip = q.equip; this.aura = q.aura; this.vehicle = q.vehicle; this.craft = q.craft; this.saga = q.saga; this.borg = q.borg;
   this.power = q.power; this.toughness = q.toughness; this.kw = q.kw; this.tier = q.tier; this.solo = q.solo; this.mv = q.mv; this.acc = q.acc; this.how = q.how; this.pips = q.pips; this.short = q.short;
-  this.ties = q.ties; this.freeTokens = q.freeTokens; this.tiedTokens = q.tiedTokens; this.asks = q.asks; this.shut = q.shut; this.why = q.why; this.firm = undefined; this.cure = undefined; this.rest = undefined;   // ties, asks, cure and rest are filled in when first asked for
+  this.ties = q.ties; this.freeTokens = q.freeTokens; this.tiedTokens = q.tiedTokens; this.asks = q.asks; this.shut = q.shut; this.why = q.why; this.firm = undefined; this.cure = undefined; this.rest = undefined; this.marks = null;   // ties, asks, cure, rest and marks are filled in when first asked for
 }
-const BLANK = {}, FLAGS = new WeakMap();
-function flagsOf(b) { let f = FLAGS.get(b); if (f) return f; f = {}; for (const k in b) b[k].forEach(x => { f[x.flag] = x; }); FLAGS.set(b, f); return f; }   // slim records with the same weaknesses share one list
+const BLANK = {}, NOTHING = Object.create(null), NO_SIZE = [0, 0], SLOW = { grant: 1, pump: 1, untap: 1, counters: 1, flicker: 1, mana: 1 }, FLAGS = new WeakMap();
+function flagsOf(b) { let f = FLAGS.get(b); if (f) return f; f = Object.create(null); for (const k in b) b[k].forEach(x => { f[x.flag] = x; }); FLAGS.set(b, f); return f; }   // slim records with the same weaknesses share one list
 function shortName(n) { let i = n.indexOf(" // "); if (i >= 0) n = n.slice(0, i); i = n.indexOf(", "); return i < 0 ? n : n.slice(0, i); }
 function look(r) {                                                 // per-record lookups, built once and never serialised
   if (r._ix) return r._ix;
-  const o = {}, w = {}, flags = flagsOf(r.bottlenecks);
+  const offers = r.signals.offers, wants = r.signals.wants, o = offers.length ? Object.create(null) : NOTHING, w = wants.length ? Object.create(null) : NOTHING, flags = flagsOf(r.bottlenecks), types = r.types, sub = r.sub;
   // a bonus printed behind a station threshold, a later Class level or a big loyalty cost is not a cheap cure, so those wait in `late`
   // the same goes for the far side of a card that first has to transform (an Adventure or a Room half can simply be cast)
-  const late = {}, SLOW = { grant: 1, pump: 1, untap: 1, counters: 1, flicker: 1, mana: 1 }, farSide = r.back && !/Instant|Sorcery|Room/.test(r.back.typeLine || "");
-  let tied = false; r.signals.offers.forEach(s => { if (s.gate || s.per || s.filter && GROUP_BONUS[s.kind] && special(s.filter)) tied = true; const at = (SLOW[s.kind] && (s.atCharge || s.atLevel)) || (s.loyalty && parseInt(s.loyalty, 10) <= -4) || (farSide && s.face === "back") ? late : o; (at[s.kind] = at[s.kind] || []).push(s); }); r.signals.wants.forEach(s => (w[s.kind] = w[s.kind] || []).push(s));
-  const is = t => r.types.indexOf(t) >= 0, pt = r.ptEnters || r.pt || [0, 0];   // the size it really has when it arrives
+  let late = NOTHING, tied = false; const farSide = !!r.back && !/Instant|Sorcery|Room/.test(r.back.typeLine || "");
+  for (let i = 0; i < offers.length; i++) { const s = offers[i], k = s.kind; if (s.gate || s.per || s.filter && GROUP_BONUS[k] && special(s.filter)) tied = true; let at = o; if (farSide && s.face === "back" || s.loyalty && parseInt(s.loyalty, 10) <= -4 || SLOW[k] && (s.atCharge || s.atLevel)) at = late === NOTHING ? late = Object.create(null) : late; if (at[k]) at[k].push(s); else at[k] = [s]; }
+  for (let i = 0; i < wants.length; i++) { const s = wants[i], k = s.kind; if (w[k]) w[k].push(s); else w[k] = [s]; }
+  const pt = r.ptEnters || r.pt || NO_SIZE;                        // the size it really has when it arrives
   const tf = textFacts(r);
-  if (tf.stuck) ["grant", "pump"].forEach(k => { if (o[k]) { late[k] = (late[k] || []).concat(o[k].filter(x => x.to === "attached")); o[k] = o[k].filter(x => x.to !== "attached"); } });
-  const x = new Look(BLANK); x.equipCost = tf.equipCost; x.equipPips = tf.equipPips; x.moves = tf.moves; x.freeFor = tf.freeFor; x.trig = tf.trig; x.asksFor = tf.asksFor; x.freeCopy = tf.freeCopy; x.once = tf.once; x.extra = tf.extra; x.less = tf.less; x.xCost = /\{X\}/.test(r.cost); x.o = o; x.w = w; x.late = late; x.flags = flags; x.creature = is("creature"); x.artifact = is("artifact"); x.land = is("land"); x.enchantment = is("enchantment");
-    x.walker = is("planeswalker"); x.spell = is("instant") || is("sorcery"); x.instant = is("instant"); x.equip = r.sub.indexOf("Equipment") >= 0; x.aura = r.sub.indexOf("Aura") >= 0; x.vehicle = r.sub.indexOf("Vehicle") >= 0; x.craft = r.sub.indexOf("Spacecraft") >= 0; x.saga = r.sub.indexOf("Saga") >= 0; x.borg = r.sub.indexOf("Borg") >= 0; x.power = pt[0]; x.toughness = pt[1]; x.kw = r.kw || [];
+  if (tf.stuck) ["grant", "pump"].forEach(k => { if (o[k]) { if (late === NOTHING) late = Object.create(null); late[k] = (late[k] || []).concat(o[k].filter(x => x.to === "attached")); o[k] = o[k].filter(x => x.to !== "attached"); } });
+  const x = new Look(BLANK); x.equipCost = tf.equipCost; x.equipPips = tf.equipPips; x.moves = tf.moves; x.freeFor = tf.freeFor; x.trig = tf.trig; x.asksFor = tf.asksFor; x.freeCopy = tf.freeCopy; x.once = tf.once; x.extra = tf.extra; x.less = tf.less; x.xCost = /\{X\}/.test(r.cost); x.o = o; x.w = w; x.late = late; x.flags = flags; x.creature = types.indexOf("creature") >= 0; x.artifact = types.indexOf("artifact") >= 0; x.land = types.indexOf("land") >= 0; x.enchantment = types.indexOf("enchantment") >= 0;
+    x.walker = types.indexOf("planeswalker") >= 0; x.instant = types.indexOf("instant") >= 0; x.spell = x.instant || types.indexOf("sorcery") >= 0; x.equip = sub.indexOf("Equipment") >= 0; x.aura = sub.indexOf("Aura") >= 0; x.vehicle = sub.indexOf("Vehicle") >= 0; x.craft = sub.indexOf("Spacecraft") >= 0; x.saga = sub.indexOf("Saga") >= 0; x.borg = sub.indexOf("Borg") >= 0; x.power = pt[0]; x.toughness = pt[1]; x.kw = r.kw || [];
     x.tier = r.telemetry.ceilingTier; x.solo = r.telemetry.engine ? r.telemetry.engine.solo : 0; x.mv = r.mv; x.acc = tf.acc; x.how = tf.how; x.pips = pipOptions(r.cost); x.short = shortName(r.name); x.ties = tied ? undefined : null; x.freeTokens = null; x.tiedTokens = null; x.asks = null; x.shut = null; x.why = null;
-  (o.enters_with_counters || []).forEach(c => { if (c.counter === "+1/+1" && typeof c.n === "number" && !r.ptEnters && !c.maybe) { x.power += c.n; x.toughness += c.n; } });
+  if (o.enters_with_counters) o.enters_with_counters.forEach(c => { if (c.counter === "+1/+1" && typeof c.n === "number" && !r.ptEnters && !c.maybe) { x.power += c.n; x.toughness += c.n; } });
   if (r instanceof Slim) r._ix = x; else Object.defineProperty(r, "_ix", { value: x, enumerable: false, configurable: true });   // full records are written to files, so there it stays out of sight
   return x;
 }
@@ -111,7 +116,8 @@ function tokensOf(x, f) { return (x.o.tokens || []).filter(t => t.certainty !== 
 function fills(x) { return (x.o.graveyard_fill || []).slice().sort((p, q) => (p.mana || 0) - (q.mana || 0))[0]; }   // its cheapest way to fill the graveyard
 function keeps(t) { return often(t.repeat) && !t.amass && !(parseFloat(String(t.loyalty || "0").replace("\u2212", "-")) <= -3); }                // new bodies again and again. Amass only makes its one Army bigger
 function eatsAll(d) { return !d.what || /^(?:hand|card|(?:non)?land card|creature card)/.test(d.what); }   // "discard a legendary card" is no outlet for the cards that other decks hold
-function nTok(t) { return t.n === "X" || typeof t.n !== "number" ? 2 : t.n; }
+function nTok(t) { return t.n === "X" || typeof t.n !== "number" ? 2 : t.n; }   // an X counts as two in the scores
+function soMany(t) { return typeof t.n === "number" ? t.n : "X"; }  // and stays an X in the sentences
 // can "return target [what]" bring back a card of one of these types? A creature type or "permanent" counts as a creature card, "land card" does not
 function canBring(what, only) {
   if (!only || !what) return true;
@@ -134,9 +140,8 @@ function refuses(what, O) {
   }
   return why;
 }
-// What really goes onto the battlefield. "Return two nonland permanent cards to your hand, then two land cards to the battlefield" is recorded with one kind for both places, and the word nonland tells
-// that the lands are the part for the battlefield
-function ontoTable(x) { const l = (x.o.recursion || []).concat(x.late.recursion || []); return l.filter(r => r.to === "battlefield" && !(/\bnonland\b/.test(r.what) && l.some(q => q.to === "hand" && q.what === r.what))); }
+// What really goes onto the battlefield. "Return two nonland permanent cards to your hand, then two land cards to the battlefield" are two offers, each with its own kind of card
+function ontoTable(x) { return (x.o.recursion || []).concat(x.late.recursion || []).filter(r => r.to === "battlefield"); }
 // How W uses card O in the graveyard.  free: it puts O onto the battlefield, so nobody pays its mana cost.  hand, cast: O is there for you again, and you pay its cost again.
 // no: it does that for other cards only.  null: it uses cards up (exiles them, copies them), and then an expensive one is no better than any other.  by: the ability that does it
 function wayBack(w, O, wx, ox) {
@@ -161,7 +166,7 @@ const AS_IT_ENTERS = { graveyard_fuel: 1, enters_value: 1, creature_to_pick_up: 
 function leftover(O) {
   // "{1}: Add one mana of any color" only changes the color of mana. That is one ability left, not an engine
   const x = look(O); if (x.rest !== undefined) return x.rest; const turns = O.back && !/Instant|Sorcery|Room/.test(O.back.typeLine || ""), here = l => l.filter(q => !(turns && q.face === "back")), once = q => q.repeat === undefined || q.repeat === "one_shot";   // its far side comes only after an ability that turns it over, and that one counts
-  if (x.tier > 1 || x.vehicle || x.craft || x.equip || x.aura || x.flags.answer_is_temporary) return (x.rest = null);
+  if (x.tier > 1 || x.vehicle || x.craft || x.equip || x.aura || x.flags.answer_is_temporary || textFacts(O).anyNumber) return (x.rest = null);   // anyNumber: the next Hare Apparent counts this one
   const asks = here(O.signals.wants), pays = asks.filter(q => q.kind === "mana_sink" && !q.zone && !q.perTrigger), ever = here(O.signals.offers).some(q => q.repeat === "once_ever");
   if (here(O.signals.offers).some(q => STANDS[q.kind] || !once(q) && q.repeat !== "once_ever" && !(q.kind === "mana" && q.mana >= q.amount)) || ever && !pays.length || asks.some(q => q.kind !== "mana_sink" && !(AS_IT_ENTERS[q.kind] && once(q)))) return (x.rest = null);
   const arms = x.kw.filter(k => FIGHTS.indexOf(k) >= 0); if (!arms.length) return (x.rest = !pays.length ? 0 : pays.length > 1 || pays[0].x || !pays[0].amount ? -1 : pays[0].amount);
@@ -236,6 +241,7 @@ function deedBy(g, r, x, own) {
   if (a === "expend") { const pays = x.less && x.less[0] === "each" ? x.less[1] : x.mv; return g.n >= 8 ? !own && (pays >= 7 || x.xCost) ? 1 : 0 : Math.max(known, !own && !x.land && (pays >= 4 || x.xCost) ? 1 : 0); }
   if (a === "second_spell") return Math.max(known, !own && !x.land && Math.min(x.acc, x.mv) <= 2 ? 1 : 0);
   if (a === "two_enter") return Math.max(known, !own && !x.land && !x.spell && Math.min(x.acc, x.mv) <= 2 ? 1 : 0);
+  if (a === "uncast") { const f = freeEntry(x); return f ? often(f.by.repeat) ? 2 : 1 : 0; }
   if (a === "their_turn") return !own && !x.land && (x.instant || x.kw.indexOf("flash") >= 0) ? 1 : 0;
   if (a === "any_counter") return Math.max(known, (r.signals.acts || NO_ACTS).counters || 0);
   if (a === "elsewhere" && x.o.flicker && /\benter(?:s|ed)? from exile\b/.test(g.when)) return Math.max(known, often(x.o.flicker[0].repeat) ? 2 : 1);   // what is exiled and comes right back enters from exile
@@ -244,6 +250,13 @@ function deedBy(g, r, x, own) {
   if (a === "grown") return own ? (r.pt && r.pt[0] >= g.n ? 2 : 0) : lifts({ on: "have", powerMin: g.n }, x) ? 2 : 0;   // "if her power is 4 or greater"
   if (a === "built_up") return own ? Math.max(known, 1) : known;    // its own clock runs by itself, it only takes a while
   return known;
+}
+// "... if none of them were cast or no mana was spent to cast them": what brings a creature card into play without a cast.  by: the ability, how: in words.  Airbend is none, because you cast the card again
+const CREATURELY = f => !f || typeof f !== "object" || !f.types && !f.sub || !!f.types && f.types.indexOf("creature") >= 0 || !!f.sub && f.sub.some(s => NO_CREATURE_TYPE.indexOf(s) < 0);
+function freeEntry(x) {
+  const l = []; (x.o.flicker || []).forEach(s => { if (!s.airbend && CREATURELY(s.what)) l.push({ by: s, how: " blinks a creature, and that comes back without being cast" }); }); ontoTable(x).forEach(r => { if (canBring(r.what, ["creature"])) l.push({ by: r, how: " puts a creature from the graveyard onto the battlefield" }); });
+  (x.o.cheat_into_play || []).forEach(s => { if (/\b(?:creature|permanent)\b/.test(s.what || "") && CREATURELY(s.filter)) l.push({ by: s, how: " can put a creature into play without a cast" }); }); if (x.creature) (x.o.discard_fodder || []).forEach(d => { if (d.returns === "battlefield") l.push({ by: d, how: " comes back from the graveyard without being cast" }); }); tokensOf(x, t => t.faceDown).forEach(t => l.push({ by: t, how: " puts a card face down onto the battlefield" }));
+  return l.find(f => often(f.by.repeat)) || l[0] || null;
 }
 const big = (v, n) => v === "X" || v === "double" || v >= n;
 function fitsSize(g, power, toughness, varies) { return (g.powerMin === undefined || varies || big(power, g.powerMin)) && (g.powerMax === undefined || !varies && typeof power === "number" && power <= g.powerMax) && (g.toughnessMin === undefined || varies || big(toughness, g.toughnessMin)); }
@@ -263,7 +276,7 @@ function lifts(g, x) {
 function bigHalf(g, x) { return g.mvMin !== undefined && g.on !== "enters" && !(g.types && g.types.indexOf("instant") < 0) && (x.o.noncreature_spell || []).some(n => n.mv + (n.spree || 0) >= g.mvMin && (n.spell || !g.types)); }
 function isOne(g, r, x) {
   if (bigHalf(g, x)) return true;
-  if (g.act || g.totalPower || g.totalToughness || isSize(g) && (g.mvMin !== undefined ? x.land || !(x.mv >= g.mvMin || x.xCost) || !!x.less && x.less[0] === "each" && x.less[1] < g.mvMin && /\bspent\b/.test(g.when) || !!g.notTypes && g.notTypes.some(t => r.types.indexOf(t) >= 0) : !x.creature || !fitsSize(g, g.powerMin !== undefined && r.pt && r.pt[0] > x.power ? r.pt[0] : x.power, x.toughness, r.ptVaries))) return false;
+  if (g.act || g.totalPower || g.totalToughness || isSize(g) && (g.mvMin !== undefined ? x.land || !(x.mv >= g.mvMin || x.xCost) || !!x.less && x.less[0] === "each" && x.less[1] < g.mvMin && (g.spent || /\bspent\b/.test(g.when)) || !!g.notTypes && g.notTypes.some(t => r.types.indexOf(t) >= 0) : !x.creature || !fitsSize(g, g.powerMin !== undefined && r.pt && r.pt[0] > x.power ? r.pt[0] : x.power, x.toughness, r.ptVaries))) return false;
   if (g.on === "cast" && x.land) return false;                     // "whenever you cast an enchantment spell": a land is never cast
   if (g.theirs || g.token && !g.either || g.legendary && !r.legendary || g.kw && x.kw.indexOf(g.kw) < 0 || g.faceDown && x.kw.indexOf("disguise") < 0 && x.kw.indexOf("morph") < 0) return false;
   const kin = !!g.sub && (g.sub.some(s => r.sub.indexOf(s) >= 0 || SIDE_KINDS[s] && r.back && new RegExp("\\b" + s + "\\b").test(r.back.typeLine || "")) || !!r.changeling && g.sub.some(s => NO_CREATURE_TYPE.indexOf(s) < 0)), type = !!g.types && (g.all ? g.types.every(t => r.types.indexOf(t) >= 0) : g.types.some(t => r.types.indexOf(t) >= 0));
@@ -287,7 +300,7 @@ function asksOf(x) {                                               // the specia
   const waits = g => { if (g.act) a.acts[g.act] = true; else { if (g.powerMin) a.big = true; if (g.powerMax !== undefined) a.small = true; if (g.mvMin >= 4) a.dear = true; if (g.totalPower || g.totalToughness) a.heap = true; if (g.kw) a.kw[g.kw] = true; } (g.also || []).forEach(waits); };
   [x.o, x.late].forEach(from => { for (const k in from) from[k].forEach(s => { if (s.gate) waits(s.gate); if (s.per) waits(s.per); }); }); for (const k in w) { (FUEL_OF[k] || []).forEach(d => { a.acts[d] = true; }); w[k].forEach(v => { if (v.gate) waits(v.gate); if (v.reach) waits(v.reach); if (v.powerMin >= 4) a.big = true; if (v.powerMax <= 2) a.small = true; if (v.minManaSpent >= 4) a.dear = true; if (v.power >= 8) a.heap = true; if (v.form === "crew" || v.form === "saddle" || v.form === "station") a.acts[v.form] = true; }); } return a;
 }
-const FUEL_OF = { life_gain: ["life_gain", "life_change"], draw: ["second_draw"], discard_outlet: ["discard"], exhaust_activation: ["exhaust"], modal_choice: ["dilemma"], scry_or_surveil: ["scry"], leaves_graveyard: ["leaves_graveyard"], permanents_to_graveyard: ["graveyard", "descend"], graveyard_fuel: ["graveyard", "descend"], counters_placed: ["counters", "any_counter", "modified"], counter_threshold: ["built_up"], bounced_permanent: ["pick_up"], targeted_by_you: ["own_target"], noncreature_spell: ["second_spell"], instant_or_sorcery: ["second_spell"], any_spell: ["second_spell"] };
+const FUEL_OF = { creature_enters: ["uncast"], life_gain: ["life_gain", "life_change"], draw: ["second_draw"], discard_outlet: ["discard"], exhaust_activation: ["exhaust"], modal_choice: ["dilemma"], scry_or_surveil: ["scry"], leaves_graveyard: ["leaves_graveyard"], permanents_to_graveyard: ["graveyard", "descend"], graveyard_fuel: ["graveyard", "descend"], counters_placed: ["counters", "any_counter", "modified"], counter_threshold: ["built_up"], bounced_permanent: ["pick_up"], targeted_by_you: ["own_target"], noncreature_spell: ["second_spell"], instant_or_sorcery: ["second_spell"], any_spell: ["second_spell"] };
 // "Whenever you face a dilemma, if you faced one this turn": where the fuel itself is the condition, a card that is fuel meets it
 function ownFuel(w) { const g = w.gate; return !!w.fromExile || g.mvMin !== undefined && !!w.minManaSpent || !!g.act && (FUEL_OF[w.kind] || []).indexOf(g.act) >= 0; }
 function bringsFor(g, r, x) {
@@ -317,7 +330,7 @@ function groupOf(s) { const at = GROUP_BONUS[s.kind]; return at && s.filter && /
 // which offers of a card are tied to a special kind of card, and which kinds that are. It never changes, so it is worked out once. Most cards have none
 function tiesOf(r, x) {
   if (x.ties !== undefined) return x.ties; const l = [], kinds = [], keys = [], ask = g => { const k = groupKey(g); if (keys.indexOf(k) < 0) { keys.push(k); kinds.push(g); } (g.also || []).forEach(ask); };
-  [x.o, x.late].forEach((from, late) => { for (const k in from) from[k].forEach(s => { const g = groupOf(s); if (!s.gate && !s.per && !g) return; if (s.gate) ask(s.gate); if (s.per) ask(s.per); if (g) ask(g); l.push({ s: s, kind: k, late: late, group: g, one: !!g && !g.other && isOne(g, r, x), perOne: !!s.per && !s.per.other && s.per.on !== "graveyard" && isOne(s.per, r, x) }); }); });
+  (x.late === NOTHING ? [x.o] : [x.o, x.late]).forEach((from, late) => { for (const k in from) from[k].forEach(s => { const g = groupOf(s); if (!s.gate && !s.per && !g) return; if (s.gate) ask(s.gate); if (s.per) ask(s.per); if (g) ask(g); l.push({ s: s, kind: k, late: late, group: g, one: !!g && !g.other && isOne(g, r, x), perOne: !!s.per && !s.per.other && s.per.on !== "graveyard" && isOne(s.per, r, x) }); }); });
   if (!l.length) return (x.ties = null);
   const t = (x.o.tokens || []).filter(q => q.certainty !== "opponent_chooses"); x.freeTokens = t.filter(q => !q.gate); x.tiedTokens = t.filter(q => q.gate);
   return (x.ties = { list: l, kinds: kinds, views: {} });
@@ -345,7 +358,7 @@ function viewOf(brings, B, bx, ties) {                             // a Goblin t
 const bodies = bx => bx.shut ? bx.freeTokens : tokensOf(bx, () => true);   // the tokens the partner makes next to this card
 // "{3}: put a +1/+1 counter on target Goblin" is worth its mana only where Goblins are: in the deck around A, or the partner is one or makes them
 function lands(g, brings, B, bx) { return brings(g) || !g.other && isOne(g, B, bx) || !!makesSome(g, bodies(bx)); }
-function swapped(from, swap) { const to = {}; for (const k in from) { const l = from[k]; let m = l; for (let i = 0; i < l.length; i++) if (swap.has(l[i])) { m = []; const last = []; l.forEach(s => { const q = swap.has(s) ? swap.get(s) : s; if (q) (q.idle ? last : m).push(q); }); m = m.concat(last); break; } if (m.length) to[k] = m; } return to; }   // what works stands before what waits
+function swapped(from, swap) { if (from === NOTHING) return from; const to = Object.create(null); for (const k in from) { const l = from[k]; let m = l; for (let i = 0; i < l.length; i++) if (swap.has(l[i])) { m = []; const last = []; l.forEach(s => { const q = swap.has(s) ? swap.get(s) : s; if (q) (q.idle ? last : m).push(q); }); m = m.concat(last); break; } if (m.length) to[k] = m; } return to; }   // what works stands before what waits
 // exactly when an ability behind a gate works: "each time another Shrine you control enters", "while you control a Villain"
 function timing(g) { const w = g.when; return (/ this turn$/.test(w) && !/^you (?:attack|cast|gain|draw|sacrifice|discard) /.test(w) || /\bmana was spent\b/.test(w) ? "if " : (/^(?:you control|there|it has|creatures you control have|you have|your life total is|an?(?:other)? creature of yours has)\b|^(?:it|he|she)'s /.test(w) && !/ while /.test(w)) ? "while " : /^(?:that|mana|you've|you attacked|you behold|you reveal or)\b|^it (?:was|had|targets)|\b(?:entered|attacked|was|were) | this way$/.test(w) ? "if " : "each time ") + w; }
 function pace(c, plain) { return c.gate && !c.once ? timing(c.gate) : plain; }   // "again and again", unless a gate says when
@@ -359,17 +372,17 @@ function oneOf(g) {
 // What neither of the two cards does, so that an idle ability stays idle
 const LACKS = { crime: "targets an opponent or something of theirs", expend: "helps you spend that much", warp: "makes a permanent leave the battlefield", saddle: "is a creature that could saddle it", crew: "is a creature that could crew it", station: "helps to station it", graveyard: "fills your graveyard", descend: "puts permanent cards into your graveyard", leaves_graveyard: "takes cards out of your graveyard",
   second_spell: "makes a second spell easy", second_draw: "draws extra cards", life_gain: "gains life", life_change: "gains or costs you life", life_loss: "costs you life", scry: "scries or surveils", discard: "lets you discard", anyone_discards: "makes anyone discard", sacrifice: "sacrifices anything", counters: "puts +1/+1 counters on your creatures", any_counter: "puts counters on your creatures", modified: "modifies a creature", burn: "deals that kind of damage", own_target: "targets your own creatures", aimed_spell: "is a spell like that",
-  elsewhere: "is cast from anywhere but your hand", their_turn: "can be cast then", pick_up: "returns your permanents to your hand", own_leaves: "makes a permanent of yours leave", two_enter: "brings two permanents at once", storied: "is an artifact, a legend or a Saga", built_up: "speeds that up", grown: "makes it that big",
+  elsewhere: "is cast from anywhere but your hand", their_turn: "can be cast then", pick_up: "returns your permanents to your hand", own_leaves: "makes a permanent of yours leave", two_enter: "brings two permanents at once", uncast: "puts a creature into play without a cast", storied: "is an artifact, a legend or a Saga", built_up: "speeds that up", grown: "makes it that big",
   colorless_spell: "is a colorless spell", multicolored_spell: "is a multicolored spell", x_spell: "has {X} in its cost",
   max_speed: "gets you there at once", exhaust: "has an exhaust ability", explore: "makes a creature explore", face_down: "brings anything face down", dilemma: "makes you choose", evidence: "collects evidence", forage: "forages", gift: "gives a gift", bend: "bends anything", tap_theirs: "taps their creatures" };
 function lackOf(g) { return g.act ? /^(?:counters|any_counter)$/.test(g.act) && /\b(?:has an?(?: \+1\/\+1)?|had(?: an?| one or more)?|put a \+1\/\+1) counters? on it\b/.test(g.when) ? "puts one there" : g.other ? "brings that about without going away itself" : LACKS[g.act] : g.totalPower ? "brings much power" : g.totalToughness ? "brings much toughness" : g.mvMin !== undefined ? (g.on === "enters" ? "is that expensive" : "is " + (g.notTypes ? an("non" + g.notTypes[0] + " spell") : !g.types ? "a spell" : g.types[0] === "instant" ? "an instant or sorcery" : an(g.types[0] + " spell")) + " that big") : g.powerMax !== undefined ? "is or makes a creature that small" : "is, makes or pumps up a creature that big"; }
 function waitsFor(g) { return g.when ? " That only works " + timing(g).replace(/^each time (?:it or )?/, "when ") + ", and neither card " + lackOf(g) + "." : " That takes " + (g.each ? g.each : oneOf(g)) + ", and neither card " + lackOf(g) + "."; }
 function told(r, bx) {
-  const c = r.by; if (c && c.idle) return r.why + waitsFor(c.idle); if (r.waits) return r.why + waitsFor(r.waits); let t = r.why; const said = g => t.indexOf(g.when) >= 0;
-  const also = r.met && !said(r.met) ? " " + bx.short + " works only " + timing(r.met).replace(/^each time (?:it or )?/, "when ") + "." : ""; if (!c || !c.gate && !bx.shut) return t + also;   // the partner's own condition, which one of the two cards meets
+  const c = r.by; if (c && c.idle) return r.why + waitsFor(c.idle); if (r.waits) return r.why + waitsFor(r.waits); let t = r.why; if (c && c.amountIs && c.kind === "tokens" && t.indexOf(" makes X ") > 0) t += " X is " + c.amountIs + "."; const said = g => t.indexOf(g.when) >= 0;
+  const also = () => r.met && !said(r.met) ? " " + bx.short + " works only " + timing(r.met).replace(/^each time (?:it or )?/, "when ") + "." : ""; if (!c || !c.gate && !bx.shut) return t + also();   // the partner's own condition, which one of the two cards meets. Said once is enough
   if (c.gate && !c.once && !said(c.gate)) t += " That works " + timing(c.gate) + ".";
   const off = bx.shut && (bx.o[c.kind] || []).indexOf(c) >= 0 && bx.shut.find(x => x.kind === c.kind && x.gate && often(x.repeat)); if (off && !said(off.gate)) t += (often(c.repeat) ? " There is more " : " It only repeats ") + timing(off.gate).replace(/^each time (?:it or )?/, "when ").replace(/^when it enters or (?=(?:you|an?|another|one|the) )/, "when ") + ".";
-  return t + also;
+  return t + also();
 }
 
 // when a card that is no spell asks for its one choice
@@ -377,7 +390,14 @@ const CHOICE = { enters: " makes you choose as it enters", leaves: " makes you c
 // a creature that is expensive to cast, and a card that does something with your graveyard. guest: that card is the partner, so its line also tells what its ability waits for
 function backAgain(w, O, wx, ox, guest) {
   const b = wayBack(w, O, wx, ox), needsCast = (ox.o.enters_value || []).some(e => e.castOnly); if (!b) return null; if (b.no) return { near: "other_cards_come_back", pull: 0.45, why: b.no };
-  const by = guest ? b.by : undefined; if (b.free) return { s: needsCast ? 0.3 : 0.42, by: by, why: ox.short + " costs " + ox.mv + " mana to cast, and " + wx.short + " brings it back without that cost." + (needsCast ? " You get the body, but not its enters bonus, which needs a cast." : "") };
+  const by = guest ? b.by : undefined;
+  if (b.free && b.by.bare) {                                         // "It's a Skeleton in addition to its other types and has no abilities": the body comes back, its text does not
+    const p = O.pt || [0, 0], size = p[0] + "/" + p[1]; if (O.ptVaries || !(p[1] > 0)) return { near: "comes_back_bare", pull: 0.6, why: wx.short + " brings " + ox.short + " back without its abilities, and its size comes from one of them. It would be a 0/0 and die.", rules: ["613.1f", "704.5f"] };
+    if ((ox.tier >= 2 || ox.o.enters_value) && p[0] < 5) return { near: "comes_back_bare", pull: 0.6, why: wx.short + " brings " + ox.short + " back without its abilities. A plain " + size + " is left of it.", rules: ["613.1f"] };
+    return { s: Math.min(0.38, 0.1 + 0.042 * p[0] + 0.005 * Math.min(8, p[1])), by: by, why: ox.short + " costs " + ox.mv + " mana to cast, and " + wx.short + " brings it back without that cost. It has no abilities then, so you get a plain " + size + "." };
+  }
+  if (b.free && b.by.mass) return { s: (needsCast ? 0.5 : 0.62) * PRICE[Math.min(9, b.by.mana || 0)], by: by, why: ox.short + " costs " + ox.mv + " mana to cast, and " + wx.short + " brings it back without that cost, together with every other " + (b.by.graves === "all" ? "creature from all graveyards." : "card of that kind in your graveyard.") + (needsCast ? " You get the body, but not its enters bonus, which needs a cast." : "") };
+  if (b.free) return { s: needsCast ? 0.3 : 0.42, by: by, why: ox.short + " costs " + ox.mv + " mana to cast, and " + wx.short + " brings it back without that cost." + (needsCast ? " You get the body, but not its enters bonus, which needs a cast." : "") };
   const price = ox.less ? "its own mana cost" : "its full " + ox.mv + " mana"; return { s: 0.24, by: by, why: b.hand ? wx.short + " returns " + ox.short + " to your hand. To cast it again you pay " + price + "." : wx.short + " lets you cast " + ox.short + " from your graveyard. You pay " + price + " for that." };
 }
 // FEED[want kind](want, W, O, wx, ox): does card O feed this want of card W?   -> { s: 0..1, why, rules? }  |  { near, why }  |  null
@@ -385,6 +405,7 @@ const FEED = {
   noncreature_spell: (w, W, O, wx, ox) => spellFeed(w, wx, ox, false, O, W),
   instant_or_sorcery: (w, W, O, wx, ox) => spellFeed(w, wx, ox, true, O, W),
   any_spell: (w, W, O, wx, ox) => {
+    const prep = ox.o.cast_elsewhere && preparedCopy(ox); if (w.prepared) return prep ? { s: (prep.steady ? 0.82 : 0.66) * (0.55 + 0.45 * cheap(ox.mv)) * (1 - 0.06 * Math.min(5, prep.mana)), by: prep.by, why: "Once " + ox.short + " is prepared, you cast " + spellOf(O) + " for " + prep.mana + " mana. That is a prepared spell, the only kind " + wx.short + " counts." } : null;
     if (ox.land || w.special) return null;
     const n = (ox.o.noncreature_spell || [])[0], again = n && n.castAgainFor !== undefined, quick = n && n.window === "instant_any" ? "an instant" : ox.kw.indexOf("flash") >= 0 ? "a flash card" : "", few = ox.mv + " mana";
     const only = (ok, most, what) => ok && ox.mv <= most ? { s: 0.5 * cheap(ox.mv) + (again ? 0.14 : 0), why: ox.short + " is " + what + " for " + few + ", and " + wx.short + " counts only those." } : null;
@@ -396,7 +417,8 @@ const FEED = {
         : k && ox.mv <= 3 ? { s: 0.42 * cheap(ox.mv) + 0.08, why: ox.short + " gives you something to spend " + k.amount + " mana on every turn, and " + wx.short + " counts the mana you spend (expend " + w.expend + ")." } : null;
     }
     if (w.zone) {
-      const e = (ox.o.cast_elsewhere || []).find(e => w.zone === "not_hand" || e.zone === "exile"); if (!e) return null;
+      const e = prep ? prep.by : (ox.o.cast_elsewhere || []).find(e => w.zone === "not_hand" || e.zone === "exile"); if (!e) return null;
+      if (prep) return { s: (prep.steady ? 0.74 : 0.6) * (0.55 + 0.45 * cheap(ox.mv)) * (1 - 0.07 * Math.min(5, prep.mana)), by: e, why: "Once " + ox.short + " is prepared, you cast " + spellOf(O) + " from exile for " + prep.mana + " mana, and " + wx.short + " counts " + (w.zone === "exile" ? "spells cast from exile." : "spells that don't come from your hand.") };
       const exile = w.zone === "exile", counts = wx.short + " counts " + (exile ? "spells cast from exile." : "spells that don't come from your hand."), own = { again: " can be cast a second time from the graveyard for " + e.mana, plot: " is cast from exile once you have plotted it for " + e.mana, warp: " waits in exile after its warp turn and is cast again from there", foretell: " is cast from exile once foretold", adventure: " is cast from exile after its Adventure" }[e.how],
         others = { impulse: " exiles cards that you may play", discover: " discovers: the free spell is cast from exile", airbend: " airbends: the exiled card is cast again from exile", from_graveyard: " lets you cast cards from your graveyard", from_library: " lets you cast from the top of your library" }[e.how];
       return { s: (own ? 0.62 * (0.55 + 0.45 * cheap(Math.min(ox.mv, e.mana === undefined ? ox.mv : e.mana))) : (often(e.repeat) ? 0.8 : 0.6) * Math.max(0.3, 1 - 0.09 * (e.mana || 0))) * (ox.mv <= 4 ? 1 : 0.8), by: e, why: ox.short + (own || others) + ", and " + counts };
@@ -414,6 +436,9 @@ const FEED = {
     if (w.opponentsTurn) return quick && ox.mv <= 3 ? { s: 0.6 * cheap(ox.mv) + (n && n.replacesItself ? 0.12 : 0), why: ox.short + " is " + quick + " for " + few + ", so you can cast it on their turn. " + wx.short + " only counts spells then." } : null;
     if (w.whileAttacking) return quick && ox.mv <= 3 ? { s: 0.6 * cheap(ox.mv) + (n && n.replacesItself ? 0.12 : 0), why: ox.short + " is " + quick + " for " + few + ", so you can cast it while " + wx.short + " attacks. Only those spells count." } : null;
     if (w.nth === 1) return quick && ox.mv <= 3 ? { s: 0.5 * cheap(ox.mv) + (n && n.replacesItself ? 0.12 : 0), why: ox.short + " is " + quick + " for " + few + ", so it can be your first spell on their turn too: a second trigger of " + wx.short + " each round." } : null;
+    // a creature that enters prepared is two casts in one card: itself and the copy of its spell
+    const both = prep && prep.first ? ox.mv + prep.mana : 9; if (both <= 5 && (!w.ofColors || w.ofColors.length === 4) && (w.second || w.nth !== 1)) return { s: (w.second || w.nth === 2 ? 0.78 : w.nth ? 0.66 : 0.6) - 0.08 * Math.max(0, both - 1), by: prep.by, why: ox.short + " brings two spells for " + both + " mana: itself and, cast from exile, " + spellOf(O) + ". " + (w.second ? "The second spell of a turn is the one " + wx.short + " waits for." : w.nth === 2 ? wx.short + " pays for every spell but the first of the turn." : w.nth === 3 ? "That is two of the three that " + wx.short + " asks for." : wx.short + " counts both.") };
+    if (prep && prep.steady && prep.mana <= 2 && (w.second || w.nth > 1)) return { s: (w.nth === 3 ? 0.5 : 0.66) * (0.6 + 0.4 * cheap(ox.mv)) - 0.05 * prep.mana, by: prep.by, why: readyAgain(ox, prep.by) + ", so " + spellOf(O) + ", cast from exile for " + prep.mana + " mana, is an easy extra spell in a turn. " + (w.nth === 2 ? wx.short + " pays for every spell but the first of the turn." : "The " + (w.nth === 3 ? "third" : "second") + " one is what " + wx.short + " waits for.") };
     if (ox.mv > 2) return null;
     const s = 0.32 * cheap(ox.mv) + (again ? 0.2 : 0), rest = w.ofColors && w.ofColors.length === 4 ? { W: "white", U: "blue", B: "black", R: "red", G: "green" }["WUBRG".split("").find(x => w.ofColors.indexOf(x) < 0)] : "", color = w.ofColors && w.ofColors.length < 4 ? { W: "white", U: "blue", B: "black", R: "red", G: "green" }[w.ofColors.find(x => O.colors.indexOf(x) >= 0)] : "";
     return { s: s, why: w.nth === 2 ? ox.short + " costs only " + few + ", so it is easy to cast after another spell. " + wx.short + " pays for every spell but the first of the turn." : w.second || w.nth ? ox.short + " costs only " + few + ", so a " + (w.nth === 3 ? "third" : "second") + " spell in the same turn is easy. That is the one " + wx.short + " waits for." : ox.short + " is a cheap " + (color ? color + " spell" : "cast") + ", and " + wx.short + " counts every " + (color ? "one." : rest ? "spell that is not just " + rest + "." : w.ofColors ? "spell that has a color." : "spell.") };
@@ -473,8 +498,8 @@ const FEED = {
     (ox.o.counters || []).forEach(c => {
       if (kin && (c.on === "self" ? !inKin : c.filter && c.filter.sub && !c.filter.sub.some(q => kin.indexOf(q) >= 0))) return;
       if (c.counter === "-1/-1" || c.counter === "stun" || !kindOk(c.counter) || !(c.on in { self: 1, target_own: 1, target_any: 1, team: 1, that: 1, attached: 1 })) return;
-      if (itself && (c.on === "self" || !wx.creature && c.counter === "+1/+1" || w.counter === "any" && !wx.creature && c.counter !== "any")) return; if (itself && !hits(W, wx, { to: c.on === "team" ? "team" : c.on === "attached" ? "attached" : "target", filter: c.filter }) || itself && c.enters) return; if (onlyCreatures && c.on === "self" && !ox.creature) return; if (w.on === "your artifacts" && (!(c.counter === "charge" || c.counter === "any") || c.on === "self" && !ox.artifact)) return; if (onlyCreatures && c.filter && c.filter.sub && c.filter.sub.every(q => q === "Spacecraft" || q === "Vehicle")) return;
-      const n = c.n === "X" ? 2 : c.n, rep = often(c.repeat) && !c.lone, team = c.on === "team", f = c.filter || {}, narrow = team && (f.sub || f.kw || f.token || (f.types && f.types.indexOf("creature") < 0)), x = wx.short, ev = c.on_event;
+      if (itself && (c.on === "self" || !wx.creature && c.counter === "+1/+1" || w.counter === "any" && !wx.creature && c.counter !== "any")) return; if (itself && !hits(W, wx, { to: c.on === "team" ? "team" : c.on === "attached" ? "attached" : "target", filter: c.filter }) || itself && c.enters) return; if (onlyCreatures && (c.on === "self" && !ox.creature || c.counter === "loyalty")) return; if (w.on === "your artifacts" && (!(c.counter === "charge" || c.counter === "any") || c.on === "self" && !ox.artifact)) return; if (onlyCreatures && c.filter && c.filter.sub && c.filter.sub.every(q => q === "Spacecraft" || q === "Vehicle")) return;
+      const n = c.n === "X" ? 2 : c.n, rep = often(c.repeat) && (!c.lone || !!c.holder), team = c.on === "team", f = c.filter || {}, narrow = team && (f.sub || f.kw || f.token || (f.types && f.types.indexOf("creature") < 0)), x = wx.short, ev = c.on_event;
       let s = (rep ? 0.6 : 0.4) + (team && !c.lone ? narrow ? 0.06 : 0.22 : 0) + (add && n === 1 ? 0.08 : 0) - 0.06 * (c.mana || 0) - 0.05 * Math.max(0, ox.mv - 2) - (c.conditional || c.after ? 0.16 : 0), when = "";
       // a bonus that has to be switched on by tapping only helps counters that arrive later the same turn
       if (w.afterTap) {
@@ -488,9 +513,9 @@ const FEED = {
       }
       const bonus = add ? (team && !c.lone ? "every one of them gets an extra counter" : n + " becomes " + (n + 1)) : mult ? n + " becomes " + n * (mult.times || 2) : "";
       const picky = !team && c.filter && /^target/.test(c.on) ? specialGroup(c.filter) : null;   // "target Wolf you control"
-      const who = team ? "on " + (f.sub ? "each " + (f.other ? "other " : "") + (f.either ? listOr((f.both ? [inOne(f.types)] : f.types || ["token"]).concat(f.sub)) : listOf(f.sub)) + (f.token && !f.either ? " token" : "") + " you control" : f.kw ? "each creature with " + f.kw : f.token ? "each token you control" : narrow ? "each " + f.types.join(" or ") + " you control" : f.withCounter ? "each creature that already has a counter" : f.legendary ? "each legendary creature you control" : f.other ? "each of your other creatures" : "your whole team") : c.on === "self" ? "on itself" : picky ? "on " + oneOf(picky) + " you control" : "where you want " + (n === 1 ? "it" : "them");
+      const who = c.holder ? "on " + c.holder : team ? "on " + (f.sub ? "each " + (f.other ? "other " : "") + (f.either ? listOr((f.both ? [inOne(f.types)] : f.types || ["token"]).concat(f.sub)) : listOf(f.sub)) + (f.token && !f.either ? " token" : "") + " you control" : f.kw ? "each creature with " + f.kw : f.token ? "each token you control" : narrow ? "each " + f.types.join(" or ") + " you control" : f.withCounter ? "each creature that already has a counter" : f.legendary ? "each legendary creature you control" : f.other ? "each of your other creatures" : "your whole team") : c.on === "self" ? "on itself" : picky ? "on " + oneOf(picky) + " you control" : "where you want " + (n === 1 ? "it" : "them");
       // a bonus for Angels only, and no Angel but the partner itself: that is one body, not an engine for the team
-      const alone = c.lone ? " Of these two cards only " + ox.short + (isOne(specialGroup(c.filter, team), O, ox) ? " is " : " makes ") + oneOf(specialGroup(Object.assign({}, c.filter, { other: undefined }), team)) + "." : "", cue = c.after ? "once the " + c.after + " is on it" : f.withCounter && c.gate && !c.gate.also ? "" : c.gate && !c.once ? timing(c.gate) : c.when ? "each time " + c.when : rep ? "again and again" : "";
+      const alone = c.lone && !c.holder ? " Of these two cards only " + ox.short + (isOne(specialGroup(c.filter, team), O, ox) ? " is " : " makes ") + oneOf(specialGroup(Object.assign({}, c.filter, { other: undefined }), team)) + "." : "", cue = c.after ? "once the " + c.after + " is on it" : f.withCounter && c.gate && !c.gate.also ? "" : c.gate && !c.once ? timing(c.gate) : c.when ? "each time " + c.when : rep ? "again and again" : "";
       if (c.enters && team) { put(0.42 - 0.04 * Math.max(0, ox.mv - 2), ox.short + " makes " + who.replace(/^on /, "") + " enter with " + (n === 1 ? "an extra " + c.counter + " counter." : n + " extra " + c.counter + " counters.") + (mult ? " While " + poss(x) + " bonus is on, that is " + (add ? n + 1 : n * (mult.times || 2)) + "." : tail) + alone, ["122.6", "614.16"], "enters_with", c); return; }
       put(s, ox.short + " puts " + (n === 1 ? an(c.counter === "any" ? "extra" : c.counter) : n + " " + (c.counter === "any" ? "extra" : c.counter)) + " counter" + (n === 1 ? "" : "s") + " " + who + (cue ? " " + cue : "") + "." + (mult ? " With " + x + " " + bonus + "." : tail) + alone + when, w.afterTap ? ["603.3b", "614.16"] : ["614.16"], "counter_source", c);
     });
@@ -503,7 +528,7 @@ const FEED = {
   tappers: (w, W, O, wx, ox) => {
     if (w.filter && w.filter.sub) {
       const sub = w.filter.sub[0], toks = tokensOf(ox, t => (t.sub || []).indexOf(sub) >= 0);
-      if (toks.length) { const t = toks[0], n = nTok(t); return { s: Math.min(1, (keeps(t) ? 0.72 : 0.42) + 0.16 * n) * (ox.mv <= 4 ? 1 : 0.8) * (t.mana >= 4 ? 0.6 : 1), by: t, why: ox.short + " makes " + (keeps(t) ? someOf(sub, t) + " " + pace(t, "turn after turn") : n + " " + sub + (n > 1 ? "s" : "")) + ", and tokens can be tapped for " + wx.short + "'s cost the turn they arrive.", rules: ["302.6"], id: "bodies" }; }
+      if (toks.length) { const t = toks[0], n = nTok(t); return { s: Math.min(1, (keeps(t) ? 0.72 : 0.42) + 0.16 * n) * (ox.mv <= 4 ? 1 : 0.8) * (t.mana >= 4 ? 0.6 : 1), by: t, why: ox.short + " makes " + (keeps(t) ? someOf(sub, t) + " " + pace(t, "turn after turn") : soMany(t) + " " + sub + (n > 1 ? "s" : "")) + ", and tokens can be tapped for " + wx.short + "'s cost the turn they arrive.", rules: ["302.6"], id: "bodies" }; }
       if (hasSub(O, ox, sub)) return { s: 0.78 * cheap(ox.mv) + 0.08 + (ox.o.enters_value ? 0.05 : 0), why: ox.short + " is " + an(ox.mv + "-mana ") + sub + ": " + (w.n > 1 ? "one of the " + w.n + " bodies " : "the body ") + wx.short + " wants to tap, summoning sick or not.", rules: ["302.6"], id: "bodies" };
       return null;
     }
@@ -531,6 +556,7 @@ const FEED = {
   // an enchantment land, such as Valgavoth's Lair, is played like any other land and can't be cast (rules 305.1 and 305.9)
   enchantment_enters: (w, W, O, wx, ox) => w.onCast && ox.land ? (ox.enchantment ? { near: "needs_a_cast", why: ox.short + " is an enchantment, but it is a land as well. Lands are played and never cast, so " + wx.short + " doesn't trigger.", rules: ["305.1", "305.9"] } : null) : ox.enchantment ? { s: 0.8 * cheap(ox.mv) + (ox.o.enters_value ? 0.12 : 0), why: ox.short + " is an enchantment for " + paid(ox) + ": one " + (w.counts ? "more for " + wx.short + " to count." : "trigger of " + wx.short + ".") } : null,
   creature_enters: (w, W, O, wx, ox) => {
+    if (w.uncast) { const f = freeEntry(ox); return f ? { s: (often(f.by.repeat) ? 0.8 : 0.56) * (0.5 + 0.5 * cheap(Math.max(0, ox.mv - 1))) - 0.04 * (f.by.mana || f.by.again || 0), by: f.by, why: ox.short + f.how + ". " + wx.short + " " + w.effect + " for that." } : null; }
     if (w.fromExile) { const e = (ox.o.cast_elsewhere || []).find(e => e.zone === "exile" && (e.how === "warp" || e.how === "plot" || e.how === "adventure" || e.how === "foretell")), f = (ox.o.flicker || [])[0]; return e && ox.creature ? { s: 0.6 * (0.5 + 0.5 * cheap(ox.mv)), by: e, why: ox.short + " comes back from exile by itself (" + e.how + "), and " + wx.short + " counts what enters from exile." } : f ? { s: 0.56 * (0.5 + 0.5 * cheap(ox.mv)), by: f, why: ox.short + " blinks a creature: it enters from exile, which is what " + wx.short + " counts." } : null; }
     if (w.faceDown) { const f = tokensOf(ox, t => t.faceDown)[0]; return f || ox.kw.indexOf("disguise") >= 0 || ox.kw.indexOf("morph") >= 0 ? { s: (f && often(f.repeat) ? 0.8 : 0.56) * (ox.mv <= 4 ? 1 : 0.75), by: f, why: ox.short + (f ? " puts a face-down creature into play" : " can be played face down") + ", and " + wx.short + " counts exactly those." } : null; }
     if (w.bigger || w.wide || w.mustCast) {
@@ -538,7 +564,7 @@ const FEED = {
       return { s: 0.5 * cheap(ox.mv) + 0.12, why: ox.short + " is " + an(ox.power + "/" + ox.toughness) + " for " + paid(ox) + (w.bigger ? ", bigger than " + wx.short + " as printed, so it triggers." : w.wide ? ". Its toughness is greater than its power, so " + wx.short + " triggers." : ". You cast it yourself, so " + wx.short + " triggers.") };
     }
     const t = tokensOf(ox, t => t.types.indexOf("creature") >= 0)[0], okP = p => (w.powerMax === undefined || (typeof p === "number" && p <= w.powerMax)) && (w.powerMin === undefined || (typeof p === "number" && p >= w.powerMin));
-    if (t && !w.kw) { if (w.nontoken && !t.faceDown) return { near: "token_bodies", why: ox.short + " makes tokens, and " + wx.short + " only counts nontoken creatures.", rules: ["111.1"] }; if (okP(t.power)) return { s: Math.min(1, (keeps(t) ? 0.68 : 0.36) + 0.12 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8), by: t, why: ox.short + (keeps(t) ? t.gate ? " makes " + (nTok(t) > 1 ? "bodies " : "a body ") + timing(t.gate) : " keeps making bodies" : " makes " + nTok(t) + (nTok(t) > 1 ? " bodies at once" : " body")) + ", and " + wx.short + " triggers for " + (keeps(t) || nTok(t) > 1 ? "each." : "it.") }; }
+    if (t && !w.kw) { if (w.nontoken && !t.faceDown) return { near: "token_bodies", why: ox.short + " makes tokens, and " + wx.short + " only counts nontoken creatures.", rules: ["111.1"] }; if (okP(t.power)) return { s: Math.min(1, (keeps(t) ? 0.68 : 0.36) + 0.12 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8), by: t, why: ox.short + (keeps(t) ? t.gate ? " makes " + (nTok(t) > 1 ? "bodies " : "a body ") + timing(t.gate) : " keeps making bodies" : " makes " + soMany(t) + (nTok(t) > 1 ? " bodies at once" : " body")) + ", and " + wx.short + " triggers for " + (keeps(t) || nTok(t) > 1 ? "each." : "it.") }; }
     return ox.creature && ox.mv <= 2 && okP(ox.power) && (!w.kw || ox.kw.indexOf(w.kw) >= 0) ? { s: 0.4 * cheap(ox.mv) + (ox.o.enters_value ? 0.1 : 0), why: ox.short + " is a cheap body that sets off " + wx.short + "." } : null;
   },
   token_enters: (w, W, O, wx, ox) => { const t = tokensOf(ox, t => !t.faceDown && (!w.reach || !!makesSome(w.reach, [t])))[0]; return t ? { s: Math.min(1, (keeps(t) ? 0.7 : 0.4) + 0.1 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8), by: t, why: ox.short + " makes tokens" + (keeps(t) ? " " + pace(t, "turn after turn") : "") + " for " + wx.short + " to count." } : null; },
@@ -548,8 +574,9 @@ const FEED = {
     if (w.onCast && ox.land) return null; let best = null;
     (w.sub || []).forEach(sub => {
       const t = w.onCast ? null : tokensOf(ox, t => (t.sub || []).indexOf(sub) >= 0)[0];
-      if (t) { const s = Math.min(1, (keeps(t) ? 0.72 : 0.42) + 0.14 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8); if (!best || s > best.s) best = { s: s, by: t, why: ox.short + " makes " + someOf(sub, t) + (w.lord ? " for " + wx.short + " to improve." : w.onEnter ? ", and " + wx.short + (nTok(t) > 1 || keeps(t) ? " triggers as they enter." : " triggers as it enters.") : " for " + wx.short + " to count."), id: "bodies" }; }
-      if (O.sub.indexOf(sub) >= 0) { const s = 0.66 * cheap(ox.mv) + 0.12 + (ox.tier >= 2 ? 0.06 : 0); if (!best || s > best.s) best = { s: s, why: ox.short + " is " + an(sub) + " for " + paid(ox) + ", which is what " + wx.short + " rewards.", id: "bodies" }; }
+      if (t && w.nontoken) { if (!best) best = { near: "token_bodies", why: ox.short + " makes " + (nTok(t) > 1 || keeps(t) ? "tokens" : "a token") + " of that kind (" + someOf(sub, t) + "), and " + wx.short + " only counts cards, no tokens.", rules: ["111.1"] }; }
+      else if (t) { const s = Math.min(1, (keeps(t) ? 0.72 : 0.42) + 0.14 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8); if (!best || best.near || s > best.s) best = { s: s, by: t, why: ox.short + " makes " + someOf(sub, t) + (w.lord ? " for " + wx.short + " to improve." : w.onEnter ? ", and " + wx.short + (nTok(t) > 1 || keeps(t) ? " triggers as they enter." : " triggers as it enters.") : " for " + wx.short + " to count."), id: "bodies" }; }
+      if (O.sub.indexOf(sub) >= 0) { const s = 0.66 * cheap(ox.mv) + 0.12 + (ox.tier >= 2 ? 0.06 : 0); if (!best || best.near || s > best.s) best = { s: s, why: ox.short + " is " + an(sub) + " for " + paid(ox) + ", which is what " + wx.short + " rewards.", id: "bodies" }; }
     });
     return best;
   },
@@ -558,7 +585,7 @@ const FEED = {
     if (t) return { s: Math.min(1, (often(t.repeat) ? 0.7 : 0.42) + 0.13 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8), by: t, why: ox.short + " makes " + (t.types.indexOf("creature") >= 0 ? nTok(t) > 1 || often(t.repeat) ? "artifact creatures" : "an artifact creature" : nTok(t) > 1 || often(t.repeat) ? "artifact tokens" : "an artifact token") + ", and " + wx.short + (w.counts ? " counts" : " improves") + " each one.", id: "artifact_bodies" };
     return ox.artifact && (!w.creature || ox.creature) && ox.mv <= 3 ? { s: 0.62 * cheap(ox.mv) + 0.1 + (ev ? 0.2 : 0), why: ox.short + " is " + an(ox.mv + "-mana artifact") + (ox.creature ? " creature" : "") + (w.counts ? " for " + wx.short + " to count." : ev ? " that is hard to block, so it lands the hits " + wx.short + " pays for." : " for " + wx.short + " to improve."), id: "artifact_bodies" } : null;
   },
-  creature_bodies: (w, W, O, wx, ox) => { const t = tokensOf(ox, t => t.types.indexOf("creature") >= 0 && (!w.reach || !!makesSome(w.reach, [t])))[0]; return t && (nTok(t) >= 2 || keeps(t)) ? { s: Math.min(0.95, (keeps(t) ? 0.6 : 0.36) + 0.12 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8), by: t, why: ox.short + " makes " + (keeps(t) ? "bodies " + pace(t, "every turn") : nTok(t) + " bodies") + ", and " + wx.short + (w.counts ? " counts each one." : " improves each one."), id: "go_wide" } : null; },
+  creature_bodies: (w, W, O, wx, ox) => { const t = tokensOf(ox, t => t.types.indexOf("creature") >= 0 && (!w.reach || !!makesSome(w.reach, [t])))[0]; return t && (nTok(t) >= 2 || keeps(t)) ? { s: Math.min(0.95, (keeps(t) ? 0.6 : 0.36) + 0.12 * nTok(t)) * (ox.mv <= 4 ? 1 : 0.8), by: t, why: ox.short + " makes " + (keeps(t) ? "bodies " + pace(t, "every turn") : soMany(t) + " bodies") + ", and " + wx.short + (w.counts ? " counts each one." : " improves each one."), id: "go_wide" } : null; },
   legendary_bodies: (w, W, O, wx, ox) => O.legendary && ox.creature && ox.mv <= 4 ? { s: 0.5 * cheap(Math.max(1, ox.mv - 1)) + 0.06 * ox.tier, why: ox.short + " is legendary, and " + wx.short + " only covers legendary creatures." } : null,
   creature_types: (w, W, O, wx, ox) => {
     if (!ox.creature) return null;
@@ -595,23 +622,31 @@ const FEED = {
       return { s: (free ? 0.95 - 0.12 * (o.mana || 0) : often(o.repeat) ? 0.7 : 0.4) * (0.6 + 0.4 * cheap(ox.mv)), by: o, why: ox.short + how + ", and " + wx.short + " pays out " + (often(o.repeat) ? w.only ? "for every " + listOr(w.only) : w.nontoken ? "for every card that is not a token" : "each time" : w.only ? "if it is " + an(listOr(w.only)) : w.nontoken ? "if it is not a token" : "for it") + "." };
     }
     // "Whenever a creature you control with a +1/+1 counter on it dies": a plain body is no fuel, unless it brings a counter or the watching card puts one on it
-    if (w.withCounter) { const plus = w.gate && w.gate.act === "counters", fits = c => c.counter !== "charge" && (!plus || c.counter === "+1/+1"); if (!(ox.o.enters_with_counters || []).some(fits) && !(ox.o.counters || []).some(c => fits(c) && c.on !== "target_opp") && !(wx.o.counters || []).some(c => fits(c) && c.on !== "self" && c.on !== "target_opp")) return null; }
+    if (w.withCounter) { const plus = w.gate && w.gate.act === "counters", fits = c => c.counter !== "charge" && c.counter !== "loyalty" && (!plus || c.counter === "+1/+1"); if (!(ox.o.enters_with_counters || []).some(fits) && !(ox.o.counters || []).some(c => fits(c) && c.on !== "target_opp") && !(wx.o.counters || []).some(c => fits(c) && c.on !== "self" && c.on !== "target_opp")) return null; }
     const f = (ox.o.sac_fodder || []).find(f => (f.types || O.types).indexOf(w.what || "creature") >= 0 && !(w.nontoken && /token/.test(f.what)) && (!w.only || w.only.some(s => /token/.test(f.what) ? tokensOf(ox, t => (t.sub || []).indexOf(s) >= 0).length : O.sub.indexOf(s) >= 0))); return f ? { s: 0.36 + 0.06 * (f.n === "X" ? 2 : f.n || 1), by: f, why: ox.short + " brings bodies that can die for " + wx.short + "." } : null;
   },
-  leaves_graveyard: (w, W, O, wx, ox) => { const n = (ox.o.noncreature_spell || [])[0], r = (ox.o.recursion || []).find(x => canBring(x.what, w.only)); return n && n.castAgainFor !== undefined && (!w.only || w.only.some(t => O.types.indexOf(t) >= 0)) ? { s: 0.62 * (0.6 + 0.4 * cheap(ox.mv)), why: "Casting " + ox.short + " again takes it out of your graveyard, and " + wx.short + " sees it leave." } : r ? r.to === "library" ? { s: ((often(r.repeat) ? 0.72 : 0.45) - 0.04 * (r.mana || 0)) * (ox.mv <= 4 ? 1 : 0.75), by: r, why: ox.short + (often(r.repeat) ? " can put a card from your graveyard back into your library every turn" : " puts a card from your graveyard back into your library") + (r.mana ? " for " + r.mana + " mana" : "") + ", and " + wx.short + " pays when one leaves." }
-    : { s: (often(r.repeat) ? 0.72 : 0.45) * (ox.mv <= 4 ? 1 : 0.75), by: r, why: ox.short + " pulls cards out of your graveyard, and " + wx.short + " pays for that." } : (!w.only || w.only.some(t => O.types.indexOf(t) >= 0)) && (ox.o.discard_fodder || []).some(f => /works from the graveyard|comes back/.test(f.why)) ? { s: 0.42, by: ox.o.discard_fodder.find(f => /works from the graveyard|comes back/.test(f.why)), why: ox.short + " leaves the graveyard by itself, which triggers " + wx.short + "." } : null; },
-  permanents_to_graveyard: (w, W, O, wx, ox) => { const d = (ox.o.discard_outlet || []).filter(x => often(x.repeat) && !x.mana && !x.when && !x.what).sort((p, q) => (p.repeat === "repeatable" ? 0 : 1) - (q.repeat === "repeatable" ? 0 : 1))[0], g = (ox.o.graveyard_fill || [])[0], any = d && d.repeat === "repeatable"; return d ? { s: (any ? d.life ? 0.7 : 0.97 : 0.66) * (0.7 + 0.3 * cheap(ox.mv)), by: d, why: ox.short + (any ? d.life ? " discards for " + d.life + " life at a time" : " discards for no mana, as often as you have cards" : " discards a card every turn for no mana") + ". Each permanent card that hits the graveyard triggers " + wx.short + ".", id: "free_discard" } : g ? { s: Math.min(0.8, 0.3 + 0.08 * (g.n === "X" ? 3 : g.n)) * (often(g.repeat) ? 1.15 : 1) * (0.6 + 0.4 * cheap(ox.mv)), by: g, why: ox.short + " fills your graveyard, and one trigger of " + wx.short + " follows each batch with a permanent card in it." } : null; },
-  graveyard_fuel: (w, W, O, wx, ox, dir) => { const g = fills(ox), d = (ox.o.discard_outlet || []).find(eatsAll), price = ox.mv + (g ? g.mana || 0 : d ? d.mana || 0 : 0); return g || d ? { s: (g ? Math.min(0.75, 0.3 + 0.08 * (g.n === "X" ? 3 : g.n)) : 0.48) * (0.55 + 0.45 * cheap(price)), by: g || d, why: ox.short + " puts cards in your graveyard" + (price <= 3 ? " early" : "") + ", where " + wx.short + " wants them." } : ox.creature && ox.mv >= 6 && ox.solo > -1 && !(w.mvMax < ox.mv) && !w.only ? backAgain(w, O, wx, ox, dir === "i_feed_it") : null; },
+  leaves_graveyard: (w, W, O, wx, ox) => {
+    const row = exits(w, W, O, wx, ox); if (!row || !w.unlocks) return row; if (w.n > 1 && !(row.by && row.by.mass)) return null;   // three cards in one turn: only a card that takes many at once does that
+    row.why = row.why.replace(/, (?:and [^,]*|which triggers [^,]*)\.$/, ", and " + (w.n > 1 ? "that is what " + wx.short + " asks for." : "one such card in a turn is what " + wx.short + " asks for.")); return row;
+  },
+  permanents_to_graveyard: (w, W, O, wx, ox) => { const d = (ox.o.discard_outlet || []).filter(x => often(x.repeat) && !x.mana && !x.when && !x.what).sort((p, q) => (p.repeat === "repeatable" ? 0 : 1) - (q.repeat === "repeatable" ? 0 : 1))[0], fill = ox.o.graveyard_fill || [], g = fill.find(g => !g.holder) || fill[0], any = d && d.repeat === "repeatable"; return d ? { s: (any ? d.life ? 0.7 : 0.97 : 0.66) * (0.7 + 0.3 * cheap(ox.mv)), by: d, why: ox.short + (any ? d.life ? " discards for " + d.life + " life at a time" : " discards for no mana, as often as you have cards" : " discards a card every turn for no mana") + ". Each permanent card that hits the graveyard triggers " + wx.short + ".", id: "free_discard" } : g ? { s: Math.min(0.8, 0.3 + 0.08 * (g.n === "X" ? 3 : g.n)) * (often(g.repeat) ? 1.15 : 1) * (0.6 + 0.4 * cheap(ox.mv)), by: g, why: ox.short + (g.holder ? " makes a planeswalker token that can surveil, and " + wx.short + " triggers when a permanent card goes to your graveyard that way." : " fills your graveyard, and one trigger of " + wx.short + " follows each batch with a permanent card in it.") } : null; },
+  graveyard_fuel: (w, W, O, wx, ox, dir) => { const g = fills(ox), d = (ox.o.discard_outlet || []).find(eatsAll), price = ox.mv + (g ? g.mana || 0 : d ? d.mana || 0 : 0); return g || d ? { s: (g ? Math.min(0.75, 0.3 + 0.08 * (g.n === "X" ? 3 : g.n)) : 0.48) * (0.55 + 0.45 * cheap(price)), by: g || d, why: ox.short + (g && g.holder ? " makes a planeswalker token that can surveil, and that puts cards in your graveyard" : " puts cards in your graveyard") + (price <= 3 ? " early" : "") + ", where " + wx.short + " wants them." } : ox.creature && ox.mv >= 6 && ox.solo > -1 && !(w.mvMax < ox.mv) && !w.only ? backAgain(w, O, wx, ox, dir === "i_feed_it") : null; },
   bounced_permanent: (w, W, O, wx, ox) => { const p = (ox.o.pick_up || [])[0], n = (ox.o.noncreature_spell || [])[0]; return p ? { s: 0.8 * (0.6 + 0.4 * cheap(ox.mv)), by: p, why: ox.short + " picks up your own permanent, and " + wx.short + " rewards that." } : n && n.how === "beam_me_up" ? { s: 0.7, why: "Beaming with " + ox.short + " returns a creature to hand as a cost, which is what " + wx.short + " checks for.", rules: ["702.196"] } : null; },
   targeted_by_you: (w, W, O, wx, ox) => { if (!w.ifYours) return null; const t = (ox.o.pump || []).concat(ox.o.grant || []).find(x => /^target/.test(x.to) && hits(W, wx, x)); return t && !ox.land ? { s: (ox.spell ? 0.9 : 0.5) * cheap(ox.mv), by: t, why: ox.short + " targets " + wx.short + " for " + ox.mv + " mana, which is the trigger." } : null; },
   exhaust_activation: (w, W, O, wx, ox) => { const k = (ox.w.mana_sink || []).find(x => x.exhaust === "exhaust"); return k ? { s: 0.7 * cheap(Math.min(4, (ox.mv + k.amount) / 2)), why: ox.short + " has an exhaust ability for {" + k.amount + "}, and " + wx.short + " triggers when you use it." } : null; },
   enters_value: (w, W, O, wx, ox) => {
     const e = (ox.o.enters_value || [])[0]; if (!e) return null;
     const again = (wx.o.flicker || []).find(s => canPick(s.what, O)), take = (wx.o.pick_up || []).find(s => canPick(s.what, O)), hand = !!take || again && again.airbend, by = [take, again].find(s => s && (s.gate || s.once)) || e;
+    if (e.prepared) return again || hand ? { s: (0.74 * cheap(ox.mv) + 0.08) * (1 - 0.06 * Math.min(5, e.mana || 0)), by: by, why: wx.short + " reuses " + ox.short + ": it " + (e.maybe ? "can get prepared as it enters" : "enters prepared again") + ", so you can cast " + spellOf(O) + (e.mana ? " once more for " + e.mana + " mana." : " once more."), rules: ["400.7"] } : null;
     if (e.castOnly) return hand ? { s: 0.7 * cheap(ox.mv) + 0.06, by: by, why: wx.short + " lets you cast " + ox.short + " again, and only a cast sets off its enters bonus.", rules: ["400.7"] } : again ? { near: "needs_a_cast", why: ox.short + " only pays if you cast it. " + wx.short + " puts it back without casting it, so nothing happens.", rules: ["603.4"] } : null;
-    return again || hand ? { s: 0.78 * cheap(ox.mv) + 0.08, by: by, why: wx.short + " reuses " + ox.short + ": it enters again and pays again.", rules: ["400.7"] } : null;
+    return again || hand ? { s: 0.78 * cheap(ox.mv) + (e.readies ? 0.12 : 0.08), by: by, why: wx.short + " reuses " + ox.short + ": it enters again and pays again." + (e.readies ? " It is prepared again, too, so you can cast " + spellOf(O) + " once more for " + e.readies + " mana." : ""), rules: ["400.7"] } : null;
   },
-  creature_to_pick_up: (w, W, O, wx, ox) => ox.creature && ox.o.enters_value ? { s: 0.8 * cheap(ox.mv) + 0.06, by: ox.o.enters_value[0], why: "Return " + ox.short + " to pay for " + (wx.spell ? wx.short : "a spell through " + wx.short) + ", then cast it again for its enters bonus.", rules: ["601.2h"] } : null,
+  // "Target creature becomes prepared": the spell of this creature comes back without its own line or a new arrival
+  prepared: (w, W, O, wx, ox) => {
+    const l = ox.o.prepares || [], h = l.find(p => !p.attacked) || l[0]; if (!h) return null; const steady = often(h.repeat);
+    return { s: ((steady ? 0.78 : 0.56) - 0.05 * Math.min(5, h.mana || 0)) * (0.7 + 0.3 * cheap(ox.mv)), by: h, why: ox.short + " prepares " + (h.to === "team" ? wx.short + " and every other creature with such a spell" : wx.short) + " again" + (h.mana ? " for " + h.mana + " mana" : steady ? "" : " as it enters") + (h.attacked ? " once it has attacked" : "") + ", so you can cast " + spellOf(W) + (steady ? " turn after turn." : " once more.") };
+  },
+  creature_to_pick_up: (w, W, O, wx, ox) => ox.creature && ox.o.enters_value ? { s: 0.8 * cheap(ox.mv) + 0.06, by: ox.o.enters_value[0], why: "Return " + ox.short + " to pay for " + (wx.spell ? wx.short : "a spell through " + wx.short) + (ox.o.enters_value[0].prepared ? ", then cast it again: " + (ox.o.enters_value[0].maybe ? "it can get prepared once more." : "it enters prepared once more.") : ", then cast it again for its enters bonus."), rules: ["601.2h"] } : null,
   connect: (w, W, O, wx, ox) => { const g = (ox.o.grant || []).find(x => (x.kw === "unblockable" || x.kw === "flying" || x.kw === "menace") && /^(target|team|attached)/.test(x.to) && reaches(x, W, wx, w.group) && !(!w.group && x.kw !== "unblockable" && (wx.kw.indexOf("flying") >= 0 || wx.kw.indexOf(x.kw) >= 0))); return g && ox.acc <= 3 ? { s: (g.to === "team" ? 0.82 : w.group ? 0.46 : 0.6) * cheap(ox.acc), by: g, why: ox.short + (g.to === "team" ? g.kw === "menace" ? " makes your whole team harder to block" : " gets your whole team past blockers" : " gets one attacker past blockers") + ", and " + wx.short + " only pays when damage lands." } : null; },
   attackers: (w, W, O, wx, ox) => w.power ? (ox.creature && ox.power >= 4 && ox.mv <= 3 ? { s: ox.extra ? 0.52 : 0.66, why: ox.short + " brings " + ox.power + " power for " + paid(ox) + " toward the total of " + w.power + " that " + wx.short + " asks for." } : null) : null,
   big_target: (w, W, O, wx, ox) => {
@@ -621,7 +656,9 @@ const FEED = {
   },
   recursion_enters: (w, W, O, wx, ox) => {                        // a creature has to come back. Lands, Auras and the like don't count
     const l = ontoTable(ox), some = r => ({ artifact: "an artifact creature", enchantment: "an enchantment creature", saga: "a Saga that is a creature", mount: "a Mount" })[(/^(artifact|enchantment|saga|mount) /.exec(r.what || "") || [])[1]];
-    const any = l.find(r => canBring(r.what, ["creature"])), itself = !any && ox.creature && (ox.o.discard_fodder || []).some(d => /works from the graveyard/.test(d.why)) && l.find(r => often(r.repeat)), r = any || itself || l.find(some); if (!r) return null;   // "Return this card and target land card from your graveyard to the battlefield"
+    const any = l.find(r => canBring(r.what, ["creature"])), home = !any && ox.creature ? (ox.o.discard_fodder || []).filter(d => d.returns === "battlefield" || d.returns === "cast").sort((p, q) => (p.returns === "cast" ? 1 : 0) - (q.returns === "cast" ? 1 : 0) || (p.again || 0) - (q.again || 0))[0] : null;
+    if (home) { const back = home.returns === "battlefield", price = home.again ? " for " + home.again + " mana" : ""; return { s: Math.max(0.26, (back ? home.finality ? 0.62 : 0.8 : 0.6) - 0.05 * (home.again || 0)) * (ox.mv <= 4 ? 1 : 0.85), by: home, why: back ? ox.short + " comes back from the graveyard by itself" + price + (home.finality ? ", once" : "") + ", which is what " + wx.short + " watches for." : "You can cast " + ox.short + " from the graveyard" + price + ", which is what " + wx.short + " watches for.", id: "comes_back" }; }
+    const itself = !any && ox.creature && (ox.o.discard_fodder || []).some(d => /works from the graveyard/.test(d.why)) && l.find(r => often(r.repeat)), r = any || itself || l.find(some); if (!r) return null;   // "Return this card and target land card from your graveyard to the battlefield"
     return { s: (often(r.repeat) ? 0.8 : 0.56) * (ox.mv <= 4 ? 1 : 0.75) * (any || itself ? 1 : 0.7), by: r, why: ox.short + (any ? " brings creatures back from the graveyard" : itself ? " comes back from the graveyard by itself" : " can bring " + some(r) + " back from the graveyard") + ", which is what " + wx.short + " watches for." };
   },
   host: (w, W, O, wx, ox) => {
@@ -630,8 +667,13 @@ const FEED = {
     const pips = (wx.equipPips || "").split("").filter(Boolean), paid = FEED.mana_sink({ kind: "mana_sink", amount: price, generic: price - (pips.length ? 1 : 0), colors: pips, window: "main_only", equip: true, called: "equip", onlyFor: "ability_mana" }, W, O, wx, ox); if (paid && paid.s && !wx.equipCost) paid.s *= 0.7;
     return paid && !(body && body.s >= paid.s) ? Object.assign(paid, { rules: ["602.1", "702.6a"] }) : body;
   },
-  scry_or_surveil: (w, W, O, wx, ox) => (ox.o.graveyard_fill || []).some(g => g.how === "surveil") ? { s: 0.6 * (0.6 + 0.4 * cheap(ox.mv)), by: ox.o.graveyard_fill.find(g => g.how === "surveil"), why: ox.short + " surveils, which triggers " + wx.short + "." } : null
+  scry_or_surveil: (w, W, O, wx, ox) => { const l = (ox.o.graveyard_fill || []).filter(g => g.how === "surveil"), g = l.find(g => !g.holder) || l[0]; return g ? { s: (g.holder && often(g.repeat) ? 0.7 : g.holder ? 0.5 : 0.6) * (0.6 + 0.4 * cheap(ox.mv)) - 0.04 * (g.holder ? g.mana || 0 : 0), by: g, why: g.holder ? ox.short + " makes a planeswalker token that can surveil" + (often(g.repeat) ? " turn after turn" : "") + ", which triggers " + wx.short + "." : ox.short + " surveils, which triggers " + wx.short + "." } : null; }
 };
+// what takes cards out of your graveyard, and how often
+function exits(w, W, O, wx, ox) {
+  const n = (ox.o.noncreature_spell || [])[0], r = (ox.o.recursion || []).find(x => canBring(x.what, w.only)); return n && n.castAgainFor !== undefined && (!w.only || w.only.some(t => O.types.indexOf(t) >= 0)) ? { s: 0.62 * (0.6 + 0.4 * cheap(ox.mv)), why: "Casting " + ox.short + " again takes it out of your graveyard, and " + wx.short + " sees it leave." } : r ? r.to === "library" ? { s: ((often(r.repeat) ? 0.72 : 0.45) - 0.04 * (r.mana || 0)) * (ox.mv <= 4 ? 1 : 0.75), by: r, why: ox.short + (often(r.repeat) ? " can put a card from your graveyard back into your library every turn" : " puts a card from your graveyard back into your library") + (r.mana ? " for " + r.mana + " mana" : "") + ", and " + wx.short + " pays when one leaves." }
+    : { s: (often(r.repeat) ? 0.72 : 0.45) * (ox.mv <= 4 ? 1 : 0.75), by: r, why: ox.short + " pulls cards out of your graveyard, and " + wx.short + " pays for that." } : (!w.only || w.only.some(t => O.types.indexOf(t) >= 0)) && (ox.o.discard_fodder || []).some(f => /works from the graveyard|comes back/.test(f.why)) ? { s: 0.42, by: ox.o.discard_fodder.find(f => /works from the graveyard|comes back/.test(f.why)), why: ox.short + " leaves the graveyard by itself, which triggers " + wx.short + "." } : null;
+}
 // does this spell aim at what the payoff asks for?
 const AIM_WORDS = { yours: "your own creature", creature: "a creature", theirs: "their side", artifact_or_land: "an artifact or land", anything: "a target" };
 function aims(at, ox) {
@@ -647,9 +689,22 @@ function paidFor(w, wx, ox, row, mv) {
   if (c[0] === "each") return { near: "own_discount", why: ox.short + " costs " + mv + " on paper, but it makes itself cheaper, and you can't turn that off. " + wx.short + " counts the mana you really spend, so a cast for less than " + min + " does nothing for it.", rules: ["601.2f"] };
   row.s *= 0.6; row.why = row.why.replace(/\.$/, c[0] === "if" ? ", unless its own discount takes it below " + min + "." : c[0] === "choice" ? ", as long as you don't take its own discount." : ", as long as you pay " + min + " of it with mana: what " + c[0] + " covers is not mana spent."); return row;
 }
+// A prepared creature brings an instant or a sorcery of its own. You cast a copy of it from exile, never from your hand, and that is a cast like any other.
+// first: the copy that comes as the creature enters.  steady: a line of the creature prepares it again and again, and here it works
+const spellOf = O => O.name.split(" // ")[1] || "its spell";
+const readyAgain = (x, e) => x.short + " gets prepared again " + (e.when ? "if " + e.when : e.pace || "and again"), easily = e => !e.pace || e.pace === "every turn" ? 0.14 : /^each time/.test(e.pace) ? 0.09 : 0.04;
+function preparedCopy(x) { const l = x.o.cast_elsewhere.filter(e => e.how === "prepared"), steady = l.find(e => often(e.repeat) && !e.when), first = l.find(e => !often(e.repeat)), by = steady || first || l[0]; return by ? { by: by, first: first && !first.maybe ? first : null, steady: !!steady, mana: by.mana || 0 } : null; }
+function copyFeed(w, wx, ox, O) {
+  const p = preparedCopy(ox), e = p && p.by, price = p && p.mana; if (!p || w.multicolor || w.opponentsTurn && !e.instant || w.aimsAt && !aims(w.aimsAt, ox) || w.ofColors && !w.ofColors.some(x => O.colors.indexOf(x) >= 0)) return null;
+  const cost = " for " + (e.x ? price + " mana plus {X}" : price + " mana"), start = p.steady || e.when ? readyAgain(ox, e) + ". Casting " : ox.short + (e.maybe ? " can get prepared as it enters. Casting " : " enters prepared. Casting "), min = w.minManaSpent;
+  if (min) return price >= min ? { s: 0.5 * (0.55 + 0.45 * cheap(ox.mv)) + (p.steady ? easily(e) : 0), by: e, why: start + spellOf(O) + " from exile" + cost + (w.beside ? " is enough for the bigger effect of " + wx.short + ": it " + w.effect + "." : " is enough for " + wx.short + " to count it."), id: "big_spell" } : null;
+  if (price > 3) return null;
+  return { s: Math.min(1, [0.62, 0.6, 0.47, 0.28][price] * (0.55 + 0.45 * cheap(ox.mv)) + (p.steady ? easily(e) : 0) + (e.instant ? 0.04 : 0)), by: e, why: start + spellOf(O) + " from exile" + cost + (w.unlocks ? " is the one such spell in a turn that " + wx.short + " asks for." : p.steady || e.when ? " triggers " + wx.short + " each time." : " is one more trigger for " + wx.short + "."), rules: w.unlocks ? undefined : ["603.3"], id: "cheap_spell" };
+}
 function spellFeed(w, wx, ox, strict, O, W) {
-  const list = ox.o.noncreature_spell || [], n = w.minManaSpent ? list.slice().sort((a, b) => b.mv - a.mv)[0] : list.slice().sort((a, b) => a.mv - b.mv)[0]; if (!n || (strict && !n.spell)) return null;
+  const list = ox.o.noncreature_spell || [], n = w.minManaSpent ? list.slice().sort((a, b) => b.mv - a.mv)[0] : list.slice().sort((a, b) => a.mv - b.mv)[0]; if (!n) return ox.o.cast_elsewhere ? copyFeed(w, wx, ox, O) : null; if (strict && !n.spell) return null;
   const mv = n.mv + (n.spree || 0);
+  if (w.beside) return mv >= w.minManaSpent ? paidFor(w, wx, ox, { s: mv <= 5 ? 0.66 : 0.42, why: ox.short + " costs " + mv + ". For a spell that costs you " + w.minManaSpent + " mana or more, " + wx.short + " also " + w.effect + ".", id: "big_spell" }, mv) : null;   // "... create a Hero token. If four or more mana was spent to cast that spell, draw two cards"
   if (w.minManaSpent) return mv >= w.minManaSpent ? paidFor(w, wx, ox, { s: mv <= 5 ? 0.7 : 0.45, why: ox.short + " costs " + mv + ", enough for " + wx.short + " to count it.", id: "big_spell" }, mv) : mv <= 2 ? { near: "mana_spent", why: wx.short + " only rewards a spell you spent " + w.minManaSpent + " or more mana on. " + ox.short + " costs " + mv + "." } : null;
   if (w.opponentsTurn && n.window !== "instant_any" || w.aimsAt && !aims(w.aimsAt, ox) || w.multicolor && !(O.signals.acts || NO_ACTS).multicolored_spell || w.ofColors && !w.ofColors.some(x => O.colors.indexOf(x) >= 0)) return null;
   if (mv > 3) return null;
@@ -702,15 +757,21 @@ const NO_RESCUE = [], CURES = { attack_trigger_waits_a_turn: 1, summoning_sick_t
 // which of its flaws another card could cure at all. Worked out once per card, because most cards have none and the question comes up 5,460 times per search
 function curable(ax) {
   if (ax.cure !== undefined) return ax.cure;
-  const fl = ax.flags, c = { blocked: null, frail: null, pilot: undefined, st: undefined, drive: undefined }; let any = false;
+  const fl = ax.flags, c = { blocked: null, frail: null, pilot: undefined, st: undefined, drive: undefined, keyword: false, open: false }; let any = false;
   for (const f in fl) { if (CURES[f]) any = true; else if (f.indexOf("requires_pilot_power_") === 0) { c.pilot = f; any = true; } else if (f.indexOf("requires_station_charge_") === 0) { c.st = f; any = true; } }
   if (ax.creature && (fl.chump_blocked_no_evasion || fl.combat_damage_player_gate)) { c.blocked = fl.chump_blocked_no_evasion ? "chump_blocked_no_evasion" : "combat_damage_player_gate"; any = true; }
   if (ax.tier >= 2) for (let i = 0; i < 4; i++) if (fl[FRAIL[i]]) { c.frail = FRAIL[i]; any = true; break; }
   if (c.pilot) c.drive = (ax.w.tappers || []).find(w => w.form === "crew" || w.form === "saddle");
+  c.keyword = !!(c.blocked || c.frail || fl.attack_trigger_waits_a_turn || fl.summoning_sick_tap_delay); c.open = !!(c.st || fl.requires_discard_fodder || fl.requires_sac_fodder);   // open: many kinds of card can help
   return (ax.cure = any ? c : null);
 }
+// Does the other card bring anything that one of these flaws needs? A quick no for most pairs, before rescuesFrom() looks at the details
+function couldCure(can, fl, bx) {
+  const o = bx.o; return can.open || !!o.grant && can.keyword || !!o.pump && !!fl.low_base_power || !!fl.mana_sink_3plus_tax && !!(o.mana || o.cost_reducer) || !!fl.once_ever_exhaust_cap && !!(o.exhaust_support || o.flicker) ||
+    !!can.pilot && bx.creature && bx.mv <= 2 || !!fl.requires_stocked_graveyard && bx.acc <= 3 || !!fl.defender_cant_attack && !!o.undefend;
+}
 function rescuesFrom(A, B, ax, bx) {
-  const can = curable(ax); if (!can || A === B) return NO_RESCUE;
+  const can = curable(ax); if (!can || A === B || !couldCure(can, ax.flags, bx)) return NO_RESCUE;
   const out = [], fl = ax.flags, push = (flag, id, s, why, rules, by) => out.push({ flaw: flag, id: id, s: s * [0, 0.55, 0.85, 1][Math.min(3, fl[flag].severity)], why: why, rules: rules, by: by });
   const acc = bx.acc, rider = bx.creature && bx.o.enters_value;
   const costOk = acc <= 2 ? 1 : acc === 3 ? 0.55 : 0, perm = g => g.to === "attached" || !g.untilEndOfTurn, price = " for " + acc + " mana" + (bx.how === "plot" ? " (plotted)" : bx.equipCost ? " with the first equip" : "");
@@ -760,6 +821,7 @@ function rescuesFrom(A, B, ax, bx) {
 // ----- channel 3: rulebook locks and keys -----
 // Each rule looks at an ordered pair (X holds the lock, Y the key) and is tried both ways round.
 // The short X and Y questions say who can stand on that side at all. The card being looked up answers them once, so a rule it has no part in is skipped for the whole pool.
+// Each card of the pool answers them before the long test starts: a test never finds anything where its X or its Y says no.
 // a changeling has every creature type, but never a land, artifact, enchantment or planeswalker type
 const NO_CREATURE_TYPE = ["Plains", "Island", "Swamp", "Mountain", "Forest", "Cave", "Desert", "Gate", "Town", "Planet", "Locus", "Sphere", "Equipment", "Vehicle", "Spacecraft", "Treasure", "Food", "Clue", "Map", "Lander", "Blood", "Powerstone", "Mutagen", "Junk", "Contraption", "Aura", "Saga", "Class", "Case", "Room", "Role", "Shrine", "Plan", "Lesson", "Adventure", "Omen", "Arcane"];
 const LOOPHOLES = [
@@ -811,10 +873,10 @@ const LOOPHOLES = [
   { id: "kicker_on_free_spells", X: x => x.w.free_spells, Y: y => y.o.optional_extra_cost, rules: ["118.9d"], test: (X, Y, x, y) => { const w = (x.w.free_spells || [])[0], k = (y.o.optional_extra_cost || []).find(k => k.how === "kicker"); return w && k && y.mv <= 3 && y.spell ? { s: 0.42, why: x.short + " casts " + y.short + " free. Kicker is an additional cost, so you can still pay it and get the big version." } : null; } },
   { id: "mana_that_stays", X: x => x.o.mana_keep, Y: y => y.o.mana, rules: ["702.189a"], test: (X, Y, x, y) => x.o.mana_keep && (y.o.mana || []).some(m => m.window === "combat") ? { by: y.o.mana.find(m => m.window === "combat"), s: 0.9, why: poss(y.short) + " attack mana would vanish after combat. " + x.short + " lets you keep it for the second main phase." } : null },
   { id: "trigger_twice", X: x => x.o.trigger_multiplier, Y: y => y.trig, rules: ["603.2d"], test: (X, Y, x, y) => {
-    const m = (x.o.trigger_multiplier || [])[0]; if (!m || !y.trig) return null; const t = m.what, kin = /triggered ability of (?:an?|another) ([a-z]+)(?: creature)? you control/.exec(t);
-    const ok = /entering/.test(t) ? (/\bland\b/.test(t) ? y.w.land_enters : false) || (/creature|artifact|permanent/.test(t.split("entering")[0]) && (y.o.enters_value || y.w.creature_enters || y.w.artifact_enters)) || (/\bbird\b/.test(t) && Y.sub.indexOf("Bird") >= 0 && y.o.enters_value)
+    const m = (x.o.trigger_multiplier || [])[0]; if (!m || !y.trig || (y.o.cast_elsewhere || []).some(e => e.how === "prepared" && often(e.repeat))) return null; const t = m.what, entry = (y.o.enters_value || []).filter(e => !e.prepared), pays = entry.length > 0, kin = /triggered ability of (?:an?|another) ([a-z]+)(?: creature)? you control/.exec(t);   // "enters prepared" is no trigger, and a creature that is prepared already can't become prepared a second time
+    const ok = /entering/.test(t) ? (/\bland\b/.test(t) ? y.w.land_enters : false) || (/creature|artifact|permanent/.test(t.split("entering")[0]) && (pays || y.w.creature_enters || y.w.artifact_enters)) || (/\bbird\b/.test(t) && Y.sub.indexOf("Bird") >= 0 && pays)
       : /attacking/.test(t) ? y.w.attackers : /gaining life/.test(t) ? y.w.life_gain : /dying/.test(t) ? y.w.creature_dies : /power 2 or less/.test(t) ? y.creature && y.power <= 2 && y.tier >= 2 : /legendary/.test(t) ? Y.legendary && y.creature && y.tier >= 2 : kin ? Y.sub.some(s => s.toLowerCase() === kin[1]) && y.tier >= 2 : null;
-    return ok ? { by: /entering/.test(t) && !y.w.land_enters ? (y.o.enters_value || [])[0] : undefined, s: 0.58 + (y.tier >= 3 ? 0.12 : 0) - 0.04 * Math.max(0, y.mv - 3), why: x.short + " makes " + poss(y.short) + " trigger happen an additional time." } : null;
+    return ok ? { by: /entering/.test(t) && !y.w.land_enters ? entry[0] : undefined, s: 0.58 + (y.tier >= 3 ? 0.12 : 0) - 0.04 * Math.max(0, y.mv - 3), why: x.short + " makes " + poss(y.short) + " trigger happen an additional time." } : null;
   } }
 ];
 
@@ -826,7 +888,7 @@ const ENGINE_WORDS = { cheap_noncreature_spells: "cheap noncreature spells", man
 const ENGINE_SPECIFIC = { connecting: 0.35, counters: 0.8, tokens: 0.6, creatures_entering: 0.7, many_spells: 0.6, creature_spells: 0.6, drawing_cards: 0.7 };
 const WANTS_OF_ENGINE = { cheap_noncreature_spells: ["noncreature_spell", "instant_or_sorcery"], many_spells: ["any_spell"], casting_from_exile: ["any_spell"], spending_mana: ["any_spell"], spells_on_their_turn: ["any_spell"], legendary_spells: ["any_spell"], creature_spells: ["creature_spell"], modal_choices: ["modal_choice"], lands_entering: ["land_enters"], artifacts_entering: ["artifact_enters"], enchantments_entering: ["enchantment_enters"], creatures_entering: ["creature_enters"], tokens: ["token_enters", "tokens_made"], life_gain: ["life_gain"], drawing_cards: ["draw"],
   discarding: ["discard_outlet"], creatures_dying: ["creature_dies"], cards_leaving_graveyard: ["leaves_graveyard"], filling_graveyard: ["permanents_to_graveyard", "graveyard_fuel", "counters_removed"], tapping_creatures: ["be_tapped"], counters: ["counters_placed"], artifact_creatures: ["artifact_bodies"], targeting_your_own: ["targeted_by_you"], exhaust_abilities: ["exhaust_activation"] };
-const counterKinds = x => { const k = {}; (x.o.counter_multiplier || []).concat(x.w.counters_placed || [], (x.o.counters || []).filter(c => c.on !== "self" || !x.w.counters_placed)).forEach(c => { k[c.counter || "any"] = 1; }); if (x.o.counter_doubler || x.w.counter_threshold) k["+1/+1"] = 1; return k; }, sameCounters = (a, b) => !!(a.any || b.any || Object.keys(a).some(q => b[q]));
+const counterKinds = x => { if (x.marks) return x.marks; const k = x.marks = {}; (x.o.counter_multiplier || []).concat(x.w.counters_placed || [], (x.o.counters || []).filter(c => c.on !== "self" || !x.w.counters_placed)).forEach(c => { k[c.counter || "any"] = 1; }); if (x.o.counter_doubler || x.w.counter_threshold) k["+1/+1"] = 1; return k; }, sameCounters = (a, b) => !!(a.any || b.any || Object.keys(a).some(q => b[q]));
 const growsTeam = x => !!(x.o.counter_multiplier || x.o.counter_doubler || x.w.counter_threshold || x.w.counters_placed || (x.o.counters || []).some(c => c.counter === "+1/+1" && often(c.repeat) && c.on !== "self" && !c.lone));
 // "Whenever a creature you control with power 2 or less enters": two such payoffs share a fuel only if one creature can please both, and the sentence says which one
 const WHICH = ["powerMin", "powerMax", "toughnessMin", "kw", "nontoken", "faceDown", "wide"], WHICH_KIND = { creatures_entering: "creature_enters", creatures_dying: "creature_dies" };
@@ -870,7 +932,7 @@ const TRAPS = [
   { id: "enters_ability_is_empty", X: x => x.o.tutor, Y: y => y.o.flicker || y.o.pick_up, tempt: 0.9, rules: ["701.23"], test: (X, Y, x, y) => { if (!(x.o.tutor || []).some(t => t.self && t.n === "any")) return null; const f = (y.o.flicker || []).some(f => f.own) || y.o.pick_up; return f ? { title: "Nothing left to find", why: y.short + " looks like a way to reuse " + x.short + ". The first trigger already took every copy out of the library, so the second finds nothing." } : null; } },
   { id: "mills_its_own_copies", X: x => x.o.tutor, Y: y => y.o.graveyard_fill, tempt: 0.45, rules: [], test: (X, Y, x, y) => { if (!(x.o.tutor || []).some(t => t.self && t.n === "any")) return null; const g = (y.o.graveyard_fill || []).find(g => g.how === "mill" && (g.n === "X" || g.n >= 3)); return g ? { title: "Milling thins the payoff", why: y.short + " can mill the very copies " + x.short + " wants to fetch. Play " + x.short + " first." } : null; } },
   { id: "graveyard_is_exiled", X: x => x.w.permanents_to_graveyard || x.w.graveyard_fuel || x.w.creature_dies || x.w.leaves_graveyard || x.o.noncreature_spell, Y: y => y.o.graveyard_exiler, tempt: 0.8, rules: ["614.1"], test: (X, Y, x, y) => { const g = (y.o.graveyard_exiler || [])[0]; if (!g) return null; const spells = /instant|sorcery/.test(g.only || ""), live = spells ? (x.spell && (x.o.noncreature_spell || []).some(n => n.castAgainFor !== undefined)) : (x.w.permanents_to_graveyard || x.w.graveyard_fuel || x.w.creature_dies || x.w.leaves_graveyard || (x.o.noncreature_spell || []).some(n => n.castAgainFor !== undefined)); return live ? { title: "Nothing reaches the graveyard", why: y.short + " exiles cards that would hit the graveyard, and " + x.short + " lives off that graveyard." } : null; } },
-  { id: "needs_big_spells", X: (x, X) => X.signals.squad, Y: y => y.w.noncreature_spell || y.w.instant_or_sorcery, tempt: 0.95, rules: [], test: (X, Y, x, y) => { const a = (X.signals.squad || { engines: [] }).engines.some(e => e.id === "cheap_noncreature_spells"), w = (y.w.noncreature_spell || []).concat(y.w.instant_or_sorcery || []).find(w => w.minManaSpent >= 4); return a && w && (y.creature || y.enchantment) ? { title: "Same trigger, different fuel", why: y.short + " also says \"noncreature spell\", but only counts one you spent " + w.minManaSpent + " or more mana on. The cheap spells that feed " + x.short + " do nothing for it." } : null; } },
+  { id: "needs_big_spells", X: (x, X) => X.signals.squad, Y: y => y.w.noncreature_spell || y.w.instant_or_sorcery, tempt: 0.95, rules: [], test: (X, Y, x, y) => { const a = (X.signals.squad || { engines: [] }).engines.some(e => e.id === "cheap_noncreature_spells"), w = (y.w.noncreature_spell || []).concat(y.w.instant_or_sorcery || []).find(w => w.minManaSpent >= 4 && !w.beside); return a && w && (y.creature || y.enchantment) ? { title: "Same trigger, different fuel", why: y.short + " also says \"noncreature spell\", but only counts one you spent " + w.minManaSpent + " or more mana on. The cheap spells that feed " + x.short + " do nothing for it." } : null; } },
   { id: "locked_treasure", X: x => x.o.tokens, Y: y => y.w.sac_fodder || y.w.creature_dies, tempt: 1, rules: ["101.2"], test: (X, Y, x, y) => { const t = (x.o.tokens || []).find(t => t.noSac), want = t && ((y.w.sac_fodder || []).some(w => !w.what || !w.what.types || w.what.types.indexOf("artifact") >= 0) || (y.w.creature_dies || []).some(w => w.what === "artifact" && !w.theirs && (!w.only || w.only.some(s => (t.sub || []).indexOf(s) >= 0)))); if (!want || y.mv > 4) return null;
     return { title: "These tokens can't be sacrificed", why: x.short + " locks its own " + (t.sub || ["artifact"])[0] + " tokens: you can't sacrifice them. They count as artifacts, but " + y.short + " can't use them up." }; } },
   { id: "mana_ability_not_copied", X: x => (x.w.mana_sink || []).some(w => w.manaAbility && w.exhaust === "exhaust"), Y: y => (y.o.exhaust_support || []).some(e => e.how === "copy"), tempt: 0.9, rules: ["605.3b", "707.10"], test: (X, Y, x, y) => (x.w.mana_sink || []).some(w => w.exhaust === "exhaust" && !w.manaAbility) || !(y.o.exhaust_support || []).some(e => e.how === "copy") || !(x.w.mana_sink || []).some(w => w.manaAbility && w.exhaust === "exhaust") ? null :
@@ -895,7 +957,7 @@ function extraColors(base, x, r) {
 //   views  splits channels 1 and 2 by direction: channels.fuel_timing.views.feeds_me / i_feed_it, channels.bottleneck_rescue.views.fixes_me / i_fix_it.
 //          `matched` then counts what the mode lists (commons and uncommons in Low-Rarity mode) and `above` the rares and mythics.
 //   flaw   lists only cures for that one bottleneck flag.  Result.cures counts the cures per flag.
-const NEAR_TITLES = { combat_mana_sorcery_sink: "The mana is gone by then", attack_mana_too_late: "The mana comes too late", own_discount: "Its own discount gets in the way", kicker_is_not_a_mode: "Kicker is not a mode", token_artifacts: "Tokens don't count here", token_bodies: "Tokens don't count here", changeling_is_borg: "A changeling is a Borg too", borg_vs_federation: "Federation ignores the Borg", mana_spent: "Not enough mana spent", ability_mana_not_for_triggers: "That mana is for abilities only", needs_a_cast: "It has to be cast", token_mana_value: "Tokens have mana value 0", other_cards_come_back: "It brings back other cards" };
+const NEAR_TITLES = { combat_mana_sorcery_sink: "The mana is gone by then", attack_mana_too_late: "The mana comes too late", own_discount: "Its own discount gets in the way", kicker_is_not_a_mode: "Kicker is not a mode", token_artifacts: "Tokens don't count here", token_bodies: "Tokens don't count here", changeling_is_borg: "A changeling is a Borg too", borg_vs_federation: "Federation ignores the Borg", mana_spent: "Not enough mana spent", ability_mana_not_for_triggers: "That mana is for abilities only", needs_a_cast: "It has to be cast", token_mana_value: "Tokens have mana value 0", other_cards_come_back: "It brings back other cards", comes_back_bare: "It comes back without its abilities" };
 function findCardPartners(card, pool, opts) {
   opts = opts || {};
   const A = card, ax = look(A), limit = opts.limit || 8, perId = opts.perHandshake || 4, base = opts.colors ? String(opts.colors).split("") : needColors(ax), five = (A.identity || "").length === 5, split = !!opts.views;
@@ -911,17 +973,17 @@ function findCardPartners(card, pool, opts) {
   const finish = r => { const o = { key: r.B.key, name: r.name, set: r.B.set, rarity: r.rarity, cost: r.B.cost, mv: r.mv, typeLine: r.typeLine, handshake: r.handshake, direction: r.direction, score: r.score, reason: r.why, rules: r.rules && r.rules.length ? r.rules : undefined }; if (r.flaw !== undefined) o.flaw = r.flaw; return o; };
   const near = (n, w) => traps.push({ B: B, id: n.near, tempt: 0.8 * (n.pull || 1) * (0.6 + 0.4 * colorF) * (w || 1), title: NEAR_TITLES[n.near] || "Almost, but not quite", why: n.why, rules: n.rules });
   // what works is judged without what merely waits. An ability that waits gets a line only where it carries that line by itself
-  const feed = (w, W, O, wx, ox, dir, t, waits) => { const f = FEED[w.kind]; if (!f) return; let r = f(w, W, O, wx, ox.firm || ox, dir); if (ox.firm) { const late = f(w, W, O, wx, ox, dir); if (late && late.by && late.by.idle && (!r || r.near || IDLE * late.s > r.s)) r = late; } if (!r) return; if (r.near) { if (dir === "feeds_me") near(r, 1); else near(r, 0.7); return; } let raw; if (waits) r.waits = waits; else if (dir === "i_feed_it" && w.gate && !ownFuel(w) && (w.gate.act ? !TO_TAP[w.gate.act] : isSize(w.gate))) r.met = w.gate; raw = (waits || r.by && r.by.idle ? IDLE : 1) * r.s * (0.55 + 0.15 * Math.min(3, w.weight || 1)) * (dir === "feeds_me" ? 1 : (w.unlocks && w.weight < 3 ? 0.66 : 0.94) * (w.zone === "hand" && r.id === "ability_mana" ? 1 : PRICE[Math.min(9, bx.acc)])); r.id = r.id || w.kind; if ((r.id === "ability_mana" && !waits || r.id === "life_gain") && raw < LEGAL) raw = LEGAL; const idle = !!(waits || r.by && r.by.idle), extra = !t.best || raw > t.best.raw || raw === t.best.raw && t.best.r.met && !r.met ? t.best : { raw: raw, idle: idle }; if (extra === t.best) t.best = { raw: raw, r: r, dir: dir, idle: idle }; if (extra && !extra.idle) t.second = Math.max(t.second, extra.raw); };   // a second reason adds a little, but not one that merely waits
+  const feed = (w, W, O, wx, ox, dir, t, waits) => { const f = FEED[w.kind]; if (!f) return; let r = f(w, W, O, wx, ox.firm || ox, dir); if (ox.firm) { const late = f(w, W, O, wx, ox, dir); if (late && late.by && late.by.idle && (!r || r.near || IDLE * late.s > r.s)) r = late; } if (!r) return; if (r.near) { if (dir === "feeds_me") near(r, 1); else near(r, 0.7); return; } let raw; if (waits) r.waits = waits; else if (dir === "i_feed_it" && w.gate && !ownFuel(w) && (w.gate.act ? !TO_TAP[w.gate.act] : isSize(w.gate) || w.gate.n > 1 && !(w.kind === "sac_fodder" && w.gate.on === "sacrifice"))) r.met = w.gate; raw = (waits || r.by && r.by.idle ? IDLE : 1) * r.s * (0.55 + 0.15 * Math.min(3, w.weight || 1)) * (dir === "feeds_me" ? 1 : (w.unlocks && w.weight < 3 ? 0.66 : 0.94) * (w.zone === "hand" && r.id === "ability_mana" ? 1 : PRICE[Math.min(9, bx.acc)])); r.id = r.id || w.kind; if ((r.id === "ability_mana" && !waits || r.id === "life_gain") && raw < LEGAL) raw = LEGAL; const idle = !!(waits || r.by && r.by.idle), extra = !t.best || raw > t.best.raw || raw === t.best.raw && t.best.r.met && !r.met ? t.best : { raw: raw, idle: idle }; if (extra === t.best) t.best = { raw: raw, r: r, dir: dir, idle: idle }; if (extra && !extra.idle) t.second = Math.max(t.second, extra.raw); };   // a second reason adds a little, but not one that merely waits
   const rescue = list => { list.sort((a, b) => b.s - a.s); if (list.length && list[0].s > 0.22) { const r = row(list[0], list[0].dir, list[0].s); r.flaw = list[0].flaw; found.bottleneck_rescue.push(r); } };
   const key = (L, r, dir) => { if (r && (!lk || r.s > lk.r.s)) lk = { r: { s: r.s, why: r.why, by: r.by, id: L.id, rules: r.rules || L.rules }, dir: dir }; };
-  for (let i = 0; i < pool.length; i++) {
-    B = pool[i]; if (B === A || B.name === A.name) continue;
+  const meet = () => {                                             // one card of the pool next to A. A function of its own, because a browser speeds up what it calls often
+    if (B === A || B.name === A.name) return;
     const barred = never && warned.indexOf(B.name) >= 0;
-    if (opts.sets && opts.sets.indexOf(B.set) < 0) continue;
-    bx = look(B); if (opts.maxMv && bx.mv > opts.maxMv) continue;
-    const hue = bx.land ? "L" + (B.identity || B.colors || "") : B.cost, extra = tint[hue] === undefined ? tint[hue] = extraColors(base, bx, B) : tint[hue]; if (opts.colors && extra) continue;
+    if (opts.sets && opts.sets.indexOf(B.set) < 0) return;
+    bx = look(B); if (opts.maxMv && bx.mv > opts.maxMv) return;
+    const hue = bx.land ? "L" + (B.identity || B.colors || "") : B.cost, extra = tint[hue] === undefined ? tint[hue] = extraColors(base, bx, B) : tint[hue]; if (opts.colors && extra) return;
     colorF = opts.colors ? 1 : (five ? FIVE : OFF)[Math.min(3, extra)];
-    if (!opts.colors && !five && extra + base.length > 3) continue;
+    if (!opts.colors && !five && extra + base.length > 3) return;
     whole = nextTo(brings, B, bx); bx = whole.firm || whole;       // from here on: the partner as it really works next to A. `whole` still has the abilities that merely wait for something
     if (bx.freeFor && isOne({ sub: [bx.freeFor] }, A, ax)) { bx = atOnce(bx); whole = atOnce(whole); } const a2 = ax.freeFor && isOne({ sub: [ax.freeFor] }, B, bx) ? atOnce(ax) : ax;
     const blank = bx.shut && bx.shut.some(x => often(x.repeat) && (x.on || x.to) !== "self" && x.counter !== "finality");   // an engine of its own stays off here: you still pay for it, and the rating of the whole card earns it no credit
@@ -941,14 +1003,15 @@ function findCardPartners(card, pool, opts) {
     if (split) cure.forEach(r => { if (r.s > 0.22) { (cures[r.flaw] = cures[r.flaw] || {})[B.name] = R_RANK[B.rarity] <= 1; } });
     if (split) { if (cure.length) rescue(opts.flaw ? cure.filter(r => r.flaw === opts.flaw) : cure); if (help.length) rescue(help); } else if (cure.length || help.length) rescue(cure.concat(help));
     // channel 3, both directions
-    lk = null; for (let k = 0; k < holes.length; k++) { const h = holes[k]; if (h.x) key(h.r, h.r.test(A, B, ax, bx), "key_to_me"); if (h.y) key(h.r, h.r.test(B, A, bx, ax), "i_am_the_key"); }
+    lk = null; for (let k = 0; k < holes.length; k++) { const h = holes[k]; if (h.x && h.r.Y(bx, B)) key(h.r, h.r.test(A, B, ax, bx), "key_to_me"); if (h.y && h.r.X(bx, B)) key(h.r, h.r.test(B, A, bx, ax), "i_am_the_key"); }
     if (lk && lk.r.s > 0.2) found.loophole_key.push(row(lk.r, lk.dir, lk.r.s));
     // channel 4
-    const sq = !squad || clashes.some(h => h.x && h.r.test(A, B, ax, bx) || h.y && h.r.test(B, A, bx, ax)) ? null : squadLink(A, B, ax, bx); if (sq && sq.s > 0.2) found.shared_fuel_squad.push(row(sq, "co_pilot", sq.s));
+    const sq = !squad || clashes.some(h => h.x && h.r.Y(bx, B) && h.r.test(A, B, ax, bx) || h.y && h.r.X(bx, B) && h.r.test(B, A, bx, ax)) ? null : squadLink(A, B, ax, bx); if (sq && sq.s > 0.2) found.shared_fuel_squad.push(row(sq, "co_pilot", sq.s));
     }
     // traps
-    for (let k = 0; k < snares.length; k++) { const h = snares[k], T = h.r, r = h.x && T.test(A, B, ax, bx) || h.y && T.test(B, A, bx, ax); if (r) traps.push({ B: B, id: T.id, tempt: T.tempt * (r.boost || 1) * (0.6 + 0.4 * colorF) * (1 + 0.05 * Math.max(-2, Math.min(2, bx.solo))) * (bx.mv <= 4 ? 1 : 0.85), title: r.title, why: r.why, rules: r.rules || T.rules }); }
-  }
+    for (let k = 0; k < snares.length; k++) { const h = snares[k], T = h.r, r = h.x && T.Y(bx, B) && T.test(A, B, ax, bx) || h.y && T.X(bx, B) && T.test(B, A, bx, ax); if (r) traps.push({ B: B, id: T.id, tempt: T.tempt * (r.boost || 1) * (0.6 + 0.4 * colorF) * (1 + 0.05 * Math.max(-2, Math.min(2, bx.solo))) * (bx.mv <= 4 ? 1 : 0.85), title: r.title, why: r.why, rules: r.rules || T.rules }); }
+  };
+  for (let i = 0; i < pool.length; i++) { B = pool[i]; meet(); }
   const low = r => R_RANK[r.rarity] <= 1, out = { card: A.key, name: A.name, mode: { giantKillerRarity: !!opts.giantKillerRarity, colors: opts.colors || undefined }, channels: {}, traps: [] };
   // A shelf shows different ideas before it repeats one: take the best of each handshake in turn, then fill up by strength.
   let held = { haste_free: 0, haste_paid: 0 };                      // haste cards that stand on the shelf by hand count for the limit, too
@@ -999,7 +1062,7 @@ function findCardPartners(card, pool, opts) {
 // notes and turn plans stay in data/sets/<SET>.js and are loaded when a card of that set is opened.
 // Repeated values (type lines, costs, signals ...) are stored once and referred to by number, which makes the file about nine times smaller.
 const NO_LIST = [];
-const UNREAD = { src: 1, tap: 1, scaling: 1, again: 1, burst: 1, tag: 1, anyTarget: 1, asCost: 1, many: 1, optional: 1, from: 1, oncePerTurn: 1, temporary: 1, bySacrifice: 1, needs: 1, stun: 1, delayed: 1, first: 1,
+const UNREAD = { src: 1, tap: 1, scaling: 1, burst: 1, tag: 1, anyTarget: 1, asCost: 1, many: 1, optional: 1, from: 1, oncePerTurn: 1, temporary: 1, bySacrifice: 1, needs: 1, stun: 1, delayed: 1, first: 1,
   attacker: 1, replaces: 1, yourTurn: 1, landOnly: 1, firstEachTurn: 1, curated: 1 };   // details of a signal that no channel asks about
 const CARD_TYPES = { artifact: 1, battle: 1, creature: 1, enchantment: 1, instant: 1, kindred: 1, land: 1, planeswalker: 1, sorcery: 1, tribal: 1 };
 function readType(line) {                                          // "Legendary Creature (long dash) Human Officer"
@@ -1029,7 +1092,7 @@ function pack(sets, info) {
 }
 // { crime: 1, life_gain: 2 } <-> "crime life_gain+": the deeds of a card, with a plus for those it does again and again
 function packActs(a) { return a ? Object.keys(a).filter(k => a[k]).map(k => k + (a[k] > 1 ? "+" : "")).join(" ") : ""; }
-function readActs(t) { if (!t) return undefined; const o = {}; t.split(" ").forEach(k => { if (k.slice(-1) === "+") o[k.slice(0, -1)] = 2; else o[k] = 1; }); return o; }
+function readActs(t) { if (!t) return undefined; const o = Object.create(null); t.split(" ").forEach(k => { if (k.slice(-1) === "+") o[k.slice(0, -1)] = 2; else o[k] = 1; }); return o; }
 function uniqText(a) { const seen = {}, out = []; a.forEach(t => { if (!seen[t]) { seen[t] = 1; out.push(t); } }); return out; }
 
 // how many copies of a card a deck may hold
@@ -1054,21 +1117,25 @@ function leansOn(r, core) {
 
 const RARITY = { c: "common", u: "uncommon", r: "rare", m: "mythic" };
 // A slim record answers to the same field names as a full one, so every function above takes either. Its key is spelled out the first time it is asked for.
+// All of them get the same fields in the same order (_ix is the place for look()), because a search is faster over 5,460 objects of one shape.
 function Slim() {}
 Object.defineProperty(Slim.prototype, "key", { get: function () { const v = this.number && !this.named ? this.set + "-" + ("00" + this.number).slice(-3) : this.set + "-" + slug(this.name.split(" // ")[0]); Object.defineProperty(this, "key", { value: v, enumerable: true }); return v; } });
 function unpack(m) {
   const names = m.name.split("|"), out = new Array(m.count), types = m.type[0].map(readType), sig = m.sig, list = ids => { const o = new Array(ids.length); for (let j = 0; j < ids.length; j++) o[j] = sig[ids[j]]; return o; };
   const flaws = m.flaws[0].map(l => ({ all: l.map(x => ({ flag: x[0], severity: x[1] })) })), squads = m.squad[0].map(s => s || null), acts = m.acts ? m.acts[0].map(readActs) : [], seats = m.seats[0].map(l => l.map(t => { const p = t.split("="); return { laneId: p[0], seat: p[1] }; }));
+  // what is the same for many cards is made once: the rating of the engine, and the facts of the 5,000 cards that have no special ones
+  const ratings = new Map(), usual = new Map(), once = (map, k, make) => { let v = map.get(k); if (v === undefined) map.set(k, v = make()); return v; };
+  const factsOf = (f, mv, trig) => ({ acc: f && f.acc !== undefined ? f.acc : mv, how: f && f.how || "cast", equipCost: f && f.equipCost || 0, equipPips: f && f.equipPips, moves: f && f.moves, freeFor: f && f.freeFor, trig: trig, stuck: f && f.stuck, asksFor: f && f.asksFor, freeCopy: f && f.freeCopy, once: f && f.once, anyNumber: f && f.anyNumber, extra: f && f.extra, less: f && f.less });
   let i = 0;
   m.sets.forEach(s => {
     for (let n = 0; n < s[1]; n++, i++) {
       const r = out[i] = new Slim(), t = types[m.type[1][i]], f = m.facts[i], mv = m.mv[i];
-      r.name = names[i]; r.set = s[0]; r.number = m.number[i]; if (m.named[i]) r.named = true; r.rarity = RARITY[m.rarity[i]]; r.cost = m.cost[0][m.cost[1][i]]; r.mv = mv; r.colors = m.colors[0][m.colors[1][i]]; r.identity = m.identity[i];
+      r.name = names[i]; r.set = s[0]; r.number = m.number[i]; r.named = m.named[i] ? true : undefined; r._ix = null; r.rarity = RARITY[m.rarity[i]]; r.cost = m.cost[0][m.cost[1][i]]; r.mv = mv; r.colors = m.colors[0][m.colors[1][i]]; r.identity = m.identity[i];
       r.typeLine = m.type[0][m.type[1][i]]; r.types = t.types; r.sub = t.sub; r.legendary = t.legendary; r.changeling = !!m.changeling[i]; r.pt = m.pt[0][m.pt[1][i]] || undefined; r.ptEnters = m.ptEnters[i]; r.ptVaries = !!m.ptVaries[i]; r.kw = m.kw[0][m.kw[1][i]];
       r.back = m.back[i] === undefined ? undefined : { typeLine: m.back[i] }; r.curated = !!m.curated[i]; r.alias = m.alias[i];
-      r.telemetry = { ceilingTier: +m.tier[i], engine: { solo: m.solo[i] }, archetypeLanes: seats[m.seats[1][i]] };
+      r.telemetry = { ceilingTier: +m.tier[i], engine: once(ratings, m.solo[i], () => ({ solo: m.solo[i] })), archetypeLanes: seats[m.seats[1][i]] };
       r.bottlenecks = flaws[m.flaws[1][i]]; r.signals = { offers: list(m.offers[i]), wants: list(m.wants[i]), squad: squads[m.squad[1][i]], acts: m.acts ? acts[m.acts[1][i]] : undefined };
-      r.facts = { acc: f && f.acc !== undefined ? f.acc : mv, how: f && f.how || "cast", equipCost: f && f.equipCost || 0, equipPips: f && f.equipPips, moves: f && f.moves, freeFor: f && f.freeFor, trig: m.trig[i] === "1", stuck: f && f.stuck, asksFor: f && f.asksFor, freeCopy: f && f.freeCopy, once: f && f.once, anyNumber: f && f.anyNumber, extra: f && f.extra, less: f && f.less };
+      const trig = m.trig[i] === "1"; r.facts = f ? factsOf(f, mv, trig) : once(usual, trig ? -1 - mv : mv, () => factsOf(f, mv, trig));
     }
   });
   return out;
@@ -1086,8 +1153,8 @@ function findKey(records, key) {
   return only;
 }
 
-// SPEC names the data: the build writes it into data/codex_manifest.js. VERSION names the program. v2.2.4b changed no data, so its data still say v2.2.4a.
-const API = { SPEC: "v2.2.4a-haste-and-signals", VERSION: "v2.2.4b-prose-sketchpad-ui", CHANNELS: CHANNELS, findCardPartners: findCardPartners, pack: pack, unpack: unpack, findKey: findKey, leansOn: leansOn, isKind: (g, r) => { const x = look(r); return g.act ? deedBy(g, r, x) > 0 : g.totalPower || g.totalToughness ? heaps(g, r, x) : isOne(g, r, x) || !!makesSome(g, tokensOf(x, () => true)) || isSize(g) && lifts(g, x); }, isBroad: isBroad, UNREAD: UNREAD,
+// SPEC names the data: the build writes it into data/codex_manifest.js. VERSION names the program. They differ only after a version that changed no data
+const API = { SPEC: "v2.2.5-pre-fra-cleanup", VERSION: "v2.2.5-pre-fra-cleanup", CHANNELS: CHANNELS, findCardPartners: findCardPartners, pack: pack, unpack: unpack, findKey: findKey, leansOn: leansOn, isKind: (g, r) => { const x = look(r); return g.act ? deedBy(g, r, x) > 0 : g.totalPower || g.totalToughness ? heaps(g, r, x) : isOne(g, r, x) || !!makesSome(g, tokensOf(x, () => true)) || isSize(g) && lifts(g, x); }, isBroad: isBroad, UNREAD: UNREAD,
   util: { putsBack: putsBack, bringsBack: bringsBack, specialGroup: specialGroup, oneOf: oneOf, copyLimit: copyLimit, NO_CREATURE_TYPE: NO_CREATURE_TYPE, COLORS: COLORS, KEYWORD_COUNTERS: KEYWORD_COUNTERS, pipOptions: pipOptions, slug: slug, cap: cap, uniq: uniq } };
 if (typeof module !== "undefined" && module.exports) module.exports = API;
 root.CodexMatch = API;

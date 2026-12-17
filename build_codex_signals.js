@@ -175,7 +175,7 @@ function readTrigger(w) {
   if (/main phase/.test(w)) add("main");
   if (/face a dilemma|faced a dilemma/.test(w)) add("dilemma");
   if (/\benters?\b/.test(w)) {
-    if (t.self) { add("enters_self"); if (/^~ or another/.test(w)) add("enters"); }
+    if (t.self) { add("enters_self"); if (/^~ (?:or another|and\/or one or more other)\b/.test(w)) add("enters"); }
     else add(/\blands?\b(?! creature)/.test(w) && !/nonland/.test(w) ? "landfall" : "enters");
   }
   if (/\battacks?\b|\bmobilize/.test(w)) add(t.self || /^(equipped|enchanted)/.test(w) ? "attacks_self" : "attacks");
@@ -199,7 +199,7 @@ function readTrigger(w) {
   if (/\bdraws?\b(?! steps?\b)/.test(w)) add(/opponent/.test(w) ? "opp_draw" : "draw");
   if (/\bcycle\b/.test(w)) add("cycle");
   if (/returned to (your|its owner's) hand|return .* to (your|its owner's) hand/.test(w)) add("bounced");
-  if (/becomes? the target|becomes targeted/.test(w)) add("target");
+  if (/becomes? the target|becomes targeted/.test(w)) { add("target"); if (/\bopponents? controls?\b/.test(w)) t.theirCall = true; }   // "... of a spell or ability an opponent controls": they decide when it happens, if ever
   if (/unlock/.test(w)) add("door");
   if (/turned face up/.test(w)) add("turned_up");
   if (/saddled|crewed|crews|saddles/.test(w) && !t.fams.length) add("crewed");
@@ -327,8 +327,9 @@ function deedOf(w) {
 const GATE_EVENT = [["sacrifice", "sacrifice"], ["dies", "dies"], ["leaves", "leaves"], ["cast", "cast"], ["enters", "enters"], ["attacks", "attacks"], ["damage_player", "connects"], ["deals_damage", "connects"], ["tapped", "tapped"], ["counter", "counter"], ["turned_up", "turned_up"]];
 const THEIRS = /^(?:an opponent (sacrifices) (.*)|((?:an?|one or more) .*?) (?:an opponent controls|your opponents control) (.*))$/;
 // The same words stand on many cards ("it attacks", "you commit a crime"), so each wording is read once per build. Nobody changes these objects afterwards.
-let readGates = { trigger: new Map(), condition: new Map(), cost: new Map() };
-function forgetGates() { readGates = { trigger: new Map(), condition: new Map(), cost: new Map() }; }
+let readGates = null;
+function forgetGates() { readGates = { trigger: new Map(), condition: new Map(), cost: new Map(), whole: new Map(), unpaid: new Map() }; }
+forgetGates();
 function triggerGate(w) { if (!w) return null; let g = readGates.trigger.get(w); if (g === undefined) readGates.trigger.set(w, g = gateOfTrigger(w)); return g; }
 function conditionGate(c) { if (!c) return null; let g = readGates.condition.get(c); if (g === undefined) readGates.condition.set(c, g = gateOfCondition(c)); return g; }
 function gateOfTrigger(w) {
@@ -366,9 +367,14 @@ function costGate(k, says) {
 const COND_AT = [[/(?:^|\band |\bthem and )you control(?:led)? (.*)$/, "control"], [/\bit targets (.*)$/, "is"], [/\bthere(?: is| are|'s) (.*?) cards? in your graveyard/, "graveyard"], [/\byou've (?:sacrificed|cast) (.*?) this turn/, "event"], [/\byou behold (.*)$/, "hand"], [/^(an? [a-z ]*?) (?:was|were) sacrificed this way$/, "sacrifice"], [/^(an? [a-z ]*?) (?:was|were) (?:beheld|returned this way)$/, "hand"],
   [/^you put (an? .*?) onto the battlefield this way$/, "enters"], [/^you put (an? .*?) into your hand this way$/, "hand"], [/^you sacrificed (an? .*?) this way$/, "sacrifice"], [/^the sacrificed [a-z]+ was (an? .*)$/, "sacrifice"], [/^(an? [a-z ]*?) is milled this way$/, "hand"],
   [/^(.*) entered the battlefield under your control this turn$/, "enters"], [/^you attacked with (.*?) this turn/, "attacks"], [/^(.*) attacked this (?:turn|combat)$/, "attacks"], [/^mana from (a treasure) was spent/, "sacrifice"], [/^(.*among unlocked doors of rooms) you control$/, "control"], [/^you've (activated a loyalty ability) this turn$/, "event"]];
+// "if none of them were cast or no mana was spent to cast them": what counts is put into play by something else
+const UNCAST = /^none of them were cast or no mana was spent to cast them$/;
 function gateOfCondition(c) {
+  if (c === MAX_SPEED) return { on: "have", act: "max_speed", when: MAX_SPEED };
   if (c && /\bnoncombat damage this turn\b/.test(c)) return { on: "event", act: "burn", when: plainWords(c) };
+  if (c && UNCAST.test(c)) return { on: "event", act: "uncast", when: "a nontoken creature you control enters without being cast" };
   if (!c || /\b(?:don't|didn't|haven't|hasn't|doesn't|isn't|not|no|opponents?)\b|triggered ability/.test(c)) return null;
+  if (c && c.indexOf(MAX_SPEED + " and ") === 0) { const rest = conditionGate(c.slice(MAX_SPEED.length + 5)), g = conditionGate(MAX_SPEED); return rest ? Object.assign({}, g, { also: [rest] }) : g; }
   const halves = / and (?=(?:you|it|there|a|at least|creatures|~) )/.test(c) && !/, |\bboth\b/.test(c) && ANY_DEED.test(c) ? c.split(/ and (?=(?:you|it|there|a|at least|creatures|~) )/) : []; if (halves.length > 1) { const l = halves.map(conditionGate).filter(Boolean); return l.length > 1 ? Object.assign({}, l[0], { also: l.slice(1) }) : l[0] || null; }   // "you descended this turn and there are three or more bore counters on it"
   const either = /^you do or if (you control .*)$/.exec(c), held = either && conditionGate(either[1]); if (held) return Object.assign({}, held, { when: held.when.replace("you control", "you reveal or control") });   // "you may reveal a Dinosaur card. If you do or if you control another Dinosaur"
   const list = /^((?:[^,]+, )+(?:and\/or|and|or) [^,]+)/.exec(c); c = list ? list[1] : c.split(", ")[0];     // the ability table sometimes leaves half of the effect in the condition
@@ -400,7 +406,7 @@ function markLimits(cl, fx, from) {
     const n = /(.{0,5})(for each|the number of) ((?:other |attacking |untapped |nontoken |differently named )*[a-z'-]+(?:(?:,? and\/or |,? and |,? or |, | )[a-z'-]+)*?) (cards? )?(you control|in your graveyard)( with power \d+ or (?:less|greater))?/.exec(s), per = n && !/plus $/.test(n[1]) && askedFor((n[3].replace(/\band\b/g, "or") + (n[6] || "")));   // "2 plus the number of ..." is worth something without them
     if (!g && !per) return;
     // a count belongs to its own half of the sentence: "create a Spider, then you gain 1 life for each Spider you control" makes one Spider in any deck
-    const half = g || !n ? s : s.slice(s.lastIndexOf(", then ", n.index) + 1).split(/, then (?!.*(?:for each|the number of))/)[0], says = c && / this way$/.test(c[1]) ? s.replace(c[0], "") : half, alone = readEffects(says, { kind: cl.kind, _t: says, _trig: cl._trig, _cost: cl._cost, _base: cl._base, _cond: cl._cond, repeat: cl.repeat }, []);
+    const half = g || !n ? s : s.slice(s.lastIndexOf(", then ", n.index) + 1).split(/, then (?!.*(?:for each|the number of))/)[0], says = (c && / this way$/.test(c[1]) ? s.replace(c[0], "") : half) + (g && /\bexile the top [^.]*\.$/.test(s) && /^you may (?:play|cast) (?:that card|those cards|it|them)\b/.test(parts[i + 1] || "") ? " " + parts[i + 1] : ""), alone = readEffects(says, { kind: cl.kind, _t: says, _trig: cl._trig, _cost: cl._cost, _base: cl._base, _cond: cl._cond, repeat: cl.repeat }, []);
     alone.forEach(e => { const hit = fx.slice(from).find(x => x.k === e.k && x.n === e.n && String(x.kw) === String(e.kw) && x.p === e.p && x.kind === e.kind && !x.within && !x.per && !x.granted); if (!hit) return; const scales = e.k !== "grant" && (n && n[2] === "for each" ? typeof e.n === "number" || e.k === "pump" || e.k === "mana" || e.n === "X" : e.n === "X" || e.p === "X" || e.t === "X"); if (g) hit.within = g.on === "is" && /\b(?:another|other) target\b/.test(t) ? Object.assign({ other: true }, g) : g; if (per && scales) hit.per = Object.assign({ on: /graveyard/.test(n[5]) ? "graveyard" : "control" }, per, { each: plainWords(n[3]) + " " + (n[4] || "") + n[5] + (n[6] || "") }); });
   });
 }
@@ -472,6 +478,13 @@ function sayOnce(cond) {
   for (let i = cond.indexOf(" and "); i >= 0; i = cond.indexOf(" and ", i + 1)) if (mask(cond.slice(0, i)) === mask(cond.slice(i + 5))) return cond.slice(i + 5);
   return cond;
 }
+// "Max speed (long dash) {T}: Add {C}{C}.": the words in front are no label but a condition. The ability is there only at speed 4 (rule 702.178a). Speed starts at 1 and goes up by one,
+// at most once in each of your turns, and only when an opponent loses life in it (rule 702.179). The ability table leaves the words out, so the printed line decides.
+const MAX_SPEED = "you have max speed";
+function underMaxSpeed(face, when, cost, mana, does) {
+  const says = String(does).replace(/\.$/, "").slice(0, 60), lines = face.oracle.split("\n"), holds = l => l.indexOf(says) >= 0 && (!when || l.indexOf(when) >= 0) && (!mana || l.indexOf(mana) >= 0);
+  return lines.some(l => l.indexOf("Max speed \u2014 ") === 0 && holds(l)) && !lines.some(l => l.indexOf("Max speed \u2014 ") !== 0 && holds(l));
+}
 function readClauses(c, rows, faces) {
   const out = [], byId = {}, frontRe = selfNameRegex(faces.front.name, c.legendary), backRe = faces.back ? selfNameRegex(faces.back.name, /Legendary/.test(faces.back.typeLine)) : null;
   let level = 0, inReminder = false, trigger = {};
@@ -482,17 +495,17 @@ function readClauses(c, rows, faces) {
     if (back) cl.face = "back";
     let does = r.Does, cond = r["If (Condition)"], other = r["Other Cost"], striation = null, m;
     // a reminder that the source broke over two lines is still a reminder, not two abilities
-    if (/^\([^)]*$/.test(does)) { inReminder = true; continue; } if (inReminder) { inReminder = !/\)/.test(does); continue; }
+    if (does[0] === "(" && does.indexOf(")") < 0) { inReminder = true; continue; } if (inReminder) { inReminder = !/\)/.test(does); continue; }
     // "if Quicksilver, Brash Blur is in your opening hand, ...": cut at the comma in the card's own name
     if (cond && face.name.indexOf(cond + ", ") === 0 && does.indexOf(face.name.slice(cond.length + 2)) === 0 && (m = /^([^,]+), (.+)$/.exec(does))) { cond += ", " + m[1]; does = cap(m[2]); }
     // "6+ | Flying": a station striation. The Other Cost column sometimes carries the threshold of an activated ability.
-    if ((m = /^(\d+)\+ \| ?(.*)$/.exec(does))) { striation = +m[1]; does = m[2]; }
-    if ((m = /(?:^|, )(\d+)\+ \|/.exec(other))) { striation = +m[1]; other = other.replace(/,? ?\d+\+ \|/, ""); }
+    const bar = does.indexOf("+ |") > 0 || other.indexOf("+ |") > 0; if (bar && (m = /^(\d+)\+ \| ?(.*)$/.exec(does))) { striation = +m[1]; does = m[2]; }
+    if (bar && (m = /(?:^|, )(\d+)\+ \|/.exec(other))) { striation = +m[1]; other = other.replace(/,? ?\d+\+ \|/, ""); }
     if (cl.kind === "static" && (m = /^Crew (\d+)\. Activate only /.exec(does))) { cl.kind = "activated"; other = "crew " + m[1]; does = "crew"; }   // a crew ability with a limit behind it is still a crew ability
     let parent = null;
-    if ((m = /mode of #(\d+)/.exec(cond))) { parent = byId[m[1]] || null; cond = ""; cl.modeOf = +m[1]; }
+    if (cond && (m = /mode of #(\d+)/.exec(cond))) { parent = byId[m[1]] || null; cond = ""; cl.modeOf = +m[1]; }
     let when = r["When (Trigger)"];
-    if (/^then\.?$/i.test(does.trim()) && (m = TURNS_AT.exec(cond))) { cond = sayOnce(m[1]); does = sentence(m[2]); }
+    if (does.length < 9 && /^then\.?$/i.test(does.trim()) && (m = TURNS_AT.exec(cond))) { cond = sayOnce(m[1]); does = sentence(m[2]); }
     // "Descend 4 (long dash) Whenever ~ attacks, if ...": behind an ability word the trigger itself ends up in the effect column, and the outcome once more in the condition
     if (cl.kind === "static" && (m = HIDDEN_TRIGGER.exec(does))) { const cut = !m[2] && TURNS_AT.exec(cond); if (m[2] || cut) { cl.kind = "triggered"; when = m[1]; if (cut) cond = cut[1]; does = sentence(m[2] || cut[2]); } }
     if (when && /\d$/.test(when) && (m = /^(\d{3}[^,]*), (.+)$/.exec(does))) { when += "," + m[1]; does = sentence(m[2]); }   // "there are 1,000 or more time counters on ~, sacrifice it": cut at the comma in the number
@@ -501,8 +514,8 @@ function readClauses(c, rows, faces) {
     if (when && face.name.indexOf(", ") > 0 && / into [^,]+$/.test(when) && when.slice(-face.name.indexOf(", ")) === face.name.split(", ")[0]) when += face.name.slice(face.name.indexOf(", "));
     // A replacement effect ("if X would happen, Y instead") is not an intervening "if" (rule 603.4): put the sentence back together.
     let replacement = false;
-    if (/\bwould\b/.test(cond)) { replacement = true; does = (/^until end of turn\.?$/i.test(does.trim()) ? "Until end of turn, if " + cond + "." : /, and\.?$/.test(does) ? cap(does.replace(/\.$/, "")) + " if " + cond + "." : "If " + cond + ", " + does); cond = ""; }
-    if (/^Level (\d)/.test(does)) level = +RegExp.$1;
+    if (cond && /\bwould\b/.test(cond)) { replacement = true; does = (/^until end of turn\.?$/i.test(does.trim()) ? "Until end of turn, if " + cond + "." : /, and\.?$/.test(does) ? cap(does.replace(/\.$/, "")) + " if " + cond + "." : "If " + cond + ", " + does); cond = ""; }
+    if (does[0] === "L" && /^Level (\d)/.test(does)) level = +RegExp.$1;
     if (when && cl.kind === "triggered" && (m = CUT_LIST.exec(does))) { if (cond) cond += ", " + m[1]; else when += ", " + m[1]; does = cap(m[2]); }
     if (when && when === trigger.cut && trigger.whole.indexOf(when + ", ") === 0) when = trigger.whole; else trigger = { cut: r["When (Trigger)"], whole: when };   // the second half of the same ability had its trigger cut at the same comma
     cl._t = normalize(does, re); if (/^~\.?$/.test(cl._t)) cl._t = normalize(does);   // a card named like the one thing it tells you to do ("Manifest dread.")
@@ -518,10 +531,11 @@ function readClauses(c, rows, faces) {
     }
     if (cost && cl.kind !== "alt_cast") cl.costLeftOfColon = cost; if (cost && cost.text) cl._costSays = normalize(cost.text, re);
     if (cl.kind === "alt_cast") { m = /\(([a-z-]+)\)/.exec(does.toLowerCase()); cl._alt = { mode: m ? m[1] : "alt", mana: r["Mana Cost"], mv: manaOf(r["Mana Cost"]), from: r["Works From"] }; cl.costLeftOfColon = { mana: r["Mana Cost"], mv: manaOf(r["Mana Cost"]) }; }
-    if ((m = /^beam me up ((?:\{[^}]+\})+)/.exec(String(does).trim().toLowerCase()))) {   // TRK: cast again from the graveyard, returning a creature you control to hand (rule 702.196)
+    if (cl._t.indexOf("beam me up {") === 0 && (m = /^beam me up ((?:\{[^}]+\})+)/.exec(String(does).trim().toLowerCase()))) {   // TRK: cast again from the graveyard, returning a creature you control to hand (rule 702.196)
       cl.kind = "alt_cast"; cl.worksFrom = "graveyard"; cl._alt = { mode: "beam_me_up", mana: m[1].toUpperCase(), mv: manaOf(m[1].toUpperCase()), from: "graveyard" };
       cl.costLeftOfColon = { mana: m[1].toUpperCase(), mv: cl._alt.mv, text: "return a creature you control to its owner's hand" };
     }
+    if ((face.oracle || "").indexOf("Max speed \u2014 ") >= 0 && underMaxSpeed(face, when, other, r["Mana Cost"], r.Does)) { cond = MAX_SPEED + (cond ? " and " + cond : ""); cl._cond = MAX_SPEED + (cl._cond ? " and " + cl._cond : ""); cl._max = true; }
     if (when) cl.triggerWhen = when;
     if (cond) cl.conditionIf = cond;
     cl.effectRightOfColon = does;
@@ -537,14 +551,14 @@ function readClauses(c, rows, faces) {
     if (cl.kind === "activated" && cl.costLeftOfColon) { const k = cl.costLeftOfColon, first = out.find(x => x.kind === "activated" && x.face === cl.face && !x._head && x.costLeftOfColon && x.costLeftOfColon.mana === k.mana && x.costLeftOfColon.text === k.text && sameLine(face, x, cl)); if (first) cl._head = first; }
     // limits and timing
     const lim = r.Limits.toLowerCase(), L = {};
-    if (/sorcery/.test(lim) || cl._equipLine) L.sorcerySpeedOnly = true;
-    if (/once per turn|once each turn/.test(lim) || /only once each turn/.test(cl._t)) L.oncePerTurn = true;
-    if (/once \(exhaust\)/.test(lim) || (cost && cost.powerUp)) L.onceEver = cost && cost.powerUp ? "power-up" : "exhaust";
+    if (cl._equipLine || lim && /sorcery/.test(lim)) L.sorcerySpeedOnly = true;
+    if (lim && /once per turn|once each turn/.test(lim) || cl._t.indexOf("only once each turn") >= 0) L.oncePerTurn = true;
+    if (lim && /once \(exhaust\)/.test(lim) || (cost && cost.powerUp)) L.onceEver = cost && cost.powerUp ? "power-up" : "exhaust";
     if (!L.onceEver && cl.kind === "activated" && /Activate only once\.(?! )|Activate only once\. *(\n|$)/.test(face.oracle || "")) { const line = face.oracle.split("\n").find(x => /Activate only once\./.test(x)); if (line && line.indexOf(does.slice(0, 24)) >= 0) L.onceEver = "once"; }
-    if (/only during your turn/.test(lim)) L.yourTurnOnly = true;
+    if (lim && /only during your turn/.test(lim)) L.yourTurnOnly = true;
     if (level && !/^Level/.test(does) && cl.kind !== "keyword") L.level = level;
     if (striation !== null) L.stationThreshold = striation;
-    const extra = r.Limits.replace(/sorcery speed|once per turn|once \(exhaust\)|one loyalty ability per turn|only during your turn/gi, "").replace(/^[,\s]+|[,\s]+$/g, "");
+    const extra = lim && r.Limits.replace(/sorcery speed|once per turn|once \(exhaust\)|one loyalty ability per turn|only during your turn/gi, "").replace(/^[,\s]+|[,\s]+$/g, "");
     if (extra) L.text = extra; else if (cl._maskLine) L.text = "turn face up";
     if (Object.keys(L).length) cl.limitsAndTiming = L;
     cl._atoms = r.Atoms; cl._parent = parent; cl._face = face; cl._stn = striation;
@@ -607,9 +621,10 @@ function targetFilter(s) {
   return Object.keys(f).length ? f : undefined;
 }
 const GRANT_KW = ["flying", "trample", "menace", "first strike", "double strike", "deathtouch", "lifelink", "haste", "vigilance", "reach", "hexproof", "indestructible", "ward", "prowess", "protection"];
-const TOKEN_ART = ["treasure", "food", "clue", "map", "lander", "blood", "mutagen", "gold", "junk", "powerstone"];
+const TOKEN_ART = ["treasure", "food", "clue", "map", "lander", "blood", "mutagen", "gold", "junk", "powerstone", "heartwood"];
 const GRANT_RE = {}; GRANT_KW.forEach(k => { GRANT_RE[k] = new RegExp("\\b" + k + "\\b"); });
 const COLOR_RE = ["white", "blue", "black", "red", "green"].map(w => new RegExp("\\b" + w + "\\b"));
+const BORN = /\bcreates? [^.]*\btokens?\b[^.]*\. (?:it|they) (?:has|have) [^.§]*$/;   // "Create a 4/4 Dragon creature token named Reliquary Dragon. It has flying, lifelink, and ..."
 const COUNTER_WORD = "([+-]\\d+/[+-]\\d+|[a-z]+(?: strike)?)";
 // "put a +1/+1 counter and a flying counter on X" places two kinds of counter; KIND_LIST finds such lists so each kind is read on its own
 const ONE_KIND = "(?:an?|two|three|four|five|x|\\d+) (?:[+-]\\d+/[+-]\\d+|[a-z]+(?: strike)?) counters?";
@@ -646,13 +661,20 @@ const MILL = new RegExp("\\bmills? " + N + " cards?");
 function onlyFixesColors(e) { const f = e.granted && e.granted.filter; return e.k === "mana" && e.n === 1 && !!f && !f.sub && (f.types || []).join() === "land"; }
 // who in "Frogs you control have ..." gets the ability, in words
 function groupWords(f) { const one = f && f.sub ? [].concat(f.sub).join(" or ") : f && f.types && f.types.length ? f.types.join(" or ") : "permanent"; return "each " + (f && f.token ? one + " token" : one) + " you control"; }
+// "Return up to two target nonland permanent cards from your graveyard to your hand, then return up to two target land cards from your graveyard to the battlefield": two steps, and each takes its own
+// kind of card. null: only one place to go, or both steps take the same kind
+const GRAVE_STEP = /\b(?:return|put) (?:up to [a-z]+ |any number of |one or two |two |x |all |each )?(?:target |an? |another |those )*([^.]*?\bcards?\b)[^.]*? from your graveyard (?:to|onto|into) (your hand|the battlefield)\b/g;
+function graveSteps(t) {
+  const l = []; GRAVE_STEP.lastIndex = 0; let m; while ((m = GRAVE_STEP.exec(t))) l.push({ what: m[1], to: m[2] === "your hand" ? "hand" : "battlefield" });
+  return l.length === 2 && l[0].to !== l[1].to && l[0].what !== l[1].what ? l : null;
+}
 function readEffects(text, cl, out, granted) {
   const add = (k, o) => { const e = o || {}; e.k = k; e.cl = cl; if (granted) e.granted = granted; out.push(e); return e; };
   if (cl.kind === "keyword" && KEYWORD_ROW.test(text)) return out;
   if (/^(equip|ward)(—|$)/.test(text)) return out;                  // equip and ward costs are not effects (a ward cost is paid by the opponent)
   let t = text; const quotes = []; let m;
   const has = s => t.indexOf(s) >= 0;
-  if (has('"')) t = t.replace(/"([^"]*)"?/g, (q, g, off) => { quotes.push({ text: g, before: t.slice(Math.max(0, off - 110), off) }); return "§"; });
+  if (has('"')) t = t.replace(/"([^"]*)"?/g, (q, g, off) => { quotes.push({ text: g, before: t.slice(Math.max(0, off - 110), off), told: t.slice(0, off) }); return "§"; });
   const before = (i, n) => t.slice(Math.max(0, i - (n || 60)), i);
   const punisher = (has("opponent may") || has("unless")) && (/opponent may [^.]*\.? if (they|that player|no one) (don't|doesn't)/.test(t) || /unless (that player|any opponent|they|an opponent|target opponent)[^.]*(pays?|discards?|sacrifices?|loses?)/.test(t));
 
@@ -683,7 +705,7 @@ function readEffects(text, cl, out, granted) {
 
   // ----- cards -----
   if (has("draw")) {
-    if ((m = RE.draw.exec(t))) { const opp = OPP.test(before(m.index)); add("draw", { n: m[1] ? num(m[1]) : "X", gift: opp, punisher: punisher && !opp }); if (!opp) { const rest = t.slice(m.index + m[0].length), m2 = RE.draw.exec(rest); if (m2 && !OPP.test(rest.slice(0, m2.index))) out[out.length - 1].n2 = num(m2[1]); } }
+    if ((m = RE.draw.exec(t))) { const opp = OPP.test(before(m.index)) || m[0].indexOf("draws") === 0 && /\b(?:that player|that opponent|target opponent|each opponent|an opponent|its (?:controller|owner)) [^.;]*, then $/.test(t.slice(0, m.index)); add("draw", { n: m[1] ? num(m[1]) : "X", gift: opp, punisher: punisher && !opp }); if (!opp) { const rest = t.slice(m.index + m[0].length), m2 = RE.draw.exec(rest); if (m2 && !OPP.test(rest.slice(0, m2.index))) out[out.length - 1].n2 = num(m2[1]); } }
   }
   if (has("investigate") || has("investigates")) add("token_art", { art: "clue", n: /investigate twice/.test(t) ? 2 : /investigate x|that many/.test(t) ? "X" : 1 });
   if (has("discard")) {
@@ -693,7 +715,7 @@ function readEffects(text, cl, out, granted) {
       else add("discard_self", { n: m[1] ? num(m[1]) : "X", optional: /you may discard|may discard/.test(t) });
     }
   }
-  if (has("hand") && /reveals? (their|his or her) hand|look at target opponent's hand|look at target player's hand/.test(t) && /(discard|exile|choose)/.test(t)) add("opp_discard", { n: 1 });
+  if (has("hand") && /reveals? (their|his or her) hand|look at target opponent's hand|look at target player's hand/.test(t) && /(discard|exile|choose)/.test(t)) add("opp_discard", { n: 1, until: /\bexile [^.]* until ~ leaves\b/.test(t) });
   if (has("connive") && /connives?\b/.test(t)) add("loot", { n: 1, connive: true });
   if (has("exile the top") || has("exiles the top") || has("exile cards from the top")) { if (/(you may|may) (play|cast)|you may cast/.test(t)) add("impulse", { n: amount(num((new RegExp("exile the top " + N + " cards?").exec(t) || [])[1]), 3), free: /without paying/.test(t) }); }
   if (has("into your hand") && /(look at|reveal) (the top|cards from the top|the first)/.test(t) && /put[^.]*into your hand/.test(t)) add("dig", { n: 1 });
@@ -706,23 +728,32 @@ function readEffects(text, cl, out, granted) {
     else add(field ? "cheat" : "tutor", { n: n, what: what, filter: readFilter(what), self: /named ~|with the same name/.test(what), from: "library" });
   }
 
+  // "Empower Jace 2" puts two loyalty counters on your Jace token and makes that token first if you have none (rule 701.71a). "~": the card is a Jace itself
+  if (has("empower") && (m = /\bempower ([a-z]+|~) (\d+|x)\b/.exec(t))) add("empower", { n: m[2] === "x" ? "X" : +m[2], who: cap(m[1] === "~" ? ((cl._face || {}).name || "").split(/[ ,]/)[0].toLowerCase() : m[1]) });
+  if (has("becomes prepared") && (m = /\b(target|each) creature(?: you control)?( that attacked this turn)? becomes prepared\b/.exec(t))) add("prepare", { to: m[1] === "each" ? "team" : "target", attacked: !!m[2] });
+
   // ----- tokens -----
   if (has("token")) {
+    // "create a number of 1/1 red Goblin creature tokens equal to the amount of excess damage": the number is worked out later, so it is an X, and amountIs says what it counts
+    const counted = has("create a number of ") ? / equal to ([^.]*)/.exec(t.slice(t.indexOf("create a number of "))) : null, made = counted ? t.replace("create a number of ", "create x ") : t, less = counted && counted[1] === "the difference" ? /\bif ([^.,]*?) is less than (\d+), create\b/.exec(t) : null,
+      amountIs = counted ? less ? "the difference between " + less[2] + " and " + less[1] : counted[1].replace(/ named ~$/, " with the same name").replace(/^the amount of excess damage\b.*$/, "the excess damage it deals").replace(/~'s/g, "its") : undefined;
+    // "Create a 4/4 Dragon creature token. It has flying, lifelink, and "When this token enters, ..."": the second sentence is about the token as well
+    const born = /\bcreates? [^.]*\btokens?\b[^.]*\. (?:it|they) (?:has|have) ([^.§]*)§/.exec(t);
     RE.token.lastIndex = 0;
-    while ((m = RE.token.exec(t))) {
-      const words = m[5], opp = OPP.test(before(m.index, 70)) || /^[^.]*\b(target|each|that|an) opponent(?:s)? $/.test(before(m.index, 70)), isC = /creature/.test(words), types = [];
+    while ((m = RE.token.exec(made))) {
+      const words = m[5], opp = OPP.test(made.slice(Math.max(0, m.index - 70), m.index)) || /^[^.]*\b(target|each|that|an) opponent(?:s)? $/.test(made.slice(Math.max(0, m.index - 70), m.index)), isC = /creature/.test(words), types = [];
       if (isC) types.push("creature"); if (/artifact/.test(words)) types.push("artifact"); if (/enchantment/.test(words)) types.push("enchantment"); if (/\bland\b/.test(words)) types.push("land");
       const subs = uniq(words.split(/[\s,]+/).map(subtypeOf).filter(Boolean)), tail = m[6] || "";
-      add("token", { n: num(m[1]), p: m[3] === "x" || m[3] === "*" ? "X" : +m[3], t: m[4] === "x" || m[4] === "*" ? "X" : +m[4], types: types.length ? types : ["creature"], sub: subs, kw: EVERGREEN.filter(k => new RegExp("with [^.]*" + k).test(tail)),
+      add("token", { n: num(m[1]), p: m[3] === "x" || m[3] === "*" ? "X" : +m[3], t: m[4] === "x" || m[4] === "*" ? "X" : +m[4], types: types.length ? types : ["creature"], sub: subs, kw: EVERGREEN.filter(k => new RegExp("with [^.]*" + k).test(tail) || born && GRANT_RE[k] && GRANT_RE[k].test(born[1])),
         colors: COLORS.filter((x, i) => COLOR_RE[i].test(words)), each: (/for each ([^.]*)/.exec(tail) || [])[1], gift: opp, punisher: punisher && !opp,
-        ephemeral: /sacrifice (it|them|that token|those tokens) at|exile (it|them|that token|those tokens) at/.test(t), attacking: /attacking/.test(m[0]), fire: (/firebending (\d+|x)/.exec(tail) || [])[1] });
+        ephemeral: /sacrifice (it|them|that token|those tokens) at|exile (it|them|that token|those tokens) at/.test(t), attacking: /attacking/.test(m[0]), fire: (/firebending (\d+|x)/.exec(tail) || [])[1], amountIs: amountIs });
     }
     RE.art.lastIndex = 0;
-    while ((m = RE.art.exec(t))) add("token_art", { art: m[2], n: num(m[1]), gift: OPP.test(before(m.index, 70)), punisher: punisher });
+    while ((m = RE.art.exec(made))) add("token_art", { art: m[2], n: num(m[1]), gift: OPP.test(made.slice(Math.max(0, m.index - 70), m.index)), punisher: punisher, amountIs: amountIs });
     RE.art2.lastIndex = 0;
     while ((m = RE.art2.exec(t))) add("token_art", { art: m[2], n: num(m[1]), punisher: punisher });
     if (/land token/.test(t) && !out.some(e => e.k === "token" && e.types.indexOf("land") >= 0)) add("ramp", { n: 1, token: true, landName: (/named ([a-z' ]+?)(?: with|\.|$| §)/.exec(t) || [])[1] });
-    else if (/\bcreates? [^.]*\bartifact tokens?\b/.test(t) && !/\bcop(?:y|ies) of\b/.test(t) && !out.some(e => e.k === "token" || e.k === "token_art")) add("token_art", { art: "artifact", n: 1 });
+    else if (/\bcreates? [^.]*\bartifact tokens?\b/.test(t) && !/\bcop(?:y|ies) of\b/.test(t) && !out.some(e => e.k === "token" || e.k === "token_art")) add("token_art", { art: /\bequipment artifact tokens?\b/.test(t) ? "equipment" : "artifact", n: 1 });
     if ((m = RE.copyTok.exec(t))) add("copy_token", { n: num(m[1]) || 1, of: m[2], self: /^~|^this|^it\b/.test(m[2]), gift: OPP.test(before(m.index)), ephemeral: /sacrifice (it|them|that token|those tokens)|exile (it|them|that token|those tokens)/.test(t) });
     if ((m = /creates? an? ([a-z]+) role token attached to ([^.]*)/.exec(t))) { add("counter", { kind: "+1/+1", n: 1, on: scopeOf(m[2]) === "self" ? "target_own" : scopeOf(m[2]), role: m[1] }); if (m[1] === "monster") add("grant", { kw: "trample", to: "target_own" }); if (m[1] === "royal") add("grant", { kw: "ward", to: "target_own" }); }
   }
@@ -733,7 +764,7 @@ function readEffects(text, cl, out, granted) {
 
   // ----- counters -----
   if (has("counter")) {
-    const ct = splitKinds(t);
+    const ct = splitKinds(t), start = cl.kind === "static" ? /^(?:if [^,]*, )?(?:~ (enters) with|as ~ (?:(enters)\b|is turned face up\b))/.exec(t) : null;   // "~ enters with two +1/+1 counters and a lifelink counter on it", "as ~ is turned face up, put four +1/+1 counters on it": that happens once
     if ((m = RE.extraEnters.exec(t)) && !/^~ enters/.test(t)) add("counter", { kind: m[2], n: num(m[1]) || 1, on: "team", enters: true, filter: readFilter(t.slice(0, m.index).split(/[.,] /).pop() + " " + m[0].split(/ enters? /)[0]) });
     else if ((m = RE.entersWith.exec(ct))) {
       const on = /^(~|if [^,]*, ~|it|as ~)/.test(t) || cl._trig === null && /^~/.test(t) ? "self" : /(creatures|vampires|[a-z]+s) you control enter/.test(t) ? "team" : "that";
@@ -748,6 +779,7 @@ function readEffects(text, cl, out, granted) {
       if (on === "self" && /^ ?it\b/.test(m[3]) && /\bputs? (?:an?|up to one|one|target|that) [^.~]*\bonto the battlefield\b/.test(prior)) on = "that";
       if (on === "everyone") on = "team"; if (on === "self" && !/^ ?~/.test(m[3]) && cl._trig && /\b(another|a|an) (?:[a-z'-]+ )*(creature|permanent)\b/.test(cl._trig.w) && /\b(it|that creature)\b/.test(m[3])) on = "that";
       if (/each of (up to )?|one or two|up to (one|two|three)/.test(m[3])) on = /opponent/.test(m[3]) ? "target_opp" : "target_any";
+      if (start && on === "self") { const n = num(m[1]) === null ? 1 : num(m[1]); if (start[1] || start[2]) add("enters_with", { kind: m[2], n: n, on: on, enters: true }); else add("counter", { kind: m[2], n: n, on: on, arrival: true }); continue; }
       add("counter", { kind: m[2], n: num(m[1]) === null ? 1 : num(m[1]), on: on, filter: on === "team" ? readFilter(m[3]) : /^target/.test(on) ? targetFilter(/target/.test(m[3]) ? m[3] : /^ ?(?:an?|another|one|up to one) .*you control/.test(m[3]) ? "target " + m[3] : /\bcreates? [^.]*\btokens?\b/.test(prior) ? "" : prior) : undefined, opp: /opponent/.test(m[3]) });
       const also = on === "self" ? null : / and (a|an|one|two|three) ([+-]\d\/[+-]\d|[a-z]+) counters? on ~/.exec(m[3]); if (also) add("counter", { kind: also[2], n: num(also[1]) || 1, on: "self" });   // "a +1/+1 counter on it and a +1/+1 counter on this creature"
     }
@@ -769,7 +801,7 @@ function readEffects(text, cl, out, granted) {
   if (/\b(gains?|has|have)\b/.test(t) && !/becomes? a copy of/.test(t)) {
     RE.grant.lastIndex = 0;
     while ((m = RE.grant.exec(t))) {
-      const list = m[3], to = /^control of (?:that|target) /.test(list) && !/\bkicked\b/.test(t) ? "target_any" : scopeOf(m[1]); if (/^(no|any|fewer|more)\b/.test(list) || /\b(those|that|the|each|these) tokens?\b|\btokens? (gains?|has|have)/.test(m[1])) continue;   // what a new token gets is part of the token
+      const list = m[3], to = /^control of (?:that|target) /.test(list) && !/\bkicked\b/.test(t) ? "target_any" : scopeOf(m[1]); if (/^(no|any|fewer|more)\b/.test(list) || /\b(those|that|the|each|these) tokens?\b|\btokens? (gains?|has|have)/.test(m[1]) || BORN.test(t.slice(0, m.index + m[0].length)) && t[m.index + m[0].length] === "§") continue;   // what a new token gets is part of the token
       GRANT_KW.forEach(k => { if (GRANT_RE[k].test(list)) add("grant", { kw: k, to: to === "self" && /target [^.]*creature/.test(t.slice(0, m.index)) && !/~/.test(m[1]) ? (/you control/.test(t.slice(0, m.index)) ? "target_own" : "target_any") : to, eot: /until end of turn|this turn/.test(t), filter: to === "team" ? readFilter(lastPart(m[1])) : /target /.test(m[1]) || to === "self" && /target /.test(t.slice(0, m.index)) && !/~/.test(m[1]) ? targetFilter(/target /.test(m[1]) ? m[1] : t.slice(0, m.index)) : undefined, cond: /as long as|while|during your turn/.test(m[1] + t) }); });
     }
   }
@@ -838,18 +870,21 @@ function readEffects(text, cl, out, granted) {
 
   // ----- zones -----
   if (has("graveyard")) {
+    const steps = graveSteps(t), stepTo = to => { const s = steps && steps.find(x => x.to === to); return s ? s.what : null; };
     if (/return ~ from your graveyard to the battlefield|put ~ from your graveyard onto the battlefield|return it to the battlefield/.test(t) && !/target/.test(t.split("return")[0] || "")) add("self_recur", { to: "battlefield" });
-    else if (/(return|put) (up to [a-z]+ )?(one or two |two |x )?(another |other )?target [^.]*(from (your|a) graveyard|in your graveyard)[^.]*(to|onto) the battlefield|(return|put) [^.]*card[^.]* from (your|a) graveyard (to|onto) the battlefield|assimilate target creature card/.test(t)) add("reanimate", { what: (/target ([^.]*?) (?:from|in)/.exec(t) || /(?:return|put) (?:up to [a-z]+ |any number of |one or two |two |x |all |each )?(?:another |other |an? |those )?([^.]*?\bcards?\b)[^.]* from (?:your|a) graveyard/.exec(t) || [])[1] || "card" });
+    else if (/(return|put) (up to [a-z]+ )?(one or two |two |x )?(another |other )?target [^.]*(from (your|a) graveyard|in your graveyard)[^.]*(to|onto) the battlefield|(return|put) [^.]*card[^.]* from (your|a) graveyard (to|onto) the battlefield|\bput all [^.]*cards from all graveyards onto the battlefield|assimilate target creature card/.test(t)) add("reanimate", { what: stepTo("battlefield") || (/\bput all ([^.]*?cards) from all graveyards/.exec(t) || [])[1] || (/target ([^.]*?) (?:from|in)/.exec(t) || /(?:return|put) (?:up to [a-z]+ |any number of |one or two |two |x |all |each )?(?:another |other |an? |those )?([^.]*?\bcards?\b)[^.]* from (?:your|a) graveyard/.exec(t) || [])[1] || "card", everyGrave: /\bput all [^.]*cards from all graveyards onto the battlefield under your control\b/.test(t) || undefined, bare: /\bgraveyard (?:to|onto) the battlefield\b.*\b(?:has no abilities|loses all (?:other )?abilities)\b/.test(t) || undefined });
     if (/return ~ from your graveyard to your hand/.test(t)) add("self_recur", { to: "hand" });
-    else if (/(return|put) [^.]* from your graveyard (in)?to your hand|return target [^.]*card[^.]* from your graveyard to your hand/.test(t)) add("regrow", { what: (/(?:return|put) (?:up to [a-z]+ |any number of |one or two |two |all )?(?:(?:another |other )?target |an? |another |those )?([^.]*?\bcards?\b)[^.]* from (?:your|a) graveyard/.exec(t) || [])[1] || "card" });
+    else if (/(return|put) [^.]* from your graveyard (in)?to your hand|return target [^.]*card[^.]* from your graveyard to your hand/.test(t)) add("regrow", { what: stepTo("hand") || (/(?:return|put) (?:up to [a-z]+ |any number of |one or two |two |all )?(?:(?:another |other )?target |an? |another |those )?([^.]*?\bcards?\b)[^.]* from (?:your|a) graveyard/.exec(t) || [])[1] || "card" });
     if (/you may cast ~ from your graveyard|cast this card from (your )?graveyard/.test(t)) add("self_recur", { to: "cast" });
     else if (/(you may|may) (cast|play)[^.]*from your graveyard|(play|cast) [^.]*cards? from your graveyard/.test(t) && !/^as an additional cost/.test(t)) add("gy_cast", { what: t });
     if (/becomes? a copy of target creature card in your graveyard/.test(t)) add("copy_from_gy", {});
     if (/exile[^.]*from (a|target player's|target opponent's|each opponent's|all) graveyards?|exile target [^.]*card[^.]*from a graveyard/.test(t)) add("gy_hate", {});
+    // "Put target card from a graveyard on the bottom of its owner's library": you may aim at your own graveyard, and the card leaves it
+    if (t.indexOf("librar") >= 0 && (m = /\b(?:put|shuffles?) (?:up to [a-z]+ )?(?:target |an? |all )?([^.~]*?\bcards?) from (?:your|a|their) graveyard (?:on (?:the bottom|top) of|into) (?:your|its owner's|their) librar/.exec(t)) && !/this card/.test(m[1]) && !/library has no cards/.test(t + " " + cl._cond)) add("gy_library", { what: m[1] });
   }
   if (has("a copy of") && /becomes? a copy of/.test(t) && !/graveyard/.test(t)) add("become_copy", { what: (/becomes? a copy of ([^.]*)/.exec(t) || [])[1] });
   if (has("as a copy of") && /enters? as a copy of/.test(t)) add("enter_copy", {});
-  if (has("onto the battlefield") && /onto the battlefield/.test(t) && !has("search your library") && !/from (your|a) graveyard|assimilate|search their library/.test(t)) {
+  if (has("onto the battlefield") && /onto the battlefield/.test(t) && !has("search your library") && !/from (your|a) graveyard|from all graveyards|assimilate|search their library/.test(t)) {
     const land = /\bland cards?\b/.test(t) && !/nonland|permanent|creature cards?/.test(t);
     if (!/return/.test(t.split("onto the battlefield")[0].split(".").pop())) add(land || (cl._trig && /land cards/.test(cl._trig.w)) ? "ramp" : "cheat", { n: /all|any number|two/.test(t) ? 2 : 1, from: /from your hand/.test(t) ? "hand" : "library", what: t });
   }
@@ -886,10 +921,10 @@ function readEffects(text, cl, out, granted) {
 
   // ----- quoted abilities: granted to a group, or printed on a token -----
   quotes.forEach(q => {
-    const onToken = /token[^.]*$/.test(q.before) && !/tokens? you control (have|gain)/.test(q.before), to = onToken ? "token" : scopeOf(q.before.replace(/\b(have|has|gains?|gain) ?$/, "").split(/[.;]/).pop());
+    const onToken = (/token[^.]*$/.test(q.before) || BORN.test(q.told)) && !/tokens? you control (have|gain)/.test(q.before), to = onToken ? "token" : scopeOf(q.before.replace(/\b(have|has|gains?|gain) ?$/, "").split(/[.;]/).pop());
     let g = q.text.trim(), tr = null, c2 = cl; const mm = /^(when|whenever|at) ([^,]*), (.*)$/.exec(g);
-    if (mm) { tr = readTrigger(mm[2]); g = mm[3]; c2 = Object.assign({}, cl, { _outer: cl, _trig: tr, _t: g, repeat: tr.oneShot ? "one_shot" : "repeatable", window: WINDOW_OF_FAM[tr.fams[0]] || "instant_any" }); }
-    else if (/^[^.]*: /.test(g)) { const i = g.indexOf(": "); c2 = Object.assign({}, cl, { _outer: cl, _costSays: "", _trig: null, window: "instant_any", _cost: readCost((g.slice(0, i).match(/\{[^t}][^}]*\}/g) || []).join("").toUpperCase(), g.slice(0, i).replace(/\{t\}/g, "tap").replace(/\{[^}]+\},? ?/g, "")), _t: g.slice(i + 2), repeat: /sacrifice ~|\{t\}/.test(g) ? "once_per_turn" : "repeatable", window: "instant_any" }); g = g.slice(i + 2); }
+    if (mm) { tr = readTrigger(mm[2]); g = mm[3]; c2 = Object.assign({}, cl, { _outer: cl, _prep: null, _trig: tr, _t: g, repeat: tr.oneShot ? "one_shot" : "repeatable", window: WINDOW_OF_FAM[tr.fams[0]] || "instant_any" }); }
+    else if (/^[^.]*: /.test(g)) { const i = g.indexOf(": "); c2 = Object.assign({}, cl, { _outer: cl, _prep: null, _costSays: "", _trig: null, window: "instant_any", _cost: readCost((g.slice(0, i).match(/\{[^t}][^}]*\}/g) || []).join("").toUpperCase(), g.slice(0, i).replace(/\{t\}/g, "tap").replace(/\{[^}]+\},? ?/g, "")), _t: g.slice(i + 2), repeat: /sacrifice ~|\{t\}/.test(g) ? "once_per_turn" : "repeatable", window: "instant_any" }); g = g.slice(i + 2); }
     const loyal = /^\[([+-]?(?:\d+|x))\]: /.exec(q.text.trim()); if (loyal && c2 !== cl) { c2._cost = { text: "loyalty " + loyal[1], loyalty: loyal[1].toUpperCase() }; c2.repeat = "once_per_turn"; }   // "Planeswalkers you control have [-4]: ..."
     readEffects(g, c2, out, { to: to, trig: tr, filter: to === "team" ? readFilter(q.before.split(/[.;]/).pop()) : undefined });
   });
@@ -907,11 +942,26 @@ const ENGINE_REPEAT = { "static": 1, repeatable: 1, once_per_turn: 1 };
 const KW_DAMAGE = ["double strike", "flying", "menace", "unblockable", "trample", "deathtouch", "lifelink", "haste", "first strike", "indestructible", "hexproof", "prowess"];
 const MINE = { self: 1, target_own: 1, target_any: 1, team: 1, attached: 1, that: 1, token: 1, other: 1, everyone: 1 };
 
+// ----- prepare -----
+// "This creature enters prepared", "it becomes prepared": while the creature is prepared you may cast a copy of its spell from exile for the spell's own cost, and that uses the designation up. The spell can't
+// be cast from your hand. So it comes once with the creature, once more whenever the creature enters again as a new object (rule 400.7), and turn after turn if a line prepares the creature again.
+const ENTERS_PREPARED = /^~ enters prepared\b/, GETS_PREPARED = /(?:~|\bit) becomes prepared\b/, PAID_PREP = /\byou may ((?:sacrifice|tap|exile|return|remove|discard|reveal|behold) [^.]*)\. if you do, (?:~|it) becomes prepared\b/;   // "you may exile eight cards from your graveyard. If you do, ..."
+function readPrepared(clauses, back) {
+  if (!back || !/Instant|Sorcery/.test(back.typeLine)) return; const enters = clauses.find(cl => !cl.face && ENTERS_PREPARED.test(cl._t)), line = clauses.find(cl => !cl.face && GETS_PREPARED.test(cl._t)); if (!enters && !line) return;
+  const again = line && line.repeat !== "one_shot" ? line : null, first = enters || (again ? null : line), pay = again && PAID_PREP.exec(again._t), twins = new Map();
+  const P = { name: back.name, mv: manaOf(back.cost), x: /\{X\}/.test(back.cost) || undefined, instant: back.instant, first: first, again: again, price: pay ? costGate({ text: pay[1] }) : null, line: null }; if (line) line._prepares = P;
+  clauses.forEach(cl => { if (cl.face !== "back") return; cl._prep = first ? Object.assign({}, P, { again: null }) : P; P.line = P.line || cl; if (!first && cl.repeat === "one_shot") cl.repeat = again.repeat; });
+  // with both lines the same spell counts twice: once as the creature enters, and again and again under the condition of the second line
+  P.later = cl => { let t = twins.get(cl); if (!t) { t = cl._outer ? Object.assign({}, cl, { _outer: P.later(cl._outer) }) : Object.assign({}, cl, { _twin: cl, repeat: again.repeat, _prep: Object.assign({}, P, { first: null }) }); twins.set(cl, t); } return t; };
+  return P;
+}
+
 const KW_RE = EVERGREEN.map(k => new RegExp("(^|[|,] ?)" + k + "( |,|$)")), PURE_KW = new RegExp("^(" + EVERGREEN.join("|") + "|firebending \\d+|ward[^,]*|, )*$");
-function buildFacts(c, clauses) {
+function buildFacts(c, clauses, prep) {
   const fx = [];
-  clauses.forEach(cl => { if (cl.kind === "alt_cast" || cl.kind === "extra_cost") return; const from = fx.length; readEffects(cl._t, cl, fx); markLimits(cl, fx, from); });
-  const F = { fx: fx, by: {}, cl: clauses, kw: c.kw.slice() };
+  clauses.forEach(cl => { if (cl.kind === "alt_cast" || cl.kind === "extra_cost") return; const from = fx.length; readEffects(cl._t, cl, fx); markLimits(cl, fx, from); if (cl._trig && cl._trig.theirCall) for (let i = from; i < fx.length; i++) fx[i].gift = fx[i].theirCall = true; });   // theirCall: your own cards never set it off, so nothing in the deck may count on it
+  if (prep && prep.first && prep.again) fx.filter(e => (e.cl._outer || e.cl)._prep).forEach(e => { fx.push(Object.assign({}, e, { cl: prep.later(e.cl) })); });
+  const F = { fx: fx, by: Object.create(null), cl: clauses, kw: c.kw.slice(), prep: prep || null };
   fx.forEach(e => { (F.by[e.k] = F.by[e.k] || []).push(e); });
   F.creature = c.types.indexOf("creature") >= 0; F.land = c.types.indexOf("land") >= 0; F.artifact = c.types.indexOf("artifact") >= 0; F.enchantment = c.types.indexOf("enchantment") >= 0;
   F.walker = c.types.indexOf("planeswalker") >= 0; F.instant = c.types.indexOf("instant") >= 0; F.sorcery = c.types.indexOf("sorcery") >= 0; F.spell = F.instant || F.sorcery; F.perm = !F.spell;
@@ -922,8 +972,8 @@ function buildFacts(c, clauses) {
   const kwText = clauses.filter(cl => cl.kind === "static" || cl.kind === "keyword").map(cl => cl._t).join(" | ");
   if (kwText && clauses.some(cl => !cl._stn && !cl.face && (cl.kind === "static" || cl.kind === "keyword") && PURE_KW.test(cl._t))) EVERGREEN.forEach((k, i) => { if (F.kw.indexOf(k) < 0 && KW_RE[i].test(kwText)) F.kw.push(k); });
   F.hasKw = k => F.kw.indexOf(k) >= 0;
-  F.any = (k, f) => (F.by[k] || []).some(e => !e.gift && (!f || f(e)));
-  F.all = (k, f) => (F.by[k] || []).filter(e => !e.gift && (!f || f(e)));
+  F.any = (k, f) => { const l = F.by[k]; if (l) for (let i = 0; i < l.length; i++) if (!l[i].gift && (!f || f(l[i]))) return true; return false; };   // asked about 270,000 times in a build, and nearly always there is nothing
+  F.all = (k, f) => { const l = F.by[k], out = []; if (l) for (let i = 0; i < l.length; i++) if (!l[i].gift && (!f || f(l[i]))) out.push(l[i]); return out; };
   // modal choices: each one is a "dilemma" (rule 700.17)
   F.modal = clauses.filter(cl => cl.kind !== "mode" && (/choose (one|two|three|up to [a-z]+|any number|one or both|one or more|x)\b[^.]*(—|-|that hasn't been chosen|\. if you have no cards)/.test(cl._t) || /^(tiered|spree)/.test(cl._t)) && clauses.some(m => m.modeOf === cl.abIndex || cl.kind === "spell" || /^(tiered|spree)/.test(cl._t)));
   if (!F.modal.length && clauses.some(cl => /^spree/.test(cl._t))) F.modal = [clauses.find(cl => /^spree/.test(cl._t))];
@@ -936,7 +986,7 @@ function buildFacts(c, clauses) {
   F.granted = fx.filter(e => e.granted && e.granted.to !== "token");
   return F;
 }
-function isRep(e) { return !!ENGINE_REPEAT[e.cl.repeat]; }
+function isRep(e) { return !!ENGINE_REPEAT[e.cl.repeat] && !e.arrival; }   // arrival: it belongs to the moment the card is turned face up, so it comes once
 // net cards from one clause: "draw a card, then discard a card" is selection, not an extra card
 function netCards(F, cl) {
   let d = 0, x = 0, cond = false;
@@ -956,6 +1006,7 @@ function strongEffect(F, e) {
     case "remove": return !(e.until && false);
     case "mana": return e.scaling || amount(e.n) >= 2 || !!(e.granted && e.granted.to === "team") || (e.cl._trig && !e.granted);
     case "life": return amount(e.n, 3) >= 3 && isRep(e);
+    case "empower": return amount(e.n, 3) >= 2 || isRep(e);
     case "untap": return e.to !== "self";
     case "combat_mana": case "copy_token": case "sweep": case "shrink": case "bounce": case "edict": case "opp_discard": case "reanimate": case "regrow": case "dig": case "impulse": case "tutor": case "ramp": case "extra_land":
     case "cheat": case "free_cast": case "steal": case "copy_spell": case "copy_ability": case "tap_down": case "blink": case "double_power": case "double_counters": case "proliferate": case "gy_cast": case "counterspell": case "bounce_own":
@@ -967,12 +1018,13 @@ const EFFECT_WORDS = { draw: "draws cards", token: "makes creatures", token_art:
   combat_mana: "makes mana in combat", copy_token: "copies permanents", sweep: "clears the board", shrink: "shrinks creatures", bounce: "bounces permanents", edict: "forces sacrifices", opp_discard: "empties their hand", reanimate: "brings cards back", regrow: "returns cards to hand",
   dig: "finds cards", impulse: "exiles cards to play", tutor: "finds cards", ramp: "adds lands", extra_land: "adds land drops", cheat: "puts cards straight into play", free_cast: "casts spells for free", steal: "takes permanents", copy_spell: "copies spells", copy_ability: "copies abilities",
   tap_down: "taps them down", blink: "flickers permanents", double_power: "doubles power", double_counters: "doubles counters", proliferate: "adds counters", gy_cast: "casts from the graveyard", untap: "untaps permanents", life: "gains life", copy_exhaust: "copies exhaust abilities",
-  reset_exhaust: "reuses exhaust abilities", bounce_own: "picks up your own permanents", become_copy: "becomes a copy", extra_combat: "adds combats", counterspell: "counters spells", copy_from_gy: "copies a card in your graveyard", shed_minus: "sheds its drawback counters", top_cast: "plays cards off the top of your library" };
+  reset_exhaust: "reuses exhaust abilities", bounce_own: "picks up your own permanents", become_copy: "becomes a copy", extra_combat: "adds combats", counterspell: "counters spells", copy_from_gy: "copies a card in your graveyard", shed_minus: "sheds its drawback counters", top_cast: "plays cards off the top of your library", empower: "empowers Jace", prepare: "prepares creatures" };
 
 // text that leaves a card flat: keywords, a tapped land, plain mana, cycling, an alternative way to cast the same body
 const FLAT_TEXT = /^(~ enters tapped[^.]*\.?|~ can't block\.?|[a-z ]*cycling .*|disguise .*|as ~ enters, (you may pay \d life|choose a color)[^]*|if you don't, it enters tapped\.?|this spell can't be countered\.?|choose one \u2014|start your engines!|devoid|unearth .*)$/;
 function whenPhrase(e) {
-  const tr = e.cl._trig;
+  const prep = (e.cl._outer || e.cl)._prep; if (prep && prep.again) return whenPhrase({ cl: prep.again }); const tr = e.cl._trig; if (UNCAST.test(e.cl._cond || "")) return "each time a nontoken creature of yours enters without being cast"; const asks = !tr || tr.oneShot ? null : dear(e) ? e.within : (g => g && g.on === "cast" && g.mvMin !== undefined && /\bmana was spent to cast it$/.test(e.cl._cond) ? g : null)(conditionGate(e.cl._cond));
+  if (asks) return "each time you cast " + (/\bnoncreature\b/.test(tr.w) ? "a noncreature spell" : /\binstant or sorcery\b/.test(tr.w) ? "an instant or sorcery spell" : "a spell") + " for " + asks.mvMin + " mana or more";
   if (tr && tr.w && !tr.oneShot) {
     let w = tr.w.replace(/^the beginning/, "at the beginning");
     const who = e.granted && e.granted.to !== "token" ? (e.granted.to === "team" ? "one of them" : "its wearer") : "it";
@@ -988,6 +1040,7 @@ function flatReason(c, F) {
     if (F.any("pump") || F.any("grant")) return "A trick that lasts one turn.";
     return "One spell, one effect: it does its job once.";
   }
+  const call = F.fx.find(e => e.theirCall && EFFECT_WORDS[e.k]); if (call) return "It " + EFFECT_WORDS[call.k] + " only when an opponent targets " + (call.cl._trig.self ? "it" : "one of your creatures") + ", and you can't make them do that.";
   if (F.equipment || F.aura) return F.any("remove") || F.any("tap_down") || F.any("steal") ? "An answer stapled to one permanent." : "A fixed bonus on one creature.";
   if (F.fx.some(e => e.cl._trig && e.cl._trig.oneShot && !e.gift)) return "Its value comes once, when it enters or leaves. The rest is a fixed body.";
   if (F.any("grant", e => e.to === "team" && e.cl.repeat === "static")) return "A small standing bonus that adds no damage of its own.";
@@ -996,17 +1049,17 @@ function flatReason(c, F) {
 
 function ceilingOf(c, F) {
   let best = { tier: 0, why: F.land ? "Makes mana and nothing that grows." : "A body with no text that grows or repeats." };
-  const up = (tier, why, cl) => { if (tier > best.tier) best = { tier: tier, why: why, src: cl ? cl.abIndex : undefined, cl: cl }; };
+  const up = (tier, why, cl) => { if (tier > best.tier) best = { tier: tier, why: cl && cl._max ? why.replace(/\.$/, ", once you have max speed.") : why, src: cl ? cl.abIndex : undefined, cl: cl }; };
   const small = e => (e.k === "mana" && !strongEffect(F, e)) || (F.land && (e.k === "life" || e.k === "surveil" || e.k === "scry")) || (e.k === "grant" && e.to === "self" && !e.eot);
-  const read = {}; F.fx.forEach(e => { read[e.cl.abIndex + (e.cl.face || "")] = true; });
+  const read = {}; F.fx.forEach(e => { read[e.cl.abIndex + (e.cl.face || "")] = true; }); if (F.prep) [F.prep.first, F.prep.again].forEach(cl => { if (cl) read[cl.abIndex] = true; }); const inTurn = F.fx.some(dear) ? F.fx.filter(e => !dear(e)).concat(F.fx.filter(dear)) : F.fx;   // what every spell sets off speaks first
   const unread = F.cl.filter(cl => cl.kind !== "keyword" && cl.kind !== "alt_cast" && cl.kind !== "extra_cost" && !read[cl.abIndex + (cl.face || "")] && cl._t.length > 3 && !FLAT_TEXT.test(cl._t) && !/^(equip|station|level \d|crew|saddle|spree|tiered|teamwork|beam me up)/.test(cl._t) && F.modal.indexOf(cl) < 0);
   if (F.spell || F.fx.some(e => !small(e)) || F.modal.length > 0 || F.equipment || F.aura) up(1, flatReason(c, F));
   else if (unread.length) up(1, F.land ? "A land with one extra use." : "Has rules text that neither repeats for value nor grows, as far as the compiler can read it.");
 
-  F.fx.forEach(e => {
+  inTurn.forEach(e => {
     if (e.gift) return;
     if (onlyFixesColors(e)) { up(1, "Your lands make any color, but no more mana than before.", e.cl); return; }
-    const cl = e.cl, rep = isRep(e) && !F.spell, mv = cl._base === "activated" && cl._cost ? (cl._cost.mv || 0) : 0, words = EFFECT_WORDS[e.k] || "does its thing";
+    const cl = e.cl, rep = isRep(e) && !F.spell, prep = cl._prep, mv = prep ? prep.mv + ((prep.again || {})._cost || { mv: 0 }).mv || 0 : cl._base === "activated" && cl._cost ? (cl._cost.mv || 0) : 0, who = prep ? "its prepared spell" : "it", words = EFFECT_WORDS[e.k] || "does its thing";
     // ----- tier 3 -----
     if (e.k === "counter_mult") up(3, "Every counter you place gets bigger, so it scales with everything else you do.", cl);
     if (e.k === "token_mult") up(3, "Changes or multiplies every token you make.", cl);
@@ -1018,7 +1071,7 @@ function ceilingOf(c, F) {
     if (e.k === "extra_combat") up(rep ? 3 : 2, "Adds a whole extra combat.", cl);
     if (e.k === "double_counters") up(rep ? 3 : 2, "Doubles what is already there, so each use is worth more than the last.", cl);
     if (e.k === "double_power" && rep) up(e.on === "self" ? 2 : 3, "Doubles power again and again.", cl);
-    if (rep && (e.k === "cheat" || (e.k === "free_cast" && !e.once) || e.k === "reanimate") && !(e.k === "cheat" && e.self)) up(3, "Skips mana costs again and again: it " + words + " " + whenPhrase(e) + ".", cl);
+    if (rep && (e.k === "cheat" || (e.k === "free_cast" && !e.once) || e.k === "reanimate") && !(e.k === "cheat" && e.self)) up(3, "Skips mana costs again and again: " + who + " " + words + " " + whenPhrase(e) + ".", cl);
     if (F.spell && e.k === "free_cast" && e.many) up(3, "Casts several spells for free at once.", cl);
     if (rep && e.k === "copy_token" && e.self && !/^that/.test(e.of) && /^~|^this/.test(e.of)) up(3, "Copies itself, so its numbers double.", cl);
     if (rep && e.k === "mana" && (e.scaling || (e.granted && e.granted.to === "team")) && mv <= 5) up(3, "Its mana grows with your board.", cl);
@@ -1034,10 +1087,10 @@ function ceilingOf(c, F) {
     if (e.k === "tutor" && (e.n === "any" || amount(e.n) >= 2)) up(2, "One card turns into a handful.", cl);
     if (e.k === "self_recur" && rep) up(2, "Keeps coming back.", cl);
     if ((e.k === "cheat" || e.k === "free_cast" || e.k === "copy_exhaust") && !rep) up(2, "Skips a mana cost once, and the target decides how much that is worth.", cl);
-    if (F.spell && ((e.each && e.k === "token") || (e.scaling && e.to === "team") || ((e.k === "draw" || e.k === "token") && e.n === "X" && /where x|equal to|for each/.test(cl._t)))) up(2, "Scales with your board instead of doing a fixed amount.", cl);
+    if (F.spell && ((e.each && e.k === "token") || (e.scaling && e.to === "team") || ((e.k === "draw" || e.k === "token") && e.n === "X" && /where x|equal to|for each/.test(cl._t) && !/\bexcess damage\b/.test(e.amountIs || "")) || e.k === "reanimate" && e.everyGrave)) up(2, e.everyGrave ? "Scales with the graveyards of all players instead of doing a fixed amount." : "Scales with your board instead of doing a fixed amount.", cl);
     if (e.granted && e.granted.to === "token" && !F.fx.some(x => (x.k === "token" || x.k === "token_art") && isRep(x))) return;   // an ability printed on a one-time token
     if (rep && strongEffect(F, e) && !(cl.repeat === "static" && !e.granted && e.k !== "grant" && e.k !== "gy_cast" && e.k !== "top_cast" && e.k !== "mana" && e.k !== "combat_mana") && mv <= 5 && !(cl.repeat === "static" && (e.to === "attached") && !e.granted && e.k === "grant" && e.kw !== "double strike") && !(e.k === "grant" && cl.repeat === "static" && e.to !== "team" && e.to !== "attached"))
-      up(2, "Repeats: it " + words + " " + whenPhrase(e) + ".", cl);
+      up(2, "Repeats: " + who + " " + words + " " + whenPhrase(e) + ".", cl);
   });
   F.modal.forEach(cl => { const n = /hasn't been chosen(?! this turn)/.test(cl._t) && cl.repeat !== "one_shot" ? F.cl.filter(m => m.modeOf === cl.abIndex && !/you lose the game/.test(m._t)).length : 0; if (n >= 2) up(2, "Each of its " + n + " useful modes works once, one after the other. Then the list is empty.", cl); });
   if (F.hasKw("prowess")) up(2, "Prowess: every noncreature spell makes it bigger, with no cap per turn.");
@@ -1062,12 +1115,36 @@ function attackPlan(c, F) {                                        // is it tryi
   const connects = F.fx.some(e => e.cl._trig && e.cl._trig.fams.indexOf("damage_player") >= 0 && (e.cl._trig.self || (e.granted && e.granted.to !== "token")));
   return { grows: grows, connects: connects, team: F.fx.some(e => e.cl._trig && e.cl._trig.fams.indexOf("damage_player") >= 0 && !e.cl._trig.self) };
 }
+// ----- "Whenever ~ attacks" on a creature without haste -----
+// The creature can't attack on the turn it arrives (rule 302.6), so the trigger is a turn late. That matters only where the attack leaves something behind: mana, a card, a body or a useful
+// token, a permanent, a free spell, another combat, growth that stays, damage or removal. More power for one combat, a keyword, a loot, some life or one untapped permanent is no such engine.
+// Not counted: the beginning of combat (507.1), which works on the first turn, "whenever you attack" and "whenever a creature you control attacks", which another creature can set off, and combat damage.
+const LASTS = { combat_mana: 1, mana: 1, ramp: 1, token: 1, token_art: 1, copy_token: 1, draw: 1, dig: 1, impulse: 1, top_cast: 1, regrow: 1, gy_cast: 1, land_to_hand: 1, free_cast: 1, cheaper: 1, reanimate: 1, cheat: 1, blink: 1, steal: 1, copy_from_gy: 1, extra_combat: 1, counter: 1, double_counters: 1, damage: 1, remove: 1, bounce: 1, tap_down: 1, opp_discard: 1 };
+// The same in the printed words, where the reading of effects has no word for it: counters by a number that is worked out, earthbend X, a blight or flood counter on a land, flashback for a card,
+// "return the chosen card to the battlefield", "if it's suspected, exile it", recruit, a prepared spell, a card that was exiled earlier, "create a number of ... tokens", empower, damage by a
+// number that is worked out, and a permanent that loses its abilities for a whole turn
+const LASTS_SAYS = /\bcreate a number of [^.]*tokens?\b|\bempower\b|\bdeals damage to defending player equal to\b|\bloses all abilities until your next turn\b|\bput a number of \+1\/\+1 counters on\b|\bearthbend (?:\d+|x)\b|\bput an? (?:blight|flood) counter on target land\b|\bcard in your graveyard gains flashback\b|\breturn the chosen card to the battlefield\b|\bif it's suspected, exile it\b|\brecruit\b|\b(?:it|~) becomes prepared\b|\byou may play (?:a|one|that) card exiled with ~/;
+function waitsForCombat(c, F) {
+  if (!F.creature || F.land || F.hasKw("haste") || c.mv < 2) return null;
+  const swings = e => e.cl._trig && e.cl._trig.fams.indexOf("attacks_self") >= 0 || e.k === "combat_mana" && e.firebending && e.to === "self" && !e.granted || e.k === "token" && e.onAttack;
+  const fx = F.fx.filter(e => !e.cl.face && !e.gift && swings(e));
+  const lasts = e => {
+    const same = fx.filter(x => x.cl === e.cl); if (e.k === "untap") return e.to === "team"; if (!LASTS[e.k]) return false;
+    if (e.k === "draw" || e.k === "dig") return !(typeof e.n === "number" && e.n <= same.filter(x => x.k === "discard_self").reduce((a, x) => a + (x.n || 1), 0));
+    if (e.k === "counter") return e.on !== "target_opp" && !/^(-1\/-1|stun|time|blight|flood)$/.test(e.kind); if (e.k === "tap_down") return !same.some(x => x.k === "counter" && x.kind === "stun" && x.on === "self"); return true;
+  };
+  // Sela exiles a card from a graveyard as she attacks, and her own next line pays for every card that leaves yours. Krang & Shredder exile a card that their next line casts for free
+  const own = F.cl.some(cl => !cl.face && cl._trig && cl._trig.fams.indexOf("leaves_graveyard") >= 0), stores = F.cl.some(cl => !cl.face && /\b(?:cast|play) a card exiled with ~/.test(cl._t)), attacks = cl => !cl.face && cl._trig && cl._trig.fams.indexOf("attacks_self") >= 0 && cl.kind !== "mode";
+  const good = (fx.filter(lasts)[0] || {}).cl || F.cl.find(cl => attacks(cl) && (LASTS_SAYS.test(cl._t) || own && /\bexile [^.]*\bcards? from (?:a|your) graveyard\b/.test(cl._t) || stores && /\bexiles? cards? from the top of\b/.test(cl._t))); if (!good) return null;
+  return { src: good.abIndex, early: !!(good._trig && good._trig.fams.indexOf("enters_self") >= 0) };
+}
 function isEvasive(F) { return F.kw.some(k => k === "flying" || k === "trample" || k === "menace") || F.any("grant", e => e.to === "self" && !e.cond && (e.kw === "unblockable" || e.kw === "flying" || e.kw === "trample" || e.kw === "menace") && (e.cl.repeat === "static" || !/(?:^|[.;] )if (?!you do)[^.]*\bgains?\b/i.test(String(e.cl.effectRightOfColon || "")) && (F.any("counter", x => x.on === "self" && x.cl === e.cl) || F.any("pump", x => x.to === "self" && x.cl === e.cl)))); }   // or the same trigger that makes it bigger also takes it past blockers
 
 // onceOnly: the tier comes from a single enters or cast bonus, so there is nothing in play worth protecting
 const GY = ["threshold", "delirium", "descend", "graveyard"];
 const taxOf = mv => mv >= 6 ? 3 : mv >= 4 ? 2 : 1;
-function bottlenecksOf(c, F, tier, onceOnly) {
+const WHILE_HERE = /\buntil ~ leaves the battlefield\b|\bfor as long as (?:~ remains on the battlefield|you control ~)/, YOURS_ONLY = /\byou may (?:play|cast)\b|\bexile [^.]*\byou control until\b/;   // "You may play that card for as long as you control ~" does nothing to them
+function bottlenecksOf(c, F, tier, onceOnly, best) {
   const B = { survivalRisks: [], combatBlockers: [], tempoLag: [], resourceTaxes: [], extraHazards: [] };
   const add = (bucket, flag, severity, note, src) => { if (!B[bucket].some(x => x.flag === flag)) { const o = { flag: flag, severity: severity, note: note }; if (src !== undefined) o.src = src; B[bucket].push(o); } };
   const pt = c.pt || [0, 0], plan = attackPlan(c, F), safe = F.hasKw("ward") || F.hasKw("hexproof") || F.hasKw("indestructible"), engine = tier >= 2 && !onceOnly;
@@ -1092,7 +1169,7 @@ function bottlenecksOf(c, F, tier, onceOnly) {
   if (dmg) add("combatBlockers", "combat_damage_player_gate", 2, "Pays only when combat damage reaches a player.", dmg.cl.abIndex);
   // ----- tempo -----
   F.cl.forEach(cl => {
-    const k = cl._cost || {}, mv = k.mv || 0, fxHere = F.fx.filter(e => e.cl.abIndex === cl.abIndex && (e.cl.face || "") === (cl.face || "")), manaOnly = fxHere.length > 0 && fxHere.every(e => e.k === "mana");
+    const k = cl._cost || {}, mv = k.mv || 0, fxHere = F.fx.filter(e => e.cl.abIndex === cl.abIndex && (e.cl.face || "") === (cl.face || "") || cl._prepares && !cl._prepares.first && e.cl._prep), manaOnly = fxHere.length > 0 && fxHere.every(e => e.k === "mana");
     if (cl._base === "activated" && k.tapSelf && F.creature && !F.hasKw("haste")) add("tempoLag", "summoning_sick_tap_delay", manaOnly ? 1 : 2, "Its {T} ability has to wait a turn (rule 302.6).", cl.abIndex);
     if (cl._base === "activated" && cl._sorcery && !manaOnly && cl._t !== "station") add("tempoLag", "sorcery_speed_only", F.equipment ? 1 : 2, "Sorcery timing: it can't be used in combat or on their turn.", cl.abIndex);
     if (cl.kind === "static" && /^~ enters tapped/.test(cl._t)) add("tempoLag", "enters_tapped_lag", 1, "Enters tapped" + (/unless/.test(cl._t) ? " unless its condition is met." : "."), cl.abIndex);
@@ -1100,7 +1177,10 @@ function bottlenecksOf(c, F, tier, onceOnly) {
     if (cl._base === "activated" && mv >= 3 && !manaOnly) add("tempoLag", "mana_sink_3plus_tax", taxOf(mv), "Asks for " + mv + " more mana on top of its cost.", cl.abIndex);
     if (cl._base === "triggered" && !cl._trig.oneShot && fxHere.some(e => strongEffect(F, e)) && (cl._trig.fams.indexOf("end_step") >= 0 || cl._trig.fams.indexOf("upkeep") >= 0)) add("tempoLag", "delayed_upkeep_or_end_step", cl._trig.fams.indexOf("upkeep") >= 0 ? 2 : 1, cl._trig.fams.indexOf("upkeep") >= 0 ? "First pay-off comes on your next upkeep, so they get a turn to answer it." : "Pays at the end step, after the attack it could have helped.", cl.abIndex);
   });
+  const wait = waitsForCombat(c, F); if (wait) add("tempoLag", "attack_trigger_waits_a_turn", wait.early || c.mv < 3 ? 1 : 2, wait.early ? "Its attack trigger has to wait a turn (rule 302.6). It also pays when it enters, so the first turn is not empty." : "It pays only when it attacks, so the first payoff waits a turn (rule 302.6).", wait.src);
   if (F.sorcery && (F.any("remove") || F.any("bounce") || F.any("pump", e => e.eot))) add("tempoLag", "sorcery_speed_only", 1, "Sorcery: your main phase only, never in response.");
+  // speed goes up by one a turn at most, and only when an opponent loses life in your turn. From speed 1 that takes three of your turns, the turn this card arrives included
+  const fast = F.cl.find(cl => cl._max); if (fast) add("extraHazards", "needs_max_speed", best && best._max ? 2 : 1, "One line works only at max speed. Your speed starts at 1 and goes up by 1 in each of your turns in which an opponent loses life, until it is 4 (rules 702.178a and 702.179).", fast.abIndex);
   if (F.saga) add("extraHazards", "saga_clock", 1, "A new chapter each turn, then it is sacrificed.");
   // ----- resources -----
   if (F.equipment || (F.aura && /creature/.test(String(c.enchant || "creature")))) add("resourceTaxes", "requires_creature_host", 2, "Does nothing without a creature to wear it.");
@@ -1113,7 +1193,7 @@ function bottlenecksOf(c, F, tier, onceOnly) {
     if (k.discard || t.indexOf("as an additional cost") === 0 && /^as an additional cost to cast this spell, (you may )?discard/.test(t)) add("resourceTaxes", "requires_discard_fodder", /you may/.test(t) ? 1 : 2, "Wants a card in hand you are happy to throw away.", cl.abIndex);
     if (k.sacrifice || t.indexOf("as an additional cost") === 0 && /^as an additional cost to cast this spell, (you may )?sacrifice (?!~)/.test(t)) add("resourceTaxes", "requires_sac_fodder", /you may/.test(t) ? 1 : 2, "Needs something expendable to sacrifice.", cl.abIndex);
     else if (t.indexOf("you may sacrifice") >= 0 && /you may sacrifice (another|an?) /.test(t)) add("resourceTaxes", "requires_sac_fodder", 1, "Better with something expendable to sacrifice.", cl.abIndex);
-    if (k.exileFromGraveyard || t.indexOf("from your graveyard") >= 0 && /exile (two|three|four|five|six|seven|x) [^.]*cards? from your graveyard/.test(t)) add("resourceTaxes", "requires_stocked_graveyard", 2, "Spends cards from your graveyard, so it starts slow.", cl.abIndex);
+    if (k.exileFromGraveyard || t.indexOf("from your graveyard") >= 0 && /exile (two|three|four|five|six|seven|eight|x) [^.]*cards? from your graveyard/.test(t)) add("resourceTaxes", "requires_stocked_graveyard", 2, "Spends cards from your graveyard, so it starts slow.", cl.abIndex);
   });
   if (F.fx.some(e => (e.k === "reanimate" || e.k === "copy_from_gy" || e.k === "regrow" || e.k === "gy_cast") && !e.gift)) add("resourceTaxes", "requires_stocked_graveyard", F.any("reanimate") || F.any("copy_from_gy") ? 2 : 1, "Needs the right card in the graveyard first.");
   if (F.cl.some(cl => (GY.some(w => cl._t.indexOf(w) >= 0) || cl._cond.indexOf("graveyard") >= 0 || GY.some(w => cl._cond.indexOf(w) >= 0)) && /(threshold|delirium|descend \d)|(seven|four) or more (cards|card types|permanent cards) (in|among)[^.]*graveyard/.test(cl._t + " " + cl._cond))) add("resourceTaxes", "requires_stocked_graveyard", 2, "Switched off until your graveyard fills up.");
@@ -1123,10 +1203,11 @@ function bottlenecksOf(c, F, tier, onceOnly) {
   if (mult && mult.kind === "any") add("resourceTaxes", "amplifies_own_drawback_counters", mult.on === "permanent" ? 2 : 1, "The bonus is not optional and counts every kind: -1/-1, stun and time counters on your side grow too.", mult.cl.abIndex);
   else if (F.drawback) add("resourceTaxes", "amplifies_own_drawback_counters", 1, "Counter boosters make its own " + F.drawback.kind + " counters worse.", F.drawback.cl.abIndex);
   // ----- extra hazards -----
-  if (F.fx.some(e => e.gift)) add("extraHazards", "gives_opponent_value", 2, "Hands the opponent something for free.", F.fx.find(e => e.gift).cl.abIndex);
+  const gives = F.fx.find(e => e.gift && !e.theirCall); if (gives) add("extraHazards", "gives_opponent_value", 2, "Hands the opponent something for free.", gives.cl.abIndex);
   if (F.fx.some(e => e.k === "remove" && e.gives)) add("extraHazards", "gives_opponent_value", 1, "The removal leaves them a consolation prize.");
   if (F.fx.some(e => e.punisher)) add("extraHazards", "opponent_chooses", 2, "The opponent picks the outcome, so count on the weaker half.", F.fx.find(e => e.punisher).cl.abIndex);
   if (F.any("remove", e => e.until)) add("extraHazards", "answer_is_temporary", 1, "They get the permanent back if this leaves.");
+  else { const tied = F.perm && F.cl.find(cl => cl._trig && cl._trig.fams.indexOf("enters_self") >= 0 && WHILE_HERE.test(cl._t) && !YOURS_ONLY.test(cl._t)); if (tied) add("extraHazards", "answer_is_temporary", 1, F.any("opp_discard", e => e.until) ? "They get the card back if this leaves." : "What it did as it entered ends when this leaves.", tied.abIndex); }
   if (F.fx.some(e => e.k === "lose_game")) add("extraHazards", "can_lose_you_the_game", 3, "One line on this card makes you lose the game.");
   if (F.creature && F.cl.some(cl => cl.kind === "static" && cl._t[0] === "~" && (cl._t.indexOf("can't attack") >= 0 || cl._t.indexOf("can't block") >= 0))) add("extraHazards", "combat_restriction", 1, "Can't always attack or block.");
   return B;
@@ -1237,10 +1318,13 @@ function spellLimits(w, cond) {
   if (/targets? (?:only )?(?:a single |an? |one or more )?(?:creatures? you control|~|this creature)/.test(w)) o.aimsAt = "yours"; else if (/targets? (?:only )?(?:a single |an? |one or more )?creatures?\b/.test(w)) o.aimsAt = "creature";
   else if (/targets an opponent/.test(w)) o.aimsAt = "theirs"; else if (/targets an artifact or land/.test(w)) o.aimsAt = "artifact_or_land"; else if (/with a single target/.test(w)) o.aimsAt = "anything";
   if (/don't own|chosen type|chosen color|mana produced by|prepared spell|less than its mana value/.test(w + " " + cond)) o.special = true;   // depends on something a card list can't show
+  if (/\bprepared spell\b/.test(w)) o.prepared = true;              // ... except for this one: codex_match.js knows which creatures bring such a spell
   return o;
 }
+// "If five or more mana was spent to cast that spell, ...": an effect that only a dear spell sets off, beside one that every spell sets off
+const dear = e => !!e.within && e.within.on === "cast" && e.within.mvMin !== undefined && /\bmana was spent to cast\b/.test(e.within.when);
 function windowOf(e) { return e.cl.window === "static" ? "always" : e.cl.window; }
-function speedOf(cl, F) { return cl._base === "spell" && cl._trig ? "trigger" : cl._base === "spell" ? (F.instant ? "instant" : "sorcery") : cl._base === "activated" ? (cl._sorcery ? "sorcery" : "instant") : cl._base === "loyalty" ? "sorcery" : cl._base === "static" || cl._base === "keyword" ? "always" : "trigger"; }
+function speedOf(cl, F) { return cl._prep && cl._base === "spell" ? (cl._prep.instant ? "instant" : "sorcery") : cl._base === "spell" && cl._trig ? "trigger" : cl._base === "spell" ? (F.instant ? "instant" : "sorcery") : cl._base === "activated" ? (cl._sorcery ? "sorcery" : "instant") : cl._base === "loyalty" ? "sorcery" : cl._base === "static" || cl._base === "keyword" ? "always" : "trigger"; }
 
 function graveLimit(e) {                                            // how big may the card be that comes back?
   const t = e.cl._t, m = /mana value (\d+) or less/.exec(t); if (m) return +m[1];
@@ -1250,6 +1334,12 @@ function graveKind(e) {                                             // "return a
   const m = /(?:return|put)[^.]*?\b(land|artifact|enchantment|aura|equipment|instant|sorcery|planeswalker)s?(?: or [a-z]+)? cards?\b[^.]*(?:graveyard|battlefield)/.exec(e.cl._t); if (m) return !/creature|permanent card/.test(m[0]) ? m[1] : undefined;
   const kin = /target ([a-z]+)(?: and [a-z]+)? cards?\b/.exec(e.cl._t) || /(?:return|put) all ([a-z]+)(?: and [a-z]+)? cards?\b/.exec(e.cl._t), sub = kin && subtypeOf(kin[1]); return sub ? sub.toLowerCase() : undefined;   // "target Cave card", "target Vampire card"
 }
+const LEFT_TODAY = /\b(?:(two|three|four|five) or more|one or more|a) cards? left your graveyard this turn\b/;
+// "Activate only during your turn and only if a card left your graveyard this turn": the ability table files that under Limits and not under If
+function limitGate(cl) { const s = ((cl.limitsAndTiming || (cl._parent || {}).limitsAndTiming || {}).text || "").toLowerCase(), m = LEFT_TODAY.test(s) && /\bonly if (.*)$/.exec(s); return m ? conditionGate(m[1]) : null; }
+const CAST_TODAY = /\byou've cast (?:an?(?:other)?|both a creature spell and an?) (instant or sorcery|noncreature) spell\b/;
+// "creatures you control with +1/+1 counters on them", "each creature you control with a counter on it": which counters count?
+const BEARERS = /\byou control with (?:an? |one or more )?(\+1\/\+1)? ?counters? on (?:it|them)\b/;
 // "whenever you put counters on a Goblin, Orc, or Army": only those creatures count
 function kinFilter(m) { const f = m ? readFilter(m[1]) : {}; return f.sub ? { sub: f.sub } : undefined; }
 // ----- what an offer is tied to -----
@@ -1258,12 +1348,40 @@ function kinFilter(m) { const f = m ? readFilter(m[1]) : {}; return f.sub ? { su
 const NEVER_TIED = { trigger_multiplier: 1, counter_multiplier: 1, token_multiplier: 1, damage_multiplier: 1, mana_keep: 1, no_legend_rule: 1, enters_with_counters: 1, cost_reducer: 1, spell_tax: 1, undefend: 1, optional_extra_cost: 1, graveyard_exiler: 1 };
 // "Enchanted creatures you control get +2/+2" is a bonus for the team, but only with Auras around. "As long as ~ is equipped, it has" is about the card itself.
 const WORN = /\b(equipped|enchanted)(?: attacking)? creatures you control|\beach (equipped|enchanted)(?: attacking)? creature\b/;
+// ----- haste for whom? -----
+// Haste cures a creature that has to wait only if it goes to the creature that you have just cast. elsewhere: it goes to a copy, a token, a creature that you take or put into play, or the line
+// only asks whether something has haste. The offer stays, because "create a token that's a copy of target creature you control" still aims at your own creature, but nobody is rescued by it.
+function hasteFor(e, cl) {
+  const t = cl._t, at = t.search(/haste/), before = t.slice(0, at), not = w => ({ elsewhere: w });
+  if (/\bcop(?:y|ies) of\b|\bthe copy\b/.test(before)) return not("copy");
+  if (/gain control of/.test(before)) return not("stolen");
+  if (/onto the battlefield/.test(before)) return not("put_into_play");
+  if (/for its warp cost/.test(before)) return not("warped");
+  if (/\bif (?:that|it|the)[^.]*\bhas $/.test(before)) return not("condition");
+  if (e.to !== "team" && /create [^.]*creature tokens?/.test(before)) return not("token");
+  if (e.to === "everyone") return { to: "team", filter: { types: ["creature"] } };
+  if (e.to === "self" && cl._trig && cl._trig.fams.indexOf("enters") >= 0 && /^it (?:gets|gains)\b/.test(t)) return { to: "team", filter: { types: ["creature"], other: true } };
+  const next = e.to === "self" && /(?:you next cast|spent on) an? (?:([a-z]+) )?creature spell/.exec(before); if (next) return { to: "that", filter: next[1] ? { sub: [cap(next[1])] } : undefined };
+  return null;
+}
 function wearerOf(e) { return e.to !== "attached" ? e.to : WORN.test(e.cl._t) ? "team" : /(?:^| )~ is (?:equipped|enchanted)\b/.test(e.cl._t) ? "self" : e.to; }
 // "If this is the second time this ability has resolved this turn, draw a card": the card's own arrival is the first time, so it is not enough
 const SECOND_TIME = /\b(?:second|third|fourth) time this ability has resolved/;
 function onlyLater(cl, e) { const t = cl._t.split(/(?<=\.) +/).filter(s => !SECOND_TIME.test(s)).join(" "); return !readEffects(t, Object.assign({}, cl, { _t: t }), []).some(x => x.k === e.k && x.n === e.n); }
+// "Surveil 2 if this is the first time this ability has resolved this turn. If it's the second time, ... If it's the third time, put a creature card from a graveyard onto the battlefield": the trigger has to
+// happen that often in one turn
+const NTH_TIME = /^if (?:it's|this is) the (second|third|fourth) time\b/, num2 = w => ({ second: 2, third: 3, fourth: 4 })[w];
+function nthTime(cl, e) {
+  const t = cl._t; if (t.indexOf(" time") < 0 || !/\bif (?:it's|this is) the (?:second|third|fourth) time\b/.test(t)) return null;
+  const s = t.split(/(?<=\.) +/).find(s => NTH_TIME.test(s) && readEffects(s, Object.assign({}, cl, { _t: s }), []).some(x => x.k === e.k && x.n === e.n && x.kind === e.kind && x.p === e.p)); return s ? NTH_TIME.exec(s)[1] : null;
+}
+// Half of the time the same line is asked about again. Where neither the effect nor the count of a turn has a say in it, the answer is worked out once
 function gateOf(cl, e, noCost) {
-  const up = cl._parent || {}, tr = cl._trig, list = [tr && triggerGate(tr.w), !noCost && costGate(cl._cost, cl._costSays || up._costSays), (g => g && g.on === "is" && tr && tr.self ? null : g)(conditionGate(cl._cond || up._cond))];
+  if (e && (e.within || e.granted || e.to === "attached") || cl._t.indexOf(" time") >= 0 || cl._cond && cl._cond.indexOf(" time") >= 0) return readGate(cl, e, noCost);
+  const kept = noCost ? readGates.unpaid : readGates.whole; let g = kept.get(cl); if (g === undefined) kept.set(cl, g = readGate(cl, null, noCost) || null); return g ? Object.assign({}, g) : undefined;
+}
+function readGate(cl, e, noCost) {
+  const up = cl._parent || {}, tr = cl._trig, list = [tr && triggerGate(tr.w), !noCost && costGate(cl._cost, cl._costSays || up._costSays), (g => g && g.on === "is" && tr && tr.self ? null : g)(conditionGate(cl._cond || up._cond)), limitGate(cl)];
   if (e && e.within) {                                              // "whenever another creature you control enters ... if it's a Spider": the two halves make one gate
     const g = e.within, joins = g.on === "is" && tr && !tr.self && !tr.oneShot, ev = joins && GATE_EVENT.find(x => tr.fams.indexOf(x[0]) >= 0);
     list.push(joins ? Object.assign({}, g, { on: ev ? ev[1] : "is", other: g.other || /\b(?:another|other)\b/.test(tr.w) || undefined, when: plainWords(tr.w) + " and " + g.when }) : g);
@@ -1271,19 +1389,22 @@ function gateOf(cl, e, noCost) {
   if (e && e.granted && e.granted.to === "team") { const a = MATCH.util.specialGroup(e.granted.filter, true); if (a) list.push(Object.assign({ on: "have" }, a, { when: "you control " + MATCH.util.oneOf(a) })); }
   const worn = e && e.to === "attached" && WORN.exec(cl._t); if (worn) { const how = worn[1] || worn[2]; list.push({ on: "have", sub: [how === "equipped" ? "Equipment" : "Aura"], when: "you control an " + how + " creature" }); }
   if (cl._outer && cl._outer !== cl && e && e.granted && e.granted.to !== "team") list.push(gateOf(cl._outer, null));   // an ability printed on a token is only there once the token is
+  if (cl._prep) list.push(gateOf(cl._prep.again || cl._prep.first, null), cl._prep.again && cl._prep.price);   // a prepared spell waits for what its line waits for
   const charge = (cl.limitsAndTiming || {}).stationThreshold; if (charge >= 3) list.push({ on: "have", act: "station", n: charge, when: "it has " + charge + " or more charge counters" });   // the part of a Spacecraft or Planet that has to be stationed first
   if (cl._solve) list.push(cl._solve);                              // the last part of a Case works once the Case is solved
   if (cl._driven) list.push(cl._driven);                            // a Vehicle attacks only with a crew, a Spacecraft only once it is a creature
   if (list[0] && list[0].self && e && (SECOND_TIME.test(cl._cond || "") || SECOND_TIME.test(cl._t) && onlyLater(cl, e))) { list[0] = Object.assign({}, list[0]); delete list[0].self; }
   // "Whenever you cast an instant or sorcery spell, ... if five or more mana was spent to cast that spell": it has to be that kind of spell as well
   const kind = tr && (/\bnoncreature spell\b/.test(tr.w) ? { notTypes: ["creature"] } : /\binstant or sorcery spell\b/.test(tr.w) ? { types: ["instant", "sorcery"] } : null); if (kind) list.forEach((g, i) => { if (g && g.on === "cast" && g.mvMin !== undefined && !g.types) list[i] = Object.assign({}, g, kind); });
+  list.forEach((g, i) => { const m = g && g.on === "cast" && g.mvMin !== undefined && /\b(?:at least )?([a-z]+)(?: or more)? mana was spent to cast (?:it|that spell)$/.exec(g.when); if (m && tr && tr.fams.indexOf("cast") >= 0) list[i] = Object.assign({}, g, { spent: true, when: "you spend " + m[1] + " or more mana on " + (g.notTypes ? "a noncreature spell" : g.types ? "an instant or sorcery spell" : "a spell") }); });
+  const nth = e && list.some(Boolean) && nthTime(cl, e); if (nth) { const i = list.findIndex(Boolean); list[i] = Object.assign({}, list[i], { n: num2(nth), when: list[i].when + " for the " + nth + " time in a turn" }); delete list[i].self; }
   const all = list.filter(Boolean), clean = g => { const o = {}; Object.keys(g).forEach(k => { if (g[k] !== undefined) o[k] = g[k]; }); return o; };
   return !all.length ? undefined : clean(all.length > 1 ? Object.assign({}, all[0], { also: all.slice(1).map(clean) }) : all[0]);
 }
 // Which of its triggers need somebody on board: a Vehicle or Spacecraft that is no creature by itself neither attacks nor deals combat damage
 const ON_THE_MOVE = { attacks_self: 1, damage_player: 1, deals_damage: 1, blocks: 1 };
 function markDriven(F) {
-  const gives = F.cl.some(cl => GIVES_COUNTERS.test(cl._t)); F.cl.forEach(cl => { cl._gives = gives; });
+  const gives = F.cl.some(cl => (cl._t.indexOf("counter") >= 0 || cl._t.indexOf("blight") >= 0 || cl._t.indexOf("token") >= 0) && GIVES_COUNTERS.test(cl._t)); F.cl.forEach(cl => { cl._gives = gives; });
   F.cl.forEach(cl => { const text = (cl._face || {}).oracle || ""; if (text.indexOf("To solve") < 0) return; const ask = /To solve \u2014 ([^.(]+)/.exec(text), at = text.indexOf("Solved \u2014 "), says = cl.effectRightOfColon.replace(/^If /, "").slice(0, 24); if (ask && at >= 0 && text.toLowerCase().indexOf(says.toLowerCase(), at) >= 0) cl._solve = conditionGate(ask[1].toLowerCase()); });
   if (F.creature || !F.vehicle && !F.craft) return; const act = F.vehicle && F.crew ? "crew" : F.craft && F.stationMax >= 3 ? "station" : null; if (!act) return;
   F.cl.forEach(cl => { const tr = cl._trig; if (!tr || !tr.self || !/^~/.test(tr.w) || !tr.fams.some(f => ON_THE_MOVE[f]) || (cl.limitsAndTiming || {}).stationThreshold) return; const g = { on: "event", act: act, n: act === "crew" ? F.crew : F.stationMax, when: plainWords(tr.w) }; if (tr.fams.indexOf("enters_self") >= 0) g.self = true; cl._driven = g; });
@@ -1291,16 +1412,16 @@ function markDriven(F) {
 // What this card does itself of the deeds other cards wait for (DEEDS, part 3): 1 once, 2 again and again. An effect that first waits for that very deed does not
 // count, and one that waits for something else counts as once. Bodies to tap, cheap spells and the like can be seen on every card, so codex_match.js works those out.
 const HOSTILE = /\btarget (?:opponents?|players?|(?:[a-z]+ )?spell(?! you control)|(?:activated|triggered)[a-z ,]* ability(?! you control))\b|\bany (?:other )?target\b|\btarget [^.;]*?(?:opponents? controls?|opponent's|defending player|that player controls|don't control)\b|\btarget [^.;]*?cards? (?:from|in) (?:a |a single )?graveyards?\b|\bdamage (?:equal to [^.]*? )?to (?:up to [a-z]+ )?(?:another |other )?target (?!(?:[a-z-]+ ){0,4}you (?:control|own))|\b(?:tap|exile) (?:up to [a-z]+ |one or two |x |another )?(?:other )?target (?!cards? |[^.]*?your graveyard|(?:[a-z-]+ ){0,4}you (?:control|own))/, HARM = { remove: 1, bounce: 1, shrink: 1, tap_down: 1, steal: 1, no_block: 1, damage: 1, gy_hate: 1, counterspell: 1 };
-const USED_UP = { treasure: ["expend"], gold: ["expend"], food: ["life_gain"], clue: ["second_draw"], blood: ["discard", "second_draw", "graveyard", "descend"], map: ["explore", "counters", "modified"], mutagen: ["counters", "modified", "own_target"], lander: [], junk: [], artifact: [], powerstone: ["expend"] };   // what their tokens do when you spend them
+const USED_UP = { treasure: ["expend"], gold: ["expend"], food: ["life_gain"], clue: ["second_draw"], blood: ["discard", "second_draw", "graveyard", "descend"], map: ["explore", "counters", "modified"], mutagen: ["counters", "modified", "own_target"], lander: [], junk: [], artifact: [], powerstone: ["expend"], equipment: [], heartwood: ["expend"] }, STAYS_PUT = { artifact: 1, powerstone: 1, equipment: 1, heartwood: 1 };   // what their tokens do when you spend them, and the tokens that are not used up
 const OWN_AIM = { target_own: 1, target_any: 1 }, GRAVE_DEEDS = ["graveyard", "descend"];
 // The same deeds once more in the printed words, for sentences that make no signal of their own: "each opponent loses 2 life and you gain 2 life", "put the rest into
-// your graveyard", "sacrifice two lands". "create" and "sacrifice" are yours, "creates" and "sacrifices" are somebody else's.
+// your graveyard", "sacrifice two lands". "create" and "sacrifice" are yours, "creates" and "sacrifices" are somebody else's. Last come the words without which the pattern need not be tried.
 const YOURS = "(?:^|[.,;:] |\\b(?:then|and|or|you|you may|when you do,) )", SAYS = [
-  [["life_gain"], /\byou (?:also )?gain (?!control|twice that much life|that much life plus)[^.]*\blife\b|\b(?:gains?|ha(?:s|ve)|with) [^.]*\blifelink\b|\blifelink(?:,| or)[^.]* counter\b|\blifelink counter\b/], [["second_draw", "discard", "graveyard", "descend"], /\brecruits?\b/], [["counters", "modified"], /\bamass\b/], [["second_draw"], /\byou (?:may )?draw\b|\beach player [^.]*\bdraws?\b/],
-  [["discard", "graveyard", "descend"], new RegExp(YOURS + "discard (?:an?|two|three|up to|any|your|x|that many)\\b|\\beach player (?:may )?discards?\\b")], [GRAVE_DEEDS, new RegExp("\\b(?:rest|other|cards?|it|them|those) (?:from among them )?(?:and [^.]* )?into your graveyard\\b|\\brevealed this way [^.]*into your graveyard\\b|" + YOURS + "mill\\b|\\beach player mills\\b")],
-  [["counters", "modified"], /(?<!you've )\b(?:puts?|enters?|returns?|distribute|moves?) [^.]*\+1\/\+1 counters?\b|\bproliferate\b|\bexplores?\b|\bearthbend/], [["explore"], /\bexplores?\b/], [["any_counter", "modified"], /\benters? with (?:an?|two|three) (?:additional )?(?!\+1)[a-z0-9\/-]+ counters? on (?:it|them)\b/],
-  [["leaves_graveyard"], /\b(?:cast|play|put|puts|return|returns|exile|shuffle|shuffles) [^.]*\bfrom (?:your|a|all|their|single|each) graveyards?\b|\bin your graveyard (?:has|have|gains?)\b/], [["tap_theirs"], /\btap (?:up to [a-z]+ |one or two |x |another )?(?:other )?target (?![^.]*you control)/], [["burn"], /\bdeals? damage (?:equal to [^.]*? )?to (?:any|each opponent|target (?:player|opponent)|that player|each player)\b/],
-  [["warp"], /\b(?:destroy|exile) (?:up to one )?(?:other )?target (?:nonland )?permanent\b(?! cards?| you control)/]
+  [["life_gain"], /\byou (?:also )?gain (?!control|twice that much life|that much life plus)[^.]*\blife\b|\b(?:gains?|ha(?:s|ve)|with) [^.]*\blifelink\b|\blifelink(?:,| or)[^.]* counter\b|\blifelink counter\b/, "life"], [["second_draw", "discard", "graveyard", "descend"], /\brecruits?\b/, "recruit"], [["counters", "modified"], /\bamass\b/, "amass"], [["second_draw"], /\byou (?:may )?draw\b|\beach player [^.]*\bdraws?\b/, "draw"],
+  [["discard", "graveyard", "descend"], new RegExp(YOURS + "discard (?:an?|two|three|up to|any|your|x|that many)\\b|\\beach player (?:may )?discards?\\b"), "discard"], [GRAVE_DEEDS, new RegExp("\\b(?:rest|other|cards?|it|them|those) (?:from among them )?(?:and [^.]* )?into your graveyard\\b|\\brevealed this way [^.]*into your graveyard\\b|" + YOURS + "mill\\b|\\beach player mills\\b"), "into your graveyard", "mill"],
+  [["counters", "modified"], /(?<!you've )\b(?:puts?|enters?|returns?|distribute|moves?) [^.]*\+1\/\+1 counters?\b|\bproliferate\b|\bexplores?\b|\bearthbend/, "counter", "proliferate", "explore", "earthbend"], [["explore"], /\bexplores?\b/, "explore"], [["any_counter", "modified"], /\benters? with (?:an?|two|three) (?:additional )?(?!\+1)[a-z0-9\/-]+ counters? on (?:it|them)\b/, "enter"],
+  [["leaves_graveyard"], /\b(?:cast|play|put|puts|return|returns|exile|shuffle|shuffles) [^.]*\bfrom (?:your|a|all|their|single|each) graveyards?\b|\bin your graveyard (?:has|have|gains?)\b/, "graveyard"], [["tap_theirs"], /\btap (?:up to [a-z]+ |one or two |x |another )?(?:other )?target (?![^.]*you control)/, "tap "], [["burn"], /\bdeals? damage (?:equal to [^.]*? )?to (?:any|each opponent|target (?:player|opponent)|that player|each player)\b/, " damage "],
+  [["warp"], /\b(?:destroy|exile) (?:up to one )?(?:other )?target (?:nonland )?permanent\b(?! cards?| you control)/, "permanent"]
 ], KEYWORD_DEEDS = [[/^increment\b/, ["counters", "modified"], 2], [/^bargain\b/, ["sacrifice", "own_leaves", "warp", "descend"], 1], [/^(?:offspring|job select)\b/, ["two_enter"], 1], [/^devour\b/, ["sacrifice", "counters", "modified"], 1], [/^riot\b/, ["counters", "modified"], 1], [/^paradigm\b/, ["elsewhere", "second_spell"], 2], [/^cascade\b/, ["second_spell"], 1], [/^ninjutsu\b/, ["pick_up"], 1]], ART_WORD = /\b(treasure|food|clue|blood|map|mutagen|lander|gold) tokens?\b/g;
 // What goes when "sacrifice ..." is yours, phrase by phrase.  void asks for a nonland permanent, and a land is none.  descend asks for a permanent card in your graveyard (rule 108.2b),
 // and a token is no card: it is gone before it gets there (rule 111.7). "Create a token that's a copy of it. Sacrifice it at the beginning of the next end step" is such a token.
@@ -1329,7 +1450,7 @@ function spellKinds(c, F, faces) {
   for (const cost of halves) { let n = 0; if (c.colors || F.land) for (let i = 0; i < 5; i++) if (cost.indexOf(COLORS[i]) >= 0) n++; if (!n) out.push("colorless_spell"); else if (n > 1) out.push("multicolored_spell"); if (cost.indexOf("{X}") >= 0) out.push("x_spell"); } return out;
 }
 function deedsOf(c, F, offers, wants, faces) {
-  const did = {}, stays = {}, tied = new Map(), gateAt = cl => { let g = tied.get(cl); if (g === undefined) tied.set(cl, g = gateOf(cl, null) || null); return g; };
+  const did = Object.create(null), stays = Object.create(null), tied = new Map(), gateAt = cl => { let g = tied.get(cl); if (g === undefined) tied.set(cl, g = gateOf(cl, null) || null); return g; };
   const does = (act, cl, n, gone) => {
     if (did[act] === 2 && (gone || stays[act])) return; let v = n || (cl && ENGINE_REPEAT[cl.repeat] && !F.spell ? 2 : 1);
     if (cl) { const g = gateAt(cl); if (g) { if ([g].concat(g.also || []).some(x => x.act === act)) return; if (!g.self && v > 1) v = 1; } } if (!(did[act] >= v)) did[act] = v; if (!gone && v > 0) stays[act] = true;
@@ -1344,13 +1465,14 @@ function deedsOf(c, F, offers, wants, faces) {
       case "discard_self": all(["discard", "graveyard", "descend"], cl); break;
       case "mill": all(GRAVE_DEEDS, cl); break;
       case "surveil": all(GRAVE_DEEDS, cl); does("scry", cl); break;
+      case "empower": { const n = amount(e.n, 3) >= 3 && !gateAt(cl) ? 2 : undefined; all(GRAVE_DEEDS, cl, n); does("scry", cl, n); break; }
       case "scry": does("scry", cl); break;
       case "life": if (!MORE_LIFE.test(t + " " + cl._cond)) does("life_gain", cl); break;
       case "self_damage": does("life_loss", cl); break;
       case "token": if (e.faceDown) { does("face_down", cl); if (/\bmanifest dread\b/.test(t)) all(GRAVE_DEEDS, cl); } if (e.kw.indexOf("lifelink") >= 0) does("life_gain", cl, 2); if (e.ephemeral) { leaves(cl); does("sacrifice", cl); } if (amount(e.n, 2) >= 2 || F.perm && cl._trig && cl._trig.fams.indexOf("enters_self") >= 0) does("two_enter", cl); break;
-      case "token_art": all(USED_UP[e.art] || [], cl); if (e.art !== "artifact" && e.art !== "powerstone") { does("sacrifice", cl); leaves(cl); } if (amount(e.n, 2) >= 2 || F.perm && cl._trig && cl._trig.fams.indexOf("enters_self") >= 0) does("two_enter", cl); break;
+      case "token_art": all(USED_UP[e.art] || [], cl); if (!STAYS_PUT[e.art]) { does("sacrifice", cl); leaves(cl); } if (e.art === "equipment") { does("own_target", null, 2); does("modified", null, 2); } if (amount(e.n, 2) >= 2 || F.perm && cl._trig && cl._trig.fams.indexOf("enters_self") >= 0) does("two_enter", cl); break;
       case "copy_token": if (e.ephemeral) leaves(cl); break;
-      case "counter": if (e.explore) does("explore", cl); if (e.kind === "charge") does("station", cl); if (!e.opp && e.on !== "target_opp" && (e.blight || (e.on === "self" ? F.creature : e.kind !== "stun" && e.kind !== "-1/-1"))) all(["any_counter", "modified"], cl); if (e.opp || e.kind === "-1/-1" || e.kind === "stun" || e.kind !== "+1/+1" && KEYWORD_COUNTERS.indexOf(e.kind) < 0 || e.on === "self" && !F.creature || e.on === "target_opp") break; all(["counters", "modified"], cl); if (OWN_AIM[e.on]) does("own_target", cl); break;
+      case "counter": if (e.explore) does("explore", cl); if (e.kind === "charge") does("station", cl); if (!e.opp && e.on !== "target_opp" && e.kind !== "loyalty" && (e.blight || (e.on === "self" ? F.creature : e.kind !== "stun" && e.kind !== "-1/-1"))) all(["any_counter", "modified"], cl); if (e.opp || e.kind === "-1/-1" || e.kind === "stun" || e.kind !== "+1/+1" && KEYWORD_COUNTERS.indexOf(e.kind) < 0 || e.on === "self" && !F.creature || e.on === "target_opp") break; all(["counters", "modified"], cl); if (OWN_AIM[e.on]) does("own_target", cl); break;
       case "enters_with": if (F.creature) all([e.kind === "+1/+1" ? "counters" : "any_counter", "modified"], cl, 1); break;
       case "proliferate": case "double_counters": all(["counters", "built_up"], cl); break;
       case "counter_mult": all(["built_up", "station"], cl, 2); break;
@@ -1362,35 +1484,36 @@ function deedsOf(c, F, offers, wants, faces) {
       case "remove": case "bounce": case "edict": case "sweep": if (!landOnly(e.filter)) does("warp", cl); break;
       case "damage": if (e.to !== "face") does("warp", cl); if (!e.life && e.to !== "creature") does("burn", cl); break;
       case "tap_down": if (/\btaps? (?!.*\byou control\b)/.test(t)) does("tap_theirs", cl); break;
-      case "reanimate": case "regrow": case "gy_cast": case "self_recur": case "gy_hate": does("leaves_graveyard", cl); break;
+      case "reanimate": case "regrow": case "gy_cast": case "self_recur": case "gy_hate": case "gy_library": does("leaves_graveyard", cl); break;
       case "free_cast": case "impulse": does("second_spell", cl); break;
       case "cheaper": if (!e.self && !e.act) does("second_spell", cl, 2); break;
       case "copy_exhaust": case "reset_exhaust": does("exhaust", cl, 1); break;
     }
   });
   F.cl.forEach(cl => {
-    const k = cl._cost || {}, t = cl._t, L = cl.limitsAndTiming || {}; if (cl.kind === "mode" && cl._parent) { if (HOSTILE.test(t)) does("crime", cl); } else {
-      if (HOSTILE.test(t) && cl.kind !== "alt_cast") does("crime", cl);
+    if (cl._trig && cl._trig.theirCall) return;
+    const k = cl._cost || {}, t = cl._t, L = cl.limitsAndTiming || {}, aims = t.indexOf("target") >= 0; if (cl.kind === "mode" && cl._parent) { if (aims && HOSTILE.test(t)) does("crime", cl); } else {
+      if (aims && cl.kind !== "alt_cast" && HOSTILE.test(t)) does("crime", cl);
       if (L.onceEver === "exhaust") does("exhaust", cl, 1);
       if (k.discard) all(["discard", "graveyard", "descend"], cl); if (k.discardSelf) all(F.spell ? ["discard", "graveyard"] : ["discard", "graveyard", "descend"], cl, 1, true); if (k.life) does("life_loss", cl);
       if (k.sacrifice) { const g = givenUp(k.sacrifice.phrase, F); does("sacrifice", cl); leaves(cl, undefined, false, !g.nonland); if (g.card) does("descend", cl); } if (k.sacSelf || k.exileSelf) { if (k.sacSelf) { does("sacrifice", cl, 1, true); does("descend", cl, 1, true); } leaves(cl, 1, true); }
       if (k.exileFromGraveyard || k.exileSelfFromGraveyard) does("leaves_graveyard", cl, undefined, !k.exileFromGraveyard); if (k.returnToHand) does("pick_up", cl); if (k.blight) all(["any_counter", "modified"], cl);
       const says = (cl._costSays || "") + " " + t, sent = says.indexOf("exile ") >= 0 && SENT_AWAY.exec(says); if (sent && !/\b(?:cards?|from)\b/.test(sent[1])) leaves(cl, says.indexOf("additional cost") >= 0 ? 1 : undefined, false, landOnly(readFilter(sent[1]))); else if (t.indexOf("craft with ") === 0) leaves(null, 1, true);
       if (cl.kind === "extra_cost" && /^Sacrifice an? /.test((cl.costLeftOfColon || {}).mana || "")) ["sacrifice", "own_leaves", "warp", "descend"].forEach(a => does(a, null, 1));   // "Kicker—Sacrifice an artifact or creature"
-      if (/collect evidence/.test(says)) { does("evidence", null, ENGINE_REPEAT[cl.repeat] ? 2 : 1); does("leaves_graveyard", null, 1); } if (/\bforage\b/.test(says) && !/^you forage/.test((cl._trig || {}).w || "")) { does("forage", null, ENGINE_REPEAT[cl.repeat] ? 2 : 1); does("leaves_graveyard", null, 1); } if (/^gift\b/.test(t)) does("gift", null, 1); if (/\b(?:waterbend|earthbend|firebend|airbend)/.test(says)) does("bend", null, ENGINE_REPEAT[cl.repeat] && !F.spell ? 2 : 1);
+      if (says.indexOf("collect evidence") >= 0) { does("evidence", null, ENGINE_REPEAT[cl.repeat] ? 2 : 1); does("leaves_graveyard", null, 1); } if (says.indexOf("forage") >= 0 && /\bforage\b/.test(says) && !/^you forage/.test((cl._trig || {}).w || "")) { does("forage", null, ENGINE_REPEAT[cl.repeat] ? 2 : 1); does("leaves_graveyard", null, 1); } if (/^gift\b/.test(t)) does("gift", null, 1); if (says.indexOf("bend") >= 0 && /\b(?:waterbend|earthbend|firebend|airbend)/.test(says)) does("bend", null, ENGINE_REPEAT[cl.repeat] && !F.spell ? 2 : 1);
       if (cl._alt) { const m = cl._alt.mode; if (/\bdiscard a card\b/i.test(cl._alt.mana || "")) all(["discard", "graveyard", "descend"], null, 1); if (m === "evoke") ["sacrifice", "own_leaves", "warp", "descend"].forEach(a => does(a, null, 1, true)); if (m === "warp") { does("warp", null, 1); does("own_leaves", null, 1, true); } if (cl._alt.from === "graveyard" || m === "beam_me_up") { does("leaves_graveyard", null, 1); does("second_spell", null, 1); } if (m === "beam_me_up" || m === "sneak" || m === "web-slinging") does("pick_up", null, 1); }
-      if (/^disguise|^morph/.test(t) || /\bturn (?:it|target face-down [a-z]+|[^.]*) face up\b/.test(t) && !/can't be turned/.test(t)) does("face_down", null, 1);
-      if (F.spell && (cl.kind === "spell" || cl._parent) && AIMS.test(t)) does("aimed_spell", null, 1);
+      if (/^disguise|^morph/.test(t) || t.indexOf(" face up") >= 0 && /\bturn (?:it|target face-down [a-z]+|[^.]*) face up\b/.test(t) && !/can't be turned/.test(t)) does("face_down", null, 1);
+      if (F.spell && aims && (cl.kind === "spell" || cl._parent) && AIMS.test(t)) does("aimed_spell", null, 1);
     }
-    if (F.spell && cl._parent && AIMS.test(t)) does("aimed_spell", null, 1);
+    if (F.spell && aims && cl._parent && AIMS.test(t)) does("aimed_spell", null, 1);
     if (t.indexOf("lifelink") >= 0 && (cl.kind === "keyword" || cl.kind === "static")) does("life_gain", cl, 1);
     if (t.length < 40) for (let i = 0; i < KEYWORD_DEEDS.length; i++) if (KEYWORD_DEEDS[i][0].test(t)) KEYWORD_DEEDS[i][1].forEach(a => does(a, null, KEYWORD_DEEDS[i][2]));
     if (t.length < 12 || cl.kind === "keyword" || cl.kind === "extra_cost" || /^ward/.test(t)) return;
-    for (let i = 0; i < SAYS.length; i++) { const acts = SAYS[i][0]; if ((did[acts[0]] !== 2 || did[acts[acts.length - 1]] !== 2 || !stays[acts[0]]) && SAYS[i][1].test(t)) all(acts, cl); }
+    for (let i = 0; i < SAYS.length; i++) { const S = SAYS[i], acts = S[0]; let at = 2; while (at < S.length && t.indexOf(S[at]) < 0) at++; if (at < S.length && (did[acts[0]] !== 2 || did[acts[acts.length - 1]] !== 2 || !stays[acts[0]]) && S[1].test(t)) all(acts, cl); }
     if (t.indexOf("sacrifice ") >= 0) { const g = givenUp(t, F, cl.effectRightOfColon, (cl._trig || {}).w), gone = !g.any; if (g.any || g.self) { all(["sacrifice", "own_leaves"], cl, undefined, gone); if (g.nonland) does("warp", cl, undefined, gone); if (g.card) does("descend", cl, undefined, gone); } }
     if (t.indexOf("token") >= 0 && /\bcreated?\b/.test(t)) { ART_WORD.lastIndex = 0; let m; while ((m = ART_WORD.exec(t))) { all(USED_UP[m[1]], cl); does("sacrifice", cl); leaves(cl); } }
   });
-  offers.forEach(o => { const n = ENGINE_REPEAT[o.repeat] && !(o.gate && !o.gate.self) ? 2 : 1; if (o.kind === "sac_outlet") { const at = F.cl.find(x => x.abIndex === o.src && (x.face || "") === (o.face || "")), g = givenUp(((at._cost || {}).sacrifice || {}).phrase || at._t, F); ["sacrifice", "own_leaves"].concat(g.nonland ? "warp" : [], g.card ? "descend" : []).forEach(a => does(a, null, n)); } else if (o.kind === "discard_outlet") ["discard", "graveyard", "descend"].concat(o.draws ? "second_draw" : []).forEach(a => does(a, null, n)); else if (o.kind === "mana" && o.window !== "combat" && !o.conditional) does("expend", null, n); else if (o.kind === "cast_elsewhere") { if (!(o.gate && o.gate.act === "elsewhere")) does("elsewhere", null, n); } else if (o.kind === "recursion") does("leaves_graveyard", null, n); });
+  offers.forEach(o => { const n = ENGINE_REPEAT[o.repeat] && !(o.gate && !o.gate.self) ? 2 : 1; if (o.kind === "sac_outlet") { const at = F.cl.find(x => x.abIndex === o.src && (x.face || "") === (o.face || "")), g = givenUp(((at._cost || {}).sacrifice || {}).phrase || at._t, F); ["sacrifice", "own_leaves"].concat(g.nonland ? "warp" : [], g.card ? "descend" : []).forEach(a => does(a, null, n)); } else if (o.kind === "discard_outlet") ["discard", "graveyard", "descend"].concat(o.draws ? "second_draw" : []).forEach(a => does(a, null, n)); else if (o.kind === "mana" && o.window !== "combat" && !o.conditional) does("expend", null, n); else if (o.kind === "cast_elsewhere") { if (!(o.gate && o.gate.act === "elsewhere")) does("elsewhere", null, n); if (o.how === "prepared" && !(o.gate && o.gate.act === "second_spell")) does("second_spell", null, n); } else if (o.kind === "recursion") does("leaves_graveyard", null, n); });
   wants.forEach(w => { if (w.kind === "mana_sink" && !w.special && !w.onlyFor) does("expend", null, w.once ? (w.amount >= 3 ? 1 : 0) : 2); });
   F.modal.forEach(cl => does("dilemma", cl));
   if (F.hasKw("lifelink")) does("life_gain", null, 2); if (F.hasKw("disguise") || F.hasKw("morph")) does("face_down", null, 1); if (F.saga) { does("own_leaves", null, 1, true); does("warp", null, 1, true); }
@@ -1401,7 +1524,7 @@ function deedsOf(c, F, offers, wants, faces) {
   offers.concat(wants).forEach(s => { if (s.gate) { s.gate = alone(s.gate); if (s.kind === "life_gain") delete s.conditional; } });   // where a gate names the condition, the word alone says nothing more
   if (did.any_counter && did.any_counter <= (did.counters || 0)) delete did.any_counter;   // a +1/+1 counter is a counter, so it is not listed twice
   spellKinds(c, F, faces).forEach(a => { did[a] = 1; });
-  const out = {}; Object.keys(did).sort().forEach(a => { if (did[a]) out[a] = did[a]; }); return Object.keys(out).length ? out : undefined;
+  const out = Object.create(null); let any = false; Object.keys(did).sort().forEach(a => { if (did[a]) { out[a] = did[a]; any = true; } }); return any ? out : undefined;
 }
 // plus: only +1/+1 counters will do.  gives: the card can put one on another creature, which is the only way it helps the rest of the team
 const hasCounter = (plus, gives, who) => Object.assign({ on: "have", act: plus ? "counters" : "any_counter" }, gives ? {} : { other: true }, { when: (who || (gives ? "a creature of yours" : "another creature of yours")) + " has a " + (plus ? "+1/+1 " : "") + "counter on it" }), PLUS_ONE = /\+1\/\+1 counters? on (?:it|them)\b/;
@@ -1410,8 +1533,8 @@ const PUT_TODAY = /\bthat you've put (?:a|one or more) \+1\/\+1 counters? on thi
 function tie(offers, from, cl, e, noCost) {
   if (from >= offers.length) return; const g = gateOf(cl, e, noCost);
   for (let i = from; i < offers.length; i++) {
-    const s = offers[i]; if (NEVER_TIED[s.kind] && !cl._solve) continue; if (g) s.gate = g; if (e && e.per) s.per = e.per;
-    const has = s.filter && s.filter.withCounter ? hasCounter(PLUS_ONE.test(cl._t), cl._gives) : PUT_TODAY.test(cl._t) ? cl._gives ? PUT_COUNTER : Object.assign({ other: true }, PUT_COUNTER) : null; if (has) s.gate = g ? Object.assign({}, g, { also: (g.also || []).concat(has) }) : has;   // "each creature you control with a +1/+1 counter on it has trample"
+    const s = offers[i]; if (NEVER_TIED[s.kind] && !cl._solve && !cl._max) continue; if (g) { s.gate = g; const paid = [g].concat(g.also || []).find(x => x.spent); if (paid) s.manaSpentMin = paid.mvMin; } if (e && e.per) s.per = e.per;
+    const has = s.filter && s.filter.withCounter ? hasCounter(PLUS_ONE.test(cl._t), cl._gives) : cl._t.indexOf("that you've put") >= 0 && PUT_TODAY.test(cl._t) ? cl._gives ? PUT_COUNTER : Object.assign({ other: true }, PUT_COUNTER) : null; if (has) s.gate = g ? Object.assign({}, g, { also: (g.also || []).concat(has) }) : has;   // "each creature you control with a +1/+1 counter on it has trample"
     // a bonus for a special group only: keep the trigger in words, because "again and again" would promise too much
     if (!g && s.filter && cl._trig && !cl._trig.oneShot && cl._base === "triggered" && /^(?:team|target|that)/.test(s.on || s.to || "") && MATCH.util.specialGroup(s.filter, (s.on || s.to) === "team")) s.when = plainWords(cl._trig.w);
   }
@@ -1421,11 +1544,16 @@ const ENGINE_OF = { noncreature_spell: "cheap_noncreature_spells", instant_or_so
     creature_enters: "creatures_entering", token_enters: "tokens", tokens_made: "tokens", life_gain: "life_gain", draw: "drawing_cards", discard_outlet: "discarding", creature_dies: "creatures_dying", leaves_graveyard: "cards_leaving_graveyard", permanents_to_graveyard: "filling_graveyard", graveyard_fuel: "filling_graveyard",
     be_tapped: "tapping_creatures", counters_placed: "counters", counters_removed: "filling_graveyard", creature_types: "creature_type_count", land_names: "land_name_count", targeted_by_you: "targeting_your_own", exhaust_activation: "exhaust_abilities", artifact_bodies: "artifact_creatures", connect: "connecting", free_spells: undefined, bounced_permanent: "picking_up_permanents" };
 const SMALL_WORDS = Object.assign({}, EFFECT_WORDS, { loot: "trades cards", surveil: "surveils", scry: "scries", mill: "fills the graveyard", land_to_hand: "finds a land", gy_hate: "exiles from graveyards", no_block: "clears a blocker", bounce_self: "returns to hand", self_recur: "brings itself back", extra_turn: "takes an extra turn" });
+// how the creature gets prepared again: "every turn", "each time it attacks", "when you tap it and two other creatures"
+function paceOf(cl) {
+  const tr = cl._trig, k = cl._cost || {}; if (tr) return tr.fams.every(f => f === "upkeep" || f === "main") ? "every turn" : whenPhrase({ cl: cl });
+  return k.tapOthers && !k.mv ? "when you tap " + (k.tapSelf ? "it and " : "") + ({ 1: "another", 2: "two other", 3: "three other" })[k.tapOthers.n] + " creature" + (k.tapOthers.n > 1 ? "s" : "") : "when you pay for it";
+}
 function signalsOf(c, F, tier, B, front) {
   const offers = [], wants = [], acc = accessCost(c, F); markDriven(F);
   const offer = (kind, o, cl) => { const s = { kind: kind }; for (const k in o) { const v = o[k]; if (v !== undefined && v !== null && v !== false) s[k] = v; } if (cl) { s.src = cl.abIndex; if (cl.face) s.face = "back"; const L = cl.limitsAndTiming || {}; if (L.level >= 2) s.atLevel = L.level; if (L.stationThreshold) s.atCharge = L.stationThreshold; if ((cl._base === "loyalty" || cl._outer) && cl._cost && /^-/.test(cl._cost.loyalty || "")) s.loyalty = cl._cost.loyalty; } offers.push(s); return s; };
   const want = (kind, o, cl) => { const s = { kind: kind }; for (const k in o) { const v = o[k]; if (v !== undefined && v !== null && v !== false) s[k] = v; } if (cl) { s.src = cl.abIndex; if (cl.face) s.face = "back"; } wants.push(s); return s; };
-  const actMana = cl => (cl._cost && cl._cost.mv) || 0, rep = cl => cl.repeat;
+  const actMana = cl => (cl._cost && cl._cost.mv) || cl._prep && cl._prep.mv || 0, rep = cl => cl.repeat;
   const locked = e => F.cl.some(cl => new RegExp("you can't sacrifice " + e.art).test(cl._t));   // Quark: "You can't sacrifice Treasure tokens"
 
   // ---------------- what it is ----------------
@@ -1476,7 +1604,7 @@ function signalsOf(c, F, tier, B, front) {
 
   F.fx.forEach(e => {
     if (e.gift) return;
-    const from = offers.length, cl = e.cl, w = windowOf(e), mana = actMana(cl), r = cl.repeat, ch = e.punisher ? "opponent_chooses" : undefined, onTok = e.granted && e.granted.to === "token", grp = e.granted && e.granted.to === "team" ? e.granted.filter : undefined;
+    const from = offers.length, cl = e.cl, w = windowOf(e), mana = actMana(cl), r = cl.repeat, ch = e.punisher ? "opponent_chooses" : undefined, onTok = e.granted && e.granted.to === "token", fast = onTok && cl._trig ? "trigger" : speedOf(cl, F), grp = e.granted && e.granted.to === "team" ? e.granted.filter : undefined;
     switch (e.k) {
       case "combat_mana":
         offer("mana", { window: "combat", amount: e.n, colors: e.colors, until: e.until, needs: "an attack", holder: e.to === "self" ? (e.granted ? (onTok ? "its token" : "a creature you choose") : "itself") : e.to === "team" ? "each creature you control" : "a creature you choose", repeat: cl._base === "spell" ? "one_shot" : "once_per_turn", amountIs: e.n === "X" ? (e.xIs || "").replace(/firebending.*$/, "").replace(/~'s/g, "its") : undefined, conditional: e.cond, mana: mana || undefined }, cl); break;
@@ -1484,17 +1612,20 @@ function signalsOf(c, F, tier, B, front) {
         if (F.land && !e.scaling && amount(e.n) < 2 || onlyFixesColors(e)) break;
         offer("mana", { window: cl._trig ? w : "instant_any", amount: e.n, colors: e.colors, only: e.only, repeat: r, tap: !!(cl._cost && cl._cost.tapSelf), mana: mana || undefined, holder: grp ? groupWords(e.granted && e.granted.filter) : "itself", scaling: e.scaling, amountIs: e.n === "X" && e.xIs ? e.xIs.replace(/~'s/g, "its") : undefined, conditional: /if (it's|this is) the (second|third|fourth) time|if you('ve| have)|only if/.test(cl._t + " " + cl._cond) || undefined }, cl); break;
       case "token":
-        offer("tokens", { n: e.n, power: e.p, toughness: e.t, types: e.types, sub: e.sub.length ? e.sub : undefined, kw: e.kw.length ? e.kw : undefined, repeat: e.onAttack ? "once_per_turn" : r, window: e.onAttack ? "combat" : w, perEach: e.each, shortLived: e.ephemeral, attacking: e.attacking, certainty: ch, mana: mana || undefined, group: grp, faceDown: e.faceDown, amass: e.amass }, cl);
+        offer("tokens", { n: e.n, power: e.p, toughness: e.t, types: e.types, sub: e.sub.length ? e.sub : undefined, kw: e.kw.length ? e.kw : undefined, repeat: e.onAttack ? "once_per_turn" : r, window: e.onAttack ? "combat" : w, perEach: e.each, shortLived: e.ephemeral, attacking: e.attacking, certainty: ch, mana: mana || undefined, group: grp, faceDown: e.faceDown, amass: e.amass, amountIs: e.amountIs }, cl);
         if (e.fire) offer("mana", { window: "combat", amount: e.fire === "x" ? "X" : +e.fire, colors: ["R"], until: "end_of_combat", needs: "an attack", holder: "its token", repeat: "once_per_turn" }, cl); break;
-      case "token_art": offer("tokens", { n: e.n, types: ["artifact"], sub: [cap(e.art)], noSac: locked(e) || undefined, repeat: r, window: w, certainty: ch, mana: mana || undefined }, cl); break;
+      case "token_art":
+        offer("tokens", { n: e.n, types: ["artifact"], sub: [cap(e.art)], noSac: locked(e) || undefined, repeat: r, window: w, certainty: ch, mana: mana || undefined, amountIs: e.amountIs }, cl);
+        if (e.art === "heartwood") offer("mana", { window: "instant_any", amount: e.n, colors: ["R", "G"], repeat: "once_per_turn", tap: true, holder: "its token" }, cl); break;   // a Heartwood token taps for {R} or {G}, turn after turn (rule 111.10)
       case "copy_token": offer("token_copy", { of: e.self ? "itself" : e.of, repeat: r, window: w, shortLived: e.ephemeral, mana: mana || undefined }, cl); break;
       case "counter":
         if (e.opp || e.on === "target_opp") { offer("shrink_or_stun", { counter: e.kind, n: e.n, repeat: r }, cl); break; }
-        offer("counters", { counter: e.kind, n: e.n, on: e.on, repeat: r, window: w, mana: mana || undefined, enters: e.enters, filter: e.filter && Object.keys(e.filter).length ? e.filter : undefined, blight: e.blight, on_event: cl._trig ? cl._trig.fams[0] : undefined, conditional: /if (it's|this is) the (second|third) time/.test(cl._t) || (cl.limitsAndTiming && cl.limitsAndTiming.level >= 2) || undefined }, cl); break;
+        offer("counters", { counter: e.kind, n: e.n, on: e.on, repeat: e.arrival ? "one_shot" : r, window: w, mana: mana || undefined, enters: e.enters, filter: e.filter && Object.keys(e.filter).length ? e.filter : undefined, blight: e.blight, on_event: cl._trig ? cl._trig.fams[0] : undefined, conditional: /if (it's|this is) the (second|third) time/.test(cl._t) || (cl.limitsAndTiming && cl.limitsAndTiming.level >= 2) || undefined }, cl); break;
       case "enters_with": offer("enters_with_counters", { counter: e.kind, n: e.n, maybe: cl._cond && !/^you cast (?:it|~)/.test(cl._cond) ? true : undefined }, cl); break;   // maybe: only if kicked, only after an attack ...
       case "grant":
-        if (onTok) break;
-        offer("grant", { kw: e.kw, to: wearerOf(e), untilEndOfTurn: e.eot, speed: speedOf(cl, F), window: w, repeat: r, mana: mana || undefined, filter: e.filter && Object.keys(e.filter).length ? e.filter : undefined, conditional: e.cond && e.to === "self" ? true : undefined }, cl); break;
+        if (onTok) { const gear = e.kw === "haste" && e.to === "attached" ? /\bequipment artifact token\b.*\bequip \{(\d+)\}/.exec(cl._t) : null; if (gear) offer("grant", { kw: "haste", to: "target", speed: "sorcery", window: "precombat_main", repeat: "once_per_turn", mana: +gear[1] || undefined, via: "Equipment token", filter: { types: ["creature"] } }, cl); break; }   // Mabel makes an Equipment that gives haste
+        const hs = e.kw === "haste" ? hasteFor(e, cl) : null;
+        offer("grant", { kw: e.kw, to: hs && hs.to || wearerOf(e), untilEndOfTurn: e.eot, speed: speedOf(cl, F), window: w, repeat: r, mana: mana || undefined, filter: hs && hs.filter || (e.filter && Object.keys(e.filter).length ? e.filter : undefined), elsewhere: hs && hs.elsewhere || undefined, conditional: e.cond && e.to === "self" ? true : undefined }, cl); break;
       case "pump": if (!onTok) offer("pump", { p: e.p, t: e.t, to: wearerOf(e), untilEndOfTurn: e.eot, scaling: e.scaling, speed: speedOf(cl, F), window: w, repeat: r, mana: mana || undefined, filter: e.filter && Object.keys(e.filter).length ? e.filter : undefined }, cl); break;
       case "no_block": offer("grant", { kw: "clears_a_blocker", to: "target_any", untilEndOfTurn: true, speed: speedOf(cl, F), window: w, repeat: r, mana: mana || undefined }, cl); break;
       case "untap": offer("untap", { to: e.to, filter: e.filter && Object.keys(e.filter).length ? e.filter : undefined, repeat: r, window: w, speed: speedOf(cl, F), mana: mana || undefined }, cl); break;
@@ -1516,8 +1647,9 @@ function signalsOf(c, F, tier, B, front) {
         else offer("cost_reducer", { what: e.what, n: e.n, filter: readFilter(e.what) }, cl);
         break;
       case "mill": case "surveil": if (amount(e.n, 3) >= 1) offer("graveyard_fill", { n: e.n, how: e.k, repeat: r, window: w, mana: mana || undefined }, cl); break;
-      case "reanimate": offer("recursion", { to: "battlefield", what: e.what, repeat: r, mana: mana || undefined }, cl); break;
+      case "reanimate": offer("recursion", { to: "battlefield", what: e.what, repeat: r, mana: mana || cl.face && F.otherHalf && F.otherHalf.mv || undefined, mass: /\b(?:return|put) (?:all|each) [^.]*\bcards?\b[^.]*graveyards? (?:to|onto) the battlefield\b/.test(cl._t) || undefined, graves: e.everyGrave ? "all" : undefined, bare: e.bare }, cl); break;
       case "regrow": offer("recursion", { to: "hand", what: e.what, repeat: r, mana: mana || undefined }, cl); break;
+      case "gy_library": offer("recursion", { to: "library", what: e.what, repeat: r, mana: mana || undefined }, cl); break;   // no card for you, but a card that leaves your graveyard
       case "copy_from_gy": offer("copy_from_graveyard", { repeat: r, window: w }, cl); break;
       case "become_copy": offer("becomes_copy", { of: e.what, self: /~ becomes? a copy|have (?:it|~) become a copy/.test(cl._t) || undefined, repeat: r, window: w }, cl); break;
       case "tutor": offer("tutor", { what: e.self ? "more copies of itself" : e.what, n: e.n, filter: Object.keys(e.filter).length ? e.filter : undefined, repeat: r, self: e.self }, cl); break;
@@ -1531,58 +1663,72 @@ function signalsOf(c, F, tier, B, front) {
       case "ramp": offer("land_enters", { n: e.n, repeat: r, window: w, name: e.landName }, cl); break;
       case "extra_land": offer("land_enters", { n: 1, repeat: "once_per_turn", extraDrop: true }, cl); break;
       case "land_to_hand": offer("land_card", { n: e.n, repeat: r }, cl); break;
-      case "remove": offer("removal", { mode: e.mode, what: e.what, filter: e.filter, ownOk: e.canHitOwn, gives: e.gives, speed: speedOf(cl, F), repeat: r, temporary: e.until, mana: mana || undefined }, cl); break;
-      case "bounce": offer("removal", { mode: "bounce", what: e.what, filter: e.filter, ownOk: e.canHitOwn, speed: speedOf(cl, F), repeat: r }, cl); break;
-      case "damage": if (e.to === "creature" || e.to === "any") offer("removal", { mode: "damage", n: e.n, anyTarget: e.to === "any", speed: speedOf(cl, F), repeat: r }, cl); else offer("face_damage", { n: e.n, repeat: r, window: w }, cl); break;
+      case "remove": offer("removal", { mode: e.mode, what: e.what, filter: e.filter, ownOk: e.canHitOwn, gives: e.gives, speed: fast, repeat: r, temporary: e.until, mana: mana || undefined }, cl); break;
+      case "bounce": offer("removal", { mode: "bounce", what: e.what, filter: e.filter, ownOk: e.canHitOwn, speed: fast, repeat: r }, cl); break;
+      case "damage": if (e.to === "creature" || e.to === "any") offer("removal", { mode: "damage", n: e.n, anyTarget: e.to === "any", speed: fast, repeat: r }, cl); else offer("face_damage", { n: e.n, repeat: r, window: w }, cl); break;
       case "extra_combat": offer("extra_combat", { repeat: r }, cl); break;
       case "mana_keep": offer("mana_keep", {}, cl); break;
       case "no_legend_rule": offer("no_legend_rule", {}, cl); break;
       case "undefend": if (e.to !== "self") offer("undefend", {}, cl); break;
-      case "self_recur": offer("discard_fodder", { why: e.to === "cast" ? "you can cast it from the graveyard" : "it comes back from the graveyard", n: 1, repeat: r }, cl); offer("sac_fodder", { what: "a body that comes back", n: 1 }, cl); break;
+      case "self_recur": offer("discard_fodder", { why: e.to === "cast" ? "you can cast it from the graveyard" : "it comes back from the graveyard", n: 1, repeat: r, returns: F.creature && cl._t.indexOf("exile ~, then return it") < 0 && cl._t.indexOf("creature cards in your graveyard gain") < 0 ? e.to : undefined, again: F.creature ? e.to === "cast" ? F.castMv : mana || manaOf(((/\byou may pay ((?:\{[^}]+\})+)/.exec(cl._t) || [])[1] || "").toUpperCase()) || undefined : undefined, finality: F.creature && cl._t.indexOf("finality counter") >= 0 || undefined }, cl); offer("sac_fodder", { what: "a body that comes back", n: 1 }, cl); break;
       case "exile_own": break;
     }
     tie(offers, from, cl, e);
   });
   // "Empower Jace 5: put five loyalty counters on a Jace token you control. If you don't control one, first create it": such a card brings its own planeswalker
-  F.cl.forEach(cl => { const m = /\bempower ([a-z]+) (?:\d+|x)\b/.exec(cl._t); if (m) offer("tokens", { n: 1, types: ["planeswalker"], sub: [cap(m[1])], repeat: "one_shot", window: cl.window === "static" ? "always" : cl.window, mana: actMana(cl) || undefined }, cl); });
+  // That token says "-1: Surveil 1" and "-3: Draw a card", so three counters and more mean a surveil turn after turn
+  F.all("empower").forEach(e => {
+    const from = offers.length, cl = e.cl, mana = actMana(cl) || undefined; offer("tokens", { n: 1, types: ["planeswalker"], sub: [e.who], repeat: "one_shot", window: windowOf(e), mana: mana }, cl);
+    offer("graveyard_fill", { n: 1, how: "surveil", repeat: amount(e.n, 3) >= 3 || isRep(e) ? "once_per_turn" : "one_shot", window: "precombat_main", mana: mana, holder: "its token" }, cl);
+    offer("counters", { counter: "loyalty", n: e.n, on: "that", repeat: cl.repeat, window: windowOf(e), mana: mana, filter: { types: ["planeswalker"], sub: [e.who], token: true }, holder: "your " + e.who + " token" }, cl); tie(offers, from, cl, e);
+  });
+  F.all("prepare").forEach(e => { const from = offers.length; offer("prepares", { to: e.to, attacked: e.attacked, repeat: e.cl.repeat, window: windowOf(e), mana: actMana(e.cl) || undefined }, e.cl); tie(offers, from, e.cl, e); });
   // cards you are glad to see in the graveyard or leave play
   if (F.any("tutor", e => e.self && (e.n === "any" || amount(e.n) >= 2))) { const e = F.any("tutor", e => e.self) && F.all("tutor", e2 => e2.self)[0]; offer("discard_fodder", { why: "it fetches its own extra copies", n: 3, burst: true }, e.cl); }
   F.cl.forEach(cl => {
-    if (cl._alt && (cl._alt.from === "graveyard" || cl._alt.mode === "beam_me_up")) offer("discard_fodder", { why: "it can be cast from the graveyard", n: 1, again: cl._alt.mv }, cl);
-    else if (cl.worksFrom === "graveyard" && cl._base === "activated" && !offers.some(o => o.kind === "discard_fodder" && o.src === cl.abIndex && (o.face || "") === (cl.face || ""))) offer("discard_fodder", { why: "it has an ability that works from the graveyard", n: 1 }, cl);
+    if (cl._alt && (cl._alt.from === "graveyard" || cl._alt.mode === "beam_me_up")) offer("discard_fodder", { why: "it can be cast from the graveyard", n: 1, again: cl._alt.mv, returns: F.creature ? "cast" : undefined }, cl);
+    else if (cl.worksFrom === "graveyard" && cl._base === "activated" && !offers.some(o => o.kind === "discard_fodder" && o.src === cl.abIndex && (o.face || "") === (cl.face || ""))) { offer("discard_fodder", { why: "it has an ability that works from the graveyard", n: 1 }, cl); if (cl._max) tie(offers, offers.length - 1, cl, null); }
   });
   if (F.creature && F.fx.some(e => e.cl._trig && e.cl._trig.fams.indexOf("dies_self") >= 0 && !e.gift && strongEffect(F, e)) && c.mv <= 3) offer("sac_fodder", { what: "a body that pays you when it dies", n: 1 });
   const free = l => l.sort((a, b) => (gateOf(a.cl, a) ? 1 : 0) - (gateOf(b.cl, b) ? 1 : 0));   // tokens that need nothing special first
   const toks = F.all("token", e => !e.ephemeral && !e.punisher && !(F.spell && /dies this turn/.test(e.cl._t))); free(toks); if (toks.length) { offer("sac_fodder", { what: "tokens", n: toks[0].n, repeat: toks[0].cl.repeat, types: toks[0].types }, toks[0].cl); tie(offers, offers.length - 1, toks[0].cl, toks[0]); }
   const arts = F.all("token_art", e => !e.punisher && !locked(e)); free(arts); if (arts.length) { offer("sac_fodder", { what: "artifact tokens", n: arts[0].n, repeat: arts[0].cl.repeat, types: ["artifact"] }, arts[0].cl); tie(offers, offers.length - 1, arts[0].cl, arts[0]); }
-  const etb = F.perm && !F.land && F.fx.some(e => e.cl._trig && e.cl._trig.fams.indexOf("enters_self") >= 0 && !e.gift && !e.punisher && !e.self && (strongEffect(F, e) || e.k === "life" || e.k === "surveil"));
+  // "Create a Dragon token with "When this token enters, it deals 3 damage"": that bonus belongs to the token. Satoru pays for what nobody cast, so his own cast brings nothing
+  const asItEnters = e => e.cl._trig && e.cl._trig.fams.indexOf("enters_self") >= 0 && !e.gift && !(e.granted && e.granted.to === "token") && !UNCAST.test(e.cl._cond || "");
+  const ready = !!F.prep && !!F.prep.first && F.fx.some(e => e.cl._prep && !e.gift), etb = F.perm && !F.land && F.fx.some(e => asItEnters(e) && !e.punisher && !e.self && (strongEffect(F, e) || e.k === "life" || e.k === "surveil"));
   if (etb) {
-    const entry = F.fx.filter(e => e.cl._trig && e.cl._trig.fams.indexOf("enters_self") >= 0 && !e.gift && (strongEffect(F, e) || e.k === "life" || e.k === "surveil")), needsCast = cl => /^(?:if )?(?:you cast (?:it|him|her|them|~)|(?:it|~|he|she) was cast)/.test(cl._cond || "");
-    offer("enters_value", { mv: F.castMv, types: c.types, castOnly: entry.every(e => needsCast(e.cl)) || undefined }, (entry.find(e => !needsCast(e.cl)) || entry[0]).cl);   // "When this enters, if you cast it": coming back from the graveyard or from a blink pays nothing
+    const entry = F.fx.filter(e => asItEnters(e) && (strongEffect(F, e) || e.k === "life" || e.k === "surveil")), needsCast = cl => /^(?:if )?(?:you cast (?:it|him|her|them|~)|(?:it|~|he|she) was cast)/.test(cl._cond || "");
+    offer("enters_value", { mv: F.castMv, types: c.types, castOnly: entry.every(e => needsCast(e.cl)) || undefined, readies: ready && !F.prep.first._cond && F.prep.mv || undefined }, (entry.find(e => !needsCast(e.cl)) || entry[0]).cl);   // "When this enters, if you cast it": coming back from the graveyard or from a blink pays nothing
     if (entry.every(e => { const g = gateOf(e.cl, e); return g && !g.self || e.per; })) tie(offers, offers.length - 1, entry[0].cl, entry[0]);   // it pays nothing without the special card either
   }
+  // "~ enters prepared" is no trigger, but each time the creature enters again as a new object (rule 400.7) there is another copy of its spell to cast. `readies`: the same beside an enters trigger
+  else if (ready) { offer("enters_value", { mv: F.castMv, types: c.types, prepared: true, mana: F.prep.mv || undefined, maybe: !!F.prep.first._cond || undefined }, F.prep.first); tie(offers, offers.length - 1, F.prep.first, null); }
   // a spell you cast from somewhere other than your hand
   const elsewhere = (zone, how, cl, o) => { if (!offers.some(x => x.kind === "cast_elsewhere" && x.how === how)) offer("cast_elsewhere", Object.assign({ zone: zone, how: how }, o), cl); };
   F.cl.forEach(cl => { if (!cl._alt) return; const m = cl._alt.mode; if (cl._alt.from === "graveyard") elsewhere("graveyard", "again", cl, { mana: cl._alt.mv }); else if (m === "plot" || m === "warp" || m === "foretell") elsewhere("exile", m, cl, { mana: m === "warp" ? F.castMv : cl._alt.mv }); });
   if (front && front.back && /Adventure/.test(front.back.typeLine)) elsewhere("exile", "adventure", null, { mana: F.castMv });
+  if (F.prep) { const P = F.prep; (P.first && P.again ? [P.line, P.later(P.line)] : [P.line]).forEach(cl => { const from = offers.length; offer("cast_elsewhere", { zone: "exile", how: "prepared", mana: P.mv, x: P.x, instant: P.instant || undefined, repeat: cl.repeat, maybe: !cl._twin && !!P.first && !!P.first._cond || undefined }, cl); tie(offers, from, { _t: "", _prep: cl._prep }, null);
+    const only = cl._prep.again && cl._prep.again._cond, o = offers[from]; if (o.gate || !cl._prep.again) return;
+    if (only && !/isn't prepared$/.test(only)) o.when = plainWords(only); else o.pace = paceOf(cl._prep.again); }); }   // when: a condition that no partner is asked about, "if you control eight or more lands"
   const elsewhereBy = (list, zone, how) => list.forEach(e => { const from = offers.length; elsewhere(zone, how, e.cl, { repeat: e.cl.repeat, mana: actMana(e.cl) || undefined }); tie(offers, from, e.cl, e); });
   elsewhereBy(F.all("impulse", e => !e.gift), "exile", "impulse"); elsewhereBy(F.all("free_cast", e => e.discover), "exile", "discover"); elsewhereBy(F.all("gy_cast", e => !e.gift), "graveyard", "from_graveyard"); elsewhereBy(F.all("top_cast", e => !e.gift), "library", "from_library"); elsewhereBy(F.all("blink", e => e.airbend), "exile", "airbend");
   // facts that mostly matter for traps and odd rules
   F.cl.forEach(cl => {
     const xm = cl.kind === "extra_cost" ? /^(kicker|bargain|offspring)/.exec(cl._t) : /^(gift|teamwork|casualty|replicate)\b/.exec(cl._t); if (xm) offer("optional_extra_cost", { how: xm[1] }, cl);
-    const gx = /if (an?|one or more) ([a-z ]*?)cards? (?:or token )?would be put into (an?|your|an opponent's) graveyard from anywhere/.exec(cl._t);
+    const gx = cl._t.indexOf("would be put into") >= 0 && /if (an?|one or more) ([a-z ]*?)cards? (?:or token )?would be put into (an?|your|an opponent's) graveyard from anywhere/.exec(cl._t);
     if (gx && /exile/.test(cl._t) && !/opponent/.test(gx[3]) && !/this turn/.test(cl._t)) offer("graveyard_exiler", { only: gx[2].trim() || undefined }, cl);
   });
   F.all("copy_spell").forEach(e => { offer("copies_spells", { repeat: e.cl.repeat }, e.cl); tie(offers, offers.length - 1, e.cl, e); });
   F.all("tap_down").forEach(e => { offer("tempo", { stun: e.stun, repeat: e.cl.repeat }, e.cl); tie(offers, offers.length - 1, e.cl, e); });
 
   // ---------------- wants ----------------
-  const payoff = cl => { const e = F.fx.filter(x => x.cl === cl || (x.cl.modeOf === cl.abIndex && x.cl.kind === "mode")).filter(x => !x.gift && strongEffect(F, x))[0]; return e ? EFFECT_WORDS[e.k] : null; };
-  const strongCl = cl => F.fx.some(e => (e.cl === cl || e.cl.modeOf === cl.abIndex || (e.cl.abIndex === cl.abIndex && (e.cl.face || "") === (cl.face || ""))) && !e.gift && (strongEffect(F, e) || e.k === "surveil" || e.k === "life" || e.k === "loot" || e.k === "scry" || (e.k === "counter" && !e.opp)));
+  const payoff = cl => { const l = F.fx.filter(x => x.cl === cl || (x.cl.modeOf === cl.abIndex && x.cl.kind === "mode") || cl._prepares && x.cl._prep).filter(x => !x.gift && strongEffect(F, x)), e = l.find(x => !dear(x)) || l[0]; return e ? EFFECT_WORDS[e.k] : null; };
+  const strongCl = cl => F.fx.some(e => (e.cl === cl || e.cl.modeOf === cl.abIndex || cl._prepares && e.cl._prep || (e.cl.abIndex === cl.abIndex && (e.cl.face || "") === (cl.face || ""))) && !e.gift && (strongEffect(F, e) || e.k === "surveil" || e.k === "life" || e.k === "loot" || e.k === "scry" || (e.k === "counter" && !e.opp)));
+  if (F.prep) { const e = F.fx.find(x => x.cl._prep && !x.gift && strongEffect(F, x)) || F.fx.find(x => x.cl._prep && !x.gift); want("prepared", { weight: 2, effect: e && SMALL_WORDS[e.k] || "its spell again" }, F.prep.line); }   // another card may prepare it as well
   if (F.hasKw("prowess")) want("noncreature_spell", { weight: 3, effect: "+1/+1 for the turn", window: "instant_any" }, F.cl.find(cl => /prowess/.test(cl._t)));
   F.cl.forEach(cl => {
-    const k = cl._cost || {}, mv = k.mv || 0, t = cl._t, tr = cl._trig;
     if (cl.kind === "mode" || cl.kind === "extra_cost") return;
+    const k = cl._cost || {}, mv = k.mv || 0, t = cl._t, tr = cl._trig, onlyIf = cl._cond || (cl.limitsAndTiming || {}).text ? t + " " + cl._cond + " " + ((cl.limitsAndTiming || {}).text || "") : t;
     const pay = payoff(cl);
     // Mana sinks, with the window in which the mana can be spent. Every activated ability with a mana cost is one, whatever zone it works from (rule 602.1). Equip is asked about through the
     // creature it needs, and turning a card face up is no ability at all (rule 116.2b). A sink that nobody makes mana for, such as a landcycling, a {1} once a turn or a mana ability that costs mana
@@ -1591,25 +1737,26 @@ function signalsOf(c, F, tier, B, front) {
       const parts = F.cl.filter(x => x === cl || x._parent === cl || x._head === cl), fxHere = F.fx.filter(e => parts.indexOf(e.cl) >= 0), manaOnly = fxHere.length && fxHere.every(e => e.k === "mana"), faceUp = /turn face up/.test((cl.limitsAndTiming || {}).text || ""), colored = pipOptions(k.mana), says = parts.map(x => x._t).join(" "),
         useful = e => strongEffect(F, e) || e.k === "pump" || e.k === "counter" || e.k === "loot" || e.k === "surveil" || e.k === "life", first = fxHere.find(useful) || fxHere[0], cycles = /^((?:basic )?(?:land|[a-z]+)?cycling)\b/i.exec(cl.effectRightOfColon || ""),
         real = mv >= 1 && !manaOnly && !cl._typecycling && (mv >= 2 || cl.repeat === "repeatable") && (fxHere.some(useful) || /^level/.test(t)) && !(fxHere.length && fxHere.every(e => e.k === "grant" && e.to === "self")), makes = fxHere.some(e => e.k === "mana" && !e.granted) && !/\btarget\b/.test(says);
-      if (real || !faceUp) want("mana_sink", { amount: mv, generic: mv - colored.length, colors: uniq([].concat.apply([], colored)), window: cl._sorcery || /^level/.test(t) ? "main_only" : "instant_or_combat", once: cl.repeat === "once_ever" || cl.repeat === "one_shot", tap: !!k.tapSelf, effect: pay || (/^level/.test(t) ? "levels up" : cl._typecycling ? "finds " + (/^(?:basic land|Plains|Island|Swamp|Mountain|Forest)$/.test(cl._typecycling) ? "a land" : an2(cl._typecycling)) : first && SMALL_WORDS[first.k] || "another use"), weight: !real ? 1 : cl.repeat === "once_ever" ? 3 : 2,
+      if (real || !faceUp) want("mana_sink", { amount: mv, generic: mv - colored.length, colors: uniq([].concat.apply([], colored)), hybrid: colored.some(p => p.length > 1) || undefined, window: cl._sorcery || /^level/.test(t) ? "main_only" : "instant_or_combat", once: cl.repeat === "once_ever" || cl.repeat === "one_shot", tap: !!k.tapSelf, effect: pay || (/^level/.test(t) ? "levels up" : cl._typecycling ? "finds " + (/^(?:basic land|Plains|Island|Swamp|Mountain|Forest)$/.test(cl._typecycling) ? "a land" : an2(cl._typecycling)) : first && SMALL_WORDS[first.k] || "another use"), weight: !real ? 1 : cl.repeat === "once_ever" ? 3 : 2,
         exhaust: cl.limitsAndTiming && cl.limitsAndTiming.onceEver ? cl.limitsAndTiming.onceEver : undefined, special: faceUp || undefined, x: k.x || undefined, zone: cl.worksFrom === "hand" || cl.worksFrom === "graveyard" ? cl.worksFrom : undefined, called: cycles ? cycles[1].toLowerCase() : undefined, manaAbility: makes || undefined, onlyFor: real ? undefined : "ability_mana" }, cl);   // a mana ability makes mana and has no target (rule 605.1a)
     }
-    const craft = cl.kind === "static" && /^craft with [^{]*((?:\{[^}]+\})+)\.?$/.exec(t);   // craft is an activated ability as well (rule 702.167a)
+    const craft = cl.kind === "static" && t.indexOf("craft with ") === 0 && /^craft with [^{]*((?:\{[^}]+\})+)\.?$/.exec(t);   // craft is an activated ability as well (rule 702.167a)
     if (craft) { const cost = craft[1].toUpperCase(), colored = pipOptions(cost), n = manaOf(cost); want("mana_sink", { amount: n, generic: n - colored.length, colors: uniq([].concat.apply([], colored)), window: "main_only", once: true, effect: "turns it over", weight: 1, called: "craft", onlyFor: "ability_mana" }, cl); }
-    const pm = /you may pay ((?:\{[^}]+\})+)/.exec(t);
-    if (pm && tr) want("mana_sink", { amount: manaOf(pm[1].toUpperCase()), generic: manaOf(pm[1].toUpperCase()) - pipOptions(pm[1].toUpperCase()).length, colors: uniq([].concat.apply([], pipOptions(pm[1].toUpperCase()))), window: tr.fams.some(f => ["attacks", "attacks_self", "damage_player", "combat_begin"].indexOf(f) >= 0) ? "combat" : tr.fams.every(f => ["main", "upkeep", "end_step", "landfall", "draw", "enters_self"].indexOf(f) >= 0) ? "main_only" : "instant_or_combat", perTrigger: true, effect: pay || "an extra effect", weight: 2 }, cl);
-    const gq = F.fx.find(e => e.cl.abIndex === cl.abIndex && e.granted && e.granted.trig && e.granted.trig.fams.indexOf("damage_player") >= 0);
+    const pays = t.indexOf("you may pay {") >= 0, pm = pays && /you may pay ((?:\{[^}]+\})+)/.exec(t), early = !!pm && !!tr && tr.fams.every(f => f === "combat_begin" || f === "main" || f === "upkeep") && !/\b(?:second|each|postcombat) (?:of your )?main/.test(tr.w);   // such a trigger resolves before attackers are declared (rules 507.1 and 508.1m)
+    if (pm && tr) want("mana_sink", { amount: manaOf(pm[1].toUpperCase()), generic: manaOf(pm[1].toUpperCase()) - pipOptions(pm[1].toUpperCase()).length, colors: uniq([].concat.apply([], pipOptions(pm[1].toUpperCase()))), window: tr.fams.some(f => ["attacks", "attacks_self", "damage_player", "combat_begin"].indexOf(f) >= 0) ? "combat" : tr.fams.every(f => ["main", "upkeep", "end_step", "landfall", "draw", "enters_self"].indexOf(f) >= 0) ? "main_only" : "instant_or_combat", perTrigger: true, beforeAttack: early || undefined, effect: pay || "an extra effect", weight: 2 }, cl);
+    const gq = pays && F.fx.find(e => e.cl.abIndex === cl.abIndex && e.granted && e.granted.trig && e.granted.trig.fams.indexOf("damage_player") >= 0);
     const asked = gq && /you may pay ((?:\{[^}]+\})+)/.exec(t); if (asked) { const cost = asked[1].toUpperCase(), colored = pipOptions(cost); want("mana_sink", { amount: manaOf(cost), generic: manaOf(cost) - colored.length, colors: uniq([].concat.apply([], colored)), window: "combat", perTrigger: true, effect: EFFECT_WORDS[gq.k], weight: 2 }, cl); }
     // triggers that listen for your other cards
     if (tr && !tr.oneShot && (strongCl(cl) || F.modal.indexOf(cl) >= 0 || F.any("counter_mult", e => e.cl === cl) || /without paying|play|untap|becomes/.test(t))) {
       const w = tr.w, base = { effect: pay || "a bonus", weight: pay ? 3 : 1, oncePerTurn: cl.repeat === "once_per_turn" }, f = tr.fams, has = x => f.indexOf(x) >= 0;
       if (has("cast")) {
         const min = /mana value (\d+) or greater/.exec(w) || /(?:at least|if) (four|five|six|seven|eight|\d+) (?:or more )?mana was spent/.exec(w + " " + cl._cond) || /(\d+|four|five|six|seven|eight) or more mana/.exec(w + " " + cl._cond);
-        const o = Object.assign({}, base, { minManaSpent: min ? num(min[1]) : undefined, mustSpendMore: /amount of mana you spent is greater/.test(cl._cond) || undefined }, spellLimits(w, cl._cond || ""));
+        const o = Object.assign({}, base, { minManaSpent: min ? num(min[1]) : undefined, spent: min && min[0].indexOf("mana value") < 0 || undefined, mustSpendMore: /amount of mana you spent is greater/.test(cl._cond) || undefined }, spellLimits(w, cl._cond || ""));
+        const costly = (kind, o) => { const e = F.fx.find(x => x.cl === cl && !x.gift && dear(x) && strongEffect(F, x) && EFFECT_WORDS[x.k] !== o.effect); if (e) want(kind, { effect: EFFECT_WORDS[e.k], weight: 3, minManaSpent: e.within.mvMin, spent: true, beside: true }, cl); };   // beside: cheap spells set off the rest of the same trigger
         // "whenever a player casts ..., they lose 2 life" hits you as well: that is no reason to cast more spells
         if (/^(?:a|any|each) player casts/.test(w) && /damage to (?:that player|them)\b|\bthey lose|that player (?:loses|discards|sacrifices)/.test(t)) offer("spell_tax", { spells: /noncreature/.test(w) ? "noncreature" : "any", offTurn: o.opponentsTurn, cheated: /less than its mana value/.test(cl._cond || "") }, cl);
-        else if (/noncreature/.test(w)) want("noncreature_spell", o, cl);
-        else if (/instant (or|and) sorcery|instant, sorcery/.test(w) || /first instant spell, the first sorcery spell/.test(cl._cond || "")) want("instant_or_sorcery", o, cl);
+        else if (/noncreature/.test(w)) { want("noncreature_spell", o, cl); costly("noncreature_spell", o); }
+        else if (/instant (or|and) sorcery|instant, sorcery/.test(w) || /first instant spell, the first sorcery spell/.test(cl._cond || "")) { want("instant_or_sorcery", o, cl); costly("instant_or_sorcery", o); }
         else if (/creature spell/.test(w) && uniq(w.split(/[\s,]+/).map(subtypeOf).filter(Boolean)).length) want("subtype_bodies", Object.assign(o, { sub: uniq(w.split(/[\s,]+/).map(subtypeOf).filter(Boolean)), onCast: true }), cl);
         else if (/creature (or [a-z]+ )?spell/.test(w) || /creature or spacecraft/.test(w)) want("creature_spell", Object.assign(o, { also: subtypeOf((/creature or ([a-z]+) spell/.exec(w) || [])[1] || "") || undefined }), cl);
         else if (/artifact spell/.test(w)) want("artifact_enters", Object.assign(o, { onCast: true }), cl);
@@ -1622,7 +1769,7 @@ function signalsOf(c, F, tier, B, front) {
       if ((has("enters") || (has("enters_self") && /or another/.test(w))) && /from (a|your) graveyard/.test(w + " " + cl._cond + " " + (/^if [^,]*/.exec(t) || [""])[0])) want("recursion_enters", base, cl);
       else if (has("enters") || (has("enters_self") && /or another/.test(w))) {
         const ft = readFilter(w), o = Object.assign({}, base, { nontoken: ft.nontoken, powerMax: ft.powerMax, powerMin: ft.powerMin, kw: ft.kw, mvMax: ft.mvMax, mvMin: ft.mvMin,
-          faceDown: /face-down/.test(w) || undefined, bigger: /greater (?:power or toughness )?than (?:~|this creature)|greater than (?:~|this creature)'s/.test(cl._cond || "") || undefined, wide: /toughness greater than its power/.test(w) || undefined, mustCast: /^you cast it/.test(cl._cond || "") || undefined, fromExile: /from exile/.test(w + " " + cl._cond) || undefined });
+          faceDown: /face-down/.test(w) || undefined, bigger: /greater (?:power or toughness )?than (?:~|this creature)|greater than (?:~|this creature)'s/.test(cl._cond || "") || undefined, wide: /toughness greater than its power/.test(w) || undefined, mustCast: /^you cast it/.test(cl._cond || "") || undefined, uncast: UNCAST.test(cl._cond || "") || undefined, fromExile: /from exile/.test(w + " " + cl._cond) || undefined });
         if (ft.sub && !ft.either) want("subtype_bodies", Object.assign(o, { sub: ft.sub, onEnter: true }), cl);
         else if (ft.token) want("token_enters", o, cl);
         else if (ft.types && ft.types.indexOf("artifact") >= 0 && ft.types.length === 1) want("artifact_enters", o, cl);
@@ -1639,24 +1786,28 @@ function signalsOf(c, F, tier, B, front) {
       if (has("leaves_graveyard")) want("leaves_graveyard", Object.assign({}, base, { only: ((/^(?:one or more|an?) ((?:artifact|creature|land|enchantment|instant|sorcery|permanent)(?:,? (?:and\/or|and|or) (?:artifact|creature|land|enchantment|instant|sorcery|permanent))*) cards? leaves?\b/.exec(w) || [])[1] || "").match(/[a-z]{4,}/g) || undefined }), cl);
       if (has("to_graveyard")) want("permanents_to_graveyard", base, cl);
       if (has("bounced")) want("bounced_permanent", base, cl);
-      if (has("target")) want("targeted_by_you", Object.assign({}, base, { ifYours: !/opponent controls/.test(w) }), cl);
+      if (has("target") && !tr.theirCall) want("targeted_by_you", Object.assign({}, base, { ifYours: !/opponent controls/.test(w) }), cl);
       if (has("exhaust")) want("exhaust_activation", base, cl);
       if (has("attacks") || has("attacks_self")) want("attackers", Object.assign({}, base, { self: has("attacks_self") || undefined, power: /total power (\d+) or greater/.test(w) ? +RegExp.$1 : undefined, group: /^(one or more|an?other|a|two or more|three or more) /.test(w) ? readFilter(w) : undefined }), cl);
       if (has("damage_player")) want("connect", Object.assign({}, base, { self: tr.self || undefined, group: !tr.self ? readFilter(w) : undefined }), cl);
       if (has("crewed")) want("tappers", Object.assign({}, base, { form: "crew or saddle" }), cl);
       if (has("scry")) want("scry_or_surveil", base, cl);
     }
-    if (/dilemmas? you've faced|you (?:have |'ve )?faced (?:a|an?other|one or more|two or more) dilemma/.test(t + " " + cl._cond)) want("modal_choice", { effect: pay || "a bonus", weight: /for each dilemma/.test(t) ? 3 : 2, perEach: /for each dilemma/.test(t) || undefined, window: cl.window }, cl);
-    if (/returned to your hand from the battlefield this turn/.test(cl._cond + t)) want("bounced_permanent", { effect: pay || "a bonus", weight: 2 }, cl);
+    if (onlyIf.indexOf("dilemma") >= 0 && /dilemmas? you've faced|you (?:have |'ve )?faced (?:a|an?other|one or more|two or more) dilemma/.test(t + " " + cl._cond)) want("modal_choice", { effect: pay || "a bonus", weight: /for each dilemma/.test(t) ? 3 : 2, perEach: /for each dilemma/.test(t) || undefined, window: cl.window }, cl);
+    // "Activate only if you've cast an instant or sorcery spell this turn", "at the beginning of combat, if you've cast a noncreature spell this turn": one such spell a turn switches it on
+    const due = onlyIf.indexOf(" cast ") >= 0 && CAST_TODAY.exec(t + " " + (cl._cond || "") + " " + ((cl.limitsAndTiming || {}).text || "").toLowerCase()); if (due && !(tr && tr.fams.indexOf("cast") >= 0)) want(due[1] === "noncreature" ? "noncreature_spell" : "instant_or_sorcery", { effect: pay || EFFECT_WORDS[(F.fx.find(e => e.cl === cl) || {}).k] || "its effect", weight: 2, unlocks: true }, cl);
+    // "At the beginning of your end step, if a card left your graveyard this turn, draw a card": one card that leaves switches it on, and "three or more" asks for that many
+    const left = onlyIf.indexOf("left your graveyard this turn") >= 0 && LEFT_TODAY.exec(t + " " + (cl._cond || "") + " " + ((cl.limitsAndTiming || {}).text || "").toLowerCase()); if (left) want("leaves_graveyard", { effect: pay || (F.fx.some(e => e.cl === cl && e.k === "cheaper" && e.self) ? "a lower price" : "its effect"), weight: pay ? 2 : 1, unlocks: true, n: num(left[1]) || undefined }, cl);
+    if (onlyIf.indexOf("returned to your hand from the battlefield this turn") >= 0) want("bounced_permanent", { effect: pay || "a bonus", weight: 2 }, cl);
     // costs and counts that ask for bodies
     if (t === "station") want("tappers", { form: "station", threshold: F.stationMax, first: F.stationMin < F.stationMax ? F.stationMin : undefined, power: "as much as possible", weight: 3 }, cl);
     else if (k.crew || k.saddle) want("tappers", { form: k.crew ? "crew" : "saddle", power: k.crew || k.saddle, weight: 2 }, cl);
     else if (k.tapOthers) want("tappers", { form: "tap_n", n: k.tapOthers.n, filter: k.tapOthers.what, weight: k.tapOthers.n >= 5 ? 3 : 2, effect: pay }, cl);
-    const cnt = /(?:number of|for each) (other )?([a-z' -]+?) (?:creatures? )?you control(?! named)/.exec(t);
-    if (cnt) { const ft = readFilter(cnt[2] + " "); if (/creature types among/.test(t)) { /* federation, below */ } else if (ft.sub) want("subtype_bodies", { sub: ft.sub, counts: true, base: /\badditional\b|\b(?:one|two|three|\d+) plus the number\b/.test(t) || undefined, weight: 3, effect: pay || "its size" }, cl); else if (/artifact/.test(cnt[2])) want("artifact_bodies", { counts: true, creature: /creature/.test(cnt[0]), weight: 3, effect: pay || "its size" }, cl); else if (/^creatures?$/.test(cnt[2].trim())) want("creature_bodies", { counts: true, weight: 2, effect: pay || "its size" }, cl); else if (/enchantment/.test(cnt[2])) want("enchantment_enters", { counts: true, weight: 2 }, cl); }
-    const th = !/sacrifice ~/.test(t) && (pay || !/\bsacrifice it\b/.test(t + " " + cl._cond)) && /(?:if|has|have) [^.]*?(two|three|four|five|six|seven|ten|twelve|twenty) or more ([a-z]+) counters on (?:it|~|him|her)/.exec(t + " " + cl._cond); if (th && KEYWORD_COUNTERS.indexOf(th[2]) < 0) want("counter_threshold", { counter: th[2], n: num(th[1]), weight: 3, effect: pay || "its next level" }, cl);
-    if (/creature types among non-borg creatures you control/.test(t)) want("creature_types", { weight: 3, effect: pay || "a bigger effect" }, cl);
-    if (/differently named lands/.test(t + " " + cl._cond + " " + ((cl.limitsAndTiming || {}).text || ""))) want("land_names", { weight: 3, effect: pay || "a bigger effect", threshold: /(five|six|seven) or more differently/.test(t + " " + cl._cond + " " + ((cl.limitsAndTiming || {}).text || "")) ? num(RegExp.$1) : undefined }, cl);
+    const cnt = t.indexOf(" you control") >= 0 && (t.indexOf("number of") >= 0 || t.indexOf("for each") >= 0) && /(?:number of|for each) (other )?([a-z' -]+?) (?:creatures? )?you control(?! named)/.exec(t);
+    if (cnt) { const ft = readFilter(cnt[2] + " "), first = F.fx.find(x => x.cl === cl && !x.gift && strongEffect(F, x)), grows = first && first.k === "token_art" && typeof first.n === "number" && F.fx.find(x => x.cl === cl && !x.gift && x.scaling && strongEffect(F, x)), pay = grows ? EFFECT_WORDS[grows.k] : payoff(cl); if (/creature types among/.test(t)) { /* federation, below */ } else if (ft.sub) want("subtype_bodies", { sub: ft.sub, counts: true, base: /\badditional\b|\b(?:one|two|three|\d+) plus the number\b/.test(t) || undefined, weight: 3, effect: pay || "its size" }, cl); else if (/artifact/.test(cnt[2])) want("artifact_bodies", { counts: true, creature: /creature/.test(cnt[0]), weight: 3, effect: pay || "its size" }, cl); else if (/^creatures?$/.test(cnt[2].trim())) { const b = BEARERS.exec(t.slice(cnt.index)); if (b) want("counters_placed", { counter: b[1] || "any", on: "your creatures", weight: 2, effect: pay || "more size" }, cl); else want("creature_bodies", { counts: true, weight: 2, effect: pay || "its size" }, cl); } else if (/enchantment/.test(cnt[2])) want("enchantment_enters", { counts: true, weight: 2 }, cl); }
+    const th = onlyIf.indexOf(" counters on ") >= 0 && !/sacrifice ~/.test(t) && (pay || !/\bsacrifice it\b/.test(t + " " + cl._cond)) && /(?:if|has|have) [^.]*?(two|three|four|five|six|seven|ten|twelve|twenty) or more ([a-z]+) counters on (?:it|~|him|her)/.exec(t + " " + cl._cond); if (th && KEYWORD_COUNTERS.indexOf(th[2]) < 0) want("counter_threshold", { counter: th[2], n: num(th[1]), weight: 3, effect: pay || "its next level" }, cl);
+    if (t.indexOf("creature types among non-borg creatures you control") >= 0) want("creature_types", { weight: 3, effect: pay || "a bigger effect" }, cl);
+    if (onlyIf.indexOf("differently named lands") >= 0) want("land_names", { weight: 3, effect: pay || "a bigger effect", threshold: /(five|six|seven) or more differently/.test(t + " " + cl._cond + " " + ((cl.limitsAndTiming || {}).text || "")) ? num(RegExp.$1) : undefined }, cl);
     // costs that eat cards
     if (k.discard && /named/.test(k.discard.what)) { /* only its own namesake will do */ }
     else if (k.discard || /^as an additional cost to cast this spell, (you may )?discard/.test(t) || (k.orElse && k.orElse.discard) || /^equip—discard a card/.test(t)) want("discard_fodder", { weight: cl.repeat === "repeatable" && !mv ? 3 : 2, n: k.discard ? k.discard.n : 1, repeat: /^equip/.test(t) ? "repeatable" : cl.repeat, free: !mv || /^equip/.test(t), window: cl.window, effect: pay || (/^equip/.test(t) ? "a free equip" : "its effect"), land: /^land card/.test(k.discard ? k.discard.what : "") || undefined, only: (/^(artifact|creature|enchantment) card/.exec(k.discard ? k.discard.what : "") || [])[1], legendary: /legendary/.test(k.discard ? k.discard.what : "") || undefined }, cl);
@@ -1676,12 +1827,17 @@ function signalsOf(c, F, tier, B, front) {
     else if (ft.types && ft.types.indexOf("artifact") >= 0) want("artifact_bodies", { creature: ft.types.indexOf("creature") >= 0, weight: 3, effect: EFFECT_WORDS[e.k] || "a bonus", lord: true, attack: e.granted && e.granted.trig ? true : undefined }, e.cl);
     else if (ft.legendary) want("legendary_bodies", { weight: 2, effect: EFFECT_WORDS[e.k] || "a bonus", lord: true }, e.cl);
     else if (ft.token) want("token_enters", { weight: 2, effect: EFFECT_WORDS[e.k] || "a bonus", lord: true }, e.cl);
+    else if (ft.types && ft.types.indexOf("creature") >= 0 && ft.withCounter && !ft.kw && !ft.nontoken) {   // "Creatures you control with +1/+1 counters on them have trample": a plain body gets nothing, so it asks for counters
+      if (F.any("counter_mult") || wants.some(w => w.kind === "counters_placed" && w.src === e.cl.abIndex)) return; const b = BEARERS.exec(e.cl._t), kws = uniq(F.fx.filter(x => x.cl === e.cl && x.k === "grant").map(x => x.kw)).filter(w => /^[a-z ]+$/.test(w));
+      want("counters_placed", { counter: b && b[1] || "any", on: "your creatures", weight: 1, lord: true, effect: "one more creature " + (kws.length ? "with " + kws.join(" and ") : "that gets its bonus") }, e.cl);
+    }
     else if (ft.types && ft.types.indexOf("creature") >= 0 && !ft.kw && !ft.nontoken) want("creature_bodies", { weight: 2, effect: EFFECT_WORDS[e.k] || "a bonus", lord: true, other: ft.other }, e.cl);
   });
   if (F.any("counter_mult")) { const e = F.all("counter_mult")[0]; want("counters_placed", { counter: e.kind, on: e.on === "creature" ? "your creatures" : e.on === "artifact" ? "your artifacts" : "your permanents", weight: 3, effect: e.factor > 1 ? "twice as many" : "one extra each time", afterTap: !!(e.cl._trig && e.cl._trig.fams.indexOf("tapped_self") >= 0) }, e.cl); }
   if (F.any("double_counters", e => isRep(e))) want("counters_placed", { counter: "+1/+1", on: F.all("double_counters")[0].on === "self" ? "itself" : "your creatures", weight: 2, effect: "more to double" }, F.all("double_counters")[0].cl);
   if (F.any("token_mult")) want("tokens_made", { weight: 3, effect: "more tokens" }, F.all("token_mult")[0].cl);
-  if (F.any("reanimate") || F.any("copy_from_gy")) want("graveyard_fuel", { only: graveKind(F.all("reanimate")[0] || F.all("copy_from_gy")[0]), mvMax: graveLimit(F.all("reanimate")[0] || F.all("copy_from_gy")[0]), weight: 3, what: F.any("copy_from_gy") ? "a big creature" : "a strong permanent", effect: F.any("copy_from_gy") ? "a copy of it" : "bringing it back" }, (F.all("reanimate")[0] || F.all("copy_from_gy")[0]).cl);
+  // gate: the trigger or the cost that has to come first. "Whenever an enchantment you control enters ..., put a creature card from a graveyard onto the battlefield" needs the enchantment as well as the card
+  if (F.any("reanimate") || F.any("copy_from_gy")) { const e = F.all("reanimate")[0] || F.all("copy_from_gy")[0], g = gateOf(e.cl, e), fuel = want("graveyard_fuel", { only: graveKind(F.all("reanimate")[0] || F.all("copy_from_gy")[0]), mvMax: graveLimit(F.all("reanimate")[0] || F.all("copy_from_gy")[0]), weight: 3, what: F.any("copy_from_gy") ? "a big creature" : "a strong permanent", effect: F.any("copy_from_gy") ? "a copy of it" : "bringing it back" }, e.cl); if (g && !g.self) fuel.gate = g; }
   if (F.drawback && F.shed) want("counters_removed", { counter: "-1/-1", n: amount(F.drawback.n), weight: 3, effect: "its full size" }, F.drawback.cl);
   F.all("free_cast", e => e.many && isRep(e)).forEach(e => want("free_spells", { weight: 2, mvMax: /mana value less than or equal to the number of ([a-z]+) you control/.test(e.cl._t) ? "the number of " + titleCase(RegExp.$1) + " you control" : undefined, sub: /number of ([a-z]+) you control/.test(e.cl._t) ? subtypeOf(RegExp.$1) || undefined : undefined }, e.cl));
   F.all("cheat", e => isRep(e) && e.from === "library" && e.what && !/^put|^you may/.test(e.what)).forEach(e => want("big_target", { filter: e.filter, counters: /with ([a-z]+) charge counters/.test(e.cl._t) ? num(RegExp.$1) : undefined, weight: 2, effect: "put straight into play" }, e.cl));
@@ -1697,11 +1853,13 @@ function signalsOf(c, F, tier, B, front) {
   const bringsIt = g => !g.theirs && !g.nontoken && !/^(?:cast|graveyard|hand)$/.test(g.on) && (g.sub ? g.sub.some(x => (brought[x] || new RegExp("\\b" + x.toLowerCase() + "\\b")).test(made)) : g.types && !g.token ? g.types.some(x => brought[x] && brought[x].test(made)) : !!g.token) && !offers.some(o => o.kind === "tokens" && (g.sub ? (o.sub || []).some(x => g.sub.indexOf(x) >= 0) : g.types ? g.types.some(x => o.types.indexOf(x) >= 0) : true));
   if (made) offers.forEach(o => { if (o.gate && !o.gate.self && bringsIt(o.gate)) o.gate = Object.assign({}, o.gate, { self: true }); });
 
+  // a trigger that only prepares the creature again: what it brings costs mana each time, so from two mana on it is a weaker reason to feed it
+  if (F.prep && F.prep.again && F.prep.mv >= 2) wants.forEach(w => { if (w.src === F.prep.again.abIndex && !w.face && w.weight === 3) w.weight = 2; });
   // Feeding an ability pays only when the rest of it works too.  reach: the special kind of card that everything it does goes to ("{3}: put a +1/+1 counter on
   // target Goblin").  gate: what it takes besides this fuel ("whenever you cast an instant or sorcery spell, you may sacrifice an artifact. If you do, copy it").
   const alike = l => l.length && l.every(g => g && JSON.stringify(g) === JSON.stringify(l[0])) ? l[0] : undefined;
   wants.forEach(w => {
-    if (!w.src || ABOUT[w.kind]) return; const same = o => o.src === w.src && (o.face || "") === (w.face || ""), does = offers.filter(o => same(o) && !BESIDE[o.kind]), outlets = offers.some(o => same(o) && BESIDE[o.kind] && o.kind !== "enters_value"), cl = F.cl.find(x => x.abIndex === w.src && (x.face || "") === (w.face || "")); if (!does.length || !cl) return;
+    if (!w.src || ABOUT[w.kind] && !F.cl.some(x => x._max && x.abIndex === w.src)) return; const same = o => o.src === w.src && (o.face || "") === (w.face || ""), does = offers.filter(o => same(o) && !BESIDE[o.kind]), outlets = offers.some(o => same(o) && BESIDE[o.kind] && o.kind !== "enters_value"), cl = F.cl.find(x => x.abIndex === w.src && (x.face || "") === (w.face || "")); if (!does.length || !cl) return;
     const reach = outlets ? undefined : alike(does.map(o => AT[o.kind] && /^(?:team|target|that)/.test(o[AT[o.kind]] || "") ? MATCH.util.specialGroup(o.filter, o[AT[o.kind]] === "team") : null)); if (reach) w.reach = reach;
     const byTrigger = cl._trig && triggerGate(cl._trig.w), whole = costGate(cl._cost, cl._costSays) || conditionGate(cl._cond) || /^(?:if|when|you may|each|planeswalkers you control|creature tokens you control|artifact creatures you control) /.test(cl._t), gate = whole && alike(does.map(o => o.gate && (byTrigger ? (o.gate.also || [])[0] : o.gate))); if (gate) w.gate = gate;
   });
@@ -1713,14 +1871,15 @@ function signalsOf(c, F, tier, B, front) {
   const engines = [];
   const eng = (id, why) => { if (!engines.some(x => x.id === id)) engines.push({ id: id, weight: why }); };
   wants.forEach(w => {
-    const id = w.kind === "creature_dies" && w.what !== "creature" ? w.what + "s_leaving" : w.kind === "creature_enters" && w.fromExile ? "casting_from_exile" : ENGINE_OF[w.kind]; if (!id || w.theirs) return;
+    const id = w.kind === "creature_dies" && w.what !== "creature" ? w.what + "s_leaving" : w.kind === "creature_enters" && w.fromExile ? "casting_from_exile" : ENGINE_OF[w.kind]; if (!id || w.theirs || w.uncast) return;
     if (w.minManaSpent >= 4) { eng("expensive_spells", 3); return; }
     if (w.kind === "any_spell") {                                  // only a payoff that counts every spell runs on "many spells"
       const own = w.zone ? "casting_from_exile" : w.expend ? "spending_mana" : w.opponentsTurn ? "spells_on_their_turn" : w.modal ? "modal_choices" : w.aimsAt === "yours" ? "targeting_your_own" : w.legend ? "legendary_spells" : null;
       if (own) { eng(own, Math.max(1, w.weight || 1)); return; }
       if (w.special || w.ofColors || w.multicolor || w.colorless || w.hasX || w.outlaw || w.treasure || w.aimsAt || w.whileAttacking || w.nth === 1) return;
     }
-    if (w.mustSpendMore || w.kind === "targeted_by_you" && !w.ifYours) return;   // "a spell or ability an opponent controls": your own tricks don't count
+    if (w.mustSpendMore || w.kind === "targeted_by_you" && !w.ifYours || w.kind === "counters_placed" && w.lord) return;   // trample for whoever has a counter is a bonus, and no engine that runs on counters
+      // "a spell or ability an opponent controls": your own tricks don't count
     eng(id, Math.max(1, w.weight || 1));
   });
   wants.forEach(w => { if (w.kind === "subtype_bodies") (w.sub || []).forEach(s => eng("tribe:" + s, 3)); if (w.kind === "tappers" && w.filter && w.filter.sub) w.filter.sub.forEach(s => eng("tribe:" + s, 2)); });
@@ -1759,7 +1918,7 @@ const LANE_TITLES = { station_spacecraft: "Man the Station", tap_matters: "Becom
 
 function codexLanes(c, F, S, tier) {
   const L = [], hero = tier >= 2, add = (id, seat) => L.push({ laneId: id, seat: seat });
-  const NONE = [], oI = {}, wI = {}; S.offers.forEach(x => { (oI[x.kind] = oI[x.kind] || []).push(x); }); S.wants.forEach(x => { (wI[x.kind] = wI[x.kind] || []).push(x); });
+  const NONE = [], oI = Object.create(null), wI = Object.create(null); S.offers.forEach(x => { (oI[x.kind] = oI[x.kind] || []).push(x); }); S.wants.forEach(x => { (wI[x.kind] = wI[x.kind] || []).push(x); });
   const O = k => oI[k] || NONE, W = k => wI[k] || NONE;
   // a Spacecraft that repeats value is a centerpiece; one with a single enters bonus is a late finisher
   if (F.station && F.craft) add("station_spacecraft", hero ? "hero" : "finisher");
@@ -1773,6 +1932,7 @@ function codexLanes(c, F, S, tier) {
   if (O("mana").some(o => o.window === "combat")) add("combat_mana", hero && O("mana").some(o => o.window === "combat" && o.amount === "X") ? "hero" : "enabler"); else if (W("mana_sink").some(w => w.exhaust && w.window === "instant_or_combat" && F.creature)) add("combat_mana", hero ? "hero" : "enabler");
   if (O("exhaust_support").length) add("exhaust_engines", hero ? "hero" : "amplifier"); else if (W("exhaust_activation").length) add("exhaust_engines", hero ? "hero" : "amplifier"); else if (W("mana_sink").some(w => w.exhaust)) add("exhaust_engines", "enabler");
   if (W("artifact_bodies").some(w => w.creature && w.lord)) add("borg_swarm", hero ? "hero" : "amplifier"); else if (F.creature && F.artifact && c.mv <= 3) add("borg_swarm", "enabler"); else if (O("tokens").some(o => o.types.indexOf("creature") >= 0 && o.types.indexOf("artifact") >= 0)) add("borg_swarm", hero ? "hero" : "enabler");
+  if (W("leaves_graveyard").length) add("graveyard_leaves", hero ? "hero" : F.spell ? "interaction" : "amplifier");   // "Whenever one or more cards leave your graveyard": what you discard and take back pays twice
   if (W("creature_to_pick_up").some(w => !w.attacker)) add("beam_me_up", "enabler"); else if (W("bounced_permanent").length) add("beam_me_up", hero ? "hero" : "amplifier");
   if (O("discard_fodder").some(o => o.n >= 2)) add("discard_engine", "enabler"); else if (O("discard_outlet").some(o => o.repeat === "repeatable" && !o.mana)) add("discard_engine", "enabler"); else if (W("discard_outlet").length) add("discard_engine", hero ? "hero" : "amplifier");
   return L;
@@ -1787,7 +1947,7 @@ function findTribes(items) {
   return T;
 }
 function lanesOf(c, F, S, tier, tags, tribes) {
-  const E = engine(), got = {}, out = [];
+  const E = engine(), got = Object.create(null), out = [];
   const put = (id, seat) => { if (tier <= 1 && seat === "hero") seat = "amplifier"; if (!got[id]) { got[id] = { laneId: id, seat: seat }; out.push(got[id]); } else if (SEAT_RANK[seat] < SEAT_RANK[got[id].seat]) got[id].seat = seat; };
   if (F.land && tier === 0) return [];
   if (F.fx.some(e => e.k === "token" && e.gift) && !F.any("token")) tags = Object.assign({}, tags, { multiToken: false, tokenMaker: false, fodder: false });   // tokens handed to the opponent are not your army
@@ -1815,7 +1975,11 @@ const SPELL_WANTS = ["noncreature_spell", "instant_or_sorcery", "any_spell"];
 // Everything else you can pay for stays in `modes` and is not added:
 //   worksFrom "hand" or "graveyard"   cycling, "discard this card", "exile this card from your graveyard", flashback, beam me up: another way to use the card, no tax on the permanent
 //   replacesCast                      plot, sneak, warp and the like are paid in place of the mana cost
-//   optional                          an ability for {3} or more on a permanent that does its job without it: somewhere to put late mana
+//   optional                          an ability on a permanent that does its job without it: somewhere to put late mana. For {1} and {2} the test is stricter, see aside()
+//   either                            one of several separate abilities. The first one you pay for makes the card work, so only the cheapest counts
+//                                     (an Equipment needs its first equip, so its other abilities are optional)
+//   perTrigger                        "you may pay {1}" while a trigger resolves. It comes up again with every trigger and you may say no, so it is shown and not added
+// The levels of a Class, "if ~ is a Scout, it becomes ..." and a transformation that the best line waits for come one after the other. Those are added up.
 const linesBut = (F, cl) => F.cl.filter(x => x !== cl && x._head !== cl && x._parent !== cl);
 // The line the card is played for stands behind this payment: a later level, the far side of a card that transforms, the infinity ability of a Stone, "as long as he has a conqueror counter"
 function opensBest(F, cl, best) {
@@ -1840,23 +2004,50 @@ function freeLine(F, x, cl) {
   const tr = x._trig && triggerGate(x._trig.w); return !(tr && tr.act === "exhaust" && (cl.limitsAndTiming || {}).onceEver === "exhaust");   // "whenever you activate an exhaust ability": this payment is the one it waits for
 }
 const bestIsFree = (F, cl, best, tier) => tier >= 2 && !!best && best !== cl && best._head !== cl && best._parent !== cl && freeLine(F, best, cl);
-function wholeJob(c, F, cl, best) {
+function wholeJob(c, F, cl, best, strict) {                        // strict: a line that hands out an ability with a price of its own is no free job
   if (F.land && c.sub.some(s => BASIC[s])) return true;             // an Island taps for {U} without saying so
   const open = (best && best.limitsAndTiming || {}).level || 1;     // the level its best line needs is paid for already
   return linesBut(F, cl).some(x => {
-    if (!freeLine(F, x, cl) || (x.limitsAndTiming || {}).level > open) return false; const steady = !!ENGINE_REPEAT[x.repeat], own = F.fx.filter(e => { const at = e.cl._outer || e.cl; return (at === x || at._parent === x || at._head === x) && !e.gift; });
+    if (!freeLine(F, x, cl) || (x.limitsAndTiming || {}).level > open) return false; const steady = !!ENGINE_REPEAT[x.repeat], own = F.fx.filter(e => { const at = e.cl._outer || e.cl; return (at === x || at._parent === x || at._head === x) && !e.gift && !(strict && e.cl._outer && (e.cl._cost || {}).mv); });
     if (x.kind === "static" && LOCKED.test(x._t) || x._trig && (steady ? RISES.test(x._t) : ARRIVES.test(x._t) && !/\bopponents?\b/.test(x._t) && !own.some(e => SWAPS[e.k] && e.n === 1))) return true;
     return own.some(e => e.to !== "attached" && !(e.cl.repeat === "static" && !e.granted && /^(?:self|attached)$/.test(e.to || e.on || "")) && (STANDING[e.k] ? !e.self : SWAPS[e.k] && steady || strongEffect(F, e)));
   });
 }
+// ----- a side ability for {1} or {2} -----
+// Such an ability is often the very thing the card is played for, so it has to pass more than the test for {3} and more.  It is no extra when it is the best line itself, when it is one half of an
+// engine or a level, when it brings about what the best line waits for, or when it puts counters on other permanents turn after turn on a card that has no better line.
+const ownLines = (F, cl) => F.cl.filter(x => x === cl || x._parent === cl || x._head === cl), within = (x, cl) => !!x && (x === cl || x._parent === cl || x._head === cl || !!x._outer && within(x._outer, cl));
+function setsOff(c, F, cl, best) {                                 // "{1}, {T}: Scry 2." beside "Whenever you scry or surveil, ...": the first line works for the second
+  if (!best) return false; const tr = best._trig || { fams: [], w: "" }, fx = F.fx.filter(e => within(e.cl, cl)), t = cl._t; if (tr.fams.indexOf("enters_self") >= 0) return false;
+  if (tr.fams.indexOf("leaves") >= 0 && fx.some(e => e.k === "bounce_own" || e.k === "blink" || e.k === "exile_own") || /\byou don't own\b/.test(tr.w) && /\byou may (?:cast|play) (?:it|that)\b/.test(t) && /\bopponent's\b/.test(t)) return true;
+  const part = Object.assign(Object.create(F), { fx: fx, cl: ownLines(F, cl), modal: [], saga: false, equipment: false, aura: false, hasKw: () => false }), did = deedsOf(c, part, [], [], null) || {}, g = gateOf(best, null);
+  return !!g && [g].concat(g.also || []).some(x => x.act && did[x.act]) || !!did.counters && /\bwith (?:an?|one or more) \+1\/\+1 counters? on (?:it|them)\b/.test(best._t);
+}
+function aside(c, F, cl, best, tier) {
+  if (/^level/.test(cl._t) || within(best, cl) || !best && tier >= 2 || opensBest(F, cl, best) || !(bestIsFree(F, cl, best, tier) || !cashesIn(F, cl) && wholeJob(c, F, cl, best, true))) return false;
+  return !(!best && ENGINE_REPEAT[cl.repeat] && !(cl._cost || {}).sacSelf && F.fx.some(e => within(e.cl, cl) && e.k === "counter" && e.on !== "self" && !e.opp)) && !setsOff(c, F, cl, best);
+}
+// "~ becomes a Kithkin Scout" and then "if ~ is a Scout, it becomes ...": each step needs the one before
+const NEXT_STEP = /^if ~ is an? [a-z' -]+, (?:it|he|she|they) becomes?\b/, ANY_STEP = /^(?:if ~ is an? [a-z' -]+, )?(?:~|it|he|she|they) becomes?\b/;
 // An ability that the card can do without, or one from another zone, is a nuisance at most. What stops a card is the mana that its job asks for on the battlefield
-function easeTax(B, tel) {
-  const at = B.tempoLag.findIndex(x => x.flag === "mana_sink_3plus_tax"), tax = B.tempoLag[at], rows = tax ? (tel.modes || []).filter(m => m.src !== undefined) : [], it = rows.find(m => m.src === tax.src); if (!it || !it.worksFrom && !it.optional && !it.replacesCast) return;
-  const must = rows.filter(m => !m.worksFrom && !m.optional && !m.replacesCast && m.mana >= 3)[0]; if (!must && it.replacesCast) { B.tempoLag.splice(at, 1); return; } if (must) { tax.src = must.src; tax.severity = taxOf(must.mana); tax.note = "Asks for " + must.mana + " more mana on top of its cost."; return; }
+function easeTax(B, tel, best) {
+  const at = B.tempoLag.findIndex(x => x.flag === "mana_sink_3plus_tax"), tax = B.tempoLag[at], rows = tax ? (tel.modes || []).filter(m => m.src !== undefined) : [], it = rows.find(m => m.src === tax.src); if (!it) return;
+  // one of several separate abilities: the card works with the cheapest. A once-only ability keeps its mark, because exhaust support looks for it
+  if (it.either && !it.optional) { const low = Math.min.apply(null, rows.filter(m => m.either).map(m => m.mana)); if (it.mana > low && !it.once && !(best && best.abIndex === it.src)) { tax.severity = 1; tax.note = "One ability asks for " + it.mana + " mana. It is one of several, and the cheapest asks for " + low + "."; } return; }
+  if (!it.worksFrom && !it.optional && !it.replacesCast) return;
+  const must = rows.filter(m => !m.worksFrom && !m.optional && !m.replacesCast && !m.perTrigger && m.mana >= 3)[0]; if (!must && it.replacesCast) { B.tempoLag.splice(at, 1); return; } if (must) { tax.src = must.src; tax.severity = taxOf(must.mana); tax.note = "Asks for " + must.mana + " more mana on top of its cost."; return; }
   tax.severity = 1; tax.note = it.worksFrom ? "Its ability from your " + it.worksFrom + " asks for " + it.mana + " mana." : "One ability asks for " + it.mana + " mana. It is an extra: the card does its job without it.";
 }
+// "Whenever another creature with power 2 or less enters, you may pay {1}. If you do, draw a card."  This is paid as the trigger resolves (rules 603.3 and 608.2) and activates nothing
+// (rule 602.1), so mana that may only be spent on abilities can't pay it. The need itself is the mana_sink with perTrigger in block 5.
+const MAY_PAY = /\byou may (?:[a-z ]+ or )?pay ((?:\{[^}]+\})+)/, WHEN_ASKED = [["enters_self", "as it enters"], ["dies_self", "as it goes to the graveyard"], ["leaves_self", "as it leaves the battlefield"], ["main", "as your first main phase begins"], ["combat_begin", "as combat begins"], ["attacks_self", "when it attacks"], ["end_step", "in the end step"], ["upkeep", "in your upkeep"]];
+function asksFor(cl, S) {
+  const m = cl.kind === "mode" || cl.kind === "extra_cost" || cl._base === "spell" ? null : MAY_PAY.exec(cl._t); if (!m || !cl._trig && !S.wants.some(w => w.kind === "mana_sink" && w.perTrigger && w.src === cl.abIndex && (w.face || "") === (cl.face || ""))) return null;
+  const cost = m[1].toUpperCase(), fams = cl._trig ? cl._trig.fams : [], says = /\bnext end step, you may pay\b/.test(cl._t) ? "in the next end step" : fams.indexOf("enters_self") >= 0 && fams.indexOf("attacks_self") >= 0 ? "as it enters or attacks" : (WHEN_ASKED.find(x => fams.indexOf(x[0]) >= 0) || [])[1], grave = cl.worksFrom === "graveyard" || /\breturn ~ from your graveyard\b/.test(cl._t);
+  return { src: cl.abIndex, label: "you may pay " + (says && !grave ? says : "when it triggers") + (grave ? " (from graveyard)" : cl.face === "back" ? " (back side)" : ""), mana: manaOf(cost), window: cl.window, once: cl.repeat === "one_shot" || undefined, x: cost.indexOf("{X}") >= 0 || undefined, worksFrom: grave ? "graveyard" : undefined, perTrigger: true };
+}
 function telemetryOf(c, F, S, ceiling, lanes) {
-  const modes = [], best = ceiling.cl, sink = cl => !opensBest(F, cl, best) && (bestIsFree(F, cl, best, ceiling.tier) || !cashesIn(F, cl) && wholeJob(c, F, cl, best));
+  const modes = [], steps = [], best = (ceiling.cl || {})._twin || ceiling.cl, climbs = F.cl.some(cl => cl._base === "activated" && NEXT_STEP.test(cl._t)), sink = cl => !opensBest(F, cl, best) && (bestIsFree(F, cl, best, ceiling.tier) || !cashesIn(F, cl) && wholeJob(c, F, cl, best));
   // You pay a disguise cost instead of the mana cost, after {3} for the face-down card (rule 702.168a). Only a card that waits for being turned face up asks for it
   const waits = !F.equipment && F.cl.some(cl => /^~ (?:or another [^,]*?)?is turned face up/.test((cl._trig || {}).w || "") || /^as ~ is turned face up/.test(cl._t));
   F.cl.forEach(cl => {
@@ -1865,11 +2056,20 @@ function telemetryOf(c, F, S, ceiling, lanes) {
     if (cl._alt) { const again = cl._alt.from === "graveyard" || cl._alt.mode === "beam_me_up"; modes.push({ src: cl.abIndex, label: label + (again ? " (from graveyard)" : ""), mana: cl._alt.mv, window: cl.window, worksFrom: again ? "graveyard" : undefined, replacesCast: !again || undefined }); return; }
     if (F.fx.some(e => e.cl === cl) && F.fx.filter(e => e.cl === cl).every(e => e.k === "mana") && k.tapSelf) return;
     if (/^disguise\b/.test(cl._t)) { modes.push({ src: cl.abIndex, label: "disguise (cast face down for 3)", mana: k.mv, window: cl.window, x: k.x || undefined, replacesCast: !waits || k.mv >= 3 && (sink(cl) || ceiling.tier >= 2 && !best) || undefined }); return; }
-    const zone = cl.worksFrom === "hand" || cl.worksFrom === "graveyard" ? cl.worksFrom : undefined, optional = !zone && k.mv >= 3 && label !== "equip" && sink(cl);
+    const zone = cl.worksFrom === "hand" || cl.worksFrom === "graveyard" ? cl.worksFrom : undefined, optional = !zone && label !== "equip" && (k.mv >= 3 ? sink(cl) : aside(c, F, cl, best, ceiling.tier));
+    if (!zone && !optional && (/^level/.test(cl._t) || climbs && ANY_STEP.test(cl._t) || opensBest(F, cl, best) || best === cl && best.face === "back")) steps.push(modes.length);
     modes.push({ src: cl.abIndex, label: label + (zone ? " (from " + zone + ")" : optional ? " (optional)" : ""), mana: k.mv, window: cl.window, once: cl.repeat === "once_ever" || undefined, x: k.x || undefined, worksFrom: zone, optional: optional || undefined });
   });
   if (F.otherHalf) { const door = F.otherHalf.room && F.otherHalf.mv >= 3 && !(ceiling.cl && ceiling.cl.face) && sink({ _t: "" }); modes.push(F.otherHalf.room ? { label: "unlock the other door" + (door ? " (optional)" : ""), mana: F.otherHalf.mv, window: "precombat_main", once: true, optional: door || undefined } : { label: "the other half", mana: F.otherHalf.mv, window: F.otherHalf.instant ? "instant_any" : "precombat_main", replacesCast: true }); }
-  const activation = modes.filter(m => !m.replacesCast && !m.worksFrom && !m.optional).reduce((a, m) => a + m.mana, 0);
+  // a prepared spell is cast for its own cost
+  if (F.prep && F.prep.mv) { const P = F.prep, extra = P.mv >= 3 ? sink(P.line) : aside(c, F, P.line, best, ceiling.tier); modes.push({ src: P.line.abIndex, label: "its prepared spell" + (extra ? " (optional)" : ""), mana: P.mv, window: P.instant ? "instant_any" : "precombat_main", x: P.x, optional: extra || undefined }); }
+  F.cl.forEach(cl => { const m = asksFor(cl, S); if (m) modes.push(m); });
+  // What comes one after the other is added up. Of several separate abilities the cheapest is enough, and beside the steps to the best line the others are extras
+  const due = modes.filter((m, i) => !m.replacesCast && !m.worksFrom && !m.optional && !m.perTrigger && m.src !== undefined && steps.indexOf(i) < 0), worn = due.filter(m => m.label === "equip"), own = due.some(m => m.label !== "equip" && !!best && best.abIndex === m.src);
+  // An Equipment does nothing for anybody before its first equip, unless the line it is played for is an ability of its own
+  if (steps.length || worn.length && !own) due.forEach(m => { if (m.label === "equip") return; m.optional = true; m.label += " (optional)"; });
+  const choice = steps.length ? [] : due.filter(m => !m.optional); if (choice.length > 1) choice.forEach(m => { m.either = true; if (m.label !== "equip") m.label += " (one of " + choice.length + ")"; });
+  const must = modes.filter(m => !m.replacesCast && !m.worksFrom && !m.optional && !m.perTrigger), any = must.filter(m => m.either), activation = must.filter(m => !m.either).reduce((a, m) => a + m.mana, 0) + (any.length ? Math.min.apply(null, any.map(m => m.mana)) : 0);
   // the window in which the card does its main job
   const src = ceiling.src !== undefined ? F.cl.find(cl => cl.abIndex === ceiling.src && !cl.face) : null, main = src || F.cl.find(cl => F.fx.some(e => e.cl === cl && strongEffect(F, e)) && cl.kind !== "keyword");
   const plan = attackPlan(c, F), COMBAT = ["pump", "double_power", "extra_combat"];
@@ -1930,6 +2130,7 @@ function mergeCurated(rec, ov) {
         const list = target[k] = Array.isArray(target[k]) ? target[k] : [], id = LIST_ID[k];
         v.forEach(item => {
           const key = id(item), i = list.findIndex(x => id(x) === key || (k === "techAndTraps" && x.title === item.title));
+          if (k === "modes" && i < 0) { const j = list.findIndex(x => x.perTrigger && !x.curated && x.src === item.src); if (j >= 0) list.splice(j, 1); }   // a payment written by hand takes the place of the automatic line about the same trigger
           if (item.remove) { if (i >= 0) list.splice(i, 1); mark(p + "[-" + key + "]"); return; }
           const merged = Object.assign({}, i >= 0 ? list[i] : {}, clone(item)); delete merged.replaces; merged.curated = true; if (k === "techAndTraps") { merged.source = "curated"; if (item.replaces) merged.id = item.replaces; } if (k === "clauses") merged.compiledStatus = "curated";
           if (i >= 0) list[i] = merged; else list.push(merged);
@@ -1981,20 +2182,20 @@ function compileCodex(cardValues, abilityValues, opt) {
     return { c: c, F: null, row: front, faces: { front: faceOf(front), back: faceOf(back) }, cl: null, ceiling: null, B: null, S: null, tags: null, tech: null, lanes: null, tel: null, out: null };
   });
   items.forEach(it => { it.cl = readClauses(it.c, abil.get(it.c.name) || [], it.faces); });
-  items.forEach(it => { applyResidualFixes(it.c, it.cl); });
+  items.forEach(it => { applyResidualFixes(it.c, it.cl); if (it.faces.back) it.prep = readPrepared(it.cl, it.faces.back); });
   items.forEach(it => { it.c.score = E.scoreCard(it.c, ctx); it.c.scoreCtx = ctx; });
-  items.forEach(it => { it.F = buildFacts(it.c, it.cl); });
+  items.forEach(it => { it.F = buildFacts(it.c, it.cl, it.prep); });
   // the sheet's mana value of a Room or a split card is the sum of both halves, but you cast one half at a time: the price is that of the front half
   items.forEach(it => { const f = it.faces.front, b = it.faces.back, spell = t => /Instant|Sorcery/.test(t) && !/Adventure|Omen/.test(t), room = !!b && /\bRoom\b/.test(f.typeLine); it.F.castMv = it.c.mv; if (room || b && spell(f.typeLine) && spell(b.typeLine)) { it.F.castMv = manaOf(f.cost); it.F.otherHalf = { mv: manaOf(b.cost), room: room, instant: b.instant }; } });
   const tFacts = now();
   items.forEach(it => { it.ceiling = ceilingOf(it.c, it.F); });
-  items.forEach(it => { const src = it.ceiling.src === undefined ? null : it.F.cl.find(cl => cl.abIndex === it.ceiling.src && !cl.face); it.B = bottlenecksOf(it.c, it.F, it.ceiling.tier, !!src && src.repeat === "one_shot" && it.F.perm && !(it.F.drawback && it.F.shed)); });
+  items.forEach(it => { const src = it.ceiling.src === undefined ? null : it.F.cl.find(cl => cl.abIndex === it.ceiling.src && !cl.face); it.B = bottlenecksOf(it.c, it.F, it.ceiling.tier, !!src && src.repeat === "one_shot" && it.F.perm && !(it.F.drawback && it.F.shed), it.ceiling.cl); });
   items.forEach(it => { it.S = signalsOf(it.c, it.F, it.ceiling.tier, it.B, it.faces); });
   items.forEach(it => { it.tags = it.F.land && !it.ceiling.tier ? null : E.archTags(it.c, ctx); });
   items.forEach(it => { it.tech = techOf(it.c, it.F); });
   const tribes = findTribes(items);
   items.forEach(it => { it.lanes = it.tags ? lanesOf(it.c, it.F, it.S, it.ceiling.tier, it.tags, tribes) : []; });
-  items.forEach(it => { it.tel = telemetryOf(it.c, it.F, it.S, it.ceiling, it.lanes); easeTax(it.B, it.tel); });
+  items.forEach(it => { it.tel = telemetryOf(it.c, it.F, it.S, it.ceiling, it.lanes); easeTax(it.B, it.tel, it.ceiling.cl); });
   items.forEach(it => { const opaque = {}; it.c.ab.forEach(a => { if (a.kind === "opaque") opaque[a.id] = true; }); it.out = it.F.cl.map(cl => clauseOut(cl, opaque["a" + cl.abIndex] && !cl.face ? "atom_socket" : "full")); });
   const records = items.map(it => {
     const c = it.c, F = it.F, row = it.row, set = c.sets[0], k = keyFor(set, c.name, opt.numbers);
@@ -2074,6 +2275,8 @@ function setFileText(set, records) {
   return '{"spec":' + JSON.stringify(SPEC) + ',"layer":"generated","set":' + JSON.stringify(set) + ',"count":' + records.length + ',"cards":{\n' + records.map(r => JSON.stringify(r.key) + ":" + JSON.stringify(r)).join(",\n") + "\n}}\n";
 }
 function jsString(s) { return "'" + s.replace(/\\/g, "\\\\").replace(/'/g, "\\'").split(String.fromCharCode(0x2028)).join("\\u2028").split(String.fromCharCode(0x2029)).join("\\u2029") + "'"; }
+// "\u2014" for a long dash: a browser reads a file with nothing but plain letters faster, because a single dash makes it store the whole text with two bytes a letter
+function plainLetters(json) { return json.replace(/[^\x00-\x7f]/g, c => "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4)); }
 const GENERATED = "Generated by build_codex_signals.js: do not edit, change data/curated instead.";
 function setScriptText(set, records) {
   return "/* Brewer's Codex, set " + set + ", both layers merged. " + GENERATED + " */\n(window.CODEX_SETS=window.CODEX_SETS||{})[" + JSON.stringify(set) + "]={\n" + records.map(r => JSON.stringify(r.key) + ":" + JSON.stringify(r)).join(",\n").split(String.fromCharCode(0x2028)).join("\\u2028").split(String.fromCharCode(0x2029)).join("\\u2029") + "\n};\n";
@@ -2084,7 +2287,7 @@ function laneTitles(codex) {
 }
 function manifestFileText(codex, sourceHash) {
   const sets = bySet(codex.records), m = MATCH.pack(Object.keys(sets).sort().map(s => [s, sets[s]]), { spec: MATCH.SPEC, source: sourceHash || null, lanes: laneTitles(codex) });
-  return "/* Brewer's Codex, the slim card directory. Read it with CodexMatch.unpack(CODEX_MANIFEST). " + GENERATED + " */\nvar CODEX_MANIFEST = JSON.parse(" + jsString(JSON.stringify(m)) + ");\nif (typeof module !== \"undefined\" && module.exports) module.exports = CODEX_MANIFEST;\n";
+  return "/* Brewer's Codex, the slim card directory. Read it with CodexMatch.unpack(CODEX_MANIFEST). " + GENERATED + " */\nvar CODEX_MANIFEST = JSON.parse(" + jsString(plainLetters(JSON.stringify(m))) + ");\nif (typeof module !== \"undefined\" && module.exports) module.exports = CODEX_MANIFEST;\n";
 }
 // The engine's own compiled cards. Prices and the collection count are left out, and the rules text stays only where the engine reads it: on lands.
 const ENGINE_FIELDS = ["name", "face", "sets", "rarity", "cost", "mv", "colors", "pips", "types", "sub", "legendary", "basic", "kw", "ab", "standard", "pt", "ptPrinted", "starPT", "full", "opaqueCount", "opaqueSoft", "adventure", "advUnread", "altcast", "equipMv", "enchant", "addlCost", "extraMv", "changeling", "bargain", "convoke", "entersMinus", "_modes", "pricedModes", "improvise", "waterbend", "dfc"];
@@ -2095,7 +2298,7 @@ function enginePoolText(codex) {
 
 // Looks for slips in the hand written layer: names that match no card, a card text that changed since, words the spec does not know.
 const FLAGS = { survivalRisks: ["dies_to_1dmg_ping", "dies_to_shock_2dmg", "dies_to_bolt_3dmg", "no_innate_protection", "aura_2for1_risk"], combatBlockers: ["chump_blocked_no_evasion", "low_base_power", "defender_cant_attack", "combat_damage_player_gate"],
-  tempoLag: ["summoning_sick_tap_delay", "sorcery_speed_only", "enters_tapped_lag", "once_ever_exhaust_cap", "mana_sink_3plus_tax", "delayed_upkeep_or_end_step"], resourceTaxes: ["requires_creature_host", "requires_pilot_power_N", "requires_discard_fodder", "requires_sac_fodder", "requires_stocked_graveyard", "legendary_duplicate_friction", "amplifies_own_drawback_counters"] };
+  tempoLag: ["summoning_sick_tap_delay", "attack_trigger_waits_a_turn", "sorcery_speed_only", "enters_tapped_lag", "once_ever_exhaust_cap", "mana_sink_3plus_tax", "delayed_upkeep_or_end_step"], resourceTaxes: ["requires_creature_host", "requires_pilot_power_N", "requires_discard_fodder", "requires_sac_fodder", "requires_stocked_graveyard", "legendary_duplicate_friction", "amplifies_own_drawback_counters"] };
 function checkCurated(codex, overrides) {
   const out = [], names = {}; codex.records.forEach(r => { names[r.name] = r; });
   codex.merge.orphans.forEach(o => out.push({ level: "error", file: o.file, key: o.key, text: "matches no card in the pool. Its entry was kept but not used." }));
@@ -2130,11 +2333,16 @@ if (IS_NODE) {
     const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /\.json$/.test(f)).sort((a, b) => (a === "seed_overrides.json" ? -1 : b === "seed_overrides.json" ? 1 : a < b ? -1 : 1)) : [];
     return { cards: API.cleanSource(fs.readFileSync(o.cards || at("data/source/standard_cards.csv"), "utf8")), abilities: fs.readFileSync(o.abilities || at("data/source/card_abilities.csv"), "utf8"), overrides: o.overrides || files.map(f => ({ file: f, data: JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) })), numbers: fs.existsSync(num) ? JSON.parse(fs.readFileSync(num, "utf8")).sets : undefined };
   };
+  // Two hints for Node, good for about a sixth of the time and for nothing else: each text pattern is compiled once, straight to machine code, and the long functions, which run only a few
+  // thousand times in a build, are left alone by the optimizing compiler. Afterwards it may have them again, because a list of partners runs long enough to be worth it.
+  const pace = build => { try { const v8 = require("v8"); v8.setFlagsFromString("--no-regexp-tier-up"); v8.setFlagsFromString("--max-optimized-bytecode-size=" + (build ? 500 : 61440)); } catch (e) { /* the result is the same without them */ } };
   API.build = function (o) {
-    try { require("v8").setFlagsFromString("--no-regexp-tier-up"); } catch (e) { /* only a speed-up: compile each text pattern once, straight to machine code */ }
-    const inp = API.readInputs(o), t0 = clock(), codex = compileCodex(parseCSV(inp.cards), parseCSV(inp.abilities), { now: clock, numbers: inp.numbers, overrides: inp.overrides });
-    codex.timing.withCsvMs = clock() - t0; codex.sourceHash = hash(inp.cards) + "-" + hash(inp.abilities); codex.problems = checkCurated(codex, inp.overrides); codex.inputs = inp;
-    return codex;
+    pace(true);
+    try {
+      const inp = API.readInputs(o), t0 = clock(), codex = compileCodex(parseCSV(inp.cards), parseCSV(inp.abilities), { now: clock, numbers: inp.numbers, overrides: inp.overrides });
+      codex.timing.withCsvMs = clock() - t0; codex.sourceHash = hash(inp.cards) + "-" + hash(inp.abilities); codex.problems = checkCurated(codex, inp.overrides); codex.inputs = inp;
+      return codex;
+    } finally { pace(false); }
   };
   // data/sets/<SET>.json gets the automatic version of every card, so nothing hand written can leak into the generated layer. data/sets/<SET>.js is the merge
   API.writeFiles = function (codex, outDir) {

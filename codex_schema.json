@@ -459,7 +459,15 @@
          },
          "optional": {
           "type": "boolean",
-          "description": "An ability for {3} or more on a permanent that does its job without it. It stays a place for late mana, but is not part of activationMana."
+          "description": "An ability on a permanent that does its job without it. It stays a place for spare mana, but is not part of activationMana. An ability for {1} or {2} counts as optional only if it is not the best line of the card and not what sets that line off. On an Equipment only the first equip is needed."
+         },
+         "either": {
+          "type": "boolean",
+          "description": "One of several separate abilities. The card works with the first one you pay for, so only the cheapest of them is part of activationMana. The label says how many there are, such as \"activate (one of 4)\"."
+         },
+         "perTrigger": {
+          "type": "boolean",
+          "description": "\"You may pay {1}\" while a trigger resolves (rule 603.3). It comes up with every trigger and you may say no, so it is never part of activationMana. Mana that can only be spent on activating abilities can't pay it (rule 602.1)."
          },
          "remove": {
           "const": true,
@@ -483,7 +491,7 @@
          }
         ]
        },
-       "description": "Everything you can pay for besides the mana cost, one entry for each printed ability. activationMana adds up those that are paid on the battlefield and needed: no replacesCast, no worksFrom, no optional."
+       "description": "Everything you can pay for besides the mana cost, one entry for each printed ability. activationMana adds up those that are paid on the battlefield and needed: no replacesCast, no worksFrom, no optional, no perTrigger, and of those marked either only the cheapest."
       }
      },
      "additionalProperties": false,
@@ -775,6 +783,7 @@
          "flag": {
           "enum": [
            "summoning_sick_tap_delay",
+           "attack_trigger_waits_a_turn",
            "sorcery_speed_only",
            "enters_tapped_lag",
            "once_ever_exhaust_cap",
@@ -1012,6 +1021,7 @@
            "exhaust_support",
            "no_legend_rule",
            "cast_elsewhere",
+           "prepares",
            "spell_tax"
           ]
          },
@@ -1181,6 +1191,62 @@
          "remove": {
           "const": true,
           "description": "Drops this item, the automatic one as well as a hand-written one."
+         },
+         "manaSpentMin": {
+          "type": "integer",
+          "description": "This part of the ability works only for a spell that you really spend this much mana on. The other offers of the same trigger do not ask for it."
+         },
+         "amountIs": {
+          "type": "string",
+          "description": "What the X is, in words, when the number is worked out later: the number of other creatures you control with the same name."
+         },
+         "mass": {
+          "type": "boolean",
+          "description": "Brings back all cards of that kind at once instead of one."
+         },
+         "graves": {
+          "const": "all",
+          "description": "Takes cards from the graveyards of all players, not only from yours."
+         },
+         "bare": {
+          "type": "boolean",
+          "description": "The card comes back without its abilities. Only its size is left (rule 613.1f)."
+         },
+         "returns": {
+          "enum": [
+           "battlefield",
+           "hand",
+           "cast"
+          ],
+          "description": "Where a creature goes that brings itself back from the graveyard. cast: you cast it from there."
+         },
+         "again": {
+          "type": "number",
+          "description": "The mana that this costs."
+         },
+         "finality": {
+          "type": "boolean",
+          "description": "It comes back with a finality counter, so only once."
+         },
+         "prepared": {
+          "type": "boolean",
+          "description": "Only with enters_value: the creature enters prepared. That is no trigger, but each new arrival brings another copy of its spell to cast (rule 400.7)."
+         },
+         "readies": {
+          "type": "number",
+          "description": "Only with enters_value: besides its enters trigger the creature also enters prepared, and its spell costs this much mana."
+         },
+         "pace": {
+          "type": "string",
+          "description": "Only with cast_elsewhere: how the creature gets prepared again, in words, such as \"each time it attacks\"."
+         },
+         "maybe": {
+          "type": "boolean",
+          "description": "Only under a condition that no partner is asked about."
+         },
+         "holder": {
+          "type": "string",
+          "description": "Whose ability or counter it is, when that is not the card itself, such as its token."
          }
         },
         "required": [
@@ -1241,7 +1307,8 @@
            "creature_types",
            "bounced_permanent",
            "recursion_enters",
-           "recursion_enters"
+           "recursion_enters",
+           "prepared"
           ]
          },
          "src": {
@@ -1410,6 +1477,18 @@
          "remove": {
           "const": true,
           "description": "Drops this item, the automatic one as well as a hand-written one."
+         },
+         "beside": {
+          "type": "boolean",
+          "description": "Only a part of the trigger asks for this much mana. Cheaper spells still set off the rest."
+         },
+         "hybrid": {
+          "type": "boolean",
+          "description": "The colored mana is hybrid, so one of the colors is enough."
+         },
+         "prepared": {
+          "type": "boolean",
+          "description": "Counts only prepared spells."
          }
         },
         "required": [
@@ -1750,7 +1829,15 @@
        },
        "optional": {
         "type": "boolean",
-        "description": "An ability for {3} or more on a permanent that does its job without it. It stays a place for late mana, but is not part of activationMana."
+        "description": "An ability on a permanent that does its job without it. It stays a place for spare mana, but is not part of activationMana. An ability for {1} or {2} counts as optional only if it is not the best line of the card and not what sets that line off. On an Equipment only the first equip is needed."
+       },
+       "either": {
+        "type": "boolean",
+        "description": "One of several separate abilities. The card works with the first one you pay for, so only the cheapest of them is part of activationMana. The label says how many there are, such as \"activate (one of 4)\"."
+       },
+       "perTrigger": {
+        "type": "boolean",
+        "description": "\"You may pay {1}\" while a trigger resolves (rule 603.3). It comes up with every trigger and you may say no, so it is never part of activationMana. Mana that can only be spent on activating abilities can't pay it (rule 602.1)."
        },
        "curated": {
         "type": "boolean"
@@ -1762,7 +1849,7 @@
       ],
       "additionalProperties": false
      },
-     "description": "Everything you can pay for besides the mana cost, one entry for each printed ability. activationMana adds up those that are paid on the battlefield and needed: no replacesCast, no worksFrom, no optional."
+     "description": "Everything you can pay for besides the mana cost, one entry for each printed ability. activationMana adds up those that are paid on the battlefield and needed: no replacesCast, no worksFrom, no optional, no perTrigger, and of those marked either only the cheapest."
     },
     "hiddenCastCost": {
      "type": "number"
@@ -2117,6 +2204,7 @@
        "flag": {
         "enum": [
          "summoning_sick_tap_delay",
+         "attack_trigger_waits_a_turn",
          "sorcery_speed_only",
          "enters_tapped_lag",
          "once_ever_exhaust_cap",
@@ -2345,6 +2433,7 @@
          "exhaust_support",
          "no_legend_rule",
          "cast_elsewhere",
+         "prepares",
          "spell_tax"
         ]
        },
@@ -2509,6 +2598,77 @@
        "base": {
         "type": "boolean",
         "description": "On subtype_bodies: the count starts above zero, so the card also works without any such card."
+       },
+       "elsewhere": {
+        "enum": [
+         "copy",
+         "token",
+         "stolen",
+         "put_into_play",
+         "warped",
+         "condition"
+        ],
+        "description": "On a grant of haste: who gets it instead of a creature you have just cast. copy: a token copy, token: the tokens it makes, stolen: a creature you take, put_into_play: a creature it puts onto the battlefield, warped: only a creature cast for its warp cost, condition: the line only asks whether something has haste. Such an offer cures no summoning sickness."
+       },
+       "via": {
+        "type": "string",
+        "description": "Who gives the bonus if it is not the card itself, such as the Equipment token of Mabel, Heir to Cragflame."
+       },
+       "manaSpentMin": {
+        "type": "integer",
+        "description": "This part of the ability works only for a spell that you really spend this much mana on. The other offers of the same trigger do not ask for it."
+       },
+       "amountIs": {
+        "type": "string",
+        "description": "What the X is, in words, when the number is worked out later: the number of other creatures you control with the same name."
+       },
+       "mass": {
+        "type": "boolean",
+        "description": "Brings back all cards of that kind at once instead of one."
+       },
+       "graves": {
+        "const": "all",
+        "description": "Takes cards from the graveyards of all players, not only from yours."
+       },
+       "bare": {
+        "type": "boolean",
+        "description": "The card comes back without its abilities. Only its size is left (rule 613.1f)."
+       },
+       "returns": {
+        "enum": [
+         "battlefield",
+         "hand",
+         "cast"
+        ],
+        "description": "Where a creature goes that brings itself back from the graveyard. cast: you cast it from there."
+       },
+       "again": {
+        "type": "number",
+        "description": "The mana that this costs."
+       },
+       "finality": {
+        "type": "boolean",
+        "description": "It comes back with a finality counter, so only once."
+       },
+       "prepared": {
+        "type": "boolean",
+        "description": "Only with enters_value: the creature enters prepared. That is no trigger, but each new arrival brings another copy of its spell to cast (rule 400.7)."
+       },
+       "readies": {
+        "type": "number",
+        "description": "Only with enters_value: besides its enters trigger the creature also enters prepared, and its spell costs this much mana."
+       },
+       "pace": {
+        "type": "string",
+        "description": "Only with cast_elsewhere: how the creature gets prepared again, in words, such as \"each time it attacks\"."
+       },
+       "maybe": {
+        "type": "boolean",
+        "description": "Only under a condition that no partner is asked about."
+       },
+       "holder": {
+        "type": "string",
+        "description": "Whose ability or counter it is, when that is not the card itself, such as its token."
        }
       },
       "required": [
@@ -2569,7 +2729,8 @@
          "creature_types",
          "bounced_permanent",
          "recursion_enters",
-         "recursion_enters"
+         "recursion_enters",
+         "prepared"
         ]
        },
        "src": {
@@ -2745,6 +2906,42 @@
        "called": {
         "type": "string",
         "description": "On mana_sink: the name of the ability, such as cycling, swampcycling or craft."
+       },
+       "perTrigger": {
+        "type": "boolean",
+        "description": "The mana is paid while a trigger resolves (\"you may pay {1}\"), so it is no activation (rules 602.1 and 603.3)."
+       },
+       "beforeAttack": {
+        "type": "boolean",
+        "description": "The trigger resolves before attackers are declared: at the beginning of combat (rule 507.1), in the first main phase or in the upkeep. Mana from an attack (rule 508.1m) comes too late for it."
+       },
+       "minManaSpent": {
+        "type": "integer",
+        "description": "Only a spell of this size counts: with that mana value, or with that much mana spent on it if spent is set."
+       },
+       "spent": {
+        "type": "boolean",
+        "description": "minManaSpent means the mana you really pay (\"if at least four mana was spent to cast it\"), so a discount of the spell itself gets in the way. Without it the printed mana value counts, whatever you pay (rule 202.3)."
+       },
+       "unlocks": {
+        "type": "boolean",
+        "description": "\"If you've cast an instant or sorcery spell this turn\": one such spell in a turn is enough."
+       },
+       "lord": {
+        "type": "boolean",
+        "description": "A standing bonus for these cards, such as \"creatures you control with +1/+1 counters on them have trample\"."
+       },
+       "beside": {
+        "type": "boolean",
+        "description": "Only a part of the trigger asks for this much mana. Cheaper spells still set off the rest."
+       },
+       "hybrid": {
+        "type": "boolean",
+        "description": "The colored mana is hybrid, so one of the colors is enough."
+       },
+       "prepared": {
+        "type": "boolean",
+        "description": "Counts only prepared spells."
        }
       },
       "required": [
@@ -2925,8 +3122,13 @@
      "type": "integer",
      "description": "A card of this mana value or more, or a spell that this much mana is spent on."
     },
+    "spent": {
+     "type": "boolean",
+     "description": "With mvMin: the mana really spent on the spell counts, not its mana value."
+    },
     "act": {
      "enum": [
+      "max_speed",
       "exhaust",
       "explore",
       "crime",
@@ -2971,9 +3173,10 @@
       "modified",
       "grown",
       "storied",
-      "no_life"
+      "no_life",
+      "uncast"
      ],
-     "description": "Something that has to be done, instead of a kind of card. exhaust to dilemma are named mechanics (warp is void: a nonland permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend (a permanent card was put into it, never a token) look at your graveyard. colorless_spell, multicolored_spell and x_spell are about the spell you cast. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about."
+     "description": "Something that has to be done, instead of a kind of card. max_speed means that your speed is 4 (rule 702.178a), and no card gets you there at once. exhaust to dilemma are named mechanics (warp is void: a nonland permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend (a permanent card was put into it, never a token) look at your graveyard. colorless_spell, multicolored_spell and x_spell are about the spell you cast. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about. uncast is a nontoken creature of yours that enters without being cast, or without mana spent on it."
     },
     "other": {
      "type": "boolean",

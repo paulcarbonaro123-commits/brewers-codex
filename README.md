@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.4b-prose-sketchpad-ui. Its data are those of v2.2.4a, so `node curate_codex.js status` still shows that name.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.5-pre-fra-cleanup.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -31,7 +31,7 @@ git push -u origin main
 
 ## Add hand-written sheets, set by set
 
-Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node curate_codex.js status TRK` shows which. With the commands below you can go through a color again, or start on another set. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
+Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node curate_codex.js status TRK` shows which. With the commands below you can go through a color again, or start on another set. Reality Fracture comes next, and its collector numbers are in place. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
 
 | Star Trek | Cards | Start with |
 | --- | --- | --- |
@@ -43,6 +43,19 @@ Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node cur
 | Multicolor | #226 to #258 | `node curate_codex.js scan TRK 226-258` |
 | Spacecraft and artifacts | #259 to #274 | `node curate_codex.js scan TRK 259-274` |
 | Lands | #275 to #306 | `node curate_codex.js scan TRK 275-306` |
+
+Reality Fracture counts its colors twice: the main set is #001 to #194, the echoed pairs are #195 to #280. One command takes both parts.
+
+| Reality Fracture | Cards | Start with |
+| --- | --- | --- |
+| White | #002 to #024, #195 to #210 | `node curate_codex.js scan FRA 2-24,195-210` |
+| Blue | #025 to #047, #211 to #226 | `node curate_codex.js scan FRA 25-47,211-226` |
+| Black | #048 to #071, #227 to #241 | `node curate_codex.js scan FRA 48-71,227-241` |
+| Red | #072 to #096, #242 to #256 | `node curate_codex.js scan FRA 72-96,242-256` |
+| Green | #097 to #120, #257 to #269 | `node curate_codex.js scan FRA 97-120,257-269` |
+| Multicolor | #121 to #165, #270 to #278 | `node curate_codex.js scan FRA 121-165,270-278` |
+| Colorless | #001, #166 to #174, #279 and #280 | `node curate_codex.js scan FRA 1,166-174,279-280` |
+| Lands | #175 to #194 | `node curate_codex.js scan FRA 175-194` |
 
 **1. Scan.** The list shows each card with its text, ceiling tier, seats and best partners. Build-arounds of tier 2 and 3 come first, then cards whose wording may hide a rules trick. The rest are one-time effects and plain bodies: leave those, their automatic sheets are enough. To keep the list, add `> red.txt` at the end.
 
@@ -125,7 +138,7 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | A bottleneck with rescues | Click it and channel 2 shows only the cards that fix it |
 | Giant-Killer low-rarity mode | On from the start. Commons and uncommons fill the lists, the two best rares or mythics of each channel stand apart |
 | + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
-| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. Press the deck colors first if you want others. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
+| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. A land next to a colored card adds the color of its ability too. Press the deck colors first if you want others. A partner whose ability costs a color that the deck does not have stays out. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
 
 | Channel | Question it answers |
 | --- | --- |
@@ -195,7 +208,7 @@ In a page of your own, two script tags are enough, and they also work from your 
 
 ## Check everything
 
-`node tests/audit_c3.js` runs all three audits in about 16 minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about six minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
+`node tests/audit_c3.js` runs all three audits in 20 to 25 minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about seven minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
 
 ## Good to know
 
