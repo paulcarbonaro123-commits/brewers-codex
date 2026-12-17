@@ -380,7 +380,7 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     const groups = [["Survival and removal risks", ["survivalRisks"]], ["Combat and board blockers", ["combatBlockers"]], ["Tempo and activation lag", ["tempoLag"]], ["Resource and board taxes, extra hazards", ["resourceTaxes", "extraHazards"]]];
     $("#b3-body").innerHTML = "<div class=\"four\">" + groups.map(g => { const list = [].concat.apply([], g[1].map(k => r.bottlenecks[k] || [])).slice().sort((a, b) => b.severity - a.severity); return "<div><h3 class=\"col\">" + g[0] + "</h3>" + (list.map(flawRow).join("") || "<p class=\"none\">None found.</p>") + "</div>"; }).join("") + "</div>";
     // block 4
-    const tech = r.techAndTraps || [], note = x => "<li>" + (x.curated ? star + " " : "") + "<b>" + esc(x.title) + ".</b> <p>" + mana(x.explanation) + cr(x.rules) + "</p></li>";
+    const tech = r.techAndTraps || [], note = x => "<li>" + (x.curated ? star + " " : "") + "<b>" + mana(x.title) + ".</b> <p>" + mana(x.explanation) + cr(x.rules) + "</p></li>";
     $("#b4-tech").innerHTML = "<ul class=\"notes\">" + (tech.filter(x => x.kind !== "nonbo_trap").map(note).join("") || "<li class=\"quiet\">No loophole or hidden mode found in this text.</li>") + "</ul>"; $("#b4-traps").innerHTML = "<ul class=\"notes\"><li class=\"quiet\">Checking the pool.</li></ul>";
     // block 5
     const told = s => "<li><b>" + esc(human(s.kind)) + "</b>" + (s.src !== undefined ? " from #" + s.src : "") + (s.curated ? " " + star : "") + " <span>" + esc(Object.keys(s).filter(k => ["kind", "src", "curated"].indexOf(k) < 0).map(k => k + ": " + (typeof s[k] === "object" ? JSON.stringify(s[k]).replace(/["{}[\]]/g, "").replace(/,/g, ", ") : s[k])).join("; ")) + "</span></li>", none = t2 => "<li class=\"quiet\">" + t2 + "</li>", q = r.signals.squad;
@@ -426,7 +426,7 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
   }
   function paintTraps() {
     const own = ((state.full || {}).techAndTraps || []).filter(x => x.kind === "nonbo_trap");
-    $("#b4-traps").innerHTML = "<ul class=\"notes\">" + (own.map(x => "<li>" + (x.curated ? star + " " : "") + "<b>" + esc(x.title) + ".</b> <p>" + mana(x.explanation) + cr(x.rules) + "</p></li>").join("") + state.traps.map(t => "<li>" + (t.curated ? star + " " : "") + link(t.key, t.name) + ": " + esc(t.title) + ". <p>" + mana(t.explanation) + cr(t.rules) + "</p></li>").join("") || "<li class=\"quiet\">No card in the pool looks like a partner and then fails on the rules.</li>") + "</ul>";
+    $("#b4-traps").innerHTML = "<ul class=\"notes\">" + (own.map(x => "<li>" + (x.curated ? star + " " : "") + "<b>" + mana(x.title) + ".</b> <p>" + mana(x.explanation) + cr(x.rules) + "</p></li>").join("") + state.traps.map(t => "<li>" + (t.curated ? star + " " : "") + link(t.key, t.name) + ": " + mana(t.title) + ". <p>" + mana(t.explanation) + cr(t.rules) + "</p></li>").join("") || "<li class=\"quiet\">No card in the pool looks like a partner and then fails on the rules.</li>") + "</ul>";
   }
   function paintControls() {
     const b = base(), five = b.length === 5, own = b === "C" ? "colorless" : b.split("").map(x => COLOR[x]).join(", ");

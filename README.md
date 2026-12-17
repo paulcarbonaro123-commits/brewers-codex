@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.3-engine-microfix.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.4b-prose-sketchpad-ui. Its data are those of v2.2.4a, so `node curate_codex.js status` still shows that name.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -31,11 +31,14 @@ git push -u origin main
 
 ## Add hand-written sheets, set by set
 
-Star Trek #001 to #181 is done: white, blue, black and red. Green is next, and `node curate_codex.js status TRK` always shows what is still open. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
+Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node curate_codex.js status TRK` shows which. With the commands below you can go through a color again, or start on another set. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
 
 | Star Trek | Cards | Start with |
 | --- | --- | --- |
-| Red, done | #137 to #181 | `node curate_codex.js scan TRK 137-181` |
+| White | #001 to #045 | `node curate_codex.js scan TRK 1-45` |
+| Blue | #046 to #090 | `node curate_codex.js scan TRK 46-90` |
+| Black | #091 to #136 | `node curate_codex.js scan TRK 91-136` |
+| Red | #137 to #181 | `node curate_codex.js scan TRK 137-181` |
 | Green | #182 to #225 | `node curate_codex.js scan TRK 182-225` |
 | Multicolor | #226 to #258 | `node curate_codex.js scan TRK 226-258` |
 | Spacecraft and artifacts | #259 to #274 | `node curate_codex.js scan TRK 259-274` |
@@ -94,7 +97,7 @@ Other sets work the same way: `node curate_codex.js scan BLB`. A single card: `n
 | Field | Meaning |
 | --- | --- |
 | `name`, `oracleHash` | Always needed. The second is a fingerprint of the printed text. The scan prints both |
-| `telemetry` | `ceilingTier` 0 to 3 with its `ceilingReason`. `archetypeLanes` with `laneId` and `seat`: hero, enabler, amplifier, interaction or finisher. `turnPlan` with `step` and `play`. `modes` lists what you can pay for besides the mana cost. `activationMana` adds up what the card needs on the battlefield before it does its job: an equip, a level, an exhaust. Rows with `worksFrom` (from your hand or graveyard) or `optional` (late mana on a card that already works) are listed and not counted. `remove` takes a row out |
+| `telemetry` | `ceilingTier` 0 to 3 with its `ceilingReason`. `archetypeLanes` with `laneId` and `seat`: hero, enabler, amplifier, interaction or finisher. `turnPlan` with `step` and `play`. `modes` lists what you can pay for besides the mana cost. `activationMana` adds up what the card needs on the battlefield before it does its job: an equip, a level, an exhaust. Rows with `worksFrom` (from your hand or graveyard), `optional` (spare mana on a card that already works) or `perTrigger` ("you may pay {1}" in a trigger) are listed and not counted. Of the rows marked `either` only the cheapest counts. `remove` takes a row out |
 | `clauses` | A note on one line of the text. `abIndex` is the number of the line |
 | `techAndTraps` | `kind` is loophole, hidden_mode or nonbo_trap |
 | `bottlenecks` | `survivalRisks`, `combatBlockers`, `tempoLag`, `resourceTaxes` and `extraHazards`, each with `flag`, `severity` 1 to 3 and `note` |
@@ -118,11 +121,11 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | Sheet Link | The two formulas that open any card from your Google Sheet, ready to paste |
 | Set explorer | Any set, with filters for tier 2 and 3, commons and uncommons, curated cards and colors |
 | Left and right arrow keys | The previous and next card of the set |
-| Pop-off mana | The mana cost plus the abilities that the card needs on the battlefield. Next to it stands every ability with its price. The ones marked (optional), (from hand) or (from graveyard) are not in the number |
+| Pop-off mana | The mana cost plus the abilities that the card needs on the battlefield. Next to it stands every ability with its price. The ones marked (optional), (from hand) or (from graveyard) are not in the number, nor is "you may pay" in a trigger. Of those marked (one of 3) only the cheapest is |
 | A bottleneck with rescues | Click it and channel 2 shows only the cards that fix it |
 | Giant-Killer low-rarity mode | On from the start. Commons and uncommons fill the lists, the two best rares or mythics of each channel stand apart |
 | + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
-| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
+| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. Press the deck colors first if you want others. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
 
 | Channel | Question it answers |
 | --- | --- |
@@ -132,6 +135,8 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | `shared_fuel_squad` | Which second threat runs on the same engine? |
 
 Some abilities wait for something special. It can be a kind of card ("Whenever another Shrine you control enters"), a size ("creatures you control with power 4 or greater") or something you have to do ("Whenever you commit a crime", "Whenever you expend 4"). Such an ability counts as an engine only when one of the two cards takes care of that, or when the card on the page is built around the same thing. Otherwise only the part that always works is scored, the card moves far down the list, and the sentence says what is missing: "That only works when you commit a crime, and neither card targets an opponent or something of theirs."
+
+A creature that is paid when it attacks, or that has a {T} ability, has to wait a turn. Cards that give it haste are rated by the mana they ask for on that very turn: none, one or two. Among the first eight cures at most two give haste for nothing and two for mana, as long as there is other help.
 
 ## After you sync new cards
 
@@ -164,7 +169,7 @@ Your notes survive. If a card you wrote about got a new text or left Standard, t
 | `data/engine_pool.js` | Generated. The card pool for the engine. It loads only when you complete a list |
 | `data/collector_numbers.json` | Collector numbers, because the sheet has no column for them |
 | `data/rules_index.json` | Every rule number of the Comprehensive Rules of November 6, 2026, to check citations. Numbers only, no text |
-| `tests/` | The three audits. `sheets_links.json` holds what a real Google Sheet made of the formulas |
+| `tests/` | The three audits. `sheets_links.json` holds what a real Google Sheet made of the formulas, `haste_tables.json` a hand reading of every attack trigger and every haste card |
 
 ## Look something up without the page
 
@@ -190,7 +195,7 @@ In a page of your own, two script tags are enough, and they also work from your 
 
 ## Check everything
 
-`node tests/audit_c3.js` runs all three audits in about 13 minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about five minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
+`node tests/audit_c3.js` runs all three audits in about 16 minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about six minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
 
 ## Good to know
 
