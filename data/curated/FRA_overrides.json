@@ -1555,6 +1555,1588 @@
         ]
       }
     },
+    "FRA-cruel-calculations": {
+      "name": "Cruel Calculations",
+      "oracleHash": "049d0fb9",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "One sorcery that draws a card for each card that went from one library to a graveyard this turn. Mill them or yourself first: with Deepmuck Desperado that is three cards, with Kitsune's Technique ten or more.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Deepmuck Desperado."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Cruel Calculations on an opponent. That is a crime, so the Desperado mills them three first. You draw three and have one mana left."
+          },
+          {
+            "step": "Without the Desperado",
+            "play": "Free the Fae mills four of your own cards for two mana. Then Cruel on yourself draws four."
+          },
+          {
+            "step": "Late game",
+            "play": "Sneak Kitsune's Technique for {1}{U}: they mill half their library. In your second main phase Cruel on them draws that many. Count your own library first."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The only line. X is counted as it resolves, for the one player it targets, and only cards that came from that library this turn."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "zero_without_mill",
+            "severity": 3,
+            "note": "With no card milled or surveilled from that library this turn it draws nothing. Hold it until the mill has happened."
+          },
+          {
+            "flag": "main_phase_only",
+            "severity": 1,
+            "note": "A sorcery. Mill in their turn doesn't count, because it must be this turn."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The crime pays for itself",
+          "explanation": "Aim it at an opponent and you commit a crime. Deepmuck Desperado mills them three before Cruel resolves, and those three count.",
+          "rules": [
+            "700.13",
+            "603.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Your own library counts too",
+          "explanation": "Aim it at yourself after Free the Fae, Omit Variables or a surveil. Each card that went from your library to your graveyard this turn is one card.",
+          "rules": [
+            "701.17a",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Their trigger resolves first",
+          "explanation": "Exhibition Tidecaller triggers as you cast Cruel. That trigger is on top of the stack, so the three cards it mills count.",
+          "rules": [
+            "603.3",
+            "405.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A surveil counts, even if the card moves on",
+          "explanation": "Chandra's +1 surveil can send a card to your graveyard and then to your hand. It still went from library to graveyard this turn.",
+          "rules": [
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile is no graveyard",
+          "explanation": "If an effect exiles the cards instead, they never reach the graveyard. With a graveyard hate card in play X stays 0.",
+          "rules": [
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Count your own library first",
+          "explanation": "X can be bigger than your library. If you draw from an empty library, you lose the next time the game checks.",
+          "rules": [
+            "121.4",
+            "704.5b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Deepmuck Desperado",
+            "score": 95,
+            "reason": "Cruel on an opponent is a crime. The Desperado mills them three first, and you draw three.",
+            "rules": [
+              "700.13"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Picklock Prankster // Free the Fae",
+            "score": 90,
+            "reason": "Free the Fae mills four of your cards for two mana. Cruel on yourself draws four, and one milled spell is already in your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kitsune's Technique",
+            "score": 88,
+            "reason": "Half their library at once. Sneak it for {1}{U}, then cast Cruel on them in your second main phase.",
+            "rules": [
+              "702.190a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Theorix Charm",
+            "score": 87,
+            "reason": "An instant that mills three of your cards and draws one. Cruel on yourself then draws three more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Exhibition Tidecaller",
+            "score": 86,
+            "reason": "Casting Cruel makes a player mill three, and that resolves first. Aim both at the same player.",
+            "rules": [
+              "603.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Paradox Shaper // Omit Variables",
+            "score": 86,
+            "reason": "It gets prepared in each upkeep. Omit Variables mills three of your cards for one mana, and Cruel draws three.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Void Extrapolator // Omit Variables",
+            "score": 84,
+            "reason": "A common with the same one-mana mill of three. Cast it first, then Cruel on yourself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Riverchurn Monument",
+            "score": 83,
+            "reason": "{1}: each player you choose mills two. Its exhaust mills as many cards as are in their graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Master's Councillors",
+            "score": 82,
+            "reason": "When you draw your second card in a turn, a player mills three. Do that first, then aim Cruel at the same player.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Marauding Sphinx",
+            "title": "Two different libraries",
+            "reason": "Its crime surveils your own library. Cruel counts only the player it targets, and for a crime that has to be an opponent.",
+            "rules": [
+              "700.13"
+            ]
+          },
+          {
+            "name": "Jace, Reality Sculptor",
+            "title": "Exiled, not milled",
+            "reason": "His 0 exiles their library. Nothing goes to a graveyard, so Cruel draws nothing from it.",
+            "rules": [
+              "701.17a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-diviner-of-victory": {
+      "name": "Diviner of Victory // Unwind History",
+      "oracleHash": "534be96c",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A one-mana 1/1 that gets +1/+1 for each scry or surveil in a turn, and brings a two-mana bounce along. With Tetsuko it attacks unblocked and grows after the block.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Diviner of Victory. It enters prepared: Unwind History waits in exile."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Tetsuko Umezawa. From now on the 1/1 can't be blocked."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Attack with the 1/1. After blockers, Opt makes it 2/2 and draws. In your second main phase Unwind History bounces their best cheap creature and surveils."
+          },
+          {
+            "step": "Later",
+            "play": "Skycoach Waypoint or Hexhaven Dueling Arena prepares it again. Each Unwind History is one more bounce and one more surveil."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Ready from the start: the copy of Unwind History waits in exile."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Every scry and every surveil of yours, from any source."
+        },
+        {
+          "abIndex": 3,
+          "face": "back",
+          "strategicRole": "Cast only as the copy from exile. It bounces and surveils, so it feeds line 2."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "pump_ends_with_turn",
+            "severity": 1,
+            "note": "The +1/+1 lasts until end of turn. In their turn it is a 1/1 again."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Grow after the block",
+          "explanation": "With Tetsuko a 1/1 can't be blocked. Scry or surveil after blockers are declared: it gets bigger and stays unblocked.",
+          "rules": [
+            "509.1b",
+            "509.1h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Its own spell feeds it",
+          "explanation": "Unwind History surveils 1 while the Diviner is on the battlefield. So the bounce also makes it +1/+1.",
+          "rules": [
+            "723.3c",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any X creature is small for it",
+          "explanation": "On the battlefield X counts as 0. A creature cast for a big X has a low mana value, so Unwind History can bounce it.",
+          "rules": [
+            "202.3e"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Prepared again",
+          "explanation": "Skycoach Waypoint prepares it for {3}, Hexhaven Dueling Arena for {2} after it attacked. While it is still prepared, nothing can prepare it again.",
+          "rules": [
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Scry 0 is nothing",
+          "explanation": "An effect that tells you to scry 0 or surveil 0 is no scry and no surveil. Nothing triggers.",
+          "rules": [
+            "701.22b",
+            "701.25c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the 1/1. Unwind History is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "There is no trigger to double",
+          "explanation": "\"Enters prepared\" is no triggered ability. A card that repeats triggers brings no second copy.",
+          "rules": [
+            "603.6d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 92,
+            "reason": "An instant scry. After blockers it makes the Diviner bigger and draws a card.",
+            "rules": [
+              "701.22a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Yuriko, Hope from the Shadows",
+            "score": 88,
+            "reason": "Flash and surveil 2 for one mana. Cast her after blockers: one surveil, +1/+1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Il Mheg Pixie",
+            "score": 86,
+            "reason": "It surveils each time it attacks. Attack together, and the Diviner fights as a 2/2.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 85,
+            "reason": "A land that prepares it again for {3}. Unwind History is back every turn.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Dueling Arena",
+            "score": 84,
+            "reason": "After it attacked, {2} prepares it again for your second main phase.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Semester Foreseer // Peer Review",
+            "score": 84,
+            "reason": "It surveils as it arrives, and Peer Review surveils again. Two pumps from one card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Federation Probe",
+            "score": 83,
+            "reason": "A one-mana flier whose arrival can surveil 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fear of Isolation",
+            "score": 80,
+            "reason": "Its extra cost returns the Diviner to your hand. Cast it again for {U}, and it enters prepared.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tetsuko Umezawa, Fugitive",
+            "score": 94,
+            "reason": "The 1/1 can't be blocked. Scry after blockers, and it hits harder but stays unblocked.",
+            "rules": [
+              "509.1h"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Proft, Consulting Detective",
+            "score": 88,
+            "reason": "Both feed on each scry and surveil. One Opt grows the Diviner and lets Proft draw.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Denzilore Fatehold",
+            "score": 82,
+            "reason": "Each scry or surveil also puts a +1/+1 counter on all your creatures. The Diviner keeps those.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Starfield Vocalist",
+            "title": "Nothing to double",
+            "reason": "It repeats triggers that an arrival causes. \"Enters prepared\" is no trigger, so there is no second copy.",
+            "rules": [
+              "603.6d"
+            ]
+          },
+          {
+            "name": "Theorix Charm",
+            "title": "Mill is no surveil",
+            "reason": "Its third mode mills three cards. That is no surveil, so the Diviner gets nothing.",
+            "rules": [
+              "701.17a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Diviner is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-jaces-machinations": {
+      "name": "Jace's Machinations",
+      "oracleHash": "a766736e",
+      "telemetry": {
+        "primaryWindow": "instant_any",
+        "ceilingTier": 1,
+        "ceilingReason": "Eight loyalty for the Jace token and, for one turn, Jace abilities at instant speed. In practice two cards: one in their turn and one in yours. The sheet that speaks for Jace timing.",
+        "archetypeLanes": [
+          {
+            "laneId": "flash_ambush",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4, their end step",
+            "play": "Machinations: the Jace token arrives with 8. It uses [−3] at once, and you draw."
+          },
+          {
+            "step": "Turn 5",
+            "play": "In your turn the token uses [−3] again. That is two cards, and 2 loyalty are left for surveils."
+          },
+          {
+            "step": "With The Theorist",
+            "play": "Cast it in their beginning of combat. His +1 makes a 1/1 blocker, or his −2 bounces an attacker."
+          },
+          {
+            "step": "With Reality Sculptor",
+            "play": "Cast it before their attackers are declared. His −3 then gives each attacker −5/−0."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The timing line. Only Jace planeswalkers, only this turn, and still once per turn for each."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Eight loyalty on the Jace token. If you have none, one arrives with them."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "one_turn_only",
+            "severity": 2,
+            "note": "The instant speed lasts until the end of the turn you cast it. Cast it in their turn to use a Jace twice."
+          },
+          {
+            "flag": "needs_a_jace_plan",
+            "severity": 1,
+            "note": "With no other Jace it is three mana for two cards over two turns."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A card in their turn and one in yours",
+          "explanation": "Cast it in their turn: the token uses [−3] at once. In your turn it may use [−3] again, so the eight loyalty are two cards.",
+          "rules": [
+            "606.3",
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Still once per turn",
+          "explanation": "Each Jace may use one loyalty ability per turn, also at instant speed. What you gain is a second turn to use it in.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only Jaces",
+          "explanation": "Chandra and other planeswalkers keep their usual timing. Machinations names Jace planeswalkers only.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Before the attack, not after",
+          "explanation": "Reality Sculptor's −3 works when creatures attack. Use it in their beginning of combat. After attackers are declared it misses this combat.",
+          "rules": [
+            "508.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A surprise blocker",
+          "explanation": "In their turn The Theorist's +1 makes a 1/1 Illusion before blockers are declared, and his −2 can bounce an attacker.",
+          "rules": [
+            "509.1a",
+            "506.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied Jace starts at 0",
+          "explanation": "A token that copies your Jace token gets no loyalty and dies at once. Only Sanctum Lurker keeps such a Jace.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Eight toward twenty-five",
+          "explanation": "The eight loyalty count for Reality Sculptor's 0, since the token is a Jace too.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 2,
+            "window": "instant_any",
+            "repeat": "one_shot",
+            "n": 2,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Countersculpt",
+            "score": 86,
+            "reason": "Once the token is there, you behold a Jace and it costs {U}{U}. It counters and adds one loyalty.",
+            "rules": [
+              "701.4a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Plan for All Outcomes",
+            "score": 85,
+            "reason": "Machinations in their turn is your first noncreature spell there. One loyalty more.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Annex",
+            "score": 80,
+            "reason": "Once the Jace token is there, it enters untapped.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 84,
+            "reason": "Only one creature can attack each planeswalker in a combat. The token keeps its eight.",
+            "direction": "fixes_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Theorist, Jace Beleren",
+            "score": 93,
+            "reason": "In their turn his +1 makes a 1/1 blocker, or his −2 bounces an attacker. Then he acts again in your turn.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jace, Reality Sculptor",
+            "score": 92,
+            "reason": "His −3 in their beginning of combat shrinks each attacker by 5. And his 0 can come in their turn.",
+            "rules": [
+              "508.3a"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Way of the Cryomancer",
+            "score": 90,
+            "reason": "The token's [−3] from it copies your next instant. In their turn that is a copied counterspell.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "i_am_the_key"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 82,
+            "reason": "Your planeswalkers stay at 0 loyalty, and each of them gets a [+2]. A token at 0 is not lost.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 88,
+            "reason": "Each [−3] of the token draws one more card, in their turn and in yours.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Saheeli, Consul of Oversight",
+            "score": 80,
+            "reason": "The token's [−1] is a surveil, and she makes a 1/1 flier for it once each turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Chandra, Chill of Compliance",
+            "title": "Not a Jace",
+            "reason": "Machinations speeds up Jace planeswalkers only. Chandra keeps sorcery timing.",
+            "rules": [
+              "606.3"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-plan-for-all-outcomes": {
+      "name": "Plan for All Outcomes",
+      "oracleHash": "4f31747e",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Removal as it arrives: the owner puts their best nonland permanent on top or bottom of their library. Then your first noncreature spell in each turn, theirs included, gives the Jace token one loyalty.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Geist of Saint Thalia."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Plan for All Outcomes for {2}{U}. Their best creature goes into their library. No loyalty this turn: Plan itself was your first noncreature spell."
+          },
+          {
+            "step": "Their turn",
+            "play": "Opt at their end step. It is your first noncreature spell there, so the Jace token arrives with 1."
+          },
+          {
+            "step": "Turn 4 and later",
+            "play": "One spell in each turn is two loyalty per round. The token surveils with [−1], or saves up for [−3] and a card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The removal. Its owner chooses top or bottom, so it buys a turn or more."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. One loyalty for your first noncreature spell in each turn, theirs included."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "slow_loyalty",
+            "severity": 2,
+            "note": "One loyalty at a time. A card needs three, so it takes a round or two."
+          },
+          {
+            "flag": "owner_chooses",
+            "severity": 1,
+            "note": "They choose top or bottom. Most will choose the top and draw it again."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Not in its own turn",
+          "explanation": "Plan is your first noncreature spell in the turn you cast it. It wasn't on the battlefield then, so that turn brings no loyalty.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their turn counts too",
+          "explanation": "\"Each turn\" means theirs as well. An instant in their turn is one more loyalty, so a round can bring two.",
+          "rules": [
+            "117.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A countered spell still pays",
+          "explanation": "The trigger goes on the stack above your spell and resolves first. If they counter the spell, the loyalty stays.",
+          "rules": [
+            "603.3",
+            "405.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens are gone for good",
+          "explanation": "A token put into a library ceases to exist. Against a token Plan is hard removal, whatever its owner chooses.",
+          "rules": [
+            "111.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Copies are not cast",
+          "explanation": "A copied spell was never cast, so it brings no loyalty. Only the spell that you cast counts.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The Theorist gets nothing",
+          "explanation": "Empower puts loyalty on a Jace token only. With The Theorist in play a token arrives beside him.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 2,
+            "window": "precombat_main",
+            "repeat": "repeatable",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 90,
+            "reason": "One mana at instant speed. In their turn it is one loyalty, in yours a second one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fleeting Distraction",
+            "score": 88,
+            "reason": "A one-mana instant that draws. Cast it in their combat for one loyalty.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 87,
+            "reason": "Two mana: a +1/+1 counter and empower 4. With Plan one loyalty more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Countersculpt",
+            "score": 86,
+            "reason": "In their turn it counters a spell and is your first noncreature spell. One loyalty from it and one from Plan.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Geist of Saint Thalia",
+            "score": 84,
+            "reason": "Plan costs {2}{U}, and the cheap spells that feed it cost less too.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Twinned Vision",
+            "score": 84,
+            "reason": "Cast from your hand it is one spell. Its flashback later is another, in another turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Jace's Machinations",
+            "score": 82,
+            "reason": "Eight loyalty at once. As your first spell in their turn it brings one more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Protege's Awakening",
+            "score": 85,
+            "reason": "Six loyalty at once when one at a time is too slow. And it draws a card.",
+            "direction": "fixes_me",
+            "flaw": "slow_loyalty"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Mindseeker Oculus",
+            "score": 83,
+            "reason": "A 2/1 that brings four loyalty. The token can draw at once.",
+            "direction": "fixes_me",
+            "flaw": "slow_loyalty"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 86,
+            "reason": "When the token uses [−3], you draw two cards.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Inspired Tethermage",
+            "score": 80,
+            "reason": "Each loyalty that Plan adds puts a +1/+1 counter on it.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Theorist, Jace Beleren",
+            "title": "Empower skips him",
+            "reason": "Plan's loyalty goes on a Jace token only. The Theorist is a card, so a token arrives beside him.",
+            "rules": [
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-sphinxs-approach": {
+      "name": "Sphinx's Approach",
+      "oracleHash": "fa3f8eba",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "An instant that draws two. The fifth copy, with four others in your graveyard, puts a Sphinx from your library onto the battlefield. Any number may be in your deck.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 3 to 6",
+            "play": "Cast an Approach at the end of their turn when you have nothing better to do: two cards each time."
+          },
+          {
+            "step": "Meanwhile",
+            "play": "Arc of Fortune or Seasoned Cryomancer discards spare copies. Each one in the graveyard counts."
+          },
+          {
+            "step": "The fifth",
+            "play": "With four in your graveyard: draw two, exile the five, and put Archive Arbiter or Quantum Riddler onto the battlefield at instant speed."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Two cards each time. Copies one to four just draw and then wait in the graveyard."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The deck rule. In a constructed deck run as many as you like; in Limited, as many as you open."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_five",
+            "severity": 3,
+            "note": "Only the fifth copy fetches. Before that it is a plain draw-two for three mana."
+          },
+          {
+            "flag": "needs_a_sphinx",
+            "severity": 1,
+            "note": "Your library must still hold a Sphinx creature card."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Four others, not five",
+          "explanation": "The spell on the stack is one of the five. Four other copies must be in your graveyard as it resolves.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Put there, not cast",
+          "explanation": "The Sphinx isn't cast. Its \"when it enters\" abilities work, but lines that need a cast do nothing.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Constructed: twenty copies",
+          "explanation": "The card lifts the limit of four. In Limited there is no such limit anyway: you play the copies you open.",
+          "rules": [
+            "100.2a",
+            "100.2b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Discard is fuel",
+          "explanation": "Arc of Fortune discards a hand of spare copies, and Seasoned Cryomancer discards two. Each one in the graveyard brings the fifth closer.",
+          "rules": [
+            "701.9a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Artifact Sphinxes count",
+          "explanation": "Archive Arbiter is an artifact creature and a Sphinx. The search finds it, and its arrival destroys a noncreature permanent.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A shuffle follows",
+          "explanation": "After the search you shuffle. A card that you kept on top with a scry is lost in the library.",
+          "rules": [
+            "701.24a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Archive Arbiter",
+            "score": 90,
+            "reason": "An uncommon Sphinx. Fetched, it destroys a noncreature permanent or gains you 4 life.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Quantum Riddler",
+            "score": 88,
+            "reason": "It draws as it arrives, and later each draw with one card or less in hand is one card more.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Marauding Sphinx",
+            "score": 86,
+            "reason": "A 3/5 flier with ward {2}. Fetched in their end step, it is a blocker and a threat at once.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Variable Chaser // Arc of Fortune",
+            "score": 86,
+            "reason": "Discard a hand full of copies and draw seven.",
+            "rules": [
+              "701.9a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Picklock Prankster // Free the Fae",
+            "score": 84,
+            "reason": "Free the Fae mills four of your cards. Spare copies that it hits wait in the graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sphinx of the Final Word",
+            "score": 84,
+            "reason": "A 5/5 flier with hexproof. From then on your instants and sorceries can't be countered.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Curator of Destinies",
+            "score": 82,
+            "reason": "Its arrival still looks at five cards and gives you a pile.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Seasoned Cryomancer",
+            "score": 82,
+            "reason": "It draws two and discards two. Discard spare copies.",
+            "rules": [
+              "701.9a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Theorix Charm",
+            "score": 82,
+            "reason": "Its third mode mills three of your cards and draws one. Spare copies count from the graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Denzilore Fatehold",
+            "score": 80,
+            "reason": "An Elder Sphinx, so the search finds it. Each scry or surveil then grows your team.",
+            "direction": "i_feed_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Uldaros Theorix",
+            "title": "Not cast, so no copies",
+            "reason": "His arrival works only if you cast him. Put onto the battlefield by the fifth Approach, he is a plain 5/5 flier.",
+            "rules": [
+              "603.4"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-the-theorist-jace-beleren": {
+      "name": "The Theorist, Jace Beleren",
+      "oracleHash": "63832d2b",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "A card in each of their draw steps from the turn he arrives, a 1/1 or a bounce in yours, and a −6 that draws three and puts counters on your team for every card in your hand.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Geist of Saint Thalia."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Theorist for {1}{U}{U}. +1: a 1/1 Illusion to guard him."
+          },
+          {
+            "step": "Their turn",
+            "play": "They draw, then you draw a card."
+          },
+          {
+            "step": "Turn 4",
+            "play": "−2 bounces their best creature or artifact, or +1 again."
+          },
+          {
+            "step": "Later",
+            "play": "At 6 loyalty, −6: draw three, then each creature gets a counter for each card in your hand."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine: a card in each opponent's draw step, after their own draw."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A blocker each turn, and the way up to 6."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Tempo. A token that it bounces is gone."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "The finisher. The three new cards count for X."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "starts_at_three",
+            "severity": 2,
+            "note": "He arrives with 3. A −2 leaves him at 1, so keep blockers home."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A card in their turn",
+          "explanation": "In their draw step they draw first, then you draw. That card counts toward Lyra's three in their turn.",
+          "rules": [
+            "504.1",
+            "504.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No empower for him",
+          "explanation": "Empower puts loyalty on a Jace token only. He is a card, so empower makes a token beside him.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The three cards count for X",
+          "explanation": "−6 draws first and counts your hand after. With four cards in hand before, X is seven.",
+          "rules": [
+            "608.2c",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A blocker in their turn",
+          "explanation": "With Jace's Machinations his +1 makes a 1/1 Illusion before blockers, and his −2 can bounce an attacker.",
+          "rules": [
+            "606.3",
+            "506.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Bounced tokens are gone",
+          "explanation": "A token returned to a hand ceases to exist. Against tokens his −2 is hard removal.",
+          "rules": [
+            "111.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Way of the Cryomancer kills him",
+          "explanation": "The [−3] it gives him takes his starting 3 loyalty, and at 0 he dies. Use +1 first, or give the [−3] to the Jace token.",
+          "rules": [
+            "606.6",
+            "704.5i"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 4,
+            "repeat": "one_shot"
+          },
+          {
+            "kind": "counters",
+            "src": 4,
+            "repeat": "one_shot"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Geist of Saint Thalia",
+            "score": 92,
+            "reason": "He costs {1}{U}{U} with her, so he arrives on turn 3.",
+            "rules": [
+              "601.2f"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Annex",
+            "score": 80,
+            "reason": "Once he is out, it enters untapped.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspired Tethermage",
+            "score": 78,
+            "reason": "Each +1 of his puts a +1/+1 counter on it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 88,
+            "reason": "Only one creature can attack him in a combat, and the Illusion blocks that one.",
+            "direction": "fixes_me",
+            "flaw": "starts_at_three"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Teyo, Lightshield Expert",
+            "score": 84,
+            "reason": "Flash: hexproof for the turn and one loyalty more.",
+            "direction": "fixes_me",
+            "flaw": "starts_at_three"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jace's Machinations",
+            "score": 88,
+            "reason": "His +1 and −2 at instant speed in their turn.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 85,
+            "reason": "Once Brad is tapped, each +1 puts on two counters. Attack with Brad, then use +1 after combat.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 83,
+            "reason": "Each +1 puts on two loyalty counters.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 80,
+            "reason": "With it he stays at 0 loyalty, so −6 at 6 keeps him. Its [+2] then brings him back up.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lyra, Tolarian Archangel",
+            "score": 86,
+            "reason": "His card in their draw step plus two instants is three: an Angel at their end step.",
+            "rules": [
+              "513.1"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 86,
+            "reason": "His −2 and his −6 each draw one card more.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Protege's Awakening",
+            "title": "No loyalty for him",
+            "reason": "Empower goes on a Jace token only. The six loyalty go to a new token, not to The Theorist.",
+            "rules": [
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Way of the Cryomancer",
+            "title": "Too costly at first",
+            "reason": "The [−3] it gives him takes all of his starting loyalty, and he dies. Use it on the Jace token instead.",
+            "rules": [
+              "704.5i"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-variable-chaser": {
+      "name": "Variable Chaser // Arc of Fortune",
+      "oracleHash": "c41ea6bb",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/3 flier with prowess that brings a wheel along: each player may discard their hand and draw seven. Cast Arc when your hand is empty and theirs is not.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Variable Chaser. It enters prepared."
+          },
+          {
+            "step": "Turns 4 and 5",
+            "play": "Spend your hand: cheap spells make it 3/4 or 4/5 in the air."
+          },
+          {
+            "step": "When your hand is empty",
+            "play": "Arc of Fortune from exile. You draw seven, prowess makes it bigger, and with Lyra in play an Angel comes at the end step."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Each spell before damage, Arc included, makes it +1/+1."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Arc is ready from the start."
+        },
+        {
+          "abIndex": 4,
+          "face": "back",
+          "strategicRole": "The wheel. Each player chooses, you first."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "they_refill_too",
+            "severity": 2,
+            "note": "They may wheel too. With a weak hand they get seven new cards as well."
+          },
+          {
+            "flag": "library_count",
+            "severity": 1,
+            "note": "Seven cards from a short library is a loss. Count first."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "They choose after you",
+          "explanation": "Each player may discard. You choose first, and they decide knowing your choice.",
+          "rules": [
+            "101.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Arc is a spell for prowess",
+          "explanation": "The copy from exile is cast. It is a noncreature spell, so prowess and Plan for All Outcomes see it.",
+          "rules": [
+            "723.3c",
+            "702.108a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Seven draws, one at a time",
+          "explanation": "You draw the seven one by one. Lyra's three cards and every \"second card\" ability see them.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Prepared again",
+          "explanation": "Hexhaven Dueling Arena prepares it for {2} after it attacked. Cast again from your hand, it is a new object and enters prepared too.",
+          "rules": [
+            "723.3a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A token copy comes prepared too",
+          "explanation": "A token that enters as a copy of it enters prepared as well, and it brings its own Arc of Fortune.",
+          "rules": [
+            "707.2",
+            "723.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Gone with it",
+          "explanation": "If it leaves before you cast Arc, the copy in exile is gone. If they steal it, only they may cast Arc.",
+          "rules": [
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Count your library",
+          "explanation": "With fewer than seven cards left you draw from an empty library and lose at the next check.",
+          "rules": [
+            "121.4",
+            "704.5b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand only the 2/3 can be cast. Arc is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Lyra, Tolarian Archangel",
+            "score": 90,
+            "reason": "Seven draws: an Angel at the end step.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 86,
+            "reason": "A one-mana spell for prowess, at instant speed.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sphinx's Approach",
+            "score": 86,
+            "reason": "Discard spare copies to Arc. Each one brings the fifth closer.",
+            "rules": [
+              "701.9a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Dueling Arena",
+            "score": 85,
+            "reason": "After it attacked, {2} prepares it again. Arc can come in each turn.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fleeting Distraction",
+            "score": 84,
+            "reason": "One mana: −1/−0 on a blocker, a card, and +1/+1 from prowess.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Geist of Saint Thalia",
+            "score": 84,
+            "reason": "Arc costs {1}{U}, and every spell for prowess costs less.",
+            "rules": [
+              "601.2f"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 82,
+            "reason": "The seven draws include your second card of the turn: a 1/1 flying Faerie.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 82,
+            "reason": "A land that prepares it for {3}.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 84,
+            "reason": "+0/+3 and hexproof for {U}. Prowess adds one more.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_bolt_3dmg"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Starfield Vocalist",
+            "title": "Nothing to double",
+            "reason": "\"Enters prepared\" is no trigger. A card that repeats arrival triggers brings no second Arc.",
+            "rules": [
+              "603.6d"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Chaser is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
     "FRA-ajani-resolute": {
       "name": "Ajani Resolute",
       "oracleHash": "670c4083",
@@ -4618,6 +6200,1964 @@
             "reason": "It can enchant only an artifact, and Yuriko is none. So it brings no ward here.",
             "rules": [
               "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-chandra-chill-of-compliance": {
+      "name": "Chandra, Chill of Compliance",
+      "oracleHash": "84d002eb",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Three useful lines for three mana, and after three +1 turns an emblem: each spell you cast draws a card for the rest of the game.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "seat": "hero"
+          },
+          {
+            "laneId": "ramp_stompy",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Chandra. +1: surveil 1, and a spell on top goes to your hand."
+          },
+          {
+            "step": "Turn 4",
+            "play": "+1: {U} for a noncreature spell. With four lands that is five mana for spells."
+          },
+          {
+            "step": "Turn 5",
+            "play": "+1 again, to 6. Or −X to stun their best attacker if she is in danger."
+          },
+          {
+            "step": "Turn 6",
+            "play": "−6: the emblem. She is gone, but each spell you cast from now on draws a card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Card quality, and often a card."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A ramp step for noncreature spells only. It is no mana ability."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Protection: one attacker stays tapped for X of its untap steps."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "The goal. The emblem can't be removed."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "three_turns_to_emblem",
+            "severity": 2,
+            "note": "She needs three +1 turns first, and they will attack her."
+          },
+          {
+            "flag": "mana_only_for_spells",
+            "severity": 1,
+            "note": "The {U} pays for noncreature spells only, and only in that main phase."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Her mana is no mana ability",
+          "explanation": "Her {U} comes from a loyalty ability. It uses the stack at sorcery speed and is gone when the phase ends.",
+          "rules": [
+            "605.1a",
+            "106.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A surveil that can draw",
+          "explanation": "Put a noncreature, nonland card from the top into your graveyard, and it goes to your hand. That is no draw, but Proft and the Diviner see the surveil.",
+          "rules": [
+            "701.25a",
+            "121.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "All her loyalty for a stun",
+          "explanation": "−X may use every counter she has. She dies, but the ability still resolves: that many stun counters.",
+          "rules": [
+            "606.6",
+            "113.7a",
+            "122.1d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Way of the Mind Sculptor draws",
+          "explanation": "Her −X with X of 2 or more, and her −6, each draw a card with it.",
+          "rules": [
+            "606.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Machinations is for Jaces",
+          "explanation": "She is a Chandra. Jace's Machinations doesn't let her act in their turn.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No answer to the emblem",
+          "explanation": "An emblem is neither a card nor a permanent. Nothing can destroy it.",
+          "rules": [
+            "114.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empower skips her",
+          "explanation": "Empower puts loyalty on a Jace token. She gets none of it.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 88,
+            "reason": "With the emblem: a scry and two cards for one mana.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Quick Study",
+            "score": 86,
+            "reason": "Two cards at instant speed. With the emblem, three.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fleeting Distraction",
+            "score": 84,
+            "reason": "A one-mana instant that draws. Her +1 mana pays for it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Annex",
+            "score": 80,
+            "reason": "With her in play it enters untapped.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 88,
+            "reason": "Only one creature can attack her in a combat.",
+            "direction": "fixes_me",
+            "flaw": "three_turns_to_emblem"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Teyo, Lightshield Expert",
+            "score": 85,
+            "reason": "Flash: hexproof for the turn and one loyalty more.",
+            "direction": "fixes_me",
+            "flaw": "three_turns_to_emblem"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 88,
+            "reason": "At 0 loyalty she stays. −6 for the emblem, then its [+2] brings her back up.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 84,
+            "reason": "She enters with one loyalty more, and each +1 puts on two. The emblem can come the turn after she arrives.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 86,
+            "reason": "Her −X with X of 2 or more draws a card, and so does her −6.",
+            "rules": [
+              "606.4"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Proft, Consulting Detective",
+            "score": 82,
+            "reason": "Her +1 surveil lets Proft draw for {2}.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Jace's Machinations",
+            "title": "Not a Jace",
+            "reason": "It speeds up Jace planeswalkers only. Chandra keeps sorcery timing.",
+            "rules": [
+              "606.3"
+            ]
+          },
+          {
+            "name": "Plan for All Outcomes",
+            "title": "Loyalty for Jace only",
+            "reason": "Empower goes on a Jace token. Chandra gets none of it.",
+            "rules": [
+              "701.71a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-fblthp-impossibly-lost": {
+      "name": "Fblthp, Impossibly Lost",
+      "oracleHash": "26a5f58a",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Two cards when any creature of yours hits an opponent in your turn, and the game if your library is empty as the trigger resolves. After each trigger he goes back into your library.",
+        "archetypeLanes": [
+          {
+            "laneId": "skies_tempo",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Tetsuko Umezawa."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Fblthp before combat. Attack with Tetsuko: power 1, so she can't be blocked either. Two cards."
+          },
+          {
+            "step": "After that",
+            "play": "He is shuffled into your library. Draw him again later and repeat."
+          },
+          {
+            "step": "Late game",
+            "play": "With two cards or fewer in your library, any hit wins. Riverchurn Monument mills you down."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Any combat damage to an opponent in your turn. He need not attack himself."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "one_trigger_then_gone",
+            "severity": 2,
+            "note": "Each trigger sends him back into your library. One hit per arrival."
+          },
+          {
+            "flag": "library_must_be_empty",
+            "severity": 2,
+            "note": "The win needs an empty library as the trigger resolves. Most games never get there."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Any hit counts",
+          "explanation": "He triggers when any creature of yours deals combat damage to an opponent in your turn. Keep him at home.",
+          "rules": [
+            "510.2",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Win before you lose",
+          "explanation": "Two draws from a library of one card: the second draw fails, but you win as the trigger resolves, before the game checks.",
+          "rules": [
+            "104.2b",
+            "121.4",
+            "704.5b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Back into the library",
+          "explanation": "After the draws he is shuffled into your library. He is a draw-two each time he arrives, not each turn.",
+          "rules": [
+            "701.24a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Too late to kill him",
+          "explanation": "If they kill him while the trigger waits, you still draw two. He then stays in your graveyard.",
+          "rules": [
+            "113.7a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One trigger in a combat",
+          "explanation": "With first strike there are two damage steps. He triggers in the first and is gone for the second.",
+          "rules": [
+            "510.4"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "repeat": "one_shot"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tetsuko Umezawa, Fugitive",
+            "score": 94,
+            "reason": "He and every attacker with 1 power or 1 toughness can't be blocked. A hit is near certain.",
+            "rules": [
+              "509.1b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shoreline Looter",
+            "score": 90,
+            "reason": "A 1/1 that can't be blocked. Each hit is two cards from Fblthp and a loot from itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Enter the Enigma",
+            "score": 88,
+            "reason": "One mana: an attacker can't be blocked, and you draw.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pym Particles",
+            "score": 86,
+            "reason": "One mana: vigilance, can't be blocked, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo, Luckwearer // Burglar's Plot",
+            "score": 85,
+            "reason": "A 1/1 that can't be blocked.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Riverchurn Monument",
+            "score": 84,
+            "reason": "Mill yourself two a turn, and its exhaust mills as many as your graveyard holds. Then a hit wins.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Veteran Ice Climber",
+            "score": 84,
+            "reason": "It can't be blocked, and each attack can mill you one card closer to the win.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gravelgill Scoundrel",
+            "score": 82,
+            "reason": "It taps another creature of yours to get through.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lyra, Tolarian Archangel",
+            "score": 86,
+            "reason": "His two cards and your draw step are three: an Angel at the end step.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Stillness in Motion",
+            "title": "It refills your library",
+            "reason": "When your library runs out it puts five cards back on top. Fblthp needs it empty."
+          },
+          {
+            "name": "Fireshrieker",
+            "title": "Double strike, one trigger",
+            "reason": "He triggers in the first-strike damage step and is shuffled away before the second. Double strike brings no second pair of cards.",
+            "rules": [
+              "510.4"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Fblthp is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-geist-of-saint-thalia": {
+      "name": "Geist of Saint Thalia",
+      "oracleHash": "3c6f73c4",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/2 flier for two that makes every noncreature spell cost {1} less for the rest of the game. Planeswalkers, Ways and prepare copies count.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Geist of Saint Thalia."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Theorist for {1}{U}{U}, or Chandra for {U}{U} and Opt."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Two spells: Way of the Cryomancer and Quick Study, each for {1}{U}."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A small flier. It blocks other small fliers."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine: {1} less for every noncreature spell, also from exile or the graveyard."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "generic_only",
+            "severity": 1,
+            "note": "It takes away {1} only. A spell that costs only colored mana stays the same."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Pays the {1} of Countersculpt",
+          "explanation": "Countersculpt asks for a Jace or {1} more. Geist takes that {1} away, so it costs {U}{U} even with no Jace.",
+          "rules": [
+            "601.2f",
+            "118.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Spells from exile count",
+          "explanation": "Copies of prepare spells are cast too. Arc of Fortune costs {1}{U}, Unwind History {U}.",
+          "rules": [
+            "723.3c",
+            "601.2f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Generic mana only",
+          "explanation": "It can't reduce colored mana. Opt still costs {U}, and Chandra {U}{U}.",
+          "rules": [
+            "118.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Planeswalkers a turn sooner",
+          "explanation": "Planeswalkers are noncreature spells. The Theorist arrives on turn 3, Reality Sculptor on turn 4.",
+          "rules": [
+            "601.2f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Spells only",
+          "explanation": "Abilities cost the same. Theorist's Sanctum and Lyra's {3}{U}{U} get nothing.",
+          "rules": [
+            "112.1",
+            "602.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One at a time",
+          "explanation": "She is legendary. A second Geist goes to the graveyard and saves nothing more.",
+          "rules": [
+            "704.5j"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "The Theorist, Jace Beleren",
+            "score": 92,
+            "reason": "Turn 3 instead of turn 4.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Countersculpt",
+            "score": 90,
+            "reason": "{U}{U} with Geist, even with no Jace to behold.",
+            "rules": [
+              "601.2f"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Protege's Awakening",
+            "score": 86,
+            "reason": "{2}{U}: six loyalty for the Jace token and a card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Twinned Vision",
+            "score": 86,
+            "reason": "Its flashback is cast too, so it costs one less.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Quick Study",
+            "score": 85,
+            "reason": "Two cards for {1}{U} at instant speed.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Cryomancer",
+            "score": 85,
+            "reason": "{1}{U} for five loyalty and copies.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Variable Chaser // Arc of Fortune",
+            "score": 84,
+            "reason": "Arc for {1}{U}.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Plan for All Outcomes",
+            "score": 82,
+            "reason": "{2}{U}, and each cheap spell after it feeds Jace.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 82,
+            "reason": "+0/+3 and hexproof for {U}. She survives a Shock.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Traxos, Academy Guardian",
+            "score": 82,
+            "reason": "Both reward cheap noncreature spells. After one, Traxos costs {2} less too.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Opt",
+            "title": "Nothing to save",
+            "reason": "Opt costs only {U}. Geist takes away generic mana only.",
+            "rules": [
+              "118.7a"
+            ]
+          },
+          {
+            "name": "Theorist's Sanctum",
+            "title": "An ability, not a spell",
+            "reason": "Its {2}{U} empower is an activated ability. Geist makes spells cheaper, not abilities.",
+            "rules": [
+              "602.1"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Geist is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-jace-reality-sculptor": {
+      "name": "Jace, Reality Sculptor",
+      "oracleHash": "af005f89",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Each +1 gives the Jace token one loyalty per Island, so it can draw every turn. At twenty-five loyalty among your Jaces his 0 exiles all but the last card of each opponent's library.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Reality Sculptor with four Islands. +1: the Jace token arrives with 4, and he has 6."
+          },
+          {
+            "step": "Turn 6",
+            "play": "+1 again: the token has 8. It uses [−3] and draws."
+          },
+          {
+            "step": "Turns 7 and 8",
+            "play": "Keep going. Stop drawing when twenty-five comes in sight. Jace's Machinations adds eight at once."
+          },
+          {
+            "step": "Then",
+            "play": "His 0: each opponent keeps one card in the library. They draw it, and at their next draw they lose."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. X counts lands with the type Island."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A shield until your next turn: each attacker gets −5/−0."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The win. They draw the last card, then lose at their next draw."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "Not an ability of its own: the condition of line 3. Twenty-five loyalty among all your Jaces, the token included."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "draw_or_twenty_five",
+            "severity": 2,
+            "note": "Each [−3] of the token sets the count back. Choose cards or the win."
+          },
+          {
+            "flag": "no_shield_on_arrival",
+            "severity": 1,
+            "note": "Five mana and nothing to protect him. Use +1 the turn he arrives, or −3 if they have a big board."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Empower skips him",
+          "explanation": "He is a card, not a token. His own +1 makes or grows a Jace token beside him.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The token counts toward 25",
+          "explanation": "Twenty-five counts loyalty on all your Jaces: him, the Jace token and The Theorist.",
+          "rules": [
+            "701.71a",
+            "122.1e"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The same turn needs help",
+          "explanation": "He acts once per turn. If his +1 reaches 25, the 0 waits a turn. Machinations' eight loyalty, or the 0 in their turn, saves that turn.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Exiled, not milled",
+          "explanation": "The 0 exiles. They draw the last card, then lose at their next draw. Cards that count milled cards see nothing.",
+          "rules": [
+            "121.4",
+            "704.5b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late after the attack",
+          "explanation": "His −3 works when a creature attacks. A creature that attacked before it, or that enters attacking, keeps its power.",
+          "rules": [
+            "508.3a",
+            "508.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Islands, not blue mana",
+          "explanation": "X counts lands with the type Island. Fatehold Annex makes {U} but is no Island.",
+          "rules": [
+            "205.3i",
+            "305.6"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "once_per_turn",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Protege's Awakening",
+            "score": 88,
+            "reason": "Six loyalty on the token: twenty-five comes a turn sooner, and you draw.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Theorist's Sanctum",
+            "score": 86,
+            "reason": "An Island that enters untapped with him, and {2}{U}: two loyalty for the token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 85,
+            "reason": "A 2/1 that brings four loyalty for the token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 83,
+            "reason": "Two mana for four loyalty and a +1/+1 counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Keeper of the Quiet Hour",
+            "score": 82,
+            "reason": "A 3/2 for three that brings two loyalty.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Annex",
+            "score": 80,
+            "reason": "With him in play it enters untapped. It is no Island, so it doesn't add to X.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 86,
+            "reason": "One attacker per planeswalker in each combat. After his −3 that one has −5/−0.",
+            "direction": "fixes_me",
+            "flaw": "no_shield_on_arrival"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jace's Machinations",
+            "score": 92,
+            "reason": "Eight loyalty, and his 0 at instant speed in their turn.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "The Theorist, Jace Beleren",
+            "score": 84,
+            "reason": "Another Jace for the twenty-five, and a card in each of their turns.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 84,
+            "reason": "The token's [−3] and his own −3 each draw a card.",
+            "rules": [
+              "606.4"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Cruel Calculations",
+            "title": "Exile is no mill",
+            "reason": "His 0 exiles their library. Cruel counts cards put into a graveyard, so it draws nothing.",
+            "rules": [
+              "701.17a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-lyra-tolarian-archangel": {
+      "name": "Lyra, Tolarian Archangel",
+      "oracleHash": "0a0b9412",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/3 flier for three. In each end step after you drew three cards that turn, a 3/3 flying Angel arrives. Her own {3}{U}{U} draws two on a hit, so she can do it alone.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Lyra."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack in the air. Quick Study in your own turn: with your draw step that is three, and an Angel arrives."
+          },
+          {
+            "step": "Turn 5",
+            "play": "{3}{U}{U} before combat, then hit: two cards. With your draw step that is three, and an Angel arrives at your end step."
+          },
+          {
+            "step": "With The Theorist",
+            "play": "You draw in their draw step. Two more cards before their end step make an Angel there too."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Checked as each end step begins, and again as it resolves."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Her own fuel: two cards per hit, three with your draw step."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_three_draws",
+            "severity": 2,
+            "note": "Two draws are not enough. Count before the end step begins."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Before the end step",
+          "explanation": "The three draws must be done before the end step begins. A card drawn during the end step is too late for that Angel.",
+          "rules": [
+            "603.4",
+            "513.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their end step too",
+          "explanation": "\"Each end step\" includes theirs. Three draws in their turn make an Angel at their end step.",
+          "rules": [
+            "513.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "She pays for herself",
+          "explanation": "Five mana before combat, and a hit draws two. With your draw step that is three, and an Angel arrives.",
+          "rules": [
+            "603.7b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Late arrival still counts",
+          "explanation": "The count covers the whole turn, also the cards drawn before Lyra arrived. Draw first, cast her, and the Angel still comes.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put into hand is no draw",
+          "explanation": "Chandra's +1 puts a card into your hand from the graveyard. That is no draw and doesn't count.",
+          "rules": [
+            "121.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Pay twice, draw four",
+          "explanation": "Each activation is its own trigger for the turn. Pay twice, and one hit draws four.",
+          "rules": [
+            "603.7b"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "draw",
+            "src": 2,
+            "weight": 3,
+            "effect": "makes a 3/3 Angel"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Thirst for Knowledge",
+            "score": 90,
+            "reason": "Three cards in one spell: an Angel with no other help.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thirst for Identity",
+            "score": 89,
+            "reason": "Three cards at once. Then discard two unless one is a creature card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Quick Study",
+            "score": 88,
+            "reason": "Two cards at instant speed. With your draw step that is three.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Theorist, Jace Beleren",
+            "score": 88,
+            "reason": "A draw in each of their draw steps. Two instants then make an Angel at their end step.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fblthp, Impossibly Lost",
+            "score": 86,
+            "reason": "Any hit draws two. Your draw step makes it three.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Variable Chaser // Arc of Fortune",
+            "score": 86,
+            "reason": "Seven cards: an Angel at the end step.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sphinx's Approach",
+            "score": 84,
+            "reason": "Two cards at instant speed, and later a Sphinx.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Confusticate and Bebother",
+            "score": 82,
+            "reason": "Draw two and discard one, or counter a spell.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 84,
+            "reason": "+0/+3 and hexproof for {U}. She survives burn.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_bolt_3dmg"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Youthful Valkyrie",
+            "score": 82,
+            "reason": "Each Angel that arrives puts a +1/+1 counter on it.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lyra, Archangel of Dawn",
+            "score": 80,
+            "reason": "Each time you gain life, every Angel of yours gets a counter, the tokens too.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Chandra, Chill of Compliance",
+            "title": "Put into hand is no draw",
+            "reason": "Her +1 puts a spell into your hand from the graveyard. That is no draw, so it doesn't count toward three.",
+            "rules": [
+              "121.1"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Lyra is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-proft-consulting-detective": {
+      "name": "Proft, Consulting Detective",
+      "oracleHash": "c6179cf8",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 for two. Each scry or surveil lets you pay {2} for a +1/+1 counter and a card. The Jace token's [−1] feeds him every turn.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Proft."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Opt in their end step: scry 1, then pay {2}. Two cards and a counter for three mana."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Mindseeker Oculus or a Way brings a Jace token. Its [−1] surveils, and Proft draws for {2}."
+          },
+          {
+            "step": "Later",
+            "play": "Every spare {2} after a scry or surveil is a card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. One trigger for each scry or surveil, and one payment each time."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "mana_each_time",
+            "severity": 2,
+            "note": "Each card costs {2}. On a turn with no mana to spare he does nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Look first, then draw",
+          "explanation": "His trigger waits until the scry or surveil is done. Keep a good card on top, and Proft draws it.",
+          "rules": [
+            "603.3",
+            "701.22a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Scry 0 is nothing",
+          "explanation": "An effect that tells you to scry 0 or surveil 0 is no scry and no surveil. Proft doesn't trigger.",
+          "rules": [
+            "701.22b",
+            "701.25c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Jace token's [−1]",
+          "explanation": "The token's [−1] is a surveil. For one loyalty and {2} you draw a card in each turn.",
+          "rules": [
+            "701.71a",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Surveil 2 is one trigger",
+          "explanation": "A surveil of two cards is one event. Proft triggers once, and you pay once.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mill is no surveil",
+          "explanation": "Theorix Charm and Omit Variables mill. Proft doesn't see that.",
+          "rules": [
+            "701.17a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 90,
+            "reason": "Scry 1 and a card. With Proft, two cards for three mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eye of Jace",
+            "score": 86,
+            "reason": "A surveil in each upkeep. Proft draws for {2}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 86,
+            "reason": "Four loyalty on a Jace token. Its [−1] surveils, four turns in a row.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Semester Foreseer // Peer Review",
+            "score": 85,
+            "reason": "Two surveils from one card: one as it arrives, one with Peer Review.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Federation Probe",
+            "score": 84,
+            "reason": "Its arrival can surveil 1. A one-mana flier and, with Proft, a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Il Mheg Pixie",
+            "score": 84,
+            "reason": "Each attack surveils 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Yuriko, Hope from the Shadows",
+            "score": 84,
+            "reason": "Surveil 2 at instant speed, for one mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Marauding Sphinx",
+            "score": 82,
+            "reason": "A crime in a turn is a surveil 2, once each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Diviner of Victory // Unwind History",
+            "score": 86,
+            "reason": "Both feed on each scry and surveil.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Denzilore Fatehold",
+            "score": 84,
+            "reason": "Each scry or surveil also puts a counter on every creature you control.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Paradox Shaper // Omit Variables",
+            "title": "Mill is no surveil",
+            "reason": "Omit Variables mills three cards. That is no surveil, so Proft doesn't trigger.",
+            "rules": [
+              "701.17a"
+            ]
+          },
+          {
+            "name": "Theorix Charm",
+            "title": "Mill is no surveil",
+            "reason": "Its third mode mills three and draws one. Proft sees no surveil in that.",
+            "rules": [
+              "701.17a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Proft is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-tetsuko-umezawa-fugitive": {
+      "name": "Tetsuko Umezawa, Fugitive",
+      "oracleHash": "c5011e14",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each creature of yours with power 1 or less, or toughness 1 or less, can't be blocked. That covers 1/3 card-drawers, 2/1 fliers, and 0/5 walls that hit with Ghalta.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Tetsuko."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Gateway Sneak or Illvoi Infiltrator: a 1/3 that draws when it hits."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack with all the small ones. Cast pump spells only after blockers are declared."
+          },
+          {
+            "step": "Later",
+            "play": "Perfected Theory on an unblocked 1/1: base 4/5 for that hit."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The engine. Checked once, as blockers are declared. Power or toughness, either one."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "too_big_before_blocks",
+            "severity": 2,
+            "note": "Any pump before blockers can make a creature too big, and then it can be blocked."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Checked once, at the block",
+          "explanation": "A creature that is small when blockers are declared stays unblocked. Pump it after the block.",
+          "rules": [
+            "509.1b",
+            "509.1h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Power or toughness",
+          "explanation": "Either side counts. A 0/5 wall, a 1/3 and a 4/1 all get through.",
+          "rules": [
+            "509.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Prowess comes too early",
+          "explanation": "A noncreature spell before blockers makes a prowess creature bigger. A 2/1 becomes 3/2 and can be blocked.",
+          "rules": [
+            "702.108a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Shrink, then grow",
+          "explanation": "Perfected Theory after blockers makes an unblocked 1/1 a 4/5 for the turn.",
+          "rules": [
+            "613.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Walls that hit",
+          "explanation": "With Ghalta or Tapestry Warden a 0/5 deals damage equal to its toughness. Tetsuko lets it through.",
+          "rules": [
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Counters stay",
+          "explanation": "A +1/+1 counter lasts. A 1/1 with a counter is a 2/2 for good, and then it can be blocked.",
+          "rules": [
+            "122.1a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "grant",
+            "src": 1,
+            "filter": {
+              "types": [
+                "creature"
+              ],
+              "powerMax": 1
+            }
+          },
+          {
+            "kind": "grant",
+            "src": 1,
+            "window": "always",
+            "repeat": "static",
+            "filter": {
+              "types": [
+                "creature"
+              ],
+              "toughnessMax": 1
+            },
+            "speed": "always",
+            "tag": "toughness",
+            "kw": "unblockable",
+            "to": "team"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gateway Sneak",
+            "score": 90,
+            "reason": "A 1/3 that draws a card on each hit. Power 1, so it can't be blocked.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Illvoi Infiltrator",
+            "score": 89,
+            "reason": "A 1/3 that draws on each hit. With Tetsuko it needs no second spell to get through.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Diviner of Victory // Unwind History",
+            "score": 88,
+            "reason": "A 1/1 that gets through, then grows with each scry after the block.",
+            "rules": [
+              "509.1h"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nimble Brigand",
+            "score": 88,
+            "reason": "A 1/3 that draws on each hit, no crime needed.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fblthp, Impossibly Lost",
+            "score": 86,
+            "reason": "He gets through, and any hit draws two.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Drake Hatcher",
+            "score": 84,
+            "reason": "A 1/3: power 1. Cast spells after blockers, and prowess makes more incubation counters.",
+            "rules": [
+              "702.108a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spring Splasher",
+            "score": 84,
+            "reason": "A 2/1: toughness 1, so it gets through. Its attack also shrinks a creature of theirs.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 82,
+            "reason": "A 2/1 flier that can't be blocked at all now.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aegis Turtle",
+            "score": 80,
+            "reason": "A 0/5 for one mana. With Ghalta it hits for 5, unblocked.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Perfected Theory",
+            "score": 90,
+            "reason": "After blockers: base 4/5 for an unblocked 1/1.",
+            "rules": [
+              "613.4b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ghalta the Immovable",
+            "score": 84,
+            "reason": "Walls deal damage equal to their toughness. Tetsuko lets the ones with power 0 or 1 through.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Cryotheory Adept",
+            "title": "Prowess before blocks",
+            "reason": "It is a 2/1, so it gets through. But a spell before blockers makes it 3/2, and then it can be blocked.",
+            "rules": [
+              "702.108a",
+              "509.1b"
+            ]
+          },
+          {
+            "name": "Doc Ock's Henchmen",
+            "title": "Too big by the block",
+            "reason": "It connives as it attacks. A +1/+1 counter makes it 3/2 before blockers are declared.",
+            "rules": [
+              "701.50a",
+              "509.1b"
+            ]
+          },
+          {
+            "name": "Marketback Walker",
+            "title": "Its counters make it big",
+            "reason": "It is 0/0 as printed but enters with X +1/+1 counters. With X of 2 or more it is too big for Tetsuko.",
+            "rules": [
+              "122.1a"
+            ]
+          },
+          {
+            "name": "Goldvein Pick",
+            "title": "Too big with it",
+            "reason": "Its +1/+1 lifts most small creatures out of reach: a 1/1 becomes a 2/2 and can be blocked. Only a creature with 0 power stays small.",
+            "rules": [
+              "509.1b"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Tetsuko is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-cryomancer": {
+      "name": "Way of the Cryomancer",
+      "oracleHash": "33f290e5",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five loyalty for the Jace token, and each of your planeswalkers gets [−3]: copy your next instant or sorcery this turn. Copy a draw spell, a counterspell or a six-loyalty empower.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Way of the Cryomancer: the Jace token arrives with 5."
+          },
+          {
+            "step": "Turn 4",
+            "play": "The token uses the new [−3]. Then Protege's Awakening: six loyalty and a card, twice. The token is at 14."
+          },
+          {
+            "step": "Turn 5 and later",
+            "play": "With 14 loyalty the token can draw or copy for four more turns."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Five loyalty at once."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. One copy per planeswalker per turn, for three loyalty."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "same_turn_only",
+            "severity": 2,
+            "note": "The copy works only for a spell cast in the same turn. Keep the mana."
+          },
+          {
+            "flag": "three_loyalty_walkers",
+            "severity": 1,
+            "note": "The Theorist and Chandra start at 3. The [−3] would take all of it."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "The copy is not cast",
+          "explanation": "Nothing that waits for a cast sees the copy: no prowess, no Plan for All Outcomes, no Exhibition Tidecaller.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Same choices, new targets",
+          "explanation": "The copy keeps the modes and the value of X. You may choose new targets for it.",
+          "rules": [
+            "707.10",
+            "707.10c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Extra costs come along",
+          "explanation": "Countersculpt's extra cost isn't paid again. The copy counters a spell too and adds one loyalty.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Deadly for 3-loyalty walkers",
+          "explanation": "The Theorist and Chandra start at 3. If they use the [−3], they go to 0 and die.",
+          "rules": [
+            "606.6",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Still one per turn",
+          "explanation": "The [−3] is a loyalty ability. A planeswalker that uses it can't use another one that turn.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Copy the empower",
+          "explanation": "Copy Protege's Awakening: six loyalty and a card, twice. The token gets back more than it spent.",
+          "rules": [
+            "707.10",
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In their turn",
+          "explanation": "With Jace's Machinations the token's [−3] works at instant speed. Copy a counterspell in their turn.",
+          "rules": [
+            "606.3"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Protege's Awakening",
+            "score": 92,
+            "reason": "Copied, it gives six loyalty and a card twice.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Quick Study",
+            "score": 88,
+            "reason": "Two cards, copied: four.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Countersculpt",
+            "score": 86,
+            "reason": "Copied: two spells countered and two loyalty.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 85,
+            "reason": "Copied: two +1/+1 counters and eight loyalty.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cruel Calculations",
+            "score": 84,
+            "reason": "Copied: X cards, twice.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sphinx's Approach",
+            "score": 84,
+            "reason": "Copied: four cards at instant speed.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jace's Machinations",
+            "score": 86,
+            "reason": "The token's [−3] at instant speed: copy a counterspell in their turn.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Starfield Vocalist",
+            "score": 82,
+            "reason": "Its arrival trigger happens twice as the Way enters: ten loyalty.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 88,
+            "reason": "Each [−3] also draws a card.",
+            "rules": [
+              "606.4"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Theorist, Jace Beleren",
+            "title": "Dies to the copy",
+            "reason": "He starts with 3 loyalty. The [−3] takes all of it, and he dies. Give the [−3] to the Jace token.",
+            "rules": [
+              "704.5i"
+            ]
+          },
+          {
+            "name": "Exhibition Tidecaller",
+            "title": "Not for the copy",
+            "reason": "It triggers when you cast a spell. The copy was never cast, so it mills nothing more.",
+            "rules": [
+              "707.10"
+            ]
+          },
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-mind-sculptor": {
+      "name": "Way of the Mind Sculptor",
+      "oracleHash": "3bc00007",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five loyalty for the Jace token, and a card each time one of your planeswalkers removes two or more loyalty to act. The token's [−3] becomes two cards.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Way of the Mind Sculptor: the Jace token arrives with 5. Its [−3] at once: two cards."
+          },
+          {
+            "step": "Turn 6",
+            "play": "The token uses [−1] to surveil. The Theorist's −2 or Chandra's −X with X of 2 or more draws one more."
+          },
+          {
+            "step": "Later",
+            "play": "Each new empower refills the token. Every [−3] is two cards."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Five loyalty at once."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Costs of −2 or more only, from any planeswalker of yours."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_minus_two",
+            "severity": 2,
+            "note": "+1 and −1 abilities draw nothing. The token must save up for [−3]."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Draw before it resolves",
+          "explanation": "The draw comes as you activate. The card is in your hand before the ability resolves.",
+          "rules": [
+            "603.3",
+            "405.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "[−1] draws nothing",
+          "explanation": "The token's [−1] removes one counter. Only costs of two or more count.",
+          "rules": [
+            "606.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any planeswalker",
+          "explanation": "The Theorist's −2, Chandra's −X with X of 2 or more, and Reality Sculptor's −3 all draw.",
+          "rules": [
+            "606.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only the cost counts",
+          "explanation": "Loyalty lost to damage draws nothing. It must be the cost of a loyalty ability.",
+          "rules": [
+            "606.4",
+            "120.3c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The other Ways",
+          "explanation": "Way of the Cryomancer's [−3], Way of the Deathbringer's [−2] and Way of the Wildspeaker's [−4] each draw a card too.",
+          "rules": [
+            "606.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One per turn for each",
+          "explanation": "Each planeswalker still acts once per turn. More planeswalkers, or Jace's Machinations in their turn, mean more cards.",
+          "rules": [
+            "606.3"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "holder": "its token"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Cryomancer",
+            "score": 88,
+            "reason": "Its [−3] draws a card here, and it copies your next instant.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Healer",
+            "score": 86,
+            "reason": "Its [−2] makes a 2/2 Cadet and surveils. Here it also draws.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Deathbringer",
+            "score": 85,
+            "reason": "Its [−2] turns a creature into a 4/4 Beast and draws a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Protege's Awakening",
+            "score": 84,
+            "reason": "Six more loyalty: two more [−3], two cards each.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Theorist, Jace Beleren",
+            "score": 84,
+            "reason": "His −2 bounce draws a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Wildspeaker",
+            "score": 84,
+            "reason": "Seven loyalty, and its [−4] is a 4/4 Beast and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Chandra, Chill of Compliance",
+            "score": 82,
+            "reason": "Her −X with X of 2 or more draws a card, and so does her −6.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Jace, Reality Sculptor",
+            "score": 82,
+            "reason": "His −3 shield draws a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 82,
+            "reason": "Four loyalty: one more [−3] and two cards.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jace's Machinations",
+            "score": 86,
+            "reason": "Eight loyalty, and a [−3] in their turn as well as in yours.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Way of the Pyromancer",
+            "title": "Its [+1] draws nothing",
+            "reason": "It adds loyalty. Only abilities that remove two or more counters draw.",
+            "rules": [
+              "606.4"
+            ]
+          },
+          {
+            "name": "Way of the Necromancer",
+            "title": "Counters, not costs",
+            "reason": "It puts loyalty counters on your planeswalkers. No cost is paid, so nothing draws.",
+            "rules": [
+              "606.4"
             ]
           }
         ]
