@@ -3137,6 +3137,1054 @@
         ]
       }
     },
+    "FRA-bloodline-recollector": {
+      "name": "Bloodline Recollector // Ancestral Craving",
+      "oracleHash": "e8009192",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 for two. At each end step, theirs too, it gets prepared if three or more creatures died that turn. Then Ancestral Craving draws three for {B} at instant speed.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Bloodline Recollector."
+          },
+          {
+            "step": "Their turn",
+            "play": "Trades in combat count, on both sides. Three deaths, and at their end step it gets prepared. Cast Ancestral Craving there for {B}, or keep it for later."
+          },
+          {
+            "step": "Your turn",
+            "play": "Silence the Echo: you sacrifice a creature and destroy one of theirs. Two deaths for two mana. One more, and your end step prepares it."
+          },
+          {
+            "step": "Late game",
+            "play": "An opponent at 3 life or less loses to Ancestral Craving aimed at them."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The gate: three creature deaths this turn, on any side. Checked as the end step begins and again as it resolves."
+        },
+        {
+          "abIndex": 2,
+          "face": "back",
+          "strategicRole": "Cast only as the copy from exile. Aim it at yourself for three cards, or at an opponent with 3 life or less."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "three_deaths",
+            "severity": 2,
+            "note": "Three creatures must die in one turn. Without sacrifices or trades it never gets prepared."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Any deaths, any side",
+          "explanation": "Their creatures count, and tokens too. Trades in combat and their own sacrifices all add up.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their end step too",
+          "explanation": "It checks at each end step. Three deaths in their turn prepare it at their end step, ready for an instant.",
+          "rules": [
+            "513.1",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Checked twice",
+          "explanation": "Three must have died before the end step begins. The trigger checks the count again as it resolves.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Prepared stays prepared",
+          "explanation": "While it is prepared, another trigger does nothing and makes no second copy. Cast the copy first.",
+          "rules": [
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Delney: two Cravings",
+          "explanation": "With Delney the trigger happens twice. Let the first resolve, cast the copy, then the second prepares it again.",
+          "rules": [
+            "723.3a",
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the 2/2. Ancestral Craving is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A new object starts unprepared",
+          "explanation": "Reanimated, flickered or copied, it is unprepared: it never enters prepared. It must earn an end step again.",
+          "rules": [
+            "400.7",
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Gone with it",
+          "explanation": "If it leaves before you cast the copy, the copy is gone. If they steal it, only they may cast Ancestral Craving.",
+          "rules": [
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The sweep kills it",
+          "explanation": "Rise of the Deathbringer's −3/−3 kills this 2/2 before the end step that would prepare it.",
+          "rules": [
+            "704.5f"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "face_damage",
+            "src": 2,
+            "remove": true
+          },
+          {
+            "kind": "draw",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "sacrifice",
+              "n": 3,
+              "when": "three or more creatures died this turn"
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Silence the Echo",
+            "score": 90,
+            "reason": "Sacrifice a creature and destroy one of theirs: two deaths for two mana.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deadly Precision",
+            "score": 88,
+            "reason": "Sacrifice a creature to destroy one: two deaths for {B}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 86,
+            "reason": "Sacrifice for no mana, as often as you have bodies. Three deaths in one turn are easy.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 83,
+            "reason": "{1}, sacrifice another creature: one death, and a counter on the Ghoul.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Break Under Pressure",
+            "score": 82,
+            "reason": "An instant: they sacrifice a creature before the end step comes.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 80,
+            "reason": "A land that prepares it again for {3}, with no deaths at all.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Masterful Flourish",
+            "score": 80,
+            "reason": "Indestructible for {B} when they burn it.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 86,
+            "reason": "Its trigger happens twice. Cast the copy between them: two Cravings in one end step.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 84,
+            "reason": "The same deaths drain them and grow her.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Necromancer",
+            "score": 80,
+            "reason": "The same deaths put loyalty on your planeswalkers.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Garruk, Veiled Butcher",
+            "title": "Their creatures don't die",
+            "reason": "With Garruk out their creatures are exiled instead. Only your own deaths count toward three.",
+            "rules": [
+              "614.1a",
+              "700.4"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Recollector is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-darklight-phoenix": {
+      "name": "Darklight Phoenix",
+      "oracleHash": "97cb7690",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 flier with haste that returns from your graveyard at the beginning of your combat if two or more creatures died this turn. Any creatures count, tokens and theirs too.",
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Darklight Phoenix. It attacks at once."
+          },
+          {
+            "step": "After it dies",
+            "play": "In your next first main phase, Silence the Echo: you sacrifice a creature and destroy one of theirs. Two deaths, and at combat the Phoenix returns and attacks."
+          },
+          {
+            "step": "From your hand",
+            "play": "Discard it to Iron-Shield Elf, or mill it with Omit Variables. It works from the graveyard."
+          },
+          {
+            "step": "A big turn",
+            "play": "Rise of the Deathbringer before combat: the Phoenix dies with the rest and returns to an empty board."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 3,
+          "strategicRole": "Your beginning of combat only. Two deaths this turn, any creatures, the Phoenix included. It returns in time to attack."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "two_deaths_first",
+            "severity": 2,
+            "note": "Two creatures must die before your combat begins. Plan the sacrifices for your first main phase."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "It counts itself",
+          "explanation": "If the Phoenix died earlier this turn, it is one of the two.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It works from the graveyard",
+          "explanation": "Its ability moves it out of your graveyard, so it works only there.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Haste: it attacks at once",
+          "explanation": "It returns as combat begins, before attackers are declared. With haste it attacks that same turn.",
+          "rules": [
+            "507.1",
+            "702.10b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Your combat only",
+          "explanation": "It checks at the beginning of combat on your turn. Deaths in their turn don't bring it back.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Garruk exiles theirs",
+          "explanation": "With Garruk out their creatures are exiled, not killed. Only your own deaths count then.",
+          "rules": [
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Sweep, then fly",
+          "explanation": "Rise of the Deathbringer's −3/−3 in your first main phase kills the Phoenix and others. At combat it returns as a new object, untouched by the −3/−3.",
+          "rules": [
+            "704.5f",
+            "400.7"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_fodder",
+            "src": 3,
+            "gate": {
+              "on": "event",
+              "act": "sacrifice",
+              "n": 2,
+              "when": "two or more creatures died this turn"
+            }
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 3,
+            "gate": {
+              "on": "event",
+              "act": "sacrifice",
+              "n": 2,
+              "when": "two or more creatures died this turn"
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Silence the Echo",
+            "score": 90,
+            "reason": "Sacrifice a creature and destroy one of theirs: two deaths in one spell.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deadly Precision",
+            "score": 88,
+            "reason": "Sacrifice a creature to destroy one: two deaths for {B}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 85,
+            "reason": "Sacrifice for no mana. Its surveil can also put the Phoenix in your graveyard.",
+            "rules": [
+              "701.25a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron-Shield Elf",
+            "score": 84,
+            "reason": "Discard the Phoenix to it: indestructible for the Elf, and the Phoenix waits in your graveyard.",
+            "rules": [
+              "701.9a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rise of the Deathbringer",
+            "score": 84,
+            "reason": "−3/−3 before combat: the Phoenix and others die, and it returns at once.",
+            "rules": [
+              "704.5f"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Void Extrapolator // Omit Variables",
+            "score": 82,
+            "reason": "Omit Variables can mill the Phoenix, and the 2/2 is a body to sacrifice.",
+            "rules": [
+              "701.17a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 80,
+            "reason": "{1}, sacrifice another creature: one death and a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Acolyte of Aclazotz",
+            "score": 80,
+            "reason": "{T}, sacrifice another creature: one more death before combat, and a drain.",
+            "direction": "fixes_me",
+            "flaw": "two_deaths_first"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 80,
+            "reason": "A body that comes back to die again: each death pings them.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Garruk, Veiled Butcher",
+            "title": "Their creatures don't die",
+            "reason": "With Garruk out their creatures are exiled instead. His −2 brings one death toward two, not two.",
+            "rules": [
+              "614.1a",
+              "700.4"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Phoenix is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-rise-of-the-deathbringer": {
+      "name": "Rise of the Deathbringer",
+      "oracleHash": "5bc1579a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five mana at instant speed: draw cards equal to your biggest creature's power and lose that much life, or give all creatures −3/−3. Big bodies make it a big draw.",
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Hold it. In their combat, after blockers, −3/−3 kills their small attackers."
+          },
+          {
+            "step": "Turn 6 and later",
+            "play": "Apex Witchstalker on the table: at their end step, draw six and lose six."
+          },
+          {
+            "step": "With the Phoenix",
+            "play": "Sweep in your first main phase. Darklight Phoenix returns at combat, to an empty board."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "X is your biggest creature's power as it resolves. Negative power counts as 0."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Every creature, yours too, until end of turn."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "life_for_cards",
+            "severity": 2,
+            "note": "You lose a life for each card. With a 9-power Yargle that is nine life."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Counted as it resolves",
+          "explanation": "X uses the greatest power as it resolves. A pump in response counts.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Negative power draws nothing",
+          "explanation": "Loot's −2 counts as 0. With only him on the table, the draw mode draws nothing.",
+          "rules": [
+            "107.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "You lose what you draw",
+          "explanation": "The life loss equals the cards drawn. Count your library: with too few cards you lose at the next check.",
+          "rules": [
+            "121.4",
+            "704.5b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The sweep spares the tough",
+          "explanation": "Loot becomes −5/1 and lives, hitting for 5. Massacre Girl lives as a 1/1 and pings for each creature of yours that dies.",
+          "rules": [
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Sweep, then fly",
+          "explanation": "Cast it in your first main phase. The Phoenix and at least one more creature die, and at combat the Phoenix returns.",
+          "rules": [
+            "603.4",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It kills your 2/2s",
+          "explanation": "Bloodline Recollector dies to the sweep before the end step that would prepare it.",
+          "rules": [
+            "704.5f"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Apex Witchstalker",
+            "score": 88,
+            "reason": "6 power: six cards. Its arrival gained 2 life, which pays a part.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Darklight Phoenix",
+            "score": 84,
+            "reason": "It dies in the sweep and returns at your combat.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Yargle, Glutton of Urborg",
+            "score": 84,
+            "reason": "9 power: nine cards for nine life. Only with life to spare.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Proft, Sinister Mastermind",
+            "score": 80,
+            "reason": "A 5/5 once seven cards are in your graveyard: five cards.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rampart Hunter",
+            "score": 80,
+            "reason": "Its arrival gives your biggest creature +2/+2: two cards more, if you cast Rise that turn.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 84,
+            "reason": "She survives the sweep as a 1/1, and each of your creatures that dies pings them.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Loot, the Anomaly",
+            "score": 82,
+            "reason": "The sweep leaves him −5/1. He lives and hits for 5.",
+            "rules": [
+              "510.1a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Bloodline Recollector // Ancestral Craving",
+            "title": "The sweep kills it",
+            "reason": "A 2/2 dies to −3/−3, so it isn't there at the end step to get prepared.",
+            "rules": [
+              "704.5f"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-sanctum-lurker": {
+      "name": "Sanctum Lurker",
+      "oracleHash": "3abd9a75",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "A 3/2 that keeps your planeswalkers on the battlefield at 0 loyalty and gives each one a [+2] that drains 1. Every extra planeswalker, Jace copies included, is one more drain each turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Sanctum Lurker. Empower 1 makes a Jace token with 1. The token uses [+2] at once: 1 damage to each opponent, 1 life, and it has 3."
+          },
+          {
+            "step": "Turn 4",
+            "play": "The token uses [−3] and draws. It drops to 0 and stays."
+          },
+          {
+            "step": "Turn 5",
+            "play": "[+2] again: one more drain, and it is back at 2."
+          },
+          {
+            "step": "With Replicator",
+            "play": "{2}, {T}: a tapped copy of the Jace token. It enters with no loyalty and stays, and it can use [+2] that same turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "One loyalty for the Jace token. If you have none, one arrives with it."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The core line. A planeswalker of yours at 0 loyalty stays on the battlefield. It stays at 0: this line adds no loyalty."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "The drain. Every planeswalker you control gets it, Jace tokens and copies included."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "walkers_fall_with_it",
+            "severity": 2,
+            "note": "If the Lurker leaves, each planeswalker of yours at 0 goes to the graveyard at once."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "At 0, not above 0",
+          "explanation": "The Lurker adds no loyalty. A planeswalker at 0 just stays there. Its [+2] lifts it later, once per turn.",
+          "rules": [
+            "704.5i",
+            "101.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Jace copy that stays",
+          "explanation": "A token copy of your Jace token gets no loyalty, so it would die at once. With the Lurker it stays and can use [+2] that same turn.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two tokens from one empower",
+          "explanation": "With Exalted Sunborn the first empower makes two Jace tokens, but the loyalty goes on one. The other stays here at 0.",
+          "rules": [
+            "701.71a",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any number of Jace tokens",
+          "explanation": "The Jace token isn't legendary, so the legend rule never removes copies. Each copy is a planeswalker with its own [+2].",
+          "rules": [
+            "704.5j",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once per turn, each",
+          "explanation": "Each planeswalker still uses one loyalty ability per turn. Two tokens act twice, but one token can't use [+2] and then [−3].",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Damage can't finish them",
+          "explanation": "Damage removes loyalty. At 0 nothing more happens, so attacks can't kill your planeswalkers. Removal and sacrifice still can.",
+          "rules": [
+            "120.3c",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "All at once when it goes",
+          "explanation": "If the Lurker leaves, every planeswalker of yours at 0 goes to the graveyard the next time the game checks.",
+          "rules": [
+            "704.5i",
+            "704.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No minus at 0",
+          "explanation": "A planeswalker at 0 can't pay a minus cost. It can use [+2] or a 0 ability.",
+          "rules": [
+            "606.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Free fodder",
+          "explanation": "A token at 0 is still a planeswalker. Loot, Winter and Silence the Echo can sacrifice it, and Massacre Girl pings when it dies.",
+          "rules": [
+            "701.21a",
+            "700.4"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "repeatable",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Necromancer",
+            "score": 90,
+            "reason": "Each creature of yours that dies puts a loyalty counter on every planeswalker, also on those at 0.",
+            "rules": [
+              "700.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Deathbringer",
+            "score": 88,
+            "reason": "Five loyalty, and every planeswalker gets a [−2] for a 4/4 Beast. A token at 2 can use it and stay at 0.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Leech Collector // Bloodletting",
+            "score": 86,
+            "reason": "The [+2] gains you life each turn, so it gets prepared each turn: Bloodletting drains 2 more.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Mentor",
+            "score": 84,
+            "reason": "Each [+2] gains 1 life, and that puts a loyalty counter on each planeswalker.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rewrite Regrets",
+            "score": 82,
+            "reason": "It returns a creature or planeswalker card and empowers 2.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Masterful Flourish",
+            "score": 84,
+            "reason": "Indestructible for {B} against their removal. Your planeswalkers at 0 stay with it.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Replicator",
+            "score": 92,
+            "reason": "{2}, {T}: a tapped copy of the Jace token. It stays at 0 and can use [+2] at once: one more drain each turn.",
+            "rules": [
+              "707.2",
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Exalted Sunborn",
+            "score": 84,
+            "reason": "Your first empower makes two Jace tokens. The one with no loyalty stays here.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 82,
+            "reason": "Each [+2] puts on three loyalty counters.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Garruk, Veiled Butcher",
+            "score": 82,
+            "reason": "His −3 and −2 can take him to 0, and he stays. Then the [+2] or his own +2.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 80,
+            "reason": "Once Brad is tapped, each [+2] puts on three. Attack with him first.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 88,
+            "reason": "Each [+2] is noncombat damage, so each one is a +1/+1 counter for her.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 82,
+            "reason": "A [−3] that drops a token to 0 still draws a card more, and the token stays.",
+            "rules": [
+              "606.4"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonlit Meditation",
+            "title": "It never copies a Jace",
+            "reason": "It can enchant only an artifact or creature you control. It swaps a new token for a copy of that permanent, never for a Jace.",
+            "rules": [
+              "303.4a",
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Lurker is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-screeching-soulbreaker": {
+      "name": "Screeching Soulbreaker",
+      "oracleHash": "23151fed",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A common 1/4 flier for three. Each attack deals 1 damage to each opponent and gains you 1 life, even if it is blocked.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Screeching Soulbreaker."
+          },
+          {
+            "step": "Turn 4 and later",
+            "play": "Attack in the air: 1 damage and 1 life as it attacks, and 1 more damage if it connects."
+          },
+          {
+            "step": "With Massacre Girl",
+            "play": "Each attack trigger is noncombat damage: a +1/+1 counter on her every turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Pays as it attacks, before blockers. Noncombat damage, and a life gain."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Paid before blocks",
+          "explanation": "The trigger happens as it attacks. Removal after that doesn't stop the damage or the life.",
+          "rules": [
+            "603.3",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Noncombat damage",
+          "explanation": "The attack trigger is noncombat damage. Massacre Girl gets a counter, and Leech Collector gets prepared from the life.",
+          "rules": [
+            "120.2b",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Delney doubles it",
+          "explanation": "It has 1 power, so Delney makes the trigger happen twice: 2 damage and 2 life.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It waits a turn",
+          "explanation": "Without haste it can't attack the turn it arrives.",
+          "rules": [
+            "302.6"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Leech Collector // Bloodletting",
+            "score": 84,
+            "reason": "Its life gain is your first in the turn: the Collector gets prepared, and Bloodletting drains 2.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Marauding Blight-Priest",
+            "score": 82,
+            "reason": "Each life gain makes each opponent lose 1 more.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Mentor",
+            "score": 80,
+            "reason": "Each attack gains life: a loyalty counter on each planeswalker.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 82,
+            "reason": "Haste for {1}: it attacks and pays the turn it arrives.",
+            "direction": "fixes_me",
+            "flaw": "attack_trigger_waits_a_turn"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 84,
+            "reason": "Power 1: its trigger happens twice. 2 damage and 2 life a swing.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 86,
+            "reason": "Each attack trigger is noncombat damage to them: a +1/+1 counter on her.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Soulbreaker is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
     "FRA-ajani-resolute": {
       "name": "Ajani Resolute",
       "oracleHash": "670c4083",
@@ -8158,6 +9206,1988 @@
             "reason": "It puts loyalty counters on your planeswalkers. No cost is paid, so nothing draws.",
             "rules": [
               "606.4"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-danitha-spear-of-agony": {
+      "name": "Danitha, Spear of Agony",
+      "oracleHash": "ac0a964b",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 first striker that gets a +1/+1 counter each time you cast a spell that targets an opponent or one of their creatures. Removal and discard grow her.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Danitha."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Extended Absence on their best creature, at instant speed. She gets her counter first, then it resolves."
+          },
+          {
+            "step": "Later",
+            "play": "Each removal or discard spell aimed at them is one more counter. First strike wins her fights."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Cast spells only, and they must target an opponent or their creature as you cast them."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Prepared copies are cast",
+          "explanation": "A copy cast from prepare counts as cast. Ancestral Craving aimed at an opponent gives her a counter.",
+          "rules": [
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No target, no counter",
+          "explanation": "Sweepers and \"each opponent\" spells target nothing. Only a spell with such a target counts.",
+          "rules": [
+            "115.10"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Targets are chosen as you cast",
+          "explanation": "The counter comes from the target you chose. If that target is gone later, she keeps the counter.",
+          "rules": [
+            "601.2c",
+            "603.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Abilities don't count",
+          "explanation": "An arrival trigger, like Rank Rat's, is no spell. Only a spell you cast counts.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "First strike, bigger each time",
+          "explanation": "Each counter helps her kill a blocker in the first-strike step, before it strikes back.",
+          "rules": [
+            "510.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Silence the Echo",
+            "score": 88,
+            "reason": "Removal that targets their creature: a counter as you cast it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Extended Absence",
+            "score": 86,
+            "reason": "An instant that exiles their creature: a counter, and 1 damage to each opponent.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Break Under Pressure",
+            "score": 84,
+            "reason": "It targets an opponent at instant speed: a counter, and they sacrifice their biggest.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Solve for Disappointment",
+            "score": 84,
+            "reason": "It targets an opponent: a counter, a discard and empower 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deadly Precision",
+            "score": 82,
+            "reason": "Destroy target creature for {B} and a sacrifice: a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Terminal Criticism",
+            "score": 80,
+            "reason": "Two-mana removal for a blue or red creature or planeswalker: a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bloodline Recollector // Ancestral Craving",
+            "score": 76,
+            "reason": "Ancestral Craving aimed at an opponent is a cast spell: a counter.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Feather of Flight",
+            "score": 82,
+            "reason": "Flying for good, and a card. It targets your own creature, so it adds no counter.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Way of the Cryomancer",
+            "title": "Copies aren't cast",
+            "reason": "Its [−3] copies your next spell. The copy was never cast, so Danitha gets no counter for it.",
+            "rules": [
+              "707.10"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Danitha is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-gallia-tragic-host": {
+      "name": "Gallia, Tragic Host",
+      "oracleHash": "0083ee7b",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/1 menace for two that comes back from your graveyard for {4}{B} and another creature card from there, tapped and with a +1/+1 counter.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Gallia."
+          },
+          {
+            "step": "After she dies",
+            "play": "Keep {4}{B} open. At the end of their turn, exile another creature card from your graveyard and return her as a 3/2."
+          },
+          {
+            "step": "In a sacrifice deck",
+            "play": "Sacrifice her to Umbral Collar Zealot, then bring her back. Each death pays Massacre Girl or Way of the Necromancer again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "From your graveyard, at instant speed. She returns tapped, with a +1/+1 counter."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "From the graveyard only",
+          "explanation": "Her ability moves her out of your graveyard, so it works only there.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Back at their end step",
+          "explanation": "Use it at the end of their turn. She untaps in your untap step and can attack.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It eats your graveyard",
+          "explanation": "The creature card she exiles no longer counts for Winter's power or Loot's threshold. Don't exile a Phoenix you need.",
+          "rules": [
+            "400.1",
+            "406.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A new Gallia each time",
+          "explanation": "She returns as a new object with one counter. Counters from before are gone.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Deaths again and again",
+          "explanation": "Each time she dies, Massacre Girl and Way of the Necromancer pay again.",
+          "rules": [
+            "700.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 86,
+            "reason": "Sacrifice her for a surveil. The surveil can also feed her cost.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 84,
+            "reason": "{1}, sacrifice her: a counter on the Ghoul. Then bring her back.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Acolyte of Aclazotz",
+            "score": 80,
+            "reason": "{T}, sacrifice her: a drain. Then bring her back.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Apex Witchstalker",
+            "score": 78,
+            "reason": "Landcycle it for {2}: a creature card in your graveyard for her cost.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Void Extrapolator // Omit Variables",
+            "score": 84,
+            "reason": "Omit Variables mills three. Each creature card among them can pay her cost.",
+            "rules": [
+              "701.17a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "requires_stocked_graveyard"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 84,
+            "reason": "Each time Gallia dies, a ping and a counter.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Necromancer",
+            "score": 82,
+            "reason": "Each time Gallia dies, loyalty on each planeswalker.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Winter, Tormented Loner",
+            "title": "They want the same cards",
+            "reason": "Gallia exiles creature cards from your graveyard. Each one is 1 power less for Winter."
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Gallia is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-garruk-veiled-butcher": {
+      "name": "Garruk, Veiled Butcher",
+      "oracleHash": "a2188045",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five mana for a removal planeswalker. +2 shrinks a creature for a round, −2 trades your worst creature for theirs and a 4/4, −3 takes two cards. Their creatures are exiled, not killed.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "remove": true
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Garruk. +2 on their best attacker: −4/−1 until your next turn. He has 7."
+          },
+          {
+            "step": "Turn 6",
+            "play": "−2: you sacrifice Rank Rat, they sacrifice a creature, and you get a 4/4 Beast. He has 5."
+          },
+          {
+            "step": "Later",
+            "play": "−3 when their hand is small: they discard two, and you draw if they can't discard two nonland cards."
+          },
+          {
+            "step": "With Loot",
+            "play": "+2 on your own Loot: −6/3, so he hits for 6 now and blocks for 6 in their turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Their creatures are exiled instead of dying. No death triggers on their side, and nothing for them to bring back."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A shield or a weapon: −4/−1 until your next turn. On Loot it is 4 more damage."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "An edict that pays you a 4/4, if you had a creature to give."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "Discard. It draws only for an opponent who didn't discard two nonland cards."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "attackers_aim_at_him",
+            "severity": 2,
+            "note": "Five mana and five loyalty, and every attacker can go for him. Use +2 on the biggest one."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Exiled, not dead",
+          "explanation": "Their creatures never die while he is out. Their death triggers don't happen, and they don't count for your Phoenix or Recollector.",
+          "rules": [
+            "614.1a",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "+2 on your own Loot",
+          "explanation": "Loot hits as though negative power were positive. Garruk's +2 makes him −6/3: 6 damage now, and as a blocker in their turn.",
+          "rules": [
+            "510.1a",
+            "101.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "You choose first",
+          "explanation": "For −2 you choose your creature first, then each opponent chooses. They see your choice.",
+          "rules": [
+            "101.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No creature, no Beast",
+          "explanation": "If you sacrificed nothing, there is no 4/4. Keep a cheap body like Rank Rat around.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The −3 draws for small hands",
+          "explanation": "Each opponent discards two. You draw only for one who didn't discard two nonland cards: an empty hand or a land pays you.",
+          "rules": [
+            "701.9a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "+2 becomes +3",
+          "explanation": "Plus costs put loyalty counters on him. Doc Samson and a tapped Brad Boimler add one more: +2 becomes +3.",
+          "rules": [
+            "122.6",
+            "606.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Necromancer pays back",
+          "explanation": "The creature you sacrifice for −2 dies, so Way of the Necromancer puts a loyalty counter back on him.",
+          "rules": [
+            "700.4",
+            "606.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One ability per turn",
+          "explanation": "Way of the Deathbringer gives him a second −2, but he still uses only one loyalty ability each turn.",
+          "rules": [
+            "606.3"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 4,
+            "repeat": "one_shot"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Loot, the Anomaly",
+            "score": 90,
+            "reason": "+2 on Loot: −6/3, 6 damage, and the shrink lasts through their turn.",
+            "rules": [
+              "510.1a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rank Rat",
+            "score": 88,
+            "reason": "A 1/1 that already made them discard. Give it to −2: they lose a real creature, and you get a 4/4.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Necromancer",
+            "score": 85,
+            "reason": "The −2 sacrifice puts a loyalty counter back on Garruk.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 80,
+            "reason": "Sacrifice a spare Beast later for a surveil.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Tomik, Orzhov Lawmage",
+            "score": 86,
+            "reason": "Only one creature can attack him in a combat. His +2 shrinks that one.",
+            "direction": "fixes_me",
+            "flaw": "attackers_aim_at_him"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 86,
+            "reason": "−3, then −2, takes him to 0, and he stays. Then +2 again.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 84,
+            "reason": "Once Brad is tapped, +2 puts on three. Attack with Brad, then use +2 after combat.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 83,
+            "reason": "Garruk enters with six, and each +2 puts on three.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Innkeeper's Talent",
+            "score": 80,
+            "reason": "At level 3 Garruk enters with ten, and each +2 puts on four.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tinybones, Pocket Nuisance",
+            "score": 86,
+            "reason": "−3 makes each opponent discard. Each opponent's discard is 1 damage.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 82,
+            "reason": "Your −2 sacrifice pings them and grows her.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Darklight Phoenix",
+            "title": "One death, not two",
+            "reason": "With Garruk out, their sacrificed creature is exiled. His −2 brings one death, yours, toward the Phoenix's two.",
+            "rules": [
+              "614.1a",
+              "700.4"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Beast is a creature token, so nothing happens."
+          }
+        ]
+      }
+    },
+    "FRA-gideon-the-oathless": {
+      "name": "Gideon the Oathless",
+      "oracleHash": "5d0fb456",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "The opponent decides when he pays: 1 damage for each creature they play and each loyalty ability they use. You can't make it happen yourself. A tax, not an engine.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Gideon: a 3/3 with ward—discard a card."
+          },
+          {
+            "step": "While they play",
+            "play": "Each creature they cast or create costs them 1 life, and each token too."
+          },
+          {
+            "step": "Don't wait for it",
+            "play": "If they hold back, he is a 3/3 for three. Attack with him."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Ward: their spell or ability that targets him is countered unless they discard a card."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Their creatures, tokens included. One trigger for each creature."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Their planeswalkers only. Your own loyalty abilities don't count."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "opponent_decides",
+            "severity": 2,
+            "note": "Only an opponent can set off his triggers. If they play no creatures and no planeswalkers, he is a 3/3 without text."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Ward costs a card",
+          "explanation": "A spell or ability of theirs that targets him is countered unless they discard a card. With an empty hand they can't pay.",
+          "rules": [
+            "702.21a",
+            "118.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Tinybones sees the ward",
+          "explanation": "If they discard to pay for ward, Tinybones deals 1 damage to each opponent.",
+          "rules": [
+            "701.9a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every token counts",
+          "explanation": "Three tokens that enter at once are three triggers, three damage.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sweepers don't target",
+          "explanation": "Ward works only against targets. A sweeper or an edict gets him anyway.",
+          "rules": [
+            "115.10",
+            "702.21a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Pings grow Massacre Girl",
+          "explanation": "Each of his pings is noncombat damage to an opponent. Massacre Girl gets a +1/+1 counter each time.",
+          "rules": [
+            "120.2b"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "face_damage",
+            "src": 2,
+            "remove": true
+          },
+          {
+            "kind": "face_damage",
+            "src": 3,
+            "remove": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Masterful Flourish",
+            "score": 80,
+            "reason": "A burn spell must first get past ward. Flourish answers the rest for {B}.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_bolt_3dmg"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 86,
+            "reason": "Each Gideon ping is noncombat damage: a +1/+1 counter on her.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tinybones, Pocket Nuisance",
+            "score": 84,
+            "reason": "Their ward payment is a discard, and Tinybones pings them for it.",
+            "rules": [
+              "702.21a"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Screeching Soulbreaker",
+            "score": 76,
+            "reason": "One more ping on each of your attacks. With Gideon they lose life in your turn and in theirs.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Gideon is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-loot-the-anomaly": {
+      "name": "Loot, the Anomaly",
+      "oracleHash": "4863d750",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A −2/4 that hits for 2: for his combat damage, negative power counts as positive. Past threshold each sacrifice makes him −2 more, so 2 more damage. Shrinks are pumps for him.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Loot. He blocks well: 4 toughness, and he deals 2."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack. After blockers, Icy Reception's −5/−0 makes him −7/4: 7 damage."
+          },
+          {
+            "step": "Seven cards in your graveyard",
+            "play": "Each sacrifice of another creature or planeswalker: −2/−0, so 2 more damage. A Jace token kept at 0 by Sanctum Lurker costs you nothing."
+          },
+          {
+            "step": "With Garruk",
+            "play": "+2 on Loot: −6/3 until your next turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "His damage rule. Combat damage only: his power itself stays negative."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The pump. Only with seven or more cards in your graveyard, at instant speed, as often as you have fodder."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_seven_in_graveyard",
+            "severity": 2,
+            "note": "His sacrifice ability is off until seven cards are in your graveyard."
+          },
+          {
+            "flag": "pumps_cost_him_damage",
+            "severity": 2,
+            "note": "+X/+0 lowers his damage. A +2/+0 equipment brings him to 0, and at 0 he deals nothing."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Minus power, plus damage",
+          "explanation": "Loot assigns combat damage as though his negative power were positive. At −2 he deals 2, at −7 he deals 7.",
+          "rules": [
+            "510.1a",
+            "101.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Shrinks are pumps",
+          "explanation": "Icy Reception's −5/−0, Yuriko's −X/−0, Proft's −3/−1 and Garruk's +2 all add to his damage. Use them after blockers.",
+          "rules": [
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Pumps hurt him",
+          "explanation": "+2/+0 brings him to 0, and at exactly 0 he assigns no combat damage. A protection spell with +X/+0 costs him that much damage this turn.",
+          "rules": [
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Combat damage only",
+          "explanation": "A fight, or damage equal to his power, uses his real power. Negative power deals 0 there.",
+          "rules": [
+            "107.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Threshold counts discards",
+          "explanation": "Any seven cards count, discarded ones too. Threshold itself has no rules meaning: \"Activate only if\" is the limit.",
+          "rules": [
+            "207.2c",
+            "602.5b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Free fodder",
+          "explanation": "With Sanctum Lurker your planeswalkers stay at 0. A Jace token at 0 is a planeswalker Loot can sacrifice.",
+          "rules": [
+            "704.5i",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The sweep spares him",
+          "explanation": "Rise of the Deathbringer's −3/−3 leaves him −5/1. He lives and hits for 5.",
+          "rules": [
+            "704.5f",
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Rise draws nothing from him",
+          "explanation": "Rise's draw mode counts his power, and −2 counts as 0.",
+          "rules": [
+            "107.1b",
+            "608.2h"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "sac_outlet",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "graveyard",
+              "n": 7,
+              "when": "there are seven or more cards in your graveyard"
+            }
+          }
+        ],
+        "wants": [
+          {
+            "kind": "sac_fodder",
+            "src": 2,
+            "effect": "makes him hit 2 harder",
+            "gate": {
+              "on": "event",
+              "act": "graveyard",
+              "n": 7,
+              "when": "there are seven or more cards in your graveyard"
+            }
+          },
+          {
+            "kind": "graveyard_fuel",
+            "src": 2,
+            "weight": 2,
+            "effect": "turns on his sacrifice ability",
+            "what": "any card"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Icy Reception",
+            "score": 90,
+            "reason": "−5/−0 at instant speed. After blockers he deals 7.",
+            "rules": [
+              "510.1a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Yuriko, Hope from the Shadows",
+            "score": 86,
+            "reason": "Flash, and −X/−0 where X is the cards in your graveyard. Past threshold that is 7 more damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Proft, Sinister Mastermind",
+            "score": 84,
+            "reason": "{B}, discard it: −3/−1 on Loot is 3 more damage, and the discard fills your graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Necromancer",
+            "score": 82,
+            "reason": "Each creature he sacrifices puts loyalty on your planeswalkers.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rank Rat",
+            "score": 80,
+            "reason": "A 1/1 that already did its work. Sacrifice it for 2 more damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Void Extrapolator // Omit Variables",
+            "score": 88,
+            "reason": "Omit Variables mills three for one mana. Seven cards come fast, and the 2/2 is fodder.",
+            "rules": [
+              "701.17a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_seven_in_graveyard"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Garruk, Veiled Butcher",
+            "score": 86,
+            "reason": "+2 on Loot: −6/3 until your next turn. 6 damage on attack and on block.",
+            "rules": [
+              "510.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 84,
+            "reason": "Planeswalkers at 0 stay, so a Jace token at 0 is fodder at no cost.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 84,
+            "reason": "Each sacrifice pings them and grows her.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Bloodthorn Flail",
+            "title": "It zeroes his damage",
+            "reason": "Its +2/+1 makes him 0/5. At exactly 0 he assigns no combat damage.",
+            "rules": [
+              "510.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Loot is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-massacre-girl-most-wanted": {
+      "name": "Massacre Girl, Most Wanted",
+      "oracleHash": "feadc4aa",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each of your other creatures and planeswalkers that dies pings an opponent for 1 and gains you 1. Every ping, hers or another's, is noncombat damage, so she gets a +1/+1 counter each time.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Umbral Collar Zealot or Hungry Ghoul."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Massacre Girl."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Sacrifice a spare creature: 1 damage and 1 life, and her own ping gives her a counter. She is 5/5."
+          },
+          {
+            "step": "Later",
+            "play": "Cast Away Doubt: 2 damage to each player and two cards. The damage to them is one more counter."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The drain. Another creature or planeswalker of yours, tokens and Jace tokens included."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The growth. Any noncombat damage to an opponent, from any source. Her own ping counts."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Her ping grows her",
+          "explanation": "Her own 1 damage is noncombat damage to an opponent. So each death is a ping, a life and a +1/+1 counter.",
+          "rules": [
+            "120.2b",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Planeswalkers count",
+          "explanation": "She counts your planeswalkers too. A Jace token that dies, or one you sacrifice to Loot, pings.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Any ping, any source",
+          "explanation": "Gideon, Tinybones, Screeching Soulbreaker, Cast Away Doubt and the Lurker's [+2] each give her a counter.",
+          "rules": [
+            "120.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Combat damage gives nothing",
+          "explanation": "Her second line wants noncombat damage. Her own attacks add no counters.",
+          "rules": [
+            "120.2a",
+            "510.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "She sees them all go",
+          "explanation": "If she dies together with others, she still triggers for each of them: dies-abilities look back in time.",
+          "rules": [
+            "603.10a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile is no death",
+          "explanation": "Rest in Peace or any \"exile instead\" stops her. Garruk's exile touches only their creatures, so he is fine.",
+          "rules": [
+            "614.1a",
+            "700.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 90,
+            "reason": "Sacrifice a creature or artifact for no mana. Each creature pings and grows her.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 86,
+            "reason": "{1}, sacrifice another creature: a counter on the Ghoul, and a ping and a counter for her.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Acolyte of Aclazotz",
+            "score": 85,
+            "reason": "{T}, sacrifice: they lose 1 more. That loss is no damage, but the death pings.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cast Away Doubt",
+            "score": 84,
+            "reason": "2 damage to each player and two cards. The damage to them is noncombat: a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Extended Absence",
+            "score": 83,
+            "reason": "Removal that deals 1 damage to each opponent: a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Screeching Soulbreaker",
+            "score": 80,
+            "reason": "Its attack trigger is noncombat damage: a counter every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Feather of Flight",
+            "score": 82,
+            "reason": "Flying for good, and a card. Her counters reach the player.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Masterful Flourish",
+            "score": 80,
+            "reason": "Indestructible for {B} against their removal.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 84,
+            "reason": "Each planeswalker's [+2] pings each opponent: a counter for each.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Tinybones, Pocket Nuisance",
+            "score": 84,
+            "reason": "Each discard pings them: a counter each time.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Gideon the Oathless",
+            "score": 82,
+            "reason": "Their creatures and loyalty abilities ping them: counters for her.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Vengeful Bloodwitch",
+            "score": 80,
+            "reason": "It drains on each death too: two points per creature.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Leech Collector // Bloodletting",
+            "title": "Life loss, not damage",
+            "reason": "Bloodletting makes them lose 2 life. That is no damage, so she gets no counter.",
+            "rules": [
+              "119.3",
+              "120.2b"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Massacre Girl is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-tinybones-pocket-nuisance": {
+      "name": "Tinybones, Pocket Nuisance",
+      "oracleHash": "9aa1ed42",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/1 for three that makes each opponent discard as it arrives. Then every discard by any player, yours included, deals 1 damage to each opponent.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Tinybones. Each opponent discards, and that discard already pings them."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Rank Rat: each opponent discards again, 1 more damage."
+          },
+          {
+            "step": "Later",
+            "play": "Your own discards count: Iron-Shield Elf, Bloodthorn Flail's equip, or landcycling Apex Witchstalker."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A discard for each opponent. Tinybones is already on the battlefield, so it pings at once."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Any player, any discard. One trigger for each player's discard, not for each card."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "It pings for its own arrival",
+          "explanation": "Its arrival makes each opponent discard. Tinybones is already on the battlefield, so that discard deals 1 damage.",
+          "rules": [
+            "603.2",
+            "701.9a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Your discards count too",
+          "explanation": "\"A player\" includes you. Iron-Shield Elf, Bloodthorn Flail's equip and landcycling each ping every opponent.",
+          "rules": [
+            "701.9a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One ping per batch",
+          "explanation": "Two cards discarded at once are one event: one trigger. Garruk's −3 makes them discard two, and that is 1 damage.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mill is no discard",
+          "explanation": "Milled or surveilled cards go to the graveyard without a discard. Nothing triggers.",
+          "rules": [
+            "701.17a",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empty hands stop it",
+          "explanation": "A player with no cards in hand can't discard, so there is no trigger.",
+          "rules": [
+            "701.9a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Delney doubles it",
+          "explanation": "Tinybones has 2 power, so Delney makes each trigger happen twice: 2 damage per discard.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Gideon's ward feeds it",
+          "explanation": "If they discard to target Gideon the Oathless, that discard pings them.",
+          "rules": [
+            "702.21a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Rank Rat",
+            "score": 88,
+            "reason": "Each opponent discards as it enters: 1 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron-Shield Elf",
+            "score": 86,
+            "reason": "Discard a card: indestructible. Each discard pings each opponent.",
+            "rules": [
+              "701.9a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bloodthorn Flail",
+            "score": 84,
+            "reason": "Equip by discarding a card: 1 damage, and +2/+1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Apex Witchstalker",
+            "score": 82,
+            "reason": "Basic landcycling discards it for {2}: 1 damage and a land.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Proft, Sinister Mastermind",
+            "score": 80,
+            "reason": "{B}, discard it: −3/−1 on a creature and 1 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Solve for Disappointment",
+            "score": 80,
+            "reason": "They discard the card you choose, and empower 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Veiled Butcher",
+            "score": 78,
+            "reason": "−3: each opponent discards two at once. 1 damage each.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 80,
+            "reason": "Ward {1} and haste for one mana.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Masterful Flourish",
+            "score": 78,
+            "reason": "Indestructible for {B}: a 1-damage ping no longer kills it.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 84,
+            "reason": "Its triggers happen twice: 2 damage per discard.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 84,
+            "reason": "Each ping is noncombat damage: a counter for her.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Gideon the Oathless",
+            "score": 80,
+            "reason": "Ward makes them discard to aim at him.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Void Extrapolator // Omit Variables",
+            "title": "Mill is no discard",
+            "reason": "Omit Variables mills three. That is no discard, so Tinybones stays quiet.",
+            "rules": [
+              "701.17a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Tinybones is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-deathbringer": {
+      "name": "Way of the Deathbringer",
+      "oracleHash": "2571e457",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five loyalty for the Jace token, and every planeswalker of yours gets a [−2]: sacrifice a creature for a 4/4 trample Beast. One trade per planeswalker each turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Way of the Deathbringer: the Jace token arrives with 5. Its [−3] at once: a card."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Rank Rat. Then the token, at 2, uses [−2]: sacrifice the Rat for a 4/4 Beast. At 0 the token dies, unless Sanctum Lurker is out."
+          },
+          {
+            "step": "Later",
+            "play": "Each planeswalker gets the [−2]. Each sacrifice feeds Massacre Girl or Way of the Necromancer."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Five loyalty at once. If you have no Jace token, one arrives with them."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The trade: a creature for a 4/4 trample Beast, once per planeswalker each turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "The loyalty is spent either way",
+          "explanation": "The [−2] is paid as you activate it. If you don't sacrifice, there is no Beast, but the loyalty is gone.",
+          "rules": [
+            "606.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once per planeswalker",
+          "explanation": "Each planeswalker uses one loyalty ability per turn. Three planeswalkers can make three Beasts.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Jace token at 2 dies",
+          "explanation": "The token keeps 2 after its first [−3]. A [−2] takes it to 0, and it goes to the graveyard. Sanctum Lurker keeps it.",
+          "rules": [
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Mind Sculptor draws",
+          "explanation": "Each [−2] removes two counters, so Way of the Mind Sculptor draws a card for it.",
+          "rules": [
+            "606.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A death for the death cards",
+          "explanation": "The sacrifice is a death: Massacre Girl pings, and Way of the Necromancer puts a counter back on each planeswalker.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Beasts feed Beasts",
+          "explanation": "The 4/4 is a creature too. Next turn it can be the sacrifice, for death triggers and a fresh Beast.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The Theorist gets nothing",
+          "explanation": "Empower puts loyalty on a Jace token only. With The Theorist out, a token arrives beside him.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "sac_outlet",
+            "src": 2,
+            "window": "precombat_main",
+            "repeat": "once_per_turn",
+            "gate": {
+              "on": "have",
+              "types": [
+                "planeswalker"
+              ],
+              "when": "you control a planeswalker"
+            },
+            "when": "a planeswalker of yours uses the [−2]"
+          },
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Rank Rat",
+            "score": 86,
+            "reason": "A 1/1 that already did its work. Trade it for a 4/4.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Veiled Butcher",
+            "score": 80,
+            "reason": "He gets the [−2] too: one more way to make a Beast, once per turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Teyo, Diamondblade Mage",
+            "score": 80,
+            "reason": "Flash: one loyalty counter on a planeswalker. A token at 2 reaches 3 for its next [−3].",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Leering Onlooker",
+            "score": 78,
+            "reason": "From your graveyard: two 1/1 fliers. Fodder for two Beasts.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 88,
+            "reason": "A planeswalker that drops to 0 stays, and its [+2] lifts it again.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Starfield Vocalist",
+            "score": 80,
+            "reason": "Its arrival trigger happens twice: ten loyalty.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Necromancer",
+            "score": 88,
+            "reason": "Each sacrifice puts a loyalty counter on each planeswalker: the [−2] costs only 1.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 84,
+            "reason": "Each sacrifice pings them and grows her.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Mind Sculptor",
+            "score": 84,
+            "reason": "Each [−2] and each [−3] draws a card.",
+            "rules": [
+              "606.4"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token and the Beast aren't artifacts."
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-necromancer": {
+      "name": "Way of the Necromancer",
+      "oracleHash": "78a6d5e7",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Two loyalty for the Jace token, then a loyalty counter on every planeswalker you control each time a creature of yours dies. A sacrifice deck turns each death into loyalty.",
+        "archetypeLanes": [
+          {
+            "laneId": "control_sweep",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Way of the Necromancer: the Jace token arrives with 2."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Umbral Collar Zealot. Each spare creature you sacrifice puts the token one closer to 3."
+          },
+          {
+            "step": "Turn 4",
+            "play": "At 3 the token uses [−3] and draws. Each death after that builds it up again."
+          },
+          {
+            "step": "With Sanctum Lurker",
+            "play": "A token at 0 stays, and each death starts it on the way to the next card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Two loyalty. If you have no Jace token, one arrives with them."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The engine. Creatures only, tokens included, and every planeswalker gets the counter."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Every planeswalker, every death",
+          "explanation": "One death puts a counter on each planeswalker you control: Jace tokens and Garruk alike.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Planeswalkers dying don't count",
+          "explanation": "Only creatures. A Jace token you sacrifice to Loot gives nothing.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The [−2] costs only 1",
+          "explanation": "Garruk's −2 and Way of the Deathbringer's [−2] sacrifice a creature. That death puts a counter back.",
+          "rules": [
+            "606.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile is no death",
+          "explanation": "Rest in Peace, or anything that exiles instead, stops the counters.",
+          "rules": [
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Counters are put, so they grow",
+          "explanation": "Doc Samson and a tapped Brad Boimler add one more to each counter it puts.",
+          "rules": [
+            "122.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens die too",
+          "explanation": "A token that goes to the graveyard dies before it ceases to exist. It counts.",
+          "rules": [
+            "700.4",
+            "704.5d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The Theorist gets no empower",
+          "explanation": "Empower puts loyalty on a Jace token only. Deaths still give The Theorist his counters.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "repeatable",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 90,
+            "reason": "Sacrifice for no mana: a counter on every planeswalker each time.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 86,
+            "reason": "{1}, sacrifice another creature: loyalty on each planeswalker and a counter on the Ghoul.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Deathbringer",
+            "score": 86,
+            "reason": "Its [−2] sacrifices a creature, and the death gives one loyalty back.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Acolyte of Aclazotz",
+            "score": 85,
+            "reason": "{T}, sacrifice another creature: a drain, and loyalty on each planeswalker.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Veiled Butcher",
+            "score": 80,
+            "reason": "His −2 sacrifice gives him a counter back.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rank Rat",
+            "score": 80,
+            "reason": "A 1/1 that already did its work. Its death is one more counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Leering Onlooker",
+            "score": 78,
+            "reason": "Two 1/1 fliers from your graveyard: two deaths for later.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 88,
+            "reason": "Planeswalkers at 0 stay, and each death lifts them again.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 82,
+            "reason": "Each counter it puts becomes two.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Massacre Girl, Most Wanted",
+            "score": 84,
+            "reason": "The same fuel: each death pings them and adds loyalty.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Battle-Scarred Survivalist",
+            "score": 80,
+            "reason": "Once a turn, a death also grows it.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Masamune",
+            "title": "Only its holder's triggers",
+            "reason": "It repeats death triggers of the equipped creature only. The Way is an enchantment, so its trigger still happens once."
+          },
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens."
+          }
+        ]
+      }
+    },
+    "FRA-winter-tormented-loner": {
+      "name": "Winter, Tormented Loner",
+      "oracleHash": "18fdcf9c",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 0/3 that gets +1/+0 for each creature and planeswalker card in your graveyard. As it arrives you may sacrifice a creature or planeswalker, and then each opponent sacrifices a creature.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Void Extrapolator."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Omit Variables from exile mills three, and Rank Rat makes them discard."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Winter. Sacrifice the Rat: each opponent sacrifices a creature. Each creature card in your graveyard, the Rat included, is 1 power."
+          },
+          {
+            "step": "Later",
+            "play": "Each creature card that dies, is discarded or is milled grows her."
+          },
+          {
+            "step": "With Sanctum Lurker",
+            "play": "A Jace token at 0 is a planeswalker to sacrifice. The edict costs you nothing."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "An edict, if you sacrifice. You may even sacrifice Winter herself."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Her power. Cards only, creatures and planeswalkers. Tokens never count."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens aren't cards",
+          "explanation": "A sacrificed token never stays in your graveyard as a card. It adds no power.",
+          "rules": [
+            "111.7",
+            "704.5d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Jace at 0 pays the edict",
+          "explanation": "With Sanctum Lurker your Jace token stays at 0. Sacrifice it: they lose a creature, and you lose nothing you need.",
+          "rules": [
+            "704.5i",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No sacrifice, no edict",
+          "explanation": "The edict is a reflexive trigger. It happens only if you sacrificed.",
+          "rules": [
+            "603.12"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "She can be the sacrifice",
+          "explanation": "She doesn't say \"another\". In a pinch, sacrifice Winter: a three-mana edict.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They choose",
+          "explanation": "Each opponent picks the creature they sacrifice. Remove their best one first.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Discards and mill count",
+          "explanation": "Creature cards that you discard or mill count, not only those that died.",
+          "rules": [
+            "701.9a",
+            "701.17a"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "graveyard_fuel",
+            "src": 2,
+            "weight": 3,
+            "effect": "adds power",
+            "what": "a creature card"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Void Extrapolator // Omit Variables",
+            "score": 88,
+            "reason": "Cast Omit Variables first: it mills three. Then the 2/2 is a creature card to sacrifice to her.",
+            "rules": [
+              "701.17a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Apex Witchstalker",
+            "score": 84,
+            "reason": "Landcycling puts a creature card in your graveyard for {2}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron-Shield Elf",
+            "score": 82,
+            "reason": "Discard spare creature cards to it: each one is 1 power.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rank Rat",
+            "score": 82,
+            "reason": "Sacrifice it on arrival: the edict, and a creature card for her power.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dark Matter Manipulator",
+            "score": 80,
+            "reason": "It mills three as it enters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 80,
+            "reason": "Each sacrificed creature card adds power, and the surveil can add more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Feather of Flight",
+            "score": 80,
+            "reason": "Flying for good, and a card. Her power reaches the player.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 86,
+            "reason": "A Jace token at 0 is free fodder for the edict.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 82,
+            "reason": "With two or fewer creature cards in your graveyard her power is 2 or less: her arrival trigger happens twice. Two edicts.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Gallia, Tragic Host",
+            "title": "It eats her power",
+            "reason": "Gallia exiles creature cards from your graveyard. Each one is 1 power less for Winter."
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Winter is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
             ]
           }
         ]
