@@ -7467,6 +7467,3030 @@
         ]
       }
     },
+    "FRA-aerid-konstrari": {
+      "name": "Aerid Konstrari",
+      "oracleHash": "63ee630d",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 5/4 flier for four that makes a Heartwood as it enters and as it dies. {6} at any time: one more Heartwood, then +X/+0 for each artifact you control. Late, it ramps and grows itself.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Aerid Konstrari: a 5/4 flier and a Heartwood that taps at once."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Attack in the air. The Heartwood is one more mana."
+          },
+          {
+            "step": "Late game",
+            "play": "{6}: another Heartwood, then +X/+0 for every artifact. Use it after blocks."
+          },
+          {
+            "step": "If it dies",
+            "play": "One more Heartwood."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "As it enters and as it dies: a Heartwood each time."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "At instant speed. The new Heartwood comes first, so X counts it."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "It pays as it dies",
+          "explanation": "Enters or dies: two Heartwoods over its life, even if they kill it at once.",
+          "rules": [
+            "603.10a",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The new one counts",
+          "explanation": "The Heartwood comes first, then X counts your artifacts, the new one too.",
+          "rules": [
+            "608.2c",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The legend rule still pays",
+          "explanation": "A second Aerid: keep one. The other dies and leaves a Heartwood.",
+          "rules": [
+            "704.5j",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "After blocks",
+          "explanation": "{6} works at instant speed: grow it after blockers are declared.",
+          "rules": [
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Power only",
+          "explanation": "+X/+0 leaves its toughness at 4. Four damage still kills it.",
+          "rules": [
+            "613.4c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It ramps itself",
+          "explanation": "Each Heartwood taps every turn, so each {6} makes the next one easier to pay.",
+          "rules": [
+            "111.10x"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 82,
+            "reason": "A Heartwood every turn: one more artifact for X, one more mana for {6}.",
+            "rules": [
+              "111.10x"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tenured Tethermage",
+            "score": 80,
+            "reason": "Two Heartwoods for one land: two more artifacts for X.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Improviser // Soul Tether",
+            "score": 78,
+            "reason": "A Heartwood that taps at once: one more artifact and one more mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungering Puppetbeast",
+            "score": 76,
+            "reason": "Its Heartwood and its own body: two artifacts for X.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Savvy Profiteer",
+            "score": 76,
+            "reason": "{T}: {R} now, and Treasures later. Each Treasure is an artifact for X.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 74,
+            "reason": "The Equipment and its Treasure: two artifacts for X, and +1/+1 on Aerid.",
+            "direction": "feeds_me"
+          }
+        ]
+      }
+    },
+    "FRA-avatar-of-burgeoning-echoes": {
+      "name": "Avatar of Burgeoning Echoes",
+      "oracleHash": "f69a2979",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/3 for two. Each land that enters under your control is Empower Jace 2: two lands a turn keep the token's [−3] draw going. At 10 loyalty, [−10] puts a +1/+1 counter per land on a creature.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Avatar of Burgeoning Echoes."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Land drop: Empower Jace 2. The Jace token's [−1] Surveil 1."
+          },
+          {
+            "step": "Turn 4 on",
+            "play": "Each land is 2 more loyalty. With 3 or more, [−3]: draw a card. Escape Tunnel counts twice."
+          },
+          {
+            "step": "With 10 loyalty",
+            "play": "[−10]: a +1/+1 counter on a creature for each land you control."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Each land that enters under your control, played or put into play: 2 more on your Jace token, or a new token with 2."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Every planeswalker you control, tokens too. Main phase only, one loyalty ability each turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Each land, two loyalty",
+          "explanation": "Each land that enters is its own trigger, also one an effect puts into play.",
+          "rules": [
+            "603.2c",
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A card every turn",
+          "explanation": "Two lands make 4 loyalty: the token's [−3] draws a card and keeps 1.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One ability a turn",
+          "explanation": "Each planeswalker uses one loyalty ability a turn, however many it has.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "[−10] counts on resolution",
+          "explanation": "It counts the lands you control as it resolves: play your land first.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied Jace starts at 0",
+          "explanation": "A token copy of your Jace token gets no loyalty and dies at once. Only Sanctum Lurker keeps it.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empower skips Jace cards",
+          "explanation": "Empower puts loyalty only on a Jace token. The Theorist and Jace, Reality Sculptor get none.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "repeatable",
+            "n": 1,
+            "holder": "its token"
+          },
+          {
+            "kind": "counters",
+            "src": 2,
+            "window": "precombat_main"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Paradox",
+            "score": 84,
+            "reason": "Empower Jace 5, and each loyalty ability lets you play one more land: that land is 2 more loyalty.",
+            "rules": [
+              "305.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 82,
+            "reason": "Two triggers: the Tunnel as you play it, then the basic it puts into play.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspired Tethermage",
+            "score": 80,
+            "reason": "Each Empower Jace 2 puts loyalty on a planeswalker: a +1/+1 counter on it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lessons from Life",
+            "score": 80,
+            "reason": "Three cards and a land from your hand into play: one more trigger this turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ignis Scientia",
+            "score": 78,
+            "reason": "As it enters, a land from the top six into play: Empower Jace 2.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kaslem's Stonetree // Kaslem's Strider",
+            "score": 76,
+            "reason": "A land from the top six into play: one more trigger.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kiora of Salt and Sand",
+            "score": 80,
+            "reason": "The Avatar fills Jace every turn, and Kiora turns each loyalty ability into an unblockable attacker.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Avatar is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from green and blue only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Avatar is green and blue, so their white, black or red removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-blessed-ghoul": {
+      "name": "Blessed Ghoul",
+      "oracleHash": "01a12dd0",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/1 lifelink for one mana, white or black. From your graveyard {2}{W/B} returns it to your hand, so it is fodder for every sacrifice outlet, every turn, and a lifelink blocker that comes back.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Blessed Ghoul."
+          },
+          {
+            "step": "Turn 2 on",
+            "play": "Chump, trade, or sacrifice it to Edgar or Vampiric Rites."
+          },
+          {
+            "step": "From your graveyard",
+            "play": "{2}{W/B}: back to your hand. Cast it again for one mana."
+          },
+          {
+            "step": "Late game",
+            "play": "Four mana a turn: one more death and one more lifelink body, again and again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "From your graveyard to your hand, at instant speed. Then it must be cast again."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Only from the graveyard",
+          "explanation": "The return works only while it is in your graveyard. Discarded, milled or dead, all the same.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Sacrifice, return, repeat",
+          "explanation": "Edgar or Vampiric Rites eats it. {2}{W/B} puts it in your hand, {W/B} casts it again. Each loop is one more death.",
+          "rules": [
+            "701.21a",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Either color pays",
+          "explanation": "{W/B} is paid with white or with black mana, so it fits a white deck and a black deck alike.",
+          "rules": [
+            "107.4e"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Lifelink on the block",
+          "explanation": "A blocker deals damage too: you gain 1 life, and the Ghoul comes back later.",
+          "rules": [
+            "702.15b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile ends it",
+          "explanation": "An exiling removal spell or Rest in Peace stops the loop: it never reaches your graveyard.",
+          "rules": [
+            "614.1a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Return at the end of their turn",
+          "explanation": "No timing limit: return it in their end step and cast it in your turn.",
+          "rules": [
+            "117.1b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Edgar, Ancient Bloodlord",
+            "score": 86,
+            "reason": "Sacrifice the Ghoul: a +1/+1 counter and menace, and 1 life for its death. Bring it back and do it again.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vampiric Rites",
+            "score": 82,
+            "reason": "{1}{B}, sacrifice the Ghoul: 1 life and a card. Back to your hand for three, and again.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Acolyte of Aclazotz",
+            "score": 80,
+            "reason": "{T}, sacrifice the Ghoul: they lose 1 and you gain 1, each turn the Ghoul is back.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani's Pridemate",
+            "score": 78,
+            "reason": "Each lifelink hit or block is a +1/+1 counter on the Pridemate.",
+            "rules": [
+              "702.15b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 78,
+            "reason": "{1}, sacrifice the Ghoul: a +1/+1 counter on the Hungry Ghoul.",
+            "direction": "i_feed_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Ghoul is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from white and black only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Ghoul is white and black, so their blue, red or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-bloombrute": {
+      "name": "Bloombrute",
+      "oracleHash": "b571d2cd",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 4/4 for four that draws a card the first time you gain life in each turn, yours and theirs. {4}{G}{W} gives trample and lifelink to any creature, itself too, so late it fuels itself.",
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Bloombrute."
+          },
+          {
+            "step": "Each turn",
+            "play": "Gain life once: a card. Your turn and theirs, so up to two cards a round."
+          },
+          {
+            "step": "Turn 6 on",
+            "play": "{4}{G}{W} on itself after blocks: trample and lifelink. The hit gains life and draws."
+          },
+          {
+            "step": "Cheap fuel",
+            "play": "Wanderbrine Preacher, Hinterland Sanctifier and Lifecreed Duo gain life a little at a time."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Once in each turn, yours and theirs. Gaining 0 life is no gain."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Once in each turn",
+          "explanation": "The limit is one card per turn, not per round. Gain life in their turn too, for a second card.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It fuels itself",
+          "explanation": "{4}{G}{W} gives it lifelink: its combat damage gains life, and that draws.",
+          "rules": [
+            "702.15b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Zero is no gain",
+          "explanation": "An effect that gains you 0 life is no life gain. Nothing triggers.",
+          "rules": [
+            "119.9"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "After blocks",
+          "explanation": "The ability works at instant speed: wait for blocks, then add trample and lifelink.",
+          "rules": [
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No trample alone",
+          "explanation": "Without the ability it has no trample: one chump blocker stops the hit and the card.",
+          "rules": [
+            "702.19b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Wanderbrine Preacher",
+            "score": 80,
+            "reason": "It gains 2 life each time it becomes tapped. Attack with it, and Bloombrute draws.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eumidian Terrabotanist",
+            "score": 78,
+            "reason": "Each land drop gains 1 life: a card every turn, before you spend your mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 78,
+            "reason": "Each other creature that enters gains 1 life: a card in your turn, and in theirs with a flash creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 78,
+            "reason": "A 1/2 flier that gains 1 life for each other creature that enters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vigorbloom Charm",
+            "score": 76,
+            "reason": "Draw a card and gain 3 life at instant speed: Bloombrute draws one more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kwia Vigorbloom",
+            "score": 80,
+            "reason": "One gain a turn feeds both: a card from Bloombrute, a Lotus from Kwia. Kwia's lifelink makes the gain.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Bloombrute is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from green and white only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Bloombrute is green and white, so their blue, black or red removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-denzilore-fatehold": {
+      "name": "Denzilore Fatehold",
+      "oracleHash": "1b016649",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/4 flier with flash for four. Each scry and each surveil puts a +1/+1 counter on every creature you control. Cheap looks, Proctor of Potential and Jace's [−1] grow the whole team.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Proctor of Potential or Fatehold Chronologist."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Denzilore Fatehold at the end of their turn: flash."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Each scry or surveil is a counter on every creature. Opt, Peer Review, Proctor's surveil as a creature enters."
+          },
+          {
+            "step": "In combat",
+            "play": "Flash it in after blocks, then Opt: the whole team grows before damage."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 3,
+          "strategicRole": "Each scry and each surveil is one trigger, whatever the number of cards. Every creature you control as it resolves gets a counter."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "One look, one trigger",
+          "explanation": "Scry 2 or surveil 3 is one trigger, not one per card. Several small looks beat one big look.",
+          "rules": [
+            "701.22a",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Scry 0 is nothing",
+          "explanation": "An effect that tells you to scry 0 or surveil 0 is no scry and no surveil. Nothing triggers.",
+          "rules": [
+            "701.22b",
+            "701.25c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Flash it in after blocks",
+          "explanation": "Cast it after blockers are declared, then Opt: each creature of yours gets a counter before damage.",
+          "rules": [
+            "702.8a",
+            "701.22a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every arrival counts",
+          "explanation": "Each creature that enters makes Proctor of Potential surveil. The counter goes on every creature you control, the newcomer too.",
+          "rules": [
+            "603.6a",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Peer Review grows its Cadet",
+          "explanation": "Peer Review makes the Cadet first, then surveils. Denzilore's trigger comes after, so the Cadet gets a counter too.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their turn, too",
+          "explanation": "An instant that scries in their turn is one more round of counters before your attack.",
+          "rules": [
+            "117.1a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Proctor of Potential",
+            "score": 86,
+            "reason": "Each creature of yours that enters means a surveil, so each arrival puts a counter on your whole team.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Chronologist // Peer Review",
+            "score": 82,
+            "reason": "Peer Review makes a Cadet, then surveils: a counter on every creature, the new Cadet too.",
+            "rules": [
+              "608.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 82,
+            "reason": "One mana at instant speed: one scry, a counter on each creature, and Opt replaces itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dreams of Laguna",
+            "score": 80,
+            "reason": "Surveil 1 and a card, and again with flashback: two rounds of counters from one card.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eye of Jace",
+            "score": 80,
+            "reason": "It surveils in each of your upkeeps: a counter on the team every turn, with no mana spent.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Charm",
+            "score": 78,
+            "reason": "Draw and Empower Jace 2. The token's [−1] Surveil 1 is one more round of counters each turn.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Political Triumph",
+            "score": 76,
+            "reason": "Each creature that enters is a scry 1, so each one is a round of counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Prudent Fateseer // Peer Review",
+            "score": 78,
+            "reason": "Each look pays both: the Fateseer gives the team +1/+0 once a turn, Denzilore a +1/+1 counter every time.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Denzilore is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from white and blue only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Denzilore is white and blue, so their black, red or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-desperate-futurescribe": {
+      "name": "Desperate Futurescribe",
+      "oracleHash": "e3535204",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/4 flier for four. At each of your combats another creature gets +1/+1 for the turn, or a +1/+1 counter for good if you scried or surveilled this turn. Look before combat.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Desperate Futurescribe, a 3/4 flier."
+          },
+          {
+            "step": "Turn 5, before combat",
+            "play": "Scry or surveil: Eye of Jace in your upkeep, Opt, or the Jace token's [−1]."
+          },
+          {
+            "step": "Beginning of combat",
+            "play": "Another creature gets a +1/+1 counter instead of +1/+1 for the turn."
+          },
+          {
+            "step": "Each turn",
+            "play": "Pile the counters on one evasive creature. They stay."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Another creature you control. The counter replaces the pump only if you scried or surveilled earlier in the turn, checked as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Scry in response",
+          "explanation": "The check is made as it resolves. With the trigger on the stack, cast Opt: the creature gets the counter.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Both still make one",
+          "explanation": "Scry and surveil in the same turn still give only one counter.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Never itself",
+          "explanation": "It targets another creature you control. With no other creature, the trigger does nothing.",
+          "rules": [
+            "603.3d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Jace before combat",
+          "explanation": "Loyalty abilities work only in a main phase. Use the Jace token's [−1] Surveil 1 first, then go to combat.",
+          "rules": [
+            "606.3",
+            "701.25a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Upkeep counts",
+          "explanation": "Eye of Jace surveils in your upkeep, before combat: the counter comes every turn.",
+          "rules": [
+            "503.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Counters pile up",
+          "explanation": "The counter stays for good. Put one on the same flier each turn.",
+          "rules": [
+            "122.1a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "counters",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "scry",
+              "when": "you've scried or surveilled this turn"
+            }
+          }
+        ],
+        "wants": [
+          {
+            "kind": "scry_or_surveil",
+            "src": 2,
+            "weight": 2,
+            "effect": "adds counters"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Eye of Jace",
+            "score": 84,
+            "reason": "It surveils in your upkeep, before combat. Each turn the pump becomes a counter.",
+            "rules": [
+              "503.1a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 84,
+            "reason": "Cast it with the trigger on the stack: you have scried, so the counter comes.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Charm",
+            "score": 80,
+            "reason": "Draw and Empower Jace 2. Its [−1] Surveil 1 in your main phase turns each pump into a counter.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Proctor of Potential",
+            "score": 80,
+            "reason": "Cast a creature before combat: Proctor surveils, and the pump becomes a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hidden Grotto",
+            "score": 76,
+            "reason": "It surveils as it enters. Play it before combat, and the pump is a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Denzilore Fatehold",
+            "score": 80,
+            "reason": "Each look feeds both: Denzilore puts a counter on every creature, the Futurescribe one more on its target.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Futurescribe is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from white and blue only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Futurescribe is white and blue, so their black, red or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-entrust-the-spark": {
+      "name": "Entrust the Spark",
+      "oracleHash": "5d12db8d",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five mana: sacrifice a planeswalker, then put a planeswalker card from your library into play. A spent Jace token is the cheapest price, and the card arrives with full loyalty, ready to act.",
+        "turnPlan": [
+          {
+            "step": "Turns 2 to 4",
+            "play": "A Jace token from Tam's Resistance or Arcane Amphisbaena. Use it."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Entrust the Spark: sacrifice the spent token, and your best planeswalker card comes into play."
+          },
+          {
+            "step": "Same turn",
+            "play": "The new planeswalker uses a loyalty ability at once."
+          },
+          {
+            "step": "No planeswalker",
+            "play": "You may still cast it, but nothing is searched."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Optional sacrifice of a planeswalker you control, Jace tokens too. Only if you do: a planeswalker card from your library into play."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "No sacrifice, no search",
+          "explanation": "The search happens only if you sacrificed a planeswalker.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A spent token is enough",
+          "explanation": "A Jace token with 1 loyalty is still a planeswalker: sacrifice it after its last use.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Full loyalty, ready now",
+          "explanation": "It enters with its printed loyalty and can use an ability this turn.",
+          "rules": [
+            "306.5b",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Put, not cast",
+          "explanation": "The planeswalker comes from your library without being cast: no cast triggers, and no cost to pay.",
+          "rules": [
+            "701.23a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mind the legend rule",
+          "explanation": "Fetch one you don't control: two with the same name, and you keep only one.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Sanctum Lurker keeps zeros",
+          "explanation": "With Sanctum Lurker, a Jace token at 0 stays: free fodder for the sacrifice.",
+          "rules": [
+            "704.5i"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 84,
+            "reason": "A Jace token with 4 for two mana: draw with it, then sacrifice it here.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Arcane Amphisbaena",
+            "score": 82,
+            "reason": "A 1/1 deathtouch and a Jace with 2: fodder by turn 5.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Curse Breaker",
+            "score": 78,
+            "reason": "A target: five loyalty, and a 4/4 Beast from [−3] at once. Each Beast draws him a card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 78,
+            "reason": "Empower Jace 4: two uses, then sacrifice it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Avatar of Burgeoning Echoes",
+            "score": 76,
+            "reason": "A Jace token in every turn with a land drop: always one to sacrifice.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Jace, Reality Sculptor",
+            "score": 76,
+            "reason": "A target: his +1 empowers your Jace token by your Islands, so the next fodder grows.",
+            "direction": "i_feed_it"
+          }
+        ]
+      }
+    },
+    "FRA-frostbite-pyromental": {
+      "name": "Frostbite Pyromental",
+      "oracleHash": "e27f983c",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 4/4 with trample and haste for three that draws two cards on each combat hit, then is sacrificed at the next end step. One attack per cast: return it to your hand in response to use it again.",
+        "archetypeLanes": [
+          {
+            "laneId": "skies_tempo",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Frostbite Pyromental. Haste: attack at once."
+          },
+          {
+            "step": "The hit",
+            "play": "Combat damage to a player: draw two. Trample pushes damage past a chump blocker."
+          },
+          {
+            "step": "End step",
+            "play": "It is sacrificed. With the trigger on the stack, Unsummon saves the card for next turn."
+          },
+          {
+            "step": "Next turn",
+            "play": "Cast it again: another hasty attack and two more cards."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 4,
+          "strategicRole": "Each end step, yours or theirs: it is sacrificed. It lasts one turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Gone at the end step",
+          "explanation": "It is sacrificed at the beginning of the next end step: one attack per cast.",
+          "rules": [
+            "513.1",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Bounce it in response",
+          "explanation": "With the sacrifice trigger on the stack, return it to your hand. The trigger can't find it, and you cast it again next turn.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Trample still connects",
+          "explanation": "Lethal damage to the blocker, the rest to the player: that is combat damage to a player, so two cards.",
+          "rules": [
+            "702.19b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Double strike, four cards",
+          "explanation": "Double strike deals combat damage twice: two triggers, four cards.",
+          "rules": [
+            "510.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A death for free",
+          "explanation": "The sacrifice is a death: cards that reward dying creatures see it.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Twinflame doubles it",
+          "explanation": "It is an Elemental. With Twinflame Travelers its draw triggers twice: four cards a hit.",
+          "rules": [
+            "603.2d"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 3,
+            "repeat": "one_shot"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Unsummon",
+            "score": 84,
+            "reason": "With the sacrifice trigger on the stack, return it to your hand. Next turn it attacks again with haste.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brackish Blunder",
+            "score": 80,
+            "reason": "Return it after combat: it is tapped, so you also get a Map.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Enter the Enigma",
+            "score": 78,
+            "reason": "One mana: it can't be blocked this turn, and a card. The hit is sure.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pym Particles",
+            "score": 76,
+            "reason": "One mana: it can't be blocked this turn, and you draw a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Twinflame Travelers",
+            "score": 82,
+            "reason": "It is an Elemental: each hit draws four cards.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Hard-Won Jitte",
+            "score": 80,
+            "reason": "Double strike: two hits, two triggers, four cards. Equip {2} before combat.",
+            "rules": [
+              "510.4"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Pyromental is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from blue and red only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Pyromental is blue and red, so their white, black or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-grim-repriser": {
+      "name": "Grim Repriser",
+      "oracleHash": "9bd9c7fc",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 prowess for two. From your graveyard {B}{R} returns it in a turn when an opponent was dealt noncombat damage, once: the finality counter exiles it the next time. Pings turn it on.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Grim Repriser. Each noncreature spell gives it +1/+1 for the turn."
+          },
+          {
+            "step": "Turn 3 on",
+            "play": "Attack with cheap spells behind it: Vicious Verse, Shock, Stingerquill Charm."
+          },
+          {
+            "step": "After it dies",
+            "play": "In a turn with a ping to their face, {B}{R}: it returns with a finality counter."
+          },
+          {
+            "step": "The second death",
+            "play": "It is exiled. Return it when it matters."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Only after an opponent was dealt noncombat damage this turn; earlier damage counts too. Back once: the finality counter exiles it the next time."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Burn their face first",
+          "explanation": "The return needs noncombat damage to an opponent this turn. Combat damage doesn't count.",
+          "rules": [
+            "602.5b",
+            "120.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Earlier damage counts",
+          "explanation": "Damage dealt before it died still opens the return later in that turn.",
+          "rules": [
+            "602.5b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once, then exile",
+          "explanation": "It returns with a finality counter. The next time it would die, it is exiled instead.",
+          "rules": [
+            "122.1h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Prowess sees every spell",
+          "explanation": "Each noncreature spell gives +1/+1 for the turn, Vicious Verse cast from exile too.",
+          "rules": [
+            "702.108a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ingris pings for it",
+          "explanation": "Ingris Stingerquill's attack damage is noncombat damage. Once the pings resolve, the return is open for the rest of the turn.",
+          "rules": [
+            "120.2b",
+            "508.1m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Discarded works too",
+          "explanation": "It needs only to be in your graveyard. It need not have died.",
+          "rules": [
+            "113.6m"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_fodder",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "burn",
+              "when": "an opponent has been dealt noncombat damage this turn"
+            }
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "burn",
+              "when": "an opponent has been dealt noncombat damage this turn"
+            },
+            "what": "a body that comes back once"
+          }
+        ],
+        "wants": [
+          {
+            "kind": "mana_sink",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "burn",
+              "when": "an opponent has been dealt noncombat damage this turn"
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Stingerquill Voxmancer // Vicious Verse",
+            "score": 86,
+            "reason": "Vicious Verse pings an opponent for {B/R} every turn: the return is open, and prowess counts the spell.",
+            "rules": [
+              "120.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ingris Stingerquill",
+            "score": 84,
+            "reason": "Each attacker deals 1 noncombat damage to each opponent: the return opens as you attack.",
+            "rules": [
+              "120.2b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shock",
+            "score": 80,
+            "reason": "2 damage to their face is noncombat damage, and prowess gives +1/+1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stingerquill Charm",
+            "score": 80,
+            "reason": "3 damage to their face opens the return. Or a Cadet with haste: one more attacker.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gastal Thrillseeker",
+            "score": 76,
+            "reason": "As it enters, 1 damage to an opponent and 1 life: the return is open.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Jagged Barrens",
+            "score": 76,
+            "reason": "Its 1 damage as it enters opens the return. A land drop, no spell needed.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Whiplash Wordsmith // Vicious Verse",
+            "score": 76,
+            "reason": "Both want a ping each turn: flying and haste for the Wordsmith, the return for the Repriser.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Repriser is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from black and red only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Repriser is black and red, so their white, blue or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-ingris-stingerquill": {
+      "name": "Ingris Stingerquill",
+      "oracleHash": "ad0bb914",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/4 flier for three. Each creature you control that attacks deals 1 damage to each opponent as it is declared. {4}: a Cadet, then haste for your creatures. Go wide and each attack is a burn spell.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Ingris Stingerquill."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack with everything, Ingris too: 1 damage to each opponent per attacker, before blocks."
+          },
+          {
+            "step": "{4} before combat",
+            "play": "A Cadet, then haste for all: it attacks at once and pings too."
+          },
+          {
+            "step": "Go wide",
+            "play": "Boarding Action and Goblin-town Flunkies bring hasty bodies: each one is a ping."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Each creature declared as an attacker. The attacker deals the damage, not Ingris, and it is noncombat damage."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Noncombat damage",
+          "explanation": "The ping is not combat damage. Grim Repriser's return and Whiplash Wordsmith's flying and haste count it.",
+          "rules": [
+            "120.2b",
+            "508.1m"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Entering attacking is no attack",
+          "explanation": "A token put into play attacking was never declared as an attacker: no ping for it.",
+          "rules": [
+            "508.3a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Lifelink pings heal",
+          "explanation": "The attacker deals the damage, so a lifelink attacker gains 1 life for each opponent.",
+          "rules": [
+            "702.15b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Haste for the new ones",
+          "explanation": "{4}: the Cadet comes first, then your creatures gain haste, the Cadet too. A creature cast later gets none.",
+          "rules": [
+            "611.2c",
+            "702.10b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Blocks can't stop it",
+          "explanation": "The damage comes as attackers are declared, before any blocker is chosen.",
+          "rules": [
+            "508.1m"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Boarding Action",
+            "score": 84,
+            "reason": "A 2/1 with haste: it attacks the turn it arrives and pings. Beam me up casts it again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Grim Repriser",
+            "score": 82,
+            "reason": "Ingris's pings are noncombat damage: the Repriser's return opens each time you attack.",
+            "rules": [
+              "120.2b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dragon Fodder",
+            "score": 80,
+            "reason": "Two Goblins for two mana: two more pings in each attack from next turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Goblin-town Flunkies",
+            "score": 80,
+            "reason": "A 1/1 with haste that attacks at once, and a 1/1 Army that joins next turn: two more pings.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Whiplash Wordsmith // Vicious Verse",
+            "score": 80,
+            "reason": "After the pings it has flying and haste for the rest of the turn.",
+            "rules": [
+              "120.2b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stingerquill Charm",
+            "score": 78,
+            "reason": "Its third mode: a Cadet with haste, one more attacker this turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Hawkeye's Bow",
+            "score": 78,
+            "reason": "Attacking taps the bearer: the Bow pings 1 and Ingris pings 1, both noncombat damage.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Shock Brigade",
+            "title": "Its token enters attacking",
+            "reason": "Mobilize puts the Warrior into play attacking. It was never declared, so Ingris doesn't ping for it. The Brigade itself does.",
+            "rules": [
+              "508.3a"
+            ]
+          },
+          {
+            "name": "Kavaron Harrier",
+            "title": "Its Robot enters attacking",
+            "reason": "The Robot comes into play tapped and attacking. It was never declared: no ping for it.",
+            "rules": [
+              "508.3a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "Cadets are no artifacts",
+            "reason": "It adds a Map only when you create artifact tokens. Ingris's Cadet is a creature token, not an artifact: nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Moonlit Meditation",
+            "title": "A copy instead of the Cadet",
+            "reason": "Its swap is optional, once a turn. Taking it trades the hasty Cadet for a copy of the enchanted permanent, and a copy of Ingris dies to the legend rule.",
+            "rules": [
+              "614.1a",
+              "704.5j"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Ingris is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from black and red only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Ingris is black and red, so their white, blue or green removal still hits her.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-kwia-vigorbloom": {
+      "name": "Kwia Vigorbloom",
+      "oracleHash": "94e75dda",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 6/6 flier with vigilance, lifelink and ward {2}. The first life gain in each turn makes a Lotus: sacrifice it for three mana of one color at once. Its own attacks and blocks make the gains.",
+        "turnPlan": [
+          {
+            "step": "Turn 6",
+            "play": "Kwia Vigorbloom."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Attack: lifelink gains 6, so a Lotus. Vigilance keeps Kwia back as a blocker."
+          },
+          {
+            "step": "Their turn",
+            "play": "Block with lifelink: a second Lotus in the same round."
+          },
+          {
+            "step": "Any time",
+            "play": "A Lotus is three mana of one color at once: a big spell next turn, or an answer at instant speed."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 5,
+          "strategicRole": "Once in each turn, yours and theirs. The Lotus is an artifact token named Lotus, not a Treasure."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Two Lotuses a round",
+          "explanation": "Once in each turn: your attack makes one, a lifelink block in their turn another.",
+          "rules": [
+            "603.2",
+            "702.20b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Lotus pays at once",
+          "explanation": "The Lotus is an artifact, not a creature: tap and sacrifice it the turn it arrives.",
+          "rules": [
+            "302.6",
+            "605.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not a Treasure",
+          "explanation": "It is a token named Lotus. Cards that count Treasures don't see it.",
+          "rules": [
+            "111.4",
+            "111.10a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ward {2}",
+          "explanation": "Their spell or ability that targets Kwia is countered unless they pay {2}.",
+          "rules": [
+            "702.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Spend it at once",
+          "explanation": "Lotus mana is gone at the end of the step. Sacrifice the Lotus when you spend the mana.",
+          "rules": [
+            "106.4"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "mana",
+            "src": 5,
+            "holder": "its token"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Eumidian Terrabotanist",
+            "score": 80,
+            "reason": "Each land drop gains 1 life: a Lotus in your first main phase, ready for a big spell.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wanderbrine Preacher",
+            "score": 80,
+            "reason": "Tap it to attack: 2 life, so a Lotus before Kwia even connects.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hinterland Sanctifier",
+            "score": 78,
+            "reason": "Each other creature that enters gains 1 life: a Lotus in either turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lifecreed Duo",
+            "score": 76,
+            "reason": "A 1/2 flier that gains 1 life for each other creature that enters: a Lotus in either turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vigorbloom Charm",
+            "score": 76,
+            "reason": "Draw a card and gain 3 life at instant speed: a Lotus in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bloombrute",
+            "score": 80,
+            "reason": "One gain a turn feeds both: a Lotus from Kwia, a card from Bloombrute.",
+            "direction": "co_pilot"
+          }
+        ]
+      }
+    },
+    "FRA-proctor-of-potential": {
+      "name": "Proctor of Potential",
+      "oracleHash": "3d6872fe",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/1 for two that surveils each time a creature of yours enters. From your graveyard it returns for {W}{U} after a scry or surveil that turn, once: the finality counter exiles it the next time.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Proctor of Potential. It surveils as it enters."
+          },
+          {
+            "step": "Each creature after",
+            "play": "Each one that enters, tokens too: surveil 1."
+          },
+          {
+            "step": "After it dies",
+            "play": "In a later turn, scry or surveil first, then {W}{U}: it returns with a finality counter and surveils again."
+          },
+          {
+            "step": "The second death",
+            "play": "It is exiled. Save the return for a turn that counts."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Only from your graveyard, only after a scry or surveil that turn. It returns once: the finality counter exiles it the next time."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Look first",
+          "explanation": "The return works only after a scry or surveil this turn. Proctor in your graveyard can't surveil for itself: bring another source.",
+          "rules": [
+            "602.5b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once, then exile",
+          "explanation": "It returns with a finality counter. The next time it would die, it is exiled instead.",
+          "rules": [
+            "122.1h",
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It greets itself",
+          "explanation": "Its return is an arrival, so its own trigger surveils at once.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Surveil it, then return it",
+          "explanation": "Surveil a second Proctor off the top into your graveyard. You have surveilled, so {W}{U} puts it into play.",
+          "rules": [
+            "701.25a",
+            "602.5b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Discarded or milled works",
+          "explanation": "It needs only to be in your graveyard. It need not have died.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Return in their turn",
+          "explanation": "No sorcery limit: Opt at the end of their turn, then {W}{U}. It is ready in your turn.",
+          "rules": [
+            "117.1b"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_fodder",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "scry",
+              "when": "you've scried or surveilled this turn"
+            }
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "scry",
+              "when": "you've scried or surveilled this turn"
+            },
+            "what": "a body that comes back once"
+          }
+        ],
+        "wants": [
+          {
+            "kind": "mana_sink",
+            "src": 2,
+            "gate": {
+              "on": "event",
+              "act": "scry",
+              "when": "you've scried or surveilled this turn"
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 84,
+            "reason": "Scry at instant speed, then {W}{U}: back with a finality counter, in either turn.",
+            "rules": [
+              "602.5b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dreams of Laguna",
+            "score": 82,
+            "reason": "Surveil first. You may even put a second Proctor in your graveyard and return it at once.",
+            "rules": [
+              "701.25a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eye of Jace",
+            "score": 80,
+            "reason": "It surveils in each upkeep, so the return is open every turn.",
+            "rules": [
+              "503.1a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Chronologist // Peer Review",
+            "score": 80,
+            "reason": "Two arrivals for one card: the Bird and Peer Review's Cadet. Each one is a surveil.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 78,
+            "reason": "Four Dogs enter at once: four triggers, four surveils.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Denzilore Fatehold",
+            "score": 84,
+            "reason": "Each arrival is a surveil, and each surveil puts a counter on every creature you control.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Proctor is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from white and blue only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Proctor is white and blue, so their black, red or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-prudent-fateseer": {
+      "name": "Prudent Fateseer // Peer Review",
+      "oracleHash": "821d10aa",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/4 for three that enters prepared. Once in each turn a scry or surveil gives your creatures +1/+0. Peer Review from exile makes a Cadet and surveils, so it pumps the team itself.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Prudent Fateseer. It enters prepared."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Peer Review from exile for {2}{W/U}: a Cadet, then surveil 1. Your creatures get +1/+0, the Cadet too."
+          },
+          {
+            "step": "Each turn",
+            "play": "One look before combat: Eye of Jace, Opt or Jace's [−1]. The team attacks with +1/+0."
+          },
+          {
+            "step": "Their turn",
+            "play": "A scry in their turn pumps your blockers once more."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Once in each turn, yours and theirs. Only creatures you control as it resolves get +1/+0."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Once a turn, each turn",
+          "explanation": "It triggers once in each turn, so once in theirs too. A scry in their turn pumps your blockers.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the 1/4. Peer Review is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Peer Review pumps its Cadet",
+          "explanation": "Peer Review makes the Cadet, then surveils. The pump comes after, so the Cadet gets +1/+0 too.",
+          "rules": [
+            "608.2c",
+            "611.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Later creatures miss out",
+          "explanation": "The +1/+0 counts your creatures as it resolves. A creature cast after that gets nothing.",
+          "rules": [
+            "611.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Away and back is a new spell",
+          "explanation": "Pick it up or blink it: it enters prepared again, so Peer Review is there once more.",
+          "rules": [
+            "400.7",
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One copy at a time",
+          "explanation": "While it is prepared, nothing prepares it again. Cast Peer Review first, then use Skycoach Waypoint.",
+          "rules": [
+            "723.3a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Eye of Jace",
+            "score": 82,
+            "reason": "It surveils in your upkeep: +1/+0 for the team every turn, with no mana spent.",
+            "rules": [
+              "503.1a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 82,
+            "reason": "One mana in either turn: a scry, so +1/+0 for your attackers or your blockers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Proctor of Potential",
+            "score": 80,
+            "reason": "The first creature that enters each turn surveils: the team gets +1/+0.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Charm",
+            "score": 76,
+            "reason": "Empower Jace 2: the token's [−1] Surveil 1 before combat pumps the team.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 76,
+            "reason": "{3}, {T}: prepared again, so Peer Review once more. Cast the copy first: a prepared creature can't be prepared again.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Denzilore Fatehold",
+            "score": 80,
+            "reason": "Each look feeds both: +1/+0 from the Fateseer once a turn, a +1/+1 counter from Denzilore every time.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Worldwalker Helm",
+            "title": "Cadets are no artifacts",
+            "reason": "It adds a Map only when you create artifact tokens. Peer Review's Cadet is a creature token, not an artifact: nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Fateseer is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from white and blue only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Fateseer is white and blue, so their black, red or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-stingerquill-voxmancer": {
+      "name": "Stingerquill Voxmancer // Vicious Verse",
+      "oracleHash": "6f3ba0d3",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/2 for one mana, black or red. Each upkeep it becomes prepared again, so Vicious Verse from exile pings an opponent for one mana each turn: noncombat damage and a noncreature spell.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Stingerquill Voxmancer. It is not prepared yet."
+          },
+          {
+            "step": "Turn 2 upkeep",
+            "play": "It becomes prepared. Vicious Verse from exile for {B/R}: 1 damage to an opponent."
+          },
+          {
+            "step": "Each turn after",
+            "play": "One more Verse for one mana: a ping and a noncreature spell."
+          },
+          {
+            "step": "With Grim Repriser or Whiplash Wordsmith",
+            "play": "The ping turns them on."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Only if it isn't prepared: checked in your upkeep and again as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Not the turn it lands",
+          "explanation": "It becomes prepared only in your upkeep: the first Verse comes a turn later.",
+          "rules": [
+            "503.1a",
+            "723.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Cast it each turn",
+          "explanation": "If Verse waits, the upkeep check finds it prepared and does nothing: no second copy.",
+          "rules": [
+            "603.4",
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A cast noncreature spell",
+          "explanation": "Vicious Verse is cast from exile: prowess and cards that count noncreature spells see it.",
+          "rules": [
+            "702.108a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Noncombat damage",
+          "explanation": "Verse's 1 damage is noncombat: Grim Repriser's return and Whiplash Wordsmith's flying and haste turn on.",
+          "rules": [
+            "120.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the 1/2. Vicious Verse is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Either color pays",
+          "explanation": "{B/R} is paid with black or with red mana: it fits a black deck and a red deck alike.",
+          "rules": [
+            "107.4e"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Grim Repriser",
+            "score": 84,
+            "reason": "A Verse each turn opens its return, and prowess counts the spell.",
+            "rules": [
+              "120.2b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Whiplash Wordsmith // Vicious Verse",
+            "score": 80,
+            "reason": "After your Verse, the Wordsmith has flying and haste for the turn.",
+            "rules": [
+              "120.2b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Firebrand Archer",
+            "score": 78,
+            "reason": "Verse is a noncreature spell: 1 more damage to each opponent.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Coruscation Mage",
+            "score": 76,
+            "reason": "Verse is a noncreature spell: 1 more damage to each opponent, twice with its offspring.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Dueling Arena",
+            "score": 72,
+            "reason": "It prepares itself each upkeep. The Arena only adds a second Verse: attack, cast Verse after combat, then {2}, {T}.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 72,
+            "reason": "Cast Verse, then {3}, {T}: prepared again, for a second Verse in the same turn.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ingris Stingerquill",
+            "score": 76,
+            "reason": "Both ping each turn: Verse in your main phase, Ingris as you attack.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Voxmancer is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from black and red only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Voxmancer is black and red, so their white, blue or green removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-tams-resistance": {
+      "name": "Tam's Resistance",
+      "oracleHash": "c7037c2c",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Two mana for a +1/+1 counter and vigilance, and Empower Jace 4. A new token's [−3] draws a card at once and keeps 1 loyalty. A cheap Jace for Kiora or for Entrust the Spark.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Tam's Resistance: a counter and vigilance, and a Jace token with 4."
+          },
+          {
+            "step": "Same turn",
+            "play": "[−3]: draw a card. Jace keeps 1."
+          },
+          {
+            "step": "Next turn",
+            "play": "[−1] Surveil 1, and the token is gone. Or feed it more first."
+          },
+          {
+            "step": "Later",
+            "play": "A spent Jace token is the planeswalker Entrust the Spark asks for."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Empower Jace 4: four more on your Jace token, or a new token with 4."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A card the same turn",
+          "explanation": "The token arrives with 4: [−3] draws at once and leaves 1.",
+          "rules": [
+            "701.71a",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No target needed",
+          "explanation": "Up to one target: with no creature, cast it anyway. Jace still gets 4.",
+          "rules": [
+            "601.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It feeds an old Jace",
+          "explanation": "With a Jace token in play, it adds 4 to that one instead of making a second.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied Jace starts at 0",
+          "explanation": "A token copy of your Jace token gets no loyalty and dies at once. Only Sanctum Lurker keeps it.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empower skips Jace cards",
+          "explanation": "Empower puts loyalty only on a Jace token. The Theorist and Jace, Reality Sculptor get none.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 2,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Kiora of Salt and Sand",
+            "score": 82,
+            "reason": "Jace's [−1] before combat turns Kiora on: an untapped attacker that can't be blocked.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Entrust the Spark",
+            "score": 80,
+            "reason": "Use the token, then sacrifice it to Entrust the Spark: your best planeswalker card comes into play.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspired Tethermage",
+            "score": 80,
+            "reason": "Empower Jace 4 puts loyalty on a planeswalker: a +1/+1 counter on it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 78,
+            "reason": "Empower Jace 4 more: eight together, two cards from [−3].",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Avatar of Burgeoning Echoes",
+            "score": 78,
+            "reason": "Both fill the same Jace token: 4 now, 2 more with each land.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-tenured-tethermage": {
+      "name": "Tenured Tethermage",
+      "oracleHash": "aaed95c4",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/1 for three. As it enters, sacrifice a land for two tapped Heartwoods: one mana up from next turn. Tap two untapped artifacts at any time: two +1/+1 counters. Heartwoods pay either way.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Tenured Tethermage. Sacrifice a land: two tapped Heartwoods."
+          },
+          {
+            "step": "Turn 4",
+            "play": "The Heartwoods tap for {R} or {G}: one mana more than before."
+          },
+          {
+            "step": "Any time",
+            "play": "Tap two untapped artifacts: two +1/+1 counters. Use the Heartwoods you don't need for mana."
+          },
+          {
+            "step": "In combat",
+            "play": "Attack, let them block the small body, then tap two artifacts before damage."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Optional: sacrifice a land, then two tapped Heartwoods. No land, no tokens."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any two untapped artifacts, tapped as a cost. The Tethermage itself doesn't tap."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A land for two",
+          "explanation": "The land is gone, but both Heartwoods stay and tap every turn: one mana up from next turn.",
+          "rules": [
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tapped on arrival",
+          "explanation": "The Heartwoods enter tapped: no mana and no counters from them this turn.",
+          "rules": [
+            "701.26a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana or counters",
+          "explanation": "Each Heartwood taps once a turn: for mana or for the counter cost, not both.",
+          "rules": [
+            "701.26a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No summoning sickness",
+          "explanation": "The cost taps artifacts, not the Tethermage: it works the turn it arrives, and new artifact creatures can pay.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tapping is a trigger",
+          "explanation": "Tapping artifacts as a cost sets off \"becomes tapped\" triggers, such as Chrome Companion's.",
+          "rules": [
+            "603.2e"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A doubled arrival",
+          "explanation": "If its arrival triggers twice, sacrifice a land each time: four Heartwoods.",
+          "rules": [
+            "603.2d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 84,
+            "reason": "A Heartwood each turn: one more artifact to tap for counters.",
+            "rules": [
+              "111.10x"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Improviser // Soul Tether",
+            "score": 80,
+            "reason": "Soul Tether's Heartwood taps at once: with one more artifact, two counters this turn.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungering Puppetbeast",
+            "score": 78,
+            "reason": "Its Heartwood is one more artifact to tap, and the Puppetbeast is an artifact itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Marwyn, the Clearcutter",
+            "score": 76,
+            "reason": "Tap a Heartwood for mana, then sacrifice it to Marwyn: a card.",
+            "rules": [
+              "605.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Savvy Profiteer",
+            "score": 76,
+            "reason": "{3}, {T}: a Treasure. A Treasure is an artifact: tap it for counters, or sacrifice it for mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 74,
+            "reason": "Two artifacts in one card: the Equipment and its Treasure. Tap both for two counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jiang Yanggu, Never Alone",
+            "score": 82,
+            "reason": "At your end step all your tokens untap. Tap the Heartwoods for mana by day, for counters at night.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Vigorbloom Vanguard // Seed Suture",
+            "title": "Its vigilance taps no artifacts",
+            "reason": "It gives vigilance to creatures with counters. The Tethermage taps artifacts, so a creature that is no artifact can't pay."
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Tethermage is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from red and green only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Tethermage is red and green, so their white, blue or black removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-uldaros-theorix": {
+      "name": "Uldaros Theorix",
+      "oracleHash": "20e93c14",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 5/5 flier for six. Cast him, and he exiles one card of each type from your graveyard and lets you cast copies of them for free, up to a total mana value of 6. Permanent copies become tokens.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 5",
+            "play": "Fill your graveyard with different types: an instant, a sorcery, a creature, an artifact, an enchantment."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Cast Uldaros Theorix. Exile one card of each type and copy them."
+          },
+          {
+            "step": "The free casts",
+            "play": "Copies worth up to 6 mana value in total: three 2s, or a 4 and a 2."
+          },
+          {
+            "step": "After",
+            "play": "A 5/5 flier, and the permanent copies stay as tokens."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Only if you cast him. Up to one card of each type; the copies are cast for free, total mana value 6 or less."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Only if you cast him",
+          "explanation": "Put into play by an effect, he does nothing.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Six in total",
+          "explanation": "The copies you cast add up to mana value 6 or less: three 2s, or one 6.",
+          "rules": [
+            "202.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "X is 0",
+          "explanation": "A copy with {X} is cast for free, so X is 0.",
+          "rules": [
+            "107.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Copies become tokens",
+          "explanation": "A permanent copy enters as a token. It was not created, so cards that count created tokens don't see it.",
+          "rules": [
+            "608.3f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Timing ignored",
+          "explanation": "You cast the copies while his trigger resolves: creatures and sorceries too, in any order.",
+          "rules": [
+            "608.2g"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled either way",
+          "explanation": "The targeted cards are exiled even if you cast no copy of them.",
+          "rules": [
+            "608.2c"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "graveyard_fuel",
+            "src": 2,
+            "weight": 3,
+            "effect": "casts copies for free"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Theorix Charm",
+            "score": 82,
+            "reason": "Mill three, then draw: types into your graveyard, and the Charm is an instant there itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Theorix Metamage // Omit Variables",
+            "score": 80,
+            "reason": "Omit Variables from exile mills three. The Metamage is a creature card for later.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dreams of Laguna",
+            "score": 78,
+            "reason": "Surveil 1 and a card: the instant and maybe one more card go to your graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Paradox Shaper // Omit Variables",
+            "score": 78,
+            "reason": "Prepared again each upkeep: mill three every turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eye of Jace",
+            "score": 76,
+            "reason": "It surveils each upkeep. Once it sacrifices itself, it is an artifact card in your graveyard.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Recursive Recruitment",
+            "title": "Not from a graveyard",
+            "reason": "Uldaros's copy is cast from exile, not from a graveyard: two Cadets, but no counters.",
+            "rules": [
+              "707.12"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-woodwork-prodigy": {
+      "name": "Woodwork Prodigy // Soul Tether",
+      "oracleHash": "6f3ba0d3",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/3 for three, red or green. In each upkeep it becomes prepared again, so Soul Tether from exile makes a Heartwood every turn for three. It taps at once, so each Heartwood costs two and stays.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "ramp_stompy",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Woodwork Prodigy. It is not prepared yet."
+          },
+          {
+            "step": "Turn 4 upkeep",
+            "play": "It becomes prepared. Soul Tether from exile for {2}{R/G}: a Heartwood that taps at once."
+          },
+          {
+            "step": "Each turn after",
+            "play": "One more Heartwood: your mana grows by one every turn."
+          },
+          {
+            "step": "Spare Heartwoods",
+            "play": "Tenured Tethermage's counters, Marwyn's cards, Puppet Crafting's 5/5."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Only if it isn't prepared: checked in your upkeep and again as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "The Heartwood taps at once",
+          "explanation": "It is an artifact, not a creature: it taps for {R} or {G} the turn it arrives.",
+          "rules": [
+            "302.6",
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not a Treasure",
+          "explanation": "The Heartwood isn't sacrificed for its mana. It stays and taps every turn.",
+          "rules": [
+            "111.10a",
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Cast it each turn",
+          "explanation": "If Soul Tether waits, the upkeep check finds it prepared and does nothing: no second copy.",
+          "rules": [
+            "603.4",
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not the turn it lands",
+          "explanation": "It becomes prepared only in your upkeep: the first Heartwood comes a turn later.",
+          "rules": [
+            "503.1a",
+            "723.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the 3/3. Soul Tether is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Red and green",
+          "explanation": "Each Heartwood is a red and green permanent: it counts as red, as green and as multicolored.",
+          "rules": [
+            "111.10x"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tenured Tethermage",
+            "score": 82,
+            "reason": "Two untapped Heartwoods are two +1/+1 counters on the Tethermage.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungering Puppetbeast",
+            "score": 80,
+            "reason": "Each Heartwood is an artifact to sacrifice: tap it for mana first, then a +1/+1 counter.",
+            "rules": [
+              "605.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Puppet Crafting",
+            "score": 80,
+            "reason": "The Heartwood becomes a 5/5 Construct. Made last turn, it can attack at once.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Draconic Visitor",
+            "score": 78,
+            "reason": "Soul Tether's Heartwood arrives as a 5/5 flying Dragon instead. That Dragon taps for no mana.",
+            "rules": [
+              "614.1a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Marwyn, the Clearcutter",
+            "score": 78,
+            "reason": "Tap the Heartwood for mana, then sacrifice it to Marwyn: a card.",
+            "rules": [
+              "605.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Dueling Arena",
+            "score": 70,
+            "reason": "It prepares itself each upkeep. The Arena only adds a second Heartwood: attack, cast Soul Tether, then {2}, {T}.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 70,
+            "reason": "Cast Soul Tether, then {3}, {T}: prepared again, for a second Heartwood in the same turn.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Jiang Yanggu, Never Alone",
+            "score": 76,
+            "reason": "At your end step your tokens untap: the Heartwoods are ready again for instants in their turn.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and the Prodigy is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from red and green only",
+            "reason": "Tam gives hexproof only from the creature's own colors. The Prodigy is red and green, so their white, blue or black removal still hits it.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
     "FRA-ajani-resolute": {
       "name": "Ajani Resolute",
       "oracleHash": "670c4083",
@@ -17782,6 +20806,1176 @@
             "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
             "rules": [
               "614.1a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-edgar-ancient-bloodlord": {
+      "name": "Edgar, Ancient Bloodlord",
+      "oracleHash": "4756cdec",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/3 for two. {2} and another creature or planeswalker: a +1/+1 counter and menace for the turn, at any time. Each death of yours gains 1 life. Blessed Ghoul and spent Jace tokens are fuel.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Edgar, Ancient Bloodlord."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Blessed Ghoul or a token maker: bodies to spend."
+          },
+          {
+            "step": "Any time",
+            "play": "{2}, sacrifice another creature or planeswalker: a +1/+1 counter and menace for the turn. Each death of yours gains 1 life."
+          },
+          {
+            "step": "Jace tokens",
+            "play": "A spent Jace token is a planeswalker: sacrifice it too."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Another creature or planeswalker of yours, tokens too. Exiled instead of dying, it gains nothing."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "At instant speed. The counter stays; menace lasts the turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A spent Jace is fodder",
+          "explanation": "A Jace token is a planeswalker. Sacrifice it once its loyalty is low: a counter, and its death gains 1 life.",
+          "rules": [
+            "701.71a",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Sacrifice in response",
+          "explanation": "Their removal spell is aimed at your creature: sacrifice it first. The spell has no target left and does nothing.",
+          "rules": [
+            "701.21a",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Menace before blocks",
+          "explanation": "Sacrifice before blockers are declared: one creature alone can't block him that turn.",
+          "rules": [
+            "702.111b",
+            "509.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled is not dead",
+          "explanation": "With Rest in Peace out, the sacrificed creature is exiled. Edgar still gets the counter, but no life.",
+          "rules": [
+            "614.1a",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens die too",
+          "explanation": "A token goes to the graveyard before it vanishes, so its death gains life.",
+          "rules": [
+            "700.4",
+            "704.5d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Blessed Ghoul",
+            "score": 86,
+            "reason": "A one-drop that returns to your hand for three: fodder every turn, with lifelink.",
+            "rules": [
+              "113.6m"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Battalion",
+            "score": 80,
+            "reason": "Three Cadets and Empower Jace 2: four bodies to spend, the Jace token too.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 80,
+            "reason": "Four Dogs: four counters and 4 life, one sacrifice at a time.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Necromancer",
+            "score": 80,
+            "reason": "Empower Jace 2, and each creature that dies puts loyalty on your planeswalkers. The Jace token refuels while Edgar eats.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ajani's Pridemate",
+            "score": 78,
+            "reason": "Each death gains you life: a +1/+1 counter on the Pridemate each time.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Envoy of Okinec Ahau",
+            "score": 76,
+            "reason": "{4}{W}: a Gnome token at instant speed, fodder for the next activation.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Masamune",
+            "score": 78,
+            "reason": "Equip it to Edgar: a creature's death triggers him twice, so 2 life. A planeswalker's death still gives 1.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Delney, Streetwise Lookout",
+            "title": "Only while he is small",
+            "reason": "Delney doubles triggers of creatures with power 2 or less. Edgar's first counter makes him 3, and the doubling stops.",
+            "rules": [
+              "603.2d"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Edgar is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from white and black only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Edgar is white and black, so their blue, red or green removal still hits him.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-karn-gilded-guardian": {
+      "name": "Karn, Gilded Guardian",
+      "oracleHash": "bf10a43e",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 5/5 with vigilance and trample, mana value 10, cast with five colors or with generic mana. As it enters it draws a card for each color among your other artifacts: colors, not artifacts.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "finisher"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Before Karn",
+            "play": "Colored artifacts: a Heartwood is red and green, Solitary Cell red and white."
+          },
+          {
+            "step": "Turn 5 or 6",
+            "play": "Karn, with one mana of each color or two generic for any symbol: a card for each color among your other artifacts."
+          },
+          {
+            "step": "After",
+            "play": "A 5/5 with vigilance and trample."
+          },
+          {
+            "step": "The most",
+            "play": "Five colors: a Heartwood plus a white, a blue and a black artifact."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 3,
+          "strategicRole": "Counts colors among your other artifacts, five at most. Colorless artifacts add nothing."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Colors, not artifacts",
+          "explanation": "It counts colors. Ten colorless Treasures draw nothing; one Heartwood draws two.",
+          "rules": [
+            "105.2",
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Pay with any mana",
+          "explanation": "Each {2/W} is one white mana or two of any kind: ten generic mana cast him too.",
+          "rules": [
+            "107.4e"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Mana value 10",
+          "explanation": "Each {2/W} counts as 2: Karn has mana value 10 in every zone.",
+          "rules": [
+            "202.3f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He doesn't count himself",
+          "explanation": "Karn is all five colors, but he counts only your other artifacts.",
+          "rules": [
+            "202.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Put into play still draws",
+          "explanation": "The trigger doesn't need a cast. Repurposing Bay or a reanimation spell draws too.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Five at most",
+          "explanation": "There are five colors, so five cards is the top.",
+          "rules": [
+            "105.2"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "artifact_bodies",
+            "src": 3,
+            "remove": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 84,
+            "reason": "A Heartwood each turn: red and green, so two cards from one token.",
+            "rules": [
+              "111.10x"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Improviser // Soul Tether",
+            "score": 82,
+            "reason": "Soul Tether's Heartwood: two colors, two cards, from a common.",
+            "rules": [
+              "111.10x"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Solitary Cell",
+            "score": 80,
+            "reason": "A red and white artifact: two cards. It answers their threat as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Warrior's Blades",
+            "score": 78,
+            "reason": "Red and white Equipment: two cards, and 3 damage as it enters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Black Mage's Rod",
+            "score": 76,
+            "reason": "A black artifact: one more color, one more card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Candlestick",
+            "score": 76,
+            "reason": "A blue artifact for one mana: one more color, one more card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "S.H.I.E.L.D. Spy Kit",
+            "score": 74,
+            "reason": "A white artifact for one mana: one more color, one more card.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Gold Saucer",
+            "title": "Colorless Treasures",
+            "reason": "Its Treasures are colorless artifacts: no color, so no card for Karn.",
+            "rules": [
+              "105.2"
+            ]
+          },
+          {
+            "name": "Stark Industries Executive",
+            "title": "Colorless Treasures",
+            "reason": "Its Treasures are colorless: they add no color, so no card.",
+            "rules": [
+              "105.2"
+            ]
+          },
+          {
+            "name": "Goldvein Pick",
+            "title": "Colorless Treasures",
+            "reason": "The Pick and its Treasures are colorless: no card for Karn.",
+            "rules": [
+              "105.2"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-kiora-of-salt-and-sand": {
+      "name": "Kiora of Salt and Sand",
+      "oracleHash": "ba49449a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/4 for three. In a turn you used a loyalty ability, your attack untaps one attacker and makes it unblockable. Every planeswalker of yours gets [−8]: an 8/8 Leviathan with hexproof.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "remove": true
+          },
+          {
+            "laneId": "aristocrats",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Tam's Resistance or Arcane Amphisbaena: a Jace token."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Kiora of Salt and Sand."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Jace's [−1] Surveil 1 in your first main phase. Attack: Kiora untaps one attacker, and it can't be blocked."
+          },
+          {
+            "step": "With 8 loyalty",
+            "play": "[−8] from any planeswalker of yours: an 8/8 Leviathan with hexproof."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Once per combat, only if you used a loyalty ability earlier this turn. The untapped attacker stays in combat."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Every planeswalker you control, Jace tokens too. Still one loyalty ability each turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Loyalty first",
+          "explanation": "Use a loyalty ability in your first main phase. Planeswalkers can't use one during combat.",
+          "rules": [
+            "606.3",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Once per combat",
+          "explanation": "\"Whenever you attack\" triggers once, however many creatures attack.",
+          "rules": [
+            "508.3d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Untapped, still attacking",
+          "explanation": "Untapping doesn't take it out of combat. It deals its damage and is ready to block in their turn.",
+          "rules": [
+            "506.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "[−8] needs 8",
+          "explanation": "A Jace token needs 8 loyalty first. Tam's Resistance and Mindseeker Oculus give 4 each.",
+          "rules": [
+            "606.6",
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A hexproof Leviathan",
+          "explanation": "Their spells and abilities can't target the 8/8.",
+          "rules": [
+            "702.11b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any loyalty ability counts",
+          "explanation": "A plus ability turns Kiora on too: Garruk's +2 keeps him growing while the attack gets through.",
+          "rules": [
+            "606.3"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 84,
+            "reason": "A Jace token with 4 and a +1/+1 counter: [−1] before combat turns Kiora on.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Avatar of Burgeoning Echoes",
+            "score": 82,
+            "reason": "Each land is Empower Jace 2: loyalty to spend every turn, and 8 for a Leviathan soon.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Arcane Amphisbaena",
+            "score": 80,
+            "reason": "Empower Jace 2 as it enters: a loyalty ability for two turns.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 80,
+            "reason": "Empower Jace 4: four turns of [−1], or half of a Leviathan.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Wildspeaker",
+            "score": 80,
+            "reason": "Empower Jace 7: one more loyalty, and the token can make a Leviathan.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Curse Breaker",
+            "score": 76,
+            "reason": "His +2 turns Kiora on each turn, and an 8/8 Leviathan entering draws him a card.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Kiora is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from green and blue only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Kiora is green and blue, so their white, black or red removal still hits her.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-mabel-valley-hero": {
+      "name": "Mabel, Valley Hero",
+      "oracleHash": "ee97ec47",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/2 for three. Each creature that enters under your control puts a +1/+1 counter on a creature that entered this turn. Token makers bring several counters at once: pile them on one body.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Mabel, Valley Hero. Her own arrival is a counter."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Release the Dogs: four triggers, four counters. Put them on one Dog, or spread them."
+          },
+          {
+            "step": "Each creature",
+            "play": "One more counter, on a creature that entered this turn."
+          },
+          {
+            "step": "With Warrior's Blades",
+            "play": "Each counter makes the equip {1} cheaper."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Mabel or another creature of yours enters. The counter goes on a creature that entered this turn, even one of theirs."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Pile the counters",
+          "explanation": "Four Dogs enter at once: four triggers. All four counters may go on one of them.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only this turn's arrivals",
+          "explanation": "The target must have entered this turn. Your older creatures get nothing.",
+          "rules": [
+            "115.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Keep her small for Delney",
+          "explanation": "Delney doubles her trigger while her power is 2 or less. Put the counters on the others, not on Mabel.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens count",
+          "explanation": "Each token that enters is a creature entering: one more counter.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Doomed tokens",
+          "explanation": "Mobilize tokens are sacrificed at the end step, and their counters go with them. Aim at a creature that stays.",
+          "rules": [
+            "400.7"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 84,
+            "reason": "Four Dogs at once: four counters, all on one Dog if you like.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dragon Fodder",
+            "score": 80,
+            "reason": "Two Goblins for two mana: two counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Battalion",
+            "score": 80,
+            "reason": "Three Cadets: three counters, and Empower Jace 2.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Boarding Action",
+            "score": 78,
+            "reason": "A 2/1 with haste plus a counter: a 3/2 that attacks at once.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Envoy of Okinec Ahau",
+            "score": 78,
+            "reason": "{4}{W}: a Gnome at instant speed, so a counter in their turn too.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Warrior's Blades",
+            "score": 76,
+            "reason": "Each counter makes equip {1} cheaper: a creature with three counters equips it for free.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 78,
+            "reason": "While Mabel's power is 2 or less, Delney doubles her trigger: two counters for each arrival.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Dalkovan Packbeasts",
+            "title": "Counters on doomed tokens",
+            "reason": "Its Warriors enter attacking and are sacrificed at the end step. Counters on them are lost unless another creature entered this turn.",
+            "rules": [
+              "400.7"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Mabel is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from red and white only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Mabel is red and white, so their blue, black or green removal still hits her.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-saheeli-jewel-of-avishkar": {
+      "name": "Saheeli, Jewel of Avishkar",
+      "oracleHash": "413b0683",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/4 for four. Each noncreature spell makes a 1/1 flying Thopter, and Thopters have haste, so each one attacks the turn it arrives. Cheap cantrips turn into fliers that replace themselves.",
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Saheeli, Jewel of Avishkar."
+          },
+          {
+            "step": "Each noncreature spell",
+            "play": "A 1/1 flying Thopter with haste. Cast in your first main phase, it attacks now."
+          },
+          {
+            "step": "Cheap cantrips",
+            "play": "Opt and Might of the Meek make a flier and replace themselves."
+          },
+          {
+            "step": "Their turn",
+            "play": "An instant in their turn makes a Thopter that can block at once."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Every Thopter you control, the new ones and changelings too."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Noncreature spells you cast. Copies are not cast, and lands are played, not cast."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Thopters attack at once",
+          "explanation": "Thopters you control have haste, the new ones too: a spell in your first main phase is a flier that attacks now.",
+          "rules": [
+            "702.10b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Changelings are Thopters",
+          "explanation": "A changeling is every creature type, so it gets haste too.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Blockers in their turn",
+          "explanation": "An instant in their turn makes a Thopter. Blocking needs no haste: it blocks at once.",
+          "rules": [
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Copies make nothing",
+          "explanation": "A copied spell is not cast: no Thopter.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A land is no spell",
+          "explanation": "Playing a land is not casting a spell: no Thopter.",
+          "rules": [
+            "305.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 84,
+            "reason": "One mana at instant speed: a Thopter, and Opt replaces itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Might of the Meek",
+            "score": 82,
+            "reason": "One mana: a card and a Thopter that attacks now, with trample for one attacker.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Twinned Vision",
+            "score": 82,
+            "reason": "Cast it from your hand, then again with flashback: two Thopters, three cards.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Detective's Satchel",
+            "score": 80,
+            "reason": "A noncreature spell and two Clues. Sacrifice a Clue, and its {T} makes one more Thopter with haste.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unending Whisper",
+            "score": 80,
+            "reason": "A card for one mana, and harmonize casts it again from your graveyard: two Thopters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Pia, Determined Rebuilder",
+            "score": 76,
+            "reason": "Both fill the board with Thopters. Pia's {5}{R} pump counts every artifact, and Saheeli's Thopters have haste.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Saheeli is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from blue and red only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Saheeli is blue and red, so their white, black or green removal still hits her.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-tam-the-possibility": {
+      "name": "Tam, the Possibility",
+      "oracleHash": "3f69db8a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/4 for three. Planeswalker spells cost {1} less. {W}{U}{B}{R}{G}, {T}: proliferate once for each planeswalker type you control. Loyalty, +1/+1 and every other counter grow each time.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "remove": true
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Tam, the Possibility. Planeswalker spells cost {1} less."
+          },
+          {
+            "step": "Turn 4",
+            "play": "A planeswalker one turn early, or a Jace token from Tam's Resistance."
+          },
+          {
+            "step": "Turn 5 on",
+            "play": "{W}{U}{B}{R}{G}, {T}: proliferate once per planeswalker type. A Jace token and a Garruk: twice."
+          },
+          {
+            "step": "Each proliferate",
+            "play": "One more of each counter, on as many permanents and players as you choose."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Planeswalker spells only, and only their generic cost."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "One mana of each color. X counts different planeswalker types, fixed as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Types, not planeswalkers",
+          "explanation": "X counts planeswalker types: two Jaces are one, a Jace and a Garruk are two.",
+          "rules": [
+            "205.3j"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "X counted once",
+          "explanation": "X is fixed as the ability resolves. Each proliferate may choose different permanents.",
+          "rules": [
+            "608.2h",
+            "701.34a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every kind of counter",
+          "explanation": "Proliferate adds loyalty, +1/+1 counters and the rest, on any permanents and players you choose.",
+          "rules": [
+            "701.34a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Five colors to pay",
+          "explanation": "{W}{U}{B}{R}{G} needs one mana of each color. Grottos and Pylons make any color.",
+          "rules": [
+            "601.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Summoning sick",
+          "explanation": "Its {T} ability waits until your next turn.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Generic only",
+          "explanation": "The {1} off can't pay colored mana. A planeswalker put into play isn't cast, so nothing is reduced.",
+          "rules": [
+            "601.2f"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Curse Breaker",
+            "score": 80,
+            "reason": "A second type: proliferate twice. Four mana for him with Tam.",
+            "rules": [
+              "205.3j"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 80,
+            "reason": "A Jace token with 4: each proliferate adds one more loyalty.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Conduit Pylons",
+            "score": 78,
+            "reason": "{1}, {T}: any color. Lands like it pay for the five colors.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Theorist, Jace Beleren",
+            "score": 78,
+            "reason": "Three mana with Tam. He and your Jace token share one type, Jace.",
+            "rules": [
+              "205.3j"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Crystal Grotto",
+            "score": 76,
+            "reason": "{1}, {T}: any color, and scry 1 as it enters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 76,
+            "reason": "Empower Jace 4: a Jace token that proliferate keeps growing.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kiora of Salt and Sand",
+            "score": 76,
+            "reason": "Proliferate pushes a planeswalker toward 8: then [−8] makes a Leviathan.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Tam is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from green and blue only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Tam, the Possibility is green and blue, so their white, black or red removal still hits her.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-vraska-soul-of-stone": {
+      "name": "Vraska, Soul of Stone",
+      "oracleHash": "1d797a1a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/3 for three. Each noncreature spell makes a 1/1 Sculpture that is also a Treasure. It is a creature, so its mana waits a turn. Artifact creatures have vigilance: attack with them, then spend them.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Vraska, Soul of Stone."
+          },
+          {
+            "step": "Each noncreature spell",
+            "play": "A 1/1 Sculpture Treasure. It is summoning sick: no attack and no mana this turn."
+          },
+          {
+            "step": "Next turn",
+            "play": "Attack with the Sculptures: vigilance keeps them untapped. After combat, sacrifice them for mana."
+          },
+          {
+            "step": "Instants in their turn",
+            "play": "Sculptures made then are ready to tap in your turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Every artifact creature you control: Sculptures, Thopters and artifact creature cards."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Noncreature spells you cast. The Sculpture is a colorless creature and a Treasure."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "A sick Treasure",
+          "explanation": "A Sculpture is a creature, so its {T} waits until your next turn. No mana on the turn it is made.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Attack, then spend",
+          "explanation": "Vigilance: Sculptures attack without tapping, then pay for a spell after combat.",
+          "rules": [
+            "702.20b",
+            "111.10a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their turn makes ready mana",
+          "explanation": "A Sculpture made in their turn has been yours since your turn began: it taps in your turn.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Copies make nothing",
+          "explanation": "A copied spell is not cast: no Sculpture.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Spent is dead",
+          "explanation": "A Sculpture sacrificed for mana is a creature dying: death payoffs see it.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Haste turns on the mana",
+          "explanation": "Give a Sculpture haste, and its {T} works at once.",
+          "rules": [
+            "702.10b"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "mana",
+            "src": 2,
+            "holder": "its token"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 82,
+            "reason": "Cast it at the end of their turn: the Sculpture is ready to tap in yours.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Twinned Vision",
+            "score": 80,
+            "reason": "Once from your hand, once with flashback: two Sculptures.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Might of the Meek",
+            "score": 78,
+            "reason": "One mana: a card and a Sculpture.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Gold Saucer",
+            "score": 76,
+            "reason": "{3}, {T}, sacrifice two artifacts: a card. Two Sculptures are two artifacts.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sunshot Militia",
+            "score": 80,
+            "reason": "Its cost taps two artifacts or creatures, not their {T}: new Sculptures can pay. Vigilant Sculptures attack first, then pay after combat.",
+            "rules": [
+              "302.6",
+              "702.20b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Saheeli, Jewel of Avishkar",
+            "score": 84,
+            "reason": "Each noncreature spell makes a Thopter and a Sculpture. Saheeli gives Thopters haste, Vraska gives them all vigilance.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact you control, and Vraska is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from blue, red and white only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Vraska is blue, red and white, so their black or green removal still hits her.",
+            "rules": [
+              "702.11d"
             ]
           }
         ]
