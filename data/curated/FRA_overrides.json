@@ -5863,6 +5863,1610 @@
         ]
       }
     },
+    "FRA-carnivorous-cultivator": {
+      "name": "Carnivorous Cultivator // Enroot",
+      "oracleHash": "a329c648",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/3 deathtouch Elf for two that enters prepared. Enroot puts a land card from your library into your graveyard, and each time the Cultivator hits a player it returns a land card to your hand.",
+        "archetypeLanes": [
+          {
+            "laneId": "skies_tempo",
+            "remove": true
+          },
+          {
+            "laneId": "ramp_stompy",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Carnivorous Cultivator. It enters prepared."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Enroot from exile for {G}: a land card from your library goes to your graveyard. Then a 2-drop, or Hunter's Axe."
+          },
+          {
+            "step": "Each hit",
+            "play": "Combat damage to a player returns a land card to your hand: one more land drop, or one to discard."
+          },
+          {
+            "step": "Blocking",
+            "play": "Deathtouch: any creature it blocks, or that blocks it, dies."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Not a trigger: it is prepared as it enters. While it is prepared you may cast Enroot's copy from exile."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "A land card from your graveyard to your hand, each time it deals combat damage to a player."
+        },
+        {
+          "abIndex": 4,
+          "face": "back",
+          "strategicRole": "A land card into your graveyard, not your hand. The Cultivator brings it back later."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Deathtouch plus trample",
+          "explanation": "Give it trample, and 1 damage to each blocker is lethal. The rest reaches the player, and a land comes back.",
+          "rules": [
+            "702.2c",
+            "702.19b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Escape Tunnel every turn",
+          "explanation": "Sacrifice Escape Tunnel: the 2-power Cultivator can't be blocked. Its hit returns the Tunnel itself. Play it again next turn.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Enroot sets up the hit",
+          "explanation": "Enroot puts a land card in your graveyard. The Cultivator's next hit returns it to your hand.",
+          "rules": [
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the 2/3. Enroot is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Double strike, two lands",
+          "explanation": "Double strike deals combat damage twice: two triggers, two land cards back.",
+          "rules": [
+            "510.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A target is needed",
+          "explanation": "Its trigger targets a land card in your graveyard. With none there, the hit returns nothing.",
+          "rules": [
+            "603.3d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tarmogoyf",
+            "score": 80,
+            "reason": "Enroot puts a land card in your graveyard: land is one more card type for Tarmogoyf.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 78,
+            "reason": "{3}, {T}: prepared again, so Enroot once more. Cast the copy first: a prepared creature can't be prepared again.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Hunter's Axe",
+            "score": 86,
+            "reason": "+2/+0, and it picks trample on each attack. With deathtouch, 1 damage kills each blocker and the rest connects.",
+            "rules": [
+              "702.2c",
+              "702.19b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Aloe Alchemist",
+            "score": 82,
+            "reason": "Plot it for {1}{G}: +3/+2 and trample for the turn. With deathtouch, the damage gets through.",
+            "rules": [
+              "702.19b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Escape Tunnel",
+            "score": 88,
+            "reason": "Sacrifice it: the 2-power Cultivator can't be blocked. The hit returns the Tunnel, so it works again next turn.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Marwyn, the Preserver",
+            "score": 82,
+            "reason": "Both return land cards. Enroot's land can come back for {2} before the Cultivator connects.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Cultivator is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-gardenize": {
+      "name": "Gardenize",
+      "oracleHash": "2d216ce1",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each creature of yours that dies adds a charge counter for good. In each of your first main phases it adds {G} per counter. The mana comes from a trigger, not a mana ability, and empties after that phase.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Gardenize."
+          },
+          {
+            "step": "Turns 3 and 4",
+            "play": "Trade in combat and chump when needed. Each creature of yours that dies is a counter, tokens too."
+          },
+          {
+            "step": "Each turn after",
+            "play": "At the start of your first main phase: {G} per counter. Spend it before combat on Hexhaven Invigorator, Verdant Kraken or Ghalta."
+          },
+          {
+            "step": "With a sacrifice outlet",
+            "play": "Sacrifice creatures in response to its mana trigger. The new counters come first, and the mana counts them."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Any creature you control that dies: tokens and land creatures too. The counters stay."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A trigger at the start of your first main phase. It uses the stack, and the mana is gone after that phase."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Main phase mana only",
+          "explanation": "It is a trigger, not a mana ability. The {G} comes in your first main phase and empties when the phase ends: none for their turn.",
+          "rules": [
+            "605.1b",
+            "106.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Sacrifice in response",
+          "explanation": "With its mana trigger on the stack, sacrifice creatures. Their counter triggers resolve first, and the mana counts them.",
+          "rules": [
+            "405.5",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens die too",
+          "explanation": "A token that dies goes to the graveyard first, so it adds a counter. Tentacles and Mowu count.",
+          "rules": [
+            "700.4",
+            "704.5d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The last count stands",
+          "explanation": "If Gardenize leaves before its mana trigger resolves, the trigger uses the counters it had last.",
+          "rules": [
+            "113.7a",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "One death, two counters",
+          "explanation": "Doc Samson or a tapped Brad Boimler adds one more charge counter per death. Innkeeper's Talent at level 3 doubles it.",
+          "rules": [
+            "122.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sorcery outlets pay next turn",
+          "explanation": "Ice Cream Kitty and Ravenous Amulet sacrifice only as a sorcery, after the mana trigger has resolved. Those counters pay next turn.",
+          "rules": [
+            "602.5d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 84,
+            "reason": "{1}, sacrifice another creature, at any time: a counter now. Use it in response to the mana trigger.",
+            "rules": [
+              "405.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 84,
+            "reason": "Sacrifice a creature for no mana: a counter and a surveil. In response to the trigger, the mana counts it.",
+            "rules": [
+              "405.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Verdant Kraken",
+            "score": 82,
+            "reason": "A 3/3 Tentacle at every upkeep. Each one that dies is a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Invigorator",
+            "score": 80,
+            "reason": "Four green pips: Gardenize's {G}s pay them before combat.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ghalta the Unstoppable",
+            "score": 78,
+            "reason": "Main-phase mana for a main-phase spell. Big creatures make Ghalta cheaper; Gardenize pays the rest.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ice Cream Kitty",
+            "score": 78,
+            "reason": "{2}, sacrifice another creature or token: a card and a counter. Sorcery speed, so that counter pays next turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 84,
+            "reason": "Each death puts two charge counters on it.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 80,
+            "reason": "Once Brad is tapped, each death that turn puts two charge counters on it.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Masamune",
+            "title": "Only for the creature",
+            "reason": "It doubles triggers of the equipped creature and of emblems. Gardenize is an enchantment, so its trigger happens once.",
+            "rules": [
+              "603.2d"
+            ]
+          },
+          {
+            "name": "Rest in Peace",
+            "title": "Exiled is not dead",
+            "reason": "With it out, your creatures are exiled instead of dying. Gardenize gets no counters.",
+            "rules": [
+              "614.1a",
+              "700.4"
+            ]
+          },
+          {
+            "name": "Festival of Embers",
+            "title": "Exiled is not dead",
+            "reason": "Your creatures are exiled instead of going to your graveyard, so they never die. Gardenize gets no counters.",
+            "rules": [
+              "614.1a",
+              "700.4"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-heartwood-crafter": {
+      "name": "Heartwood Crafter // Soul Tether",
+      "oracleHash": "463eb79b",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 1/1 Elf for {G} that enters prepared. Its {C} can't pay for spells from your hand, but it pays for Soul Tether's copy from exile: a red and green Heartwood that taps for {R} or {G} at once.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Heartwood Crafter. It enters prepared."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Tap it for {C} with two lands: Soul Tether's copy from exile. The Heartwood taps for {G} at once: one more mana this turn."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Four mana for spells from your hand, plus the Crafter's {C} for abilities, flashback or another copy from exile."
+          },
+          {
+            "step": "With Skycoach Waypoint",
+            "play": "{3}, {T}: prepared again, so one more Heartwood."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Not a trigger: it is prepared as it enters, so Soul Tether's copy waits in exile."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "{C} for abilities and for spells cast from anywhere but your hand: exile, graveyard, the top of your library."
+        },
+        {
+          "abIndex": 3,
+          "face": "back",
+          "strategicRole": "A Heartwood: a red and green artifact token with {T}: Add {R} or {G}. It stays."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "It pays for its own spell",
+          "explanation": "Soul Tether's copy is cast from exile, not from your hand. The Crafter's {C} can pay 1 of its {2}.",
+          "rules": [
+            "723.3c",
+            "601.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Heartwood taps at once",
+          "explanation": "It is an artifact, not a creature. Summoning sickness doesn't touch it: it taps for {R} or {G} the turn it arrives.",
+          "rules": [
+            "302.6",
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not a Treasure",
+          "explanation": "The Heartwood isn't sacrificed for its mana. It stays and taps every turn. Sacrifice it only for a payoff.",
+          "rules": [
+            "111.10a",
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Red and green",
+          "explanation": "The Heartwood is a red and green permanent: it counts as red, as green and as multicolored.",
+          "rules": [
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not from your hand",
+          "explanation": "From your hand you can cast only the 1/1. Soul Tether is cast only as the copy in exile.",
+          "rules": [
+            "723.3",
+            "723.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Flashback and abilities",
+          "explanation": "Its {C} pays for Bestial Incursion's flashback, Puppet Crafting's {4}{G} return or Edgar's {4}{G}.",
+          "rules": [
+            "702.34a",
+            "602.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hungering Puppetbeast",
+            "score": 84,
+            "reason": "The Heartwood is another artifact: tap it for mana, then sacrifice it for a +1/+1 counter.",
+            "rules": [
+              "601.2g"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Marwyn, the Clearcutter",
+            "score": 84,
+            "reason": "Tap the Heartwood for mana toward the {2}, then sacrifice it: a card.",
+            "rules": [
+              "605.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Puppet Crafting",
+            "score": 82,
+            "reason": "The Heartwood becomes a 5/5 Construct. Made last turn, it can attack at once.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bestial Incursion",
+            "score": 80,
+            "reason": "The Crafter's {C} pays part of the {5}{G} flashback from your graveyard.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skycoach Waypoint",
+            "score": 80,
+            "reason": "{3}, {T}: prepared again, so Soul Tether once more. Cast the copy first: a prepared Crafter can't be prepared again.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Draconic Visitor",
+            "score": 78,
+            "reason": "Soul Tether's Heartwood arrives as a 5/5 flying Dragon instead. That Dragon taps for no mana.",
+            "rules": [
+              "614.1a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Edgar, Moonlit Sovereign",
+            "score": 78,
+            "reason": "The {C} pays part of Edgar's {4}{G}. An ability is no spell, so Edgar still grows.",
+            "direction": "i_feed_it"
+          }
+        ]
+      }
+    },
+    "FRA-hexhaven-invigorator": {
+      "name": "Hexhaven Invigorator",
+      "oracleHash": "43c6fa2a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 6/6 with vigilance for GGGG. Each time it is dealt damage, it puts up to that many land cards from your library into play tapped, any lands. Blocks, fights and their burn all ramp you.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "venom_fight",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Hexhaven Invigorator, GGGG."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Attack. It has vigilance, so it still blocks. A 3/3 that blocks it is 3 lands."
+          },
+          {
+            "step": "Any turn",
+            "play": "Kapow! or Bushwhack's fight: their creature's power comes back as lands."
+          },
+          {
+            "step": "When they burn it",
+            "play": "The trigger still resolves if it dies: 7 damage, 7 lands."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Up to as many land cards as the damage dealt, any lands, into play tapped. Lethal damage counts too."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "It pays as it dies",
+          "explanation": "Lethal damage still triggers it. The search resolves after it dies: 7 damage, 7 lands.",
+          "rules": [
+            "113.7a",
+            "704.5g"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any land cards",
+          "explanation": "Not only basics: dual lands and utility lands too. They enter tapped, and each one is a landfall.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Fight is damage",
+          "explanation": "In a fight their creature deals damage to it. Kapow! or Bushwhack turns their creature's power into lands.",
+          "rules": [
+            "701.14a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Vigilance: attack and block",
+          "explanation": "It doesn't tap to attack, so it can block in their turn too. Each blocker is more lands.",
+          "rules": [
+            "702.20b",
+            "510.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Deathtouch still pays",
+          "explanation": "Their deathtouch creature kills it, but the damage is still dealt: you get that many lands.",
+          "rules": [
+            "702.2b",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Their sweeper is your ramp",
+          "explanation": "Pyroclasm deals 2 damage to each creature. It survives with two more lands.",
+          "rules": [
+            "603.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bushwhack",
+            "score": 84,
+            "reason": "{G}: it fights their creature. Or find a basic land when there is nothing to fight.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Chelonian Tackle",
+            "score": 84,
+            "reason": "+0/+10, then it fights: it survives anything, and their creature's power is lands.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kapow!",
+            "score": 84,
+            "reason": "A +1/+1 counter, then it fights: their creature's power comes back as lands.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Yoshimaru, Scrappy Stray",
+            "score": 82,
+            "reason": "As Yoshimaru enters, the Invigorator fights their creature.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ghalta the Unstoppable",
+            "score": 80,
+            "reason": "Its 6 power makes Ghalta cost {2}{G}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pyroclasm",
+            "score": 78,
+            "reason": "2 damage to each creature: two lands for it, and their small creatures die.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Xindi Surveyors",
+            "score": 78,
+            "reason": "Each land it puts into play is a landfall: a +1/+1 counter on the Surveyors.",
+            "direction": "i_feed_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Compel Brutality",
+            "title": "It deals, it isn't dealt",
+            "reason": "Compel Brutality makes the Invigorator deal damage. It takes none, so no lands. Use a fight."
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Invigorator is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-hungering-puppetbeast": {
+      "name": "Hungering Puppetbeast",
+      "oracleHash": "1aa3144a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 5/5 artifact creature for five with a Heartwood. {1} and another artifact: a +1/+1 counter and trample, hexproof or haste for the turn, at instant speed. The Heartwood can pay its own {1}.",
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Hungering Puppetbeast and a Heartwood. Tap the Heartwood for mana, then sacrifice it for the {1}: a counter and haste. A 6/6 attacks at once."
+          },
+          {
+            "step": "Next turns",
+            "play": "Each Heartwood, Treasure or Food is a counter, at instant speed: hexproof against removal, trample after blocks."
+          },
+          {
+            "step": "With Woodwork Prodigy",
+            "play": "A Heartwood every turn: a counter every turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A Heartwood: a red and green artifact with {T}: Add {R} or {G}. It taps at once."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Another artifact only. Instant speed: one counter and one keyword each time."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The Heartwood pays for itself",
+          "explanation": "Activate, tap the Heartwood to pay the {1}, then sacrifice it as the other cost. The counter costs no extra mana.",
+          "rules": [
+            "601.2g",
+            "601.2h",
+            "602.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hexproof in response",
+          "explanation": "When they target it, sacrifice an artifact for hexproof. Their spell has no legal target and does nothing.",
+          "rules": [
+            "602.1",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Haste the turn it lands",
+          "explanation": "Sacrifice its own Heartwood at once: a counter and haste. A 6/6 attacks the turn it arrives.",
+          "rules": [
+            "702.10b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Trample after blocks",
+          "explanation": "Wait for blocks, then pay for trample. The counter stays.",
+          "rules": [
+            "509.1a",
+            "702.19b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two keywords, two activations",
+          "explanation": "Each activation gives one keyword. Pay twice for trample and hexproof; both counters stay.",
+          "rules": [
+            "602.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 86,
+            "reason": "Prepared again each upkeep: a Heartwood every turn, so a counter every turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Improviser // Soul Tether",
+            "score": 84,
+            "reason": "It enters prepared. Soul Tether's Heartwood is fuel, and it taps for mana first.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Heartwood Crafter // Soul Tether",
+            "score": 82,
+            "reason": "Its {C} pays for the activation, and Soul Tether's Heartwood is fuel.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Careening Mine Cart",
+            "score": 80,
+            "reason": "A Treasure each attack. Tap it for mana, then sacrifice it for the {1}.",
+            "rules": [
+              "601.2g"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eager Trufflesnout",
+            "score": 80,
+            "reason": "A Food each time it hits a player. Each Food is a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Hardlight Containment",
+            "score": 84,
+            "reason": "It can enchant the Puppetbeast, an artifact you control: ward {1}, and their best creature is exiled while it stays.",
+            "rules": [
+              "303.4a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Draconic Visitor",
+            "title": "Dragons are no fuel",
+            "reason": "While it is out, your artifact tokens arrive as 5/5 Dragons. They are no artifacts, so the Puppetbeast can't sacrifice them.",
+            "rules": [
+              "614.1a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-inspired-tethermage": {
+      "name": "Inspired Tethermage",
+      "oracleHash": "d84c8169",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 for three. Each time you put loyalty counters on a planeswalker it gets a +1/+1 counter, and its own {6} Empower Jace 2 does that. Two activations give Jace 4: enough to draw with [−3].",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Inspired Tethermage."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Way of the Paradox: Jace gets 5, and the Tethermage a counter. [−3] draws a card."
+          },
+          {
+            "step": "Late game",
+            "play": "{6} at their end step: Empower Jace 2 and a counter. Twice, and Jace can draw."
+          },
+          {
+            "step": "With Garruk, Curse Breaker",
+            "play": "Each +2 is one more counter."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "One +1/+1 counter per event, however many loyalty counters. Plus abilities and Empower both count."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Not a loyalty ability: activate it at instant speed, even in their turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Its own Empower counts",
+          "explanation": "{6} puts two loyalty counters on a Jace token, so it gets a +1/+1 counter each time.",
+          "rules": [
+            "701.71a",
+            "122.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Instant speed",
+          "explanation": "The {6} isn't a loyalty ability. Use it at their end step; the token's own abilities wait for your main phase.",
+          "rules": [
+            "602.1",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Plus abilities count",
+          "explanation": "A plus loyalty ability puts counters on its planeswalker as a cost: one more +1/+1 counter.",
+          "rules": [
+            "606.4",
+            "122.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One counter per event",
+          "explanation": "Empower Jace 7 still gives it one counter. It counts events, not loyalty counters.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empower skips Jace cards",
+          "explanation": "Empower puts loyalty only on a Jace token. The Theorist and Jace, Reality Sculptor get none.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied Jace starts at 0",
+          "explanation": "A token copy of your Jace token gets no loyalty and dies at once. Only Sanctum Lurker keeps it.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 2,
+            "window": "precombat_main",
+            "repeat": "repeatable",
+            "mana": 6,
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 84,
+            "reason": "A +1/+1 counter and Empower Jace 4 for two mana: two counters on the Tethermage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Paradox",
+            "score": 84,
+            "reason": "Empower Jace 5: one counter, and Jace can draw at once.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Arcane Amphisbaena",
+            "score": 80,
+            "reason": "Empower Jace 2 as it enters: one more counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Curse Breaker",
+            "score": 80,
+            "reason": "Each +2 puts loyalty counters on him: one more counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Necromancer",
+            "score": 80,
+            "reason": "Each creature of yours that dies puts a loyalty counter on each planeswalker: a counter each time.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 82,
+            "reason": "The Jace token stays at 0, and its granted [+2] puts loyalty on it again: a counter.",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Edgar, Moonlit Sovereign",
+            "score": 80,
+            "reason": "The Tethermage has counters, so Edgar's {4}{G} adds one more to it.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Tethermage is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-puppet-crafting": {
+      "name": "Puppet Crafting",
+      "oracleHash": "a87631db",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Two mana: an artifact or non-Aura enchantment becomes a 5/5 Construct creature. A Heartwood, a Treasure or a Vehicle you had since your turn began attacks at once. {4}{G} returns it from your graveyard.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Konstrari Improviser. It enters prepared."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Soul Tether's copy: a Heartwood."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Puppet Crafting on the Heartwood: a 5/5 that attacks at once, since it was yours when the turn began."
+          },
+          {
+            "step": "If it dies",
+            "play": "{4}{G}: back to your hand, and onto the next artifact."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Artifact or non-Aura enchantment, yours or theirs. Not an Aura."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A Construct creature with base 5/5 as well as its other types. Its abilities stay; counters and pumps still add."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "From your graveyard only, at instant speed."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "aura_2for1_risk",
+            "severity": 1,
+            "note": "If they kill the 5/5, the host and the Aura go together. On a Heartwood token you lose only the Aura, and it comes back for {4}{G}."
+          }
+        ],
+        "resourceTaxes": [
+          {
+            "flag": "requires_creature_host",
+            "remove": true
+          }
+        ],
+        "extraHazards": [
+          {
+            "flag": "needs_artifact_host",
+            "severity": 2,
+            "note": "It needs an artifact or a non-Aura enchantment to enchant. Without one it stays in your hand."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Old artifacts attack at once",
+          "explanation": "An artifact you've had since your turn began can attack as soon as it becomes a creature.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A fresh Heartwood stops tapping",
+          "explanation": "A Heartwood made this turn can't tap for mana once it is a creature: summoning sickness.",
+          "rules": [
+            "302.6",
+            "111.10x"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Vehicle needs no crew",
+          "explanation": "A Vehicle becomes a 5/5 creature for good. Dependable Quinjet is a 5/5 flier with no crew.",
+          "rules": [
+            "301.7b",
+            "613.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Counters add on top",
+          "explanation": "Base 5/5 is set first. +1/+1 counters and pumps apply after it, so they still add.",
+          "rules": [
+            "613.4b",
+            "613.4c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Equipment falls off",
+          "explanation": "An Equipment that becomes a creature can't equip. It comes off what it was attached to.",
+          "rules": [
+            "301.5c",
+            "704.5n"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Theirs too",
+          "explanation": "It can enchant their artifact or enchantment. Then it is a creature, and your fight spells and creature removal can hit it.",
+          "rules": [
+            "303.4a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "sac_fodder",
+            "src": 3,
+            "remove": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Dependable Quinjet",
+            "score": 86,
+            "reason": "A Vehicle with crew 4. Enchanted, it is a 5/5 flier that needs no crew.",
+            "rules": [
+              "301.7b",
+              "613.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Improviser // Soul Tether",
+            "score": 84,
+            "reason": "Soul Tether's Heartwood is the host. Enchant it a turn later, and it attacks at once.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Careening Mine Cart",
+            "score": 82,
+            "reason": "No crew needed: a 5/5 that makes a Treasure each attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 82,
+            "reason": "A Heartwood every turn: a new host whenever the last one dies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Heartwood Crafter // Soul Tether",
+            "score": 80,
+            "reason": "Its Heartwood is a host, and its {C} pays part of the {4}{G} return from your graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Pia, Aether Ascetic",
+            "score": 80,
+            "reason": "Discard a spare card to Pia and find Puppet Crafting. If it dies later, {4}{G} brings it back.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hunter's Axe",
+            "title": "It falls off",
+            "reason": "Enchant an Equipment and it becomes a creature. It can't equip anymore, so it comes off.",
+            "rules": [
+              "301.5c",
+              "704.5n"
+            ]
+          },
+          {
+            "name": "Gnarlback Rhino",
+            "title": "It can't target the Rhino",
+            "reason": "Puppet Crafting enchants only an artifact or a non-Aura enchantment. The Rhino is neither, so it is never the target.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Speedball, New Warrior",
+            "title": "It can't target Speedball",
+            "reason": "Puppet Crafting enchants only an artifact or a non-Aura enchantment. Speedball is neither, so it is never the target.",
+            "rules": [
+              "303.4a"
+            ]
+          },
+          {
+            "name": "Colleen Wing, Street Samurai",
+            "title": "Only an artifact creature",
+            "reason": "It counts only if Puppet Crafting targets an artifact creature you control. On one that is already a creature, the Aura adds little.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-tarmogoyf": {
+      "name": "Tarmogoyf",
+      "oracleHash": "0af1fd0b",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Two mana for a creature whose power is the number of card types among cards in all graveyards, theirs too, and toughness one more. Lands, creatures, instants and sorceries come early: often a 4/5 by turn 4.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Tarmogoyf, often a 1/2 or 2/3."
+          },
+          {
+            "step": "Turns 3 and 4",
+            "play": "Trades and removal put creatures, instants and sorceries in graveyards. Enroot or landcycling adds land."
+          },
+          {
+            "step": "Any turn",
+            "play": "Something Worth Saving mills four at instant speed: often one or two new types at once."
+          },
+          {
+            "step": "In combat",
+            "play": "Their instant that hurts it reaches the graveyard first, and it may grow before the damage counts."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A count of card types among cards in every graveyard, yours and theirs. Tokens are no cards and never count."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "All graveyards",
+          "explanation": "It counts cards in every graveyard. Their dead creatures and spent removal grow it too.",
+          "rules": [
+            "604.3",
+            "205.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Types, not cards",
+          "explanation": "Ten creature cards count once. An artifact creature card adds two types, artifact and creature. Legendary or basic adds nothing.",
+          "rules": [
+            "205.2a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "It outgrows the burn",
+          "explanation": "An instant that damages it goes to the graveyard first. If it is the first instant there, Tarmogoyf grows before it dies.",
+          "rules": [
+            "608.2n",
+            "704.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens never count",
+          "explanation": "A dead token leaves no card in the graveyard, so it adds no type.",
+          "rules": [
+            "704.5d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Rare types count",
+          "explanation": "Kindred, battle and planeswalker are card types too. A used Jace token adds nothing; a Jace card does.",
+          "rules": [
+            "205.2a",
+            "704.5d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It can shrink",
+          "explanation": "When cards leave graveyards it shrinks at once. Returning your only land card with Marwyn takes away land.",
+          "rules": [
+            "604.3"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "graveyard_fuel",
+            "src": 1,
+            "weight": 2,
+            "effect": "growing it",
+            "what": "cards of new types"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Something Worth Saving",
+            "score": 86,
+            "reason": "An instant for 2: mill four, often a new type or two, and the spell is an instant itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Carnivorous Cultivator // Enroot",
+            "score": 82,
+            "reason": "Enroot puts a land card in your graveyard: land is one more type.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bestial Incursion",
+            "score": 80,
+            "reason": "A sorcery that waits in your graveyard for flashback. Until then it counts.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sureshot Sower",
+            "score": 80,
+            "reason": "Discard it to kill a flier: a creature card in your graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vinelasher Adept",
+            "score": 80,
+            "reason": "Basic landcycling for {2} puts a creature card in your graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Hunter's Axe",
+            "score": 80,
+            "reason": "+2/+0, and trample on each attack: the big body runs over a chump blocker.",
+            "rules": [
+              "702.19b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Rest in Peace",
+            "title": "No graveyard, no growth",
+            "reason": "It exiles all graveyards and everything that would go there. Tarmogoyf stays a 0/1.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Tarmogoyf is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-verdant-kraken": {
+      "name": "Verdant Kraken",
+      "oracleHash": "28cb09bc",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 6/6 for seven. At the start of every player's upkeep you get a 3/3 Forest Tentacle, a land creature. The first comes in their upkeep, before they attack: two a round, more in multiplayer.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 7",
+            "play": "Verdant Kraken. Earlier with Gardenize or Heartwood mana."
+          },
+          {
+            "step": "Their upkeep",
+            "play": "A 3/3 Tentacle. It can block this turn."
+          },
+          {
+            "step": "Your upkeep",
+            "play": "Another one. The older one can attack and tap for {G}; the new one waits."
+          },
+          {
+            "step": "With Moonlit Meditation",
+            "play": "Enchant the Kraken: the first Tentacle each turn can be a new Kraken instead."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Each player's upkeep, theirs included. A 3/3 green Forest Tentacle land creature, not basic."
+        }
+      ],
+      "bottlenecks": {
+        "tempoLag": [
+          {
+            "flag": "delayed_upkeep_or_end_step",
+            "severity": 1,
+            "note": "The first Tentacle comes in the next opponent's upkeep. It blocks at once, but it attacks or taps for {G} only from your next turn."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Their upkeep too",
+          "explanation": "It triggers in every player's upkeep. The first Tentacle comes before their attack.",
+          "rules": [
+            "503.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Sick until your turn",
+          "explanation": "A new Tentacle can block at once. It can't attack or tap for {G} until your next turn begins.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Landfall twice a round",
+          "explanation": "Each Tentacle is a land entering the battlefield: landfall in your turn and in theirs.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Forest, not basic",
+          "explanation": "Each Tentacle has the Forest type, so it counts for Fblthp's domain. It isn't a basic land.",
+          "rules": [
+            "205.3i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Moonlit makes Krakens",
+          "explanation": "On the Kraken, Moonlit Meditation can swap the first Tentacle each turn for a token copy of the Kraken. Each copy triggers too.",
+          "rules": [
+            "614.1a",
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Lands that die",
+          "explanation": "Tentacles are creatures: a sweeper kills your mana too.",
+          "rules": [
+            "704.5g",
+            "700.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Moonlit Meditation",
+            "score": 86,
+            "reason": "Enchant the Kraken: the first Tentacle each turn can arrive as a token copy of the Kraken, and each copy makes Tentacles too.",
+            "rules": [
+              "614.1a",
+              "707.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Beorn's Hospitality",
+            "score": 80,
+            "reason": "Landfall: a +1/+1 counter on a creature for each Tentacle, two a round.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gardenize",
+            "score": 80,
+            "reason": "Each Tentacle that dies is a charge counter.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ghalta the Unstoppable",
+            "score": 80,
+            "reason": "The Kraken's 6 power makes Ghalta cost {2}{G}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Xindi Surveyors",
+            "score": 80,
+            "reason": "Landfall: a +1/+1 counter for each Tentacle, in both turns.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Marwyn, the Preserver",
+            "score": 82,
+            "reason": "Lands you control have hexproof, and Tentacles are lands. Their removal can't target them.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Jiang Yanggu, Never Alone",
+            "score": 80,
+            "reason": "All tokens untap at your end step: Tentacles attack, then block. Old ones tap for {G} again in their turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Worldwalker Helm",
+            "title": "Tentacles aren't artifacts",
+            "reason": "It adds a Map only when you create artifact tokens. A Tentacle is a land creature token, so nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and the Kraken is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
     "FRA-ajani-resolute": {
       "name": "Ajani Resolute",
       "oracleHash": "670c4083",
@@ -14888,6 +16492,1296 @@
             "reason": "It can enchant only an artifact, and Winter is none. So it brings no ward here.",
             "rules": [
               "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-edgar-moonlit-sovereign": {
+      "name": "Edgar, Moonlit Sovereign",
+      "oracleHash": "e37751ec",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 4/4 with flash for five. At your end step, if you cast no spell that turn, it gets two +1/+1 counters. {4}{G} adds a counter to each of your creatures that has one. Flash keeps your turns quiet.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "remove": true
+          },
+          {
+            "laneId": "tokens_wide",
+            "remove": true
+          },
+          {
+            "laneId": "flash_ambush",
+            "seat": "hero"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Their end step",
+            "play": "Five mana: Edgar with flash."
+          },
+          {
+            "step": "Your turn",
+            "play": "Play a land and attack. Cast no spell: at your end step it gets two counters."
+          },
+          {
+            "step": "Their turn",
+            "play": "Instants and flash creatures there don't stop it. Its check looks only at your own turn."
+          },
+          {
+            "step": "Late game",
+            "play": "{4}{G} in their turn: a counter on Edgar and on each creature of yours with a counter."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Checked at your end step and again as it resolves. Any spell you cast that turn stops it; lands and abilities don't."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Only creatures that already have a +1/+1 counter. Instant speed."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "One spell stops it",
+          "explanation": "Any spell you cast in your turn turns it off: a cheap creature, a prepared copy, a flashback.",
+          "rules": [
+            "603.4",
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Checked twice",
+          "explanation": "The condition is checked at your end step and again as it resolves. An instant in response stops the counters.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Flash keeps your turn clean",
+          "explanation": "Cast Edgar and your instants in their turn. Its check looks only at the turn of your end step.",
+          "rules": [
+            "702.8a",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Lands and abilities are free",
+          "explanation": "Playing a land or activating an ability, Edgar's own {4}{G} too, is no spell.",
+          "rules": [
+            "602.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Counters for the team",
+          "explanation": "{4}{G} adds a counter to each creature of yours that already has one: Inspired Tethermage, Titanbones.",
+          "rules": [
+            "122.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two becomes three",
+          "explanation": "Doc Samson or a tapped Brad Boimler makes each two counters three. Innkeeper's Talent at level 3 makes it four.",
+          "rules": [
+            "122.6"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Loot, the Nexus",
+            "score": 80,
+            "reason": "A mana ability: Loot pays most of the {4}{G} in their turn, and nothing is cast.",
+            "rules": [
+              "605.1a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Compel Brutality",
+            "score": 78,
+            "reason": "An instant for {1}{G}: Edgar's power as damage in their turn, so your own turn stays clean.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 82,
+            "reason": "Each end step puts three counters on Edgar, and {4}{G} two on each.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 78,
+            "reason": "Attack with Brad in your turn: at your end step Edgar gets three.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Inspired Tethermage",
+            "score": 82,
+            "reason": "It gets counters from loyalty. Edgar's {4}{G} adds one more each time.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Titanbones, Towering Heart",
+            "score": 80,
+            "reason": "Lifegain puts counters on it. Edgar's {4}{G} adds one more.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Edgar is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-fblthp-knows-the-way": {
+      "name": "Fblthp, Knows the Way",
+      "oracleHash": "046106e3",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "X basic land cards with different names to your hand, and a body whose power is the number of basic land types among your lands. In a two- or three-color deck it is a 2/2 or 3/2 that finds two or three lands.",
+        "archetypeLanes": [
+          {
+            "laneId": "self_bounce",
+            "remove": true
+          },
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Fblthp with X=2: two basics with different names to your hand."
+          },
+          {
+            "step": "Turns 5 and 6",
+            "play": "Play them. Each new basic land type adds 1 to its power."
+          },
+          {
+            "step": "With Way of the Paradox",
+            "play": "Each loyalty ability is one more land drop: the basics come down sooner."
+          },
+          {
+            "step": "Two colors or more",
+            "play": "Forest and Mountain make it a 2/2. A Mountain Forest dual adds both types at once."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Counts basic land types among lands you control: Plains, Island, Swamp, Mountain, Forest. It works in every zone."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "X comes from casting it. Basic land cards with different names, to your hand."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Blink finds nothing",
+          "explanation": "If it enters without being cast, X is 0. A blink, a copy or a reanimation finds no land.",
+          "rules": [
+            "107.3m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Types, not lands",
+          "explanation": "Its power counts basic land types among your lands. Two Forests add 1; a Forest Island adds 2; a Tentacle is a Forest.",
+          "rules": [
+            "604.3",
+            "205.3i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Names, not types",
+          "explanation": "The search wants different names. Forest and Snow-Covered Forest are two names; Wastes is basic but adds no type.",
+          "rules": [
+            "205.3i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two searches",
+          "explanation": "Delney (while its power is 2 or less) or Starfield Vocalist makes its enters trigger happen twice: 2X lands.",
+          "rules": [
+            "603.2d",
+            "107.3m"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Base 0/0 wins",
+          "explanation": "Multiply by Zero sets base 0/0, which overrides its domain ability. It dies unless something raises its toughness.",
+          "rules": [
+            "613.4a",
+            "613.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Lands to hand",
+          "explanation": "The lands go to your hand, not into play. You still need land drops for them.",
+          "rules": [
+            "305.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Astute Terraformer",
+            "score": 80,
+            "reason": "Basics with different names cut its {6} pump cost by one each.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 80,
+            "reason": "Sacrifice it for a basic land of a type you lack: +1 power.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bushwhack",
+            "score": 78,
+            "reason": "{G}: a basic land of a new type to your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stomping Ground",
+            "score": 78,
+            "reason": "A Mountain Forest adds both types at once. Fblthp can't fetch it, but it counts.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 82,
+            "reason": "While Fblthp's power is 2 or less, its enters trigger happens twice: 2X basics.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Starfield Vocalist",
+            "score": 80,
+            "reason": "A permanent entering: its trigger happens twice, so 2X basics.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Paradox",
+            "score": 84,
+            "reason": "Fblthp fills your hand with basics. Each loyalty ability lets you play one more.",
+            "rules": [
+              "305.2"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Fblthp is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-garruk-curse-breaker": {
+      "name": "Garruk, Curse Breaker",
+      "oracleHash": "42b7e326",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five loyalty. Each creature with power 4 or more that enters draws a card, his own 4/4 Beast too. +2 untaps two lands for more main-phase mana; −4 gives attackers +2/+2 and trample until your next turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "remove": true
+          },
+          {
+            "laneId": "tap_matters",
+            "remove": true
+          },
+          {
+            "laneId": "ramp_stompy",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Garruk. −3: a 4/4 Beast with trample, and his trigger draws a card. He has 2."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Tap lands for a creature, then +2: untap two lands and cast another. He has 4."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Hexhaven Invigorator or Verdant Kraken: a card each."
+          },
+          {
+            "step": "Finisher",
+            "play": "−4: until your next turn, each attack gets +2/+2 and trample."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Power 4 or more as it enters. Tokens count: his Beast and Bestial Incursion's."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Lands only, yours or theirs. A loyalty ability: main phase, empty stack."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "Until your next turn: each attack on an opponent gets the bonus, extra combats too."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "His Beast draws",
+          "explanation": "The −3 Beast enters with power 4, so his first ability draws a card.",
+          "rules": [
+            "603.2",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Untap and cast again",
+          "explanation": "Tap two lands for a spell, then +2 untaps them: two more mana this main phase.",
+          "rules": [
+            "606.3",
+            "701.26b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "+2 becomes +3",
+          "explanation": "Plus costs put loyalty counters on him. Doc Samson or a tapped Brad Boimler adds one: +2 becomes +3. Innkeeper's Talent makes it +4.",
+          "rules": [
+            "122.6",
+            "606.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Checked as it enters",
+          "explanation": "Power counts as the creature enters. A 3/3 that grows later draws nothing, and Puppet Crafting's 5/5 never entered.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tentacles are lands",
+          "explanation": "+2 can untap two of Verdant Kraken's Tentacles after they attacked, so they block in their turn.",
+          "rules": [
+            "606.3",
+            "205.3i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One ability a turn",
+          "explanation": "Way of the Wildspeaker gives him [−4]: a Beast too, but he still uses one loyalty ability a turn.",
+          "rules": [
+            "606.3"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bestial Incursion",
+            "score": 84,
+            "reason": "A 4/4 Beast: a card. Flashback later: another Beast, another card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Edgar, Moonlit Sovereign",
+            "score": 82,
+            "reason": "A 4/4 with flash: cast it in their end step and draw.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Wildspeaker",
+            "score": 82,
+            "reason": "Garruk gets [−4]: a 4/4 Beast. Each Beast draws a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wrecking Gecko",
+            "score": 80,
+            "reason": "A 5/5 with ward for five: a card as it enters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 84,
+            "reason": "Once Brad is tapped, +2 puts on three. Attack with Brad, then use +2 after combat.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 83,
+            "reason": "Garruk enters with six, and each +2 puts on three.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Innkeeper's Talent",
+            "score": 80,
+            "reason": "At level 3 Garruk enters with ten, and each +2 puts on four.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Starfield Vocalist",
+            "score": 80,
+            "reason": "A creature entering makes his trigger happen twice: two cards.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Puppet Crafting",
+            "title": "Nothing enters",
+            "reason": "It turns an artifact or enchantment you have into a 5/5. That permanent doesn't enter, so Garruk draws nothing.",
+            "rules": [
+              "603.6a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-jiang-yanggu-never-alone": {
+      "name": "Jiang Yanggu, Never Alone",
+      "oracleHash": "5f01ab35",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Four mana for a 2/2 and Mowu, a legendary 3/3 Dog token. At your end step all your tokens untap: those that attacked can block, and Heartwood or old Tentacles tap for mana again in their turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "tap_matters",
+            "remove": true
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Jiang Yanggu and Mowu, a 3/3 Dog."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Attack with Mowu. At your end step it untaps and blocks in their turn."
+          },
+          {
+            "step": "With Heartwood tokens",
+            "play": "Tap them in your turn, untap at your end step, tap again in theirs for Edgar or an instant."
+          },
+          {
+            "step": "With Bestial Incursion",
+            "play": "The 4/4 Beast attacks every turn and still blocks."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Mowu is a legendary token: only one at a time."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Tokens only, every one you control. Cards stay tapped."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens only",
+          "explanation": "It untaps tokens, not cards. A tapped Hemosymbic Mite, Brad Boimler or Jiang himself stays tapped.",
+          "rules": [
+            "701.26b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Attack, then block",
+          "explanation": "Tokens that attacked untap at your end step, so they block in their turn.",
+          "rules": [
+            "513.1",
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Mana in both turns",
+          "explanation": "Heartwood tokens tap in your turn, untap at your end step and tap again in theirs: flash Edgar or an instant.",
+          "rules": [
+            "111.10x",
+            "605.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "New Tentacles wait",
+          "explanation": "A Tentacle made in your upkeep untaps, but it can't tap for {G} until your next turn.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One Mowu",
+          "explanation": "Mowu is legendary. Blink Jiang and you get a second one: keep one, the other goes.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Crew and convoke for free",
+          "explanation": "Tap tokens to crew a Vehicle or convoke in your turn. They untap to block.",
+          "rules": [
+            "702.51a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "untap",
+            "src": 2,
+            "remove": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Improviser // Soul Tether",
+            "score": 84,
+            "reason": "Its Heartwood taps for mana in your turn, untaps at your end step, and taps again in theirs.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bestial Incursion",
+            "score": 82,
+            "reason": "The 4/4 Beast attacks, then untaps at your end step and blocks.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 82,
+            "reason": "A Heartwood each turn. All of them untap at your end step.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Verdant Kraken",
+            "score": 80,
+            "reason": "Old Tentacles attack or tap for {G}, then untap: blockers and mana in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Careening Mine Cart",
+            "score": 78,
+            "reason": "Mowu crews it in your turn and untaps to block.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Edgar, Moonlit Sovereign",
+            "score": 80,
+            "reason": "Heartwood mana untapped at your end step casts Edgar with flash in their turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hemosymbic Mite",
+            "title": "Cards stay tapped",
+            "reason": "Jiang untaps only tokens. The Mite is a card, so it stays tapped after its trigger.",
+            "rules": [
+              "701.26b"
+            ]
+          },
+          {
+            "name": "Moonlit Meditation",
+            "title": "It counts nothing",
+            "reason": "It swaps the first token you make each turn for a copy of what it enchants. Jiang makes one Mowu, once.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "Mowu is no artifact",
+            "reason": "It adds a Map only when you create artifact tokens. Mowu is a creature token, so nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          },
+          {
+            "name": "Starfield Vocalist",
+            "title": "Two Mowus, one stays",
+            "reason": "It makes the enters trigger happen twice, but Mowu is legendary. You keep one, and the other goes.",
+            "rules": [
+              "704.5j"
+            ]
+          },
+          {
+            "name": "Delney, Streetwise Lookout",
+            "title": "Two Mowus, one stays",
+            "reason": "Jiang has power 2, so both triggers happen twice. Mowu is legendary, so one goes, and a second untap does nothing.",
+            "rules": [
+              "704.5j"
+            ]
+          },
+          {
+            "name": "Virtue of Knowledge // Vantress Visions",
+            "title": "Two Mowus, one stays",
+            "reason": "It makes the enters trigger happen twice, but Mowu is legendary. You keep one, and the other goes.",
+            "rules": [
+              "704.5j"
+            ]
+          },
+          {
+            "name": "Annie Joins Up",
+            "title": "Two Mowus, one stays",
+            "reason": "Jiang is legendary, so both triggers happen twice. One Mowu goes, and a second untap does nothing.",
+            "rules": [
+              "704.5j"
+            ]
+          },
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from green only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Jiang is green, so their black or red removal still hits him."
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Jiang Yanggu is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-loot-the-nexus": {
+      "name": "Loot, the Nexus",
+      "oracleHash": "1bd73515",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "A true mana ability on a 2/1 for three: one mana of a color you choose for each different power among your creatures. Loot is a 2. Add a 1, a 3, a 4 and a 6, and it makes five.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Loot, the Nexus. Its {T} waits a turn."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Loot (2) and Inspired Tethermage (3): two mana from Loot."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Add a 4/4 Beast and a 1/1: four mana from one tap."
+          },
+          {
+            "step": "With Tethermage's Advantage",
+            "play": "Tap Loot, untap it with the instant, and tap it again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A mana ability: no stack. Each different power counts once, Loot's own too. The count is made as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A real mana ability",
+          "explanation": "No stack and no response: use it in any step, even while paying for a spell.",
+          "rules": [
+            "605.1a",
+            "605.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Different numbers",
+          "explanation": "Two 3/3s are one power. Spread your curve: 1, 2, 3 and 4 make four mana.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Untap and tap again",
+          "explanation": "Tethermage's Advantage untaps Loot for a second tap. Its +2/+2 makes Loot a 4 for that tap.",
+          "rules": [
+            "701.26b",
+            "605.3b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A turn's wait",
+          "explanation": "Its {T} needs a turn: it can't tap the turn it arrives without haste.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Grow first, then tap",
+          "explanation": "Change a power before you tap: a pump or a +1/+1 counter can add a new number.",
+          "rules": [
+            "608.2h"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Inspired Tethermage",
+            "score": 82,
+            "reason": "A 3 that grows: each loyalty event gives it a new power.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bestial Incursion",
+            "score": 80,
+            "reason": "A 4/4 Beast: one more number.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Edgar, Moonlit Sovereign",
+            "score": 80,
+            "reason": "Loot's mana pays the {4}{G} in their turn. No spell is cast, so Edgar still grows.",
+            "rules": [
+              "605.1a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Heartwood Crafter // Soul Tether",
+            "score": 80,
+            "reason": "A 1-power Elf: one more number.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wrecking Gecko",
+            "score": 80,
+            "reason": "A 5/5: one more number, and Loot's mana pays its {6}{G}{G}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Tethermage's Advantage",
+            "score": 86,
+            "reason": "{G}: untap Loot and tap it again. The +2/+2 can add a new power, too.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Hexproof from green only",
+            "reason": "Tam gives hexproof only from the creature's own colors. Loot is green, so their black or red removal still hits it."
+          },
+          {
+            "name": "Hardlight Containment",
+            "title": "For artifacts only",
+            "reason": "It can enchant only an artifact, and Loot is none. So it brings no ward here.",
+            "rules": [
+              "303.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-paradox": {
+      "name": "Way of the Paradox",
+      "oracleHash": "3766b174",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Three mana for a Jace token with 5: it can draw with [−3] at once. Each loyalty ability you activate gains 1 life and lets you play one more land this turn. Two planeswalkers, two extra lands.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "lifegain",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Way of the Paradox: a Jace token with 5. [−3]: draw a card, gain 1 life, and play a second land."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Jace's [−1]: surveil 1, 1 life and one more land."
+          },
+          {
+            "step": "With Garruk, Curse Breaker",
+            "play": "Two loyalty abilities a turn: two extra lands and 2 life."
+          },
+          {
+            "step": "With Titanbones",
+            "play": "Each loyalty ability is 1 life: two +1/+1 counters."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Empower Jace 5: a Jace token with 5, or 5 more on the one you have."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Each loyalty ability, any planeswalker of yours: 1 life and one more land play, this turn only."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Draw at once",
+          "explanation": "The token arrives with 5, so [−3] draws the same turn. That activation already gives 1 life and a land drop.",
+          "rules": [
+            "701.71a",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "This turn only",
+          "explanation": "The extra land play lasts only for the turn. Use it before the turn ends.",
+          "rules": [
+            "305.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Life for Titanbones",
+          "explanation": "Each loyalty ability gains 1 life, and Titanbones gets two +1/+1 counters each time.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One ability per planeswalker",
+          "explanation": "Each planeswalker uses one loyalty ability a turn. More land drops need more planeswalkers.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied Jace starts at 0",
+          "explanation": "A token copy of your Jace token gets no loyalty and dies at once. Only Sanctum Lurker keeps it.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empower skips Jace cards",
+          "explanation": "Empower puts loyalty only on a Jace token. The Theorist and Jace, Reality Sculptor get none.",
+          "rules": [
+            "701.71a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Curse Breaker",
+            "score": 84,
+            "reason": "A second planeswalker: two loyalty abilities, two extra land plays.",
+            "rules": [
+              "606.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Titanbones, Towering Heart",
+            "score": 84,
+            "reason": "Each loyalty ability gains 1 life: two +1/+1 counters.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Way of the Wildspeaker",
+            "score": 82,
+            "reason": "Jace gets 7 more, and every planeswalker gets [−4]. More loyalty, more activations.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Arcane Amphisbaena",
+            "score": 80,
+            "reason": "Jace gets 2 more for two mana: one more activation.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fblthp, Knows the Way",
+            "score": 80,
+            "reason": "Fblthp fills your hand with basics. Each loyalty ability lets you play one more.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspired Tethermage",
+            "score": 80,
+            "reason": "Empower Jace 5 gives it a +1/+1 counter.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 80,
+            "reason": "Jace gets 4 more for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Xindi Surveyors",
+            "score": 78,
+            "reason": "Each extra land is a landfall: a +1/+1 counter.",
+            "direction": "i_feed_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "614.1a"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-way-of-the-wildspeaker": {
+      "name": "Way of the Wildspeaker",
+      "oracleHash": "a22f1966",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Five mana for a Jace token with 7, and every planeswalker of yours gets [−4]: a 4/4 Beast with trample. The token makes a Beast at once and keeps 3 for [−3]: a card next turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "Way of the Wildspeaker: a Jace token with 7. [−4]: a 4/4 Beast with trample. Jace has 3."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Jace's [−3]: draw a card. The token is gone at 0."
+          },
+          {
+            "step": "With Garruk, Curse Breaker",
+            "play": "He gets [−4] too, and each Beast draws him a card."
+          },
+          {
+            "step": "With Compel Brutality",
+            "play": "Before the [−4], the token deals 7 damage to their creature."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Empower Jace 7: a Jace token with 7, or 7 more on the one you have."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Every planeswalker you control, tokens too. A loyalty ability: your main phase, empty stack, one per planeswalker each turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Beast at once",
+          "explanation": "The token arrives with 7, so [−4] makes a 4/4 Beast the same turn.",
+          "rules": [
+            "701.71a",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sorcery speed",
+          "explanation": "Loyalty abilities work only in your main phase with an empty stack: no Beast in their turn.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One ability a turn",
+          "explanation": "Each planeswalker uses one loyalty ability a turn, however many it has gained.",
+          "rules": [
+            "606.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Garruk draws for it",
+          "explanation": "Garruk, Curse Breaker gets [−4] too, and the 4/4 enters with power 4: a card.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Loyalty as damage",
+          "explanation": "Compel Brutality's second mode: the Jace token with 7 deals 7 damage to their creature.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied Jace starts at 0",
+          "explanation": "A token copy of your Jace token gets no loyalty and dies at once. Only Sanctum Lurker keeps it.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "tokens",
+            "src": 2,
+            "window": "precombat_main"
+          },
+          {
+            "kind": "draw",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "holder": "its token"
+          }
+        ],
+        "acts": {
+          "second_draw": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Compel Brutality",
+            "score": 84,
+            "reason": "The Jace token deals damage equal to its loyalty: 7 to their creature before you use [−4].",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Garruk, Curse Breaker",
+            "score": 84,
+            "reason": "He gets [−4]: a Beast. Each Beast has power 4, so he draws a card.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspired Tethermage",
+            "score": 80,
+            "reason": "Empower Jace 7 gives it a +1/+1 counter.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tam's Resistance",
+            "score": 80,
+            "reason": "Jace gets 4 more for two mana: room for a second Beast.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sanctum Lurker",
+            "score": 82,
+            "reason": "At 0 the token stays, and its granted [+2] lifts it toward another [−4].",
+            "rules": [
+              "704.5i"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Way of the Paradox",
+            "score": 82,
+            "reason": "Each [−4] or [−3] is a loyalty ability: 1 life and one more land.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "614.1a"
             ]
           }
         ]
