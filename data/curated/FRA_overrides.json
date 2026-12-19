@@ -4,6 +4,190 @@
   "set": "FRA",
   "about": "Hand-written notes for FRA. Entries here win over seed_overrides.json and over the automatic layer. Add to them with: node curate_codex.js merge patch.json",
   "cards": {
+    "FRA-emrakul-the-exigent-doom": {
+      "name": "Emrakul, the Exigent Doom",
+      "oracleHash": "f6e82daa",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 12/12 flier with trample for ten, with ward: sacrifice three permanents. Casting it untaps all your lands. From your hand, {3} and exile it: one land taps for {C}{C} until you cast it from exile.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "seat": "finisher"
+          },
+          {
+            "laneId": "skies_tempo",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "{3}, exile Emrakul from your hand: a basic land now taps for {C}{C}."
+          },
+          {
+            "step": "Turns 4 to 7",
+            "play": "Ramp: Rampant Growth from Studious First-Year, Shared Roots. The {C}{C} land counts twice."
+          },
+          {
+            "step": "Turn 8 or so",
+            "play": "Cast Emrakul from exile for {10}. As you cast it, every land you control untaps."
+          },
+          {
+            "step": "The same turn",
+            "play": "Spend those lands again: Ghalta the Unstoppable for {G}, or {5} for Hall of Echoes, which copies Emrakul and attacks at once."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A cast trigger. It resolves before Emrakul, and it still untaps your lands if Emrakul is countered."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "Ward with a cost in permanents: to target Emrakul, a player sacrifices three permanents, or the spell or ability is countered."
+        },
+        {
+          "abIndex": 5,
+          "strategicRole": "Only from your hand. The {C}{C} stays on that land until Emrakul is cast from exile, whenever that is."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Untapped before it resolves",
+          "explanation": "The trigger resolves first: all your lands untap while Emrakul waits on the stack. Once it resolves, tap them again in the same main phase.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Countered, still untapped",
+          "explanation": "The trigger exists apart from the spell. If they counter Emrakul in response, your lands still untap.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The {C}{C} pays for it",
+          "explanation": "The extra mana lasts until Emrakul is cast, so tap that land for its {10} too. Afterwards the land makes its own mana again.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Ward stops targets only",
+          "explanation": "Ward triggers when Emrakul becomes a target. A destroy-all effect or an edict targets nothing and pays nothing.",
+          "rules": [
+            "702.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only from your hand",
+          "explanation": "The {3} ability works only while Emrakul is in your hand. Discarded or milled, it can't make the land.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The land must stay",
+          "explanation": "If the land with {C}{C} leaves play, the ability is gone. Emrakul stays in exile and can still be cast.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A copy the same turn",
+          "explanation": "After the untap, {5}: Hall of Echoes becomes a second Emrakul. The Hall was yours all turn, so it attacks at once.",
+          "rules": [
+            "302.6",
+            "704.5j"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "mana",
+            "src": 5,
+            "holder": "the land you choose"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Ghalta the Unstoppable",
+            "score": 84,
+            "reason": "With Emrakul's 12 power in play, Ghalta costs only {G}. Cast it with the lands that Emrakul untapped.",
+            "rules": [
+              "601.2f"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Studious First-Year // Rampant Growth",
+            "score": 84,
+            "reason": "It enters prepared: Rampant Growth from exile puts a land into play, and the 1/1 stays. One step closer to {10}.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shared Roots",
+            "score": 80,
+            "reason": "A basic land into play for two mana. With the {C}{C} land, Emrakul comes a turn sooner.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Charm",
+            "score": 78,
+            "reason": "{C}{C}{C} at instant speed: Emrakul one turn early. Late in the game, 6 damage to a flier or two +1/+1 counters instead.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pit Automaton",
+            "score": 76,
+            "reason": "Its {C}{C} pays only for abilities: 2 of the {3} that exiles Emrakul from your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Hall of Echoes",
+            "score": 86,
+            "reason": "Cast Emrakul, then {5} from the untapped lands: the Hall becomes a second Emrakul and attacks this turn. The legend rule is off.",
+            "rules": [
+              "302.6",
+              "704.5j"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Annie Joins Up",
+            "title": "Emrakul isn't in play yet",
+            "reason": "Its trigger happens while Emrakul is a spell on the stack, not a legendary creature you control. Annie Joins Up doesn't double it.",
+            "rules": [
+              "109.2"
+            ]
+          }
+        ]
+      }
+    },
     "FRA-blossom-blessed-angel": {
       "name": "Blossom-Blessed Angel // Seed Suture",
       "oracleHash": "b3d48a96",
@@ -8111,6 +8295,130 @@
         ]
       }
     },
+    "FRA-craftwork-crusher": {
+      "name": "Craftwork Crusher",
+      "oracleHash": "69d237b5",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 7/5 trampler for seven. As it enters, choose two: 4 damage to a creature or planeswalker, a 2/2 Cadet, or a card. Choose the damage, and the whole trigger hangs on its target.",
+        "turnPlan": [
+          {
+            "step": "Turns 2 to 6",
+            "play": "Ramp in red and green: Heartwood tokens, Konstrari Charm, Rampant Growth."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Craftwork Crusher: choose two."
+          },
+          {
+            "step": "Against a threat",
+            "play": "4 damage and a card. If they can save the target, choose the Cadet and the card instead."
+          },
+          {
+            "step": "On an empty board",
+            "play": "A Cadet and a card: no target, nothing to lose."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Two different modes, chosen as the trigger goes on the stack. With the damage mode the trigger has one target."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "All or nothing",
+          "explanation": "With the damage mode the trigger has one target. If that target is gone or illegal, the whole trigger does nothing: no Cadet, no card.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Chosen as it triggers",
+          "explanation": "You choose the two modes and the target as the trigger goes on the stack, not as it resolves.",
+          "rules": [
+            "700.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two different modes",
+          "explanation": "You can't choose the same mode twice: one 4 damage at most.",
+          "rules": [
+            "700.2d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Karn silences it",
+          "explanation": "Karn, Argent Defender stops its trigger: an artifact and a creature entering.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No cast needed",
+          "explanation": "Put into play from a graveyard, it still chooses two.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "In the order written",
+          "explanation": "The damage comes first, then the Cadet, then the card.",
+          "rules": [
+            "608.2c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 80,
+            "reason": "A Heartwood token each turn: {R} or {G} toward the seven mana.",
+            "rules": [
+              "111.10x"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Charm",
+            "score": 78,
+            "reason": "{C}{C}{C}: the Crusher a turn early. Later, two counters and trample on it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Konstrari Improviser // Soul Tether",
+            "score": 78,
+            "reason": "It enters prepared: Soul Tether makes a Heartwood, one more mana for the seven.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shared Roots",
+            "score": 76,
+            "reason": "A basic land into play: one step closer to seven.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Studious First-Year // Rampant Growth",
+            "score": 76,
+            "reason": "It enters prepared: Rampant Growth from exile puts a land into play.",
+            "direction": "feeds_me"
+          }
+        ]
+      }
+    },
     "FRA-denzilore-fatehold": {
       "name": "Denzilore Fatehold",
       "oracleHash": "1b016649",
@@ -10486,6 +10794,1029 @@
             "reason": "Tam gives hexproof only from the creature's own colors. The Prodigy is red and green, so their white, blue or black removal still hits it.",
             "rules": [
               "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-codie-ravenous-codex": {
+      "name": "Codie, Ravenous Codex",
+      "oracleHash": "d5037082",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/4 for three. Each prepared spell you cast is copied, with new targets if you like. {W}{U}{B}{R}{G}, {T}: every creature you control becomes prepared, so a turn of copied spells.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Creatures that prepare themselves: Stingerquill Voxmancer, Paradox Shaper."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Codie."
+          },
+          {
+            "step": "Each upkeep",
+            "play": "They are prepared again. Cast each copy from exile: Codie copies it."
+          },
+          {
+            "step": "Later",
+            "play": "Five colors and {T}: every creature becomes prepared. Cast each copy, and each is copied."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Only a prepared spell that you cast, the copy from exile. Codie's own copy is not cast and triggers nothing."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "One mana of each color and {T}. It waits a turn after Codie arrives."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "five_color_activation",
+            "severity": 2,
+            "note": "Its {T} ability needs one mana of each color: Murmuring Volume, Heartwood tokens or lands that make any color."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "The copy is not cast",
+          "explanation": "Codie's copy is not cast: it doesn't trigger Codie again, nor any cast trigger. Only the spell you cast from exile counts.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Same choices, new targets",
+          "explanation": "The copy keeps the spell's choices, like X and modes, and you may choose new targets for it.",
+          "rules": [
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Prepared once at a time",
+          "explanation": "A prepared creature can't become prepared again. Cast its copy first, then use Codie's {T} or Hexhaven Dueling Arena.",
+          "rules": [
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Five colors, a turn later",
+          "explanation": "{W}{U}{B}{R}{G} needs one mana of each color, and Codie is a creature: its {T} waits a turn.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Delney makes two copies",
+          "explanation": "Codie has power 1. With Delney, Streetwise Lookout its trigger happens twice: two copies of each prepared spell.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The copy needs its creature",
+          "explanation": "A copy waits in exile only while its creature stays prepared in play. If the creature leaves, the copy is gone.",
+          "rules": [
+            "723.3c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Stingerquill Voxmancer // Vicious Verse",
+            "score": 84,
+            "reason": "It prepares itself each upkeep. After you cast the copy, Codie's {T} prepares it again: two Verses a turn, each one copied.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Paradox Shaper // Omit Variables",
+            "score": 80,
+            "reason": "Prepared again each upkeep: Omit Variables mills three, and the copy mills three more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Studious First-Year // Rampant Growth",
+            "score": 80,
+            "reason": "It enters prepared: Rampant Growth and its copy put two lands into play.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Woodwork Prodigy // Soul Tether",
+            "score": 80,
+            "reason": "Prepared each upkeep: two Heartwood tokens a turn, and their red and green mana helps pay Codie's five colors.",
+            "rules": [
+              "111.10x"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Goblin Glasswright // Craft with Pride",
+            "score": 78,
+            "reason": "It enters prepared: Craft with Pride and its copy make two Treasures, mana of any color for Codie's {W}{U}{B}{R}{G}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hexhaven Dueling Arena",
+            "score": 78,
+            "reason": "{4}, {T} prepares a creature again after you cast its copy: one more copied spell each turn.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Murmuring Volume",
+            "score": 76,
+            "reason": "{T}: one mana of any color. It covers the color you lack for {W}{U}{B}{R}{G}.",
+            "direction": "fixes_me",
+            "flaw": "five_color_activation"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Delney, Streetwise Lookout",
+            "score": 86,
+            "reason": "Codie has power 1, so its trigger happens an additional time: two copies of each prepared spell.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Tam, Mindful First-Year",
+            "title": "Codie has no color",
+            "reason": "Codie is colorless, so her hexproof from its colors gives nothing. Only her {T} can make it all colors for one turn.",
+            "rules": [
+              "702.11d"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-the-echoverse-fulcrum": {
+      "name": "The Echoverse Fulcrum",
+      "oracleHash": "88b4a36f",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A two-mana artifact that loots as it enters. Later, {5}, {T} and exile it: destroy all creatures, as a sorcery. It exiles itself, so the wrath comes once. Not an engine.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "The Fulcrum: draw, then discard. Discard a creature that comes back from your graveyard."
+          },
+          {
+            "step": "While you wait",
+            "play": "Lands, artifacts, and threats that are no creatures: an Overlord with time counters, a Restless land at rest."
+          },
+          {
+            "step": "Turn 7 or later",
+            "play": "In your main phase, {5}, {T}, exile it: destroy all creatures."
+          },
+          {
+            "step": "After",
+            "play": "Bring back Blessed Ghoul or Relentless X-ATM092 and attack into an empty board."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Once only: the Fulcrum is exiled as part of the cost. Sorcery speed, and your creatures die too."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled, not sacrificed",
+          "explanation": "Exiling it is part of the cost. It clears the board once, is never sacrificed, and never reaches your graveyard.",
+          "rules": [
+            "602.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Your creatures too",
+          "explanation": "All creatures means yours as well. Only an indestructible creature stays.",
+          "rules": [
+            "702.12b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It targets nothing",
+          "explanation": "The wrath targets nothing, so ward and hexproof don't help. Emrakul's ward costs them nothing here.",
+          "rules": [
+            "702.21a",
+            "702.11b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "No creature, no death",
+          "explanation": "An Overlord with time counters and a Restless land at rest are no creatures: both survive.",
+          "rules": [
+            "702.176a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Main phase only",
+          "explanation": "Sorcery speed: your main phase, with an empty stack. Never in their combat.",
+          "rules": [
+            "602.5d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Loot first",
+          "explanation": "As it enters you draw, then discard. A creature card you discard can wait out the wrath and come back after.",
+          "rules": [
+            "608.2c"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "mana_sink",
+            "src": 2,
+            "once": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Blessed Ghoul",
+            "score": 80,
+            "reason": "Discard it to the loot. After the wrath, {2}{W/B} returns it to your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Relentless X-ATM092",
+            "score": 80,
+            "reason": "Discard it to the loot. After the wrath, {8} returns it to play tapped: a 6/5 that only three creatures can block.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Project Deathlok Soldier",
+            "score": 78,
+            "reason": "A fine discard for the loot: {2}{B} brings it back to your hand after the wrath.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Andromedan Automatons",
+            "score": 76,
+            "reason": "One Automatons puts the other copies in your hand: discard a spare one to the loot for a better card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Builder's Talent",
+            "score": 76,
+            "reason": "At level 2 the Fulcrum's arrival, a noncreature artifact, is a +1/+1 counter. Level 3 can't return it: the Fulcrum is exiled, not in your graveyard.",
+            "rules": [
+              "602.1"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Overlord of the Mistmoors",
+            "score": 84,
+            "reason": "Cast for impending, it is no creature while time counters remain: the wrath spares it. Its Insects are creatures and die.",
+            "rules": [
+              "702.176a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Restless Anchorage",
+            "score": 80,
+            "reason": "At rest it is a land, not a creature: it survives the wrath, then attacks as a 2/3 flier into an empty board.",
+            "rules": [
+              "205.1b"
+            ],
+            "direction": "key_to_me"
+          }
+        ]
+      }
+    },
+    "FRA-fatehold-annex": {
+      "name": "Fatehold Annex",
+      "oracleHash": "4c8e0f4f",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A white and blue land that enters untapped if you control a planeswalker. A Jace token counts. All ten two-color lands of the set check the same: the five Annexes and the five Commons.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Play it tapped early, or a basic first. Nothing checks yet."
+          },
+          {
+            "step": "Turn 2 or 3",
+            "play": "Make a Jace token: Academic Ascent, Keeper of the Quiet Hour, Mindseeker Oculus."
+          },
+          {
+            "step": "From then on",
+            "play": "Each Annex and Commons enters untapped while the token stays: keep a loyalty on it."
+          },
+          {
+            "step": "Any turn",
+            "play": "The check is made once, as the land enters. Losing the token later doesn't tap it."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Checked once, as it enters: a planeswalker you control at that moment. A Jace token is one."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A Jace token counts",
+          "explanation": "Empower Jace makes a planeswalker token. With it in play, this land enters untapped.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Checked as it enters",
+          "explanation": "Losing the planeswalker later doesn't tap the land, and gaining one later doesn't untap it.",
+          "rules": [
+            "614.1d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Keep a loyalty",
+          "explanation": "A Jace token at 0 loyalty is put into the graveyard at once. Keep a counter on it, or have Sanctum Lurker.",
+          "rules": [
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Played, not cast",
+          "explanation": "Playing a land is a special action: no one can respond, and cast triggers don't see it.",
+          "rules": [
+            "305.1",
+            "116.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ten lands, one check",
+          "explanation": "The five Annexes and the five Commons all ask for a planeswalker. Each makes one of the ten color pairs.",
+          "rules": [
+            "614.1d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Academic Ascent",
+            "score": 82,
+            "reason": "Two mana at instant speed: +2/+2 and flying, and a Jace token. Your next Annex enters untapped.",
+            "rules": [
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Keeper of the Quiet Hour",
+            "score": 80,
+            "reason": "A 3/2 that makes a Jace token as it enters. From then on your Annexes and Commons enter untapped.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 80,
+            "reason": "Empower Jace 4: a token that lasts through a few [−1]s, so every land after it enters untapped.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fatehold Charm",
+            "score": 78,
+            "reason": "Draw and Empower Jace 2 at the end of their turn: your next land enters untapped.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Campus Crier",
+            "score": 76,
+            "reason": "From your graveyard, {1} and exile it: a Jace token at instant speed, before your land drop.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Theorist's Sanctum",
+            "score": 78,
+            "reason": "Both lands ask for a Jace: one token untaps every Annex, and lets the Sanctum enter untapped and feed it.",
+            "rules": [
+              "701.4a"
+            ],
+            "direction": "co_pilot"
+          }
+        ]
+      }
+    },
+    "FRA-hall-of-echoes": {
+      "name": "Hall of Echoes",
+      "oracleHash": "99fa4ac6",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A colorless land. For {5} it becomes a copy of a creature you control until end of turn, and the legend rule is off that turn. Five mana for a second copy of your best creature, every turn.",
+        "turnPlan": [
+          {
+            "step": "Early",
+            "play": "A land for {C}."
+          },
+          {
+            "step": "Turn 6 or later",
+            "play": "In your main phase, pay {5} with other lands: the Hall becomes a copy of your best creature."
+          },
+          {
+            "step": "Combat",
+            "play": "It has been yours since the turn began, so the copy attacks at once."
+          },
+          {
+            "step": "End of turn",
+            "play": "It is the Hall again, a land, and the damage on it is gone."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "A copy until end of turn. It doesn't enter: no enters trigger, no 'enters with' counters. Pay with other lands."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Don't tap it for itself",
+          "explanation": "If the Hall pays part of its own {5}, the copy is a tapped creature and can't attack. Use five other lands.",
+          "rules": [
+            "508.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No counters, full size",
+          "explanation": "It becomes a copy without entering: no 'enters with' -1/-1 counters. A copy of Patched Plaything is a full 4/3 with double strike.",
+          "rules": [
+            "614.1c",
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No enters trigger",
+          "explanation": "Becoming a copy is not entering: the creature's enters trigger doesn't happen.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ready to attack",
+          "explanation": "The Hall has been yours since the turn began, so the copy can attack and use {T} abilities at once.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two legends",
+          "explanation": "The legend rule doesn't apply that turn: copy Emrakul, Codie or Traxos and keep both.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A land at risk",
+          "explanation": "For the turn it is only a creature, no land: a removal spell or a wrath then costs you a land.",
+          "rules": [
+            "707.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Pit Automaton",
+            "score": 74,
+            "reason": "Its {C}{C} pays only for abilities: 2 of the {5}, so the Hall itself stays untapped.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Emrakul, the Exigent Doom",
+            "score": 86,
+            "reason": "Cast Emrakul: your lands untap. Pay {5}, and the Hall is a second 12/12 flier that attacks this turn.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Patched Plaything",
+            "score": 84,
+            "reason": "As a copy the Hall gets no -1/-1 counters: a full 4/3 with double strike, ready to attack.",
+            "rules": [
+              "614.1c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Hovel Hurler",
+            "score": 82,
+            "reason": "The copy skips the two -1/-1 counters: a 6/7 attacker for {5}.",
+            "rules": [
+              "614.1c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brambleback Brute",
+            "score": 80,
+            "reason": "The copy is a full 4/5: it skips the two -1/-1 counters that the Brute itself entered with.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Burdened Stoneback",
+            "score": 78,
+            "reason": "The copy is a full 4/4, with no -1/-1 counters, because the Hall never enters.",
+            "rules": [
+              "614.1c"
+            ],
+            "direction": "key_to_me"
+          }
+        ]
+      }
+    },
+    "FRA-hexhaven-dueling-arena": {
+      "name": "Hexhaven Dueling Arena",
+      "oracleHash": "ef86eb72",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A colorless land. {4}, {T} at any time, or {2}, {T} for a creature that attacked this turn: it becomes prepared again. One more prepare spell each turn, from the same creature.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "A land for {C}. Creatures that enter prepared: Studious First-Year, Elite Interceptor."
+          },
+          {
+            "step": "Your turn",
+            "play": "Cast the copy from exile first: a prepared creature can't be prepared again."
+          },
+          {
+            "step": "After combat",
+            "play": "{2}, {T}: a creature that attacked becomes prepared. Cast its spell again in your second main phase."
+          },
+          {
+            "step": "Their turn",
+            "play": "{4}, {T} at instant speed, for a creature whose spell is an instant."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Only a creature that attacked this turn, and only as a sorcery: your second main phase."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Any creature, at any time. It must not be prepared already."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Unprepared first",
+          "explanation": "A prepared creature can't become prepared again. Cast its copy from exile first, then use the Arena.",
+          "rules": [
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Attacked, not put in attacking",
+          "explanation": "The {2} ability needs a creature that was declared as an attacker. One put into play attacking never attacked.",
+          "rules": [
+            "508.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Once becomes every turn",
+          "explanation": "Studious First-Year enters prepared only once. The Arena prepares it again each turn: Rampant Growth every turn.",
+          "rules": [
+            "723.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Self-preparers, twice a turn",
+          "explanation": "Paradox Shaper and the Voxmancer prepare themselves each upkeep anyway. The Arena gives them a second copy in the same turn.",
+          "rules": [
+            "723.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The copy needs its creature",
+          "explanation": "The copy waits in exile only while its creature stays prepared in play. Bounce or blink ends it.",
+          "rules": [
+            "723.3c",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Copied again by Codie",
+          "explanation": "Codie, Ravenous Codex copies each prepared spell you cast, the ones the Arena makes possible too.",
+          "rules": [
+            "707.10"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Studious First-Year // Rampant Growth",
+            "score": 84,
+            "reason": "It enters prepared only once. {4} each turn prepares it again: Rampant Growth every turn.",
+            "rules": [
+              "723.3c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Elite Interceptor // Rejoinder",
+            "score": 80,
+            "reason": "Rejoinder taps or untaps a creature and draws a card. The Arena prepares it again each turn: a card a turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Encouraging Aviator // Jump",
+            "score": 80,
+            "reason": "It becomes prepared as it attacks. Cast Jump in combat; after combat {2}, {T} prepares it again, since it attacked.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stingerquill Voxmancer // Vicious Verse",
+            "score": 78,
+            "reason": "It prepares itself each upkeep. Cast Vicious Verse, and {4} prepares it again: a second Verse the same turn.",
+            "rules": [
+              "723.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Codie, Ravenous Codex",
+            "score": 82,
+            "reason": "Each copy that the Arena lets you cast is copied once more by Codie.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "co_pilot"
+          }
+        ]
+      }
+    },
+    "FRA-roiling-canopy": {
+      "name": "Roiling Canopy",
+      "oracleHash": "056ed41c",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A green land that enters tapped. When a Forest enters while you control five other Forests, a creature gets +3/+3 for the turn. That needs six Forests, so it comes late, once per Forest.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 5",
+            "play": "Forests, and the Canopy early: it enters tapped."
+          },
+          {
+            "step": "Turn 6 or later",
+            "play": "Five Forests in play: each new Forest gives a creature +3/+3. Play the land before combat."
+          },
+          {
+            "step": "Ramp",
+            "play": "Rampant Growth or Shared Roots puts a Forest into play: one more pump that turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Only Forests count, and the new one is not one of the five. Checked as it triggers and as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Not a Forest itself",
+          "explanation": "The Canopy has no land type, so it never counts. You need the new Forest and five more.",
+          "rules": [
+            "305.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Checked twice",
+          "explanation": "The five other Forests must be there as the Forest enters and again as the trigger resolves.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Put into play counts",
+          "explanation": "Any Forest that enters counts, not only your land drop: Rampant Growth, Shared Roots, Evolving Wilds.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Dual Forests count",
+          "explanation": "Lands with the Forest type, like Breeding Pool, count for the five and as the new one.",
+          "rules": [
+            "305.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Before combat",
+          "explanation": "The +3/+3 lasts until end of turn. Play the Forest in your first main phase, then attack.",
+          "rules": [
+            "514.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tapped at first",
+          "explanation": "It enters tapped, so its own {G} comes a turn later.",
+          "rules": [
+            "614.1d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Studious First-Year // Rampant Growth",
+            "score": 82,
+            "reason": "Rampant Growth puts a basic Forest into play: a second Forest that turn, so a second +3/+3.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shared Roots",
+            "score": 80,
+            "reason": "A basic Forest into play for two mana: one more Forest entering, one more pump.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dance of the Tumbleweeds",
+            "score": 78,
+            "reason": "With {1} more it puts a Forest into play. With {3} more, an X/X Elemental too, for the pump to land on.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Evolving Wilds",
+            "score": 74,
+            "reason": "Play it, then sacrifice it: the basic Forest it finds enters, so the Canopy triggers.",
+            "direction": "feeds_me"
+          }
+        ]
+      }
+    },
+    "FRA-theorists-sanctum": {
+      "name": "Theorist's Sanctum",
+      "oracleHash": "25d0f28e",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "An Island that enters untapped if you behold a Jace. {2}{U}, {T}: Empower Jace 2, once each turn. Two turns give a Jace token with 4 loyalty: its [−3] draws a card, its [−1] surveils.",
+        "turnPlan": [
+          {
+            "step": "Before it",
+            "play": "A Jace in your hand or in play lets it enter untapped: The Theorist, Jace Beleren, or a Jace token."
+          },
+          {
+            "step": "Turn 3 or later",
+            "play": "At the end of their turn, {2}{U}, {T}: Empower Jace 2. The first time this makes the token."
+          },
+          {
+            "step": "Your turn",
+            "play": "[−1]: Surveil 1, or wait. Loyalty abilities work only in your main phase."
+          },
+          {
+            "step": "Two turns in three",
+            "play": "With 3 or more loyalty, [−3]: draw a card. The Sanctum adds 2 back each turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A Jace you control or a Jace card in your hand. Without one it enters tapped."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "An ability of a land at instant speed. It is not a spell, so spell discounts don't apply."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A card two turns in three",
+          "explanation": "Each turn adds 2. [−3] needs 3: you draw on about two turns in three, until the token falls to 0.",
+          "rules": [
+            "701.71a",
+            "606.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Empower skips Jace cards",
+          "explanation": "Empower puts loyalty only on a Jace token. The Theorist and Jace, Reality Sculptor get none.",
+          "rules": [
+            "701.71a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Jace cards still untap it",
+          "explanation": "To behold, a Jace card in your hand or any Jace you control is enough: The Theorist untaps it without being empowered.",
+          "rules": [
+            "701.4a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copied Jace starts at 0",
+          "explanation": "A token copy of your Jace token gets no loyalty and dies at once. Only Sanctum Lurker keeps it.",
+          "rules": [
+            "707.2",
+            "306.5b",
+            "704.5i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An ability, not a spell",
+          "explanation": "It is a land's ability: Geist of Saint Thalia's spell discount doesn't touch the {2}{U}.",
+          "rules": [
+            "602.1",
+            "305.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Loyalty only in your main phase",
+          "explanation": "Empower at instant speed, but the token's abilities work only in your main phase, once a turn.",
+          "rules": [
+            "606.3"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 2,
+            "window": "precombat_main",
+            "repeat": "repeatable",
+            "mana": 3,
+            "n": 1,
+            "holder": "its token"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Mindseeker Oculus",
+            "score": 82,
+            "reason": "Empower Jace 4 as it enters: after one Sanctum activation the token has 6, enough for two [−3]s.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Keeper of the Quiet Hour",
+            "score": 80,
+            "reason": "Empower Jace 2 as it enters: a Jace to behold, and one activation brings the token to 4.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Proft, Consulting Detective",
+            "score": 80,
+            "reason": "Each [−1] Surveil 1 is a look: pay {2} for a +1/+1 counter on Proft and a card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Theorist, Jace Beleren",
+            "score": 80,
+            "reason": "A Jace card to behold: the Sanctum enters untapped. Empower never adds loyalty to him.",
+            "rules": [
+              "701.4a",
+              "701.71a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Countersculpt",
+            "score": 78,
+            "reason": "Behold the Jace token instead of paying {1}, counter a spell, and add 1 loyalty more.",
+            "rules": [
+              "701.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 78,
+            "reason": "[−3]: Draw a card in your main phase is your second card that turn: a 1/1 Faerie flier.",
+            "direction": "i_feed_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moonlit Meditation",
+            "title": "It would swap your Jace",
+            "reason": "Its swap is optional. Take it when the Jace token is made, and you get a copy of the enchanted permanent instead: the loyalty is wasted.",
+            "rules": [
+              "614.1a",
+              "701.71a"
+            ]
+          },
+          {
+            "name": "Worldwalker Helm",
+            "title": "No artifact, no Map",
+            "reason": "It adds a Map only when you create artifact tokens. The Jace token is a planeswalker, so nothing happens.",
+            "rules": [
+              "614.1a"
             ]
           }
         ]
@@ -21977,6 +23308,411 @@
             "rules": [
               "702.11d"
             ]
+          }
+        ]
+      }
+    },
+    "FRA-karn-argent-defender": {
+      "name": "Karn, Argent Defender",
+      "oracleHash": "df6ad3a8",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 1/3 for two. While Karn is in play, artifacts and creatures entering cause no abilities to trigger, yours too, Karn itself included. Cast triggers, dies triggers and 'enters with' still work.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Karn, against decks of enters triggers: creatures and artifacts that pay as they arrive."
+          },
+          {
+            "step": "Your deck",
+            "play": "Win with what Karn leaves alone: cast triggers, static abilities and prepare."
+          },
+          {
+            "step": "Later",
+            "play": "Overlord of the Mistmoors for impending: it enters as no creature, so its Insects still come."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Every trigger caused by an artifact or a creature entering, yours and theirs, Karn's own arrival too. Replacement effects still apply."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Silent from the start",
+          "explanation": "Karn's rule applies as Karn enters: nothing triggers on Karn arriving, not Dowsing Device, not Oreplate Pangolin.",
+          "rules": [
+            "603.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Yours too",
+          "explanation": "Your Keeper of the Quiet Hour makes no Jace token, and Craftwork Crusher chooses nothing.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Casting still triggers",
+          "explanation": "Casting is not entering: Traxos untaps, Codie copies, Emrakul's lands untap.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "'Enters with' still works",
+          "explanation": "Replacement effects are no triggers: enters tapped, enters with counters and enters prepared all still apply.",
+          "rules": [
+            "614.1c",
+            "603.6d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Impending gets through",
+          "explanation": "Overlord of the Mistmoors cast for impending enters as no creature: its trigger still makes two Insects.",
+          "rules": [
+            "702.176a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Lands and leaving still trigger",
+          "explanation": "Landfall, a Jace token arriving and dies triggers are not stopped: only artifacts and creatures entering.",
+          "rules": [
+            "603.10a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Chrome Dome",
+            "score": 76,
+            "reason": "Other artifact creatures get +1/+0, a static ability: Karn is a 2/3 next to it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Command Subadjunct",
+            "score": 76,
+            "reason": "A static ability, no trigger: Karn and your other artifact creatures attack with vigilance.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Locutus, the One Who Speaks",
+            "score": 76,
+            "reason": "Artifact creatures get +1/+1, a static ability: Karn is a 2/4 next to it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravenous Robots",
+            "score": 76,
+            "reason": "Casting Karn is casting an artifact spell: a 1/1 Robot. That is a cast trigger, which Karn doesn't stop.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Assault Drone",
+            "score": 74,
+            "reason": "Artifact creatures get +1/+0, a static ability: Karn is a 2/3 next to it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Collective Drone",
+            "score": 74,
+            "reason": "Its power counts your artifact creatures as it goes: Karn adds one, and no trigger is needed.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Guidelight Synergist",
+            "score": 74,
+            "reason": "+1/+0 for each artifact you control, a static ability: Karn counts.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cerebral Download",
+            "score": 72,
+            "reason": "Surveil X counts your artifacts as it resolves: Karn is one more, and no trigger is involved.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hive Mind Coprocessor",
+            "score": 72,
+            "reason": "It gives artifact creatures a combat damage trigger. That is no enters trigger, so Karn keeps it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Overlord of the Mistmoors",
+            "score": 84,
+            "reason": "Cast for impending it enters as no creature: its Insects come while Karn silences their creatures.",
+            "rules": [
+              "702.176a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Studious First-Year // Rampant Growth",
+            "score": 80,
+            "reason": "It enters prepared, which is no trigger: Karn lets Rampant Growth through.",
+            "rules": [
+              "603.6d"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Codie, Ravenous Codex",
+            "score": 78,
+            "reason": "Codie copies on cast, and prepare is no trigger: Karn stops none of it.",
+            "rules": [
+              "601.2i"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Dowsing Device // Geode Grotto",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Dowsing Device never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "HYDRA Assault Robot",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. HYDRA Assault Robot never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Oreplate Pangolin",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Oreplate Pangolin never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Donatello, Way with Machines",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Donatello never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Machinesmith Automaton",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Machinesmith Automaton never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Conquest Mission",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Conquest Mission never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Pactdoll Terror",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Pactdoll Terror never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Ultron, Artificial Malevolence",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Ultron never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Tezzeret, Cruel Captain",
+            "title": "Nothing triggers under Karn",
+            "reason": "Karn stops abilities from triggering on artifacts and creatures entering, Karn's own arrival included. Tezzeret never triggers while Karn is in play.",
+            "rules": [
+              "603.10"
+            ]
+          },
+          {
+            "name": "Builder's Talent",
+            "title": "Twice no trigger",
+            "reason": "The Talent counts only noncreature permanents, and Karn is a creature. Under Karn, artifacts entering trigger nothing anyway.",
+            "rules": [
+              "603.10"
+            ]
+          }
+        ]
+      }
+    },
+    "FRA-traxos-scourge-eternal": {
+      "name": "Traxos, Scourge Eternal",
+      "oracleHash": "2c47c94b",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 5/4 trampler for four that doesn't untap in your untap step. Each artifact or creature spell you cast untaps it. Keep casting them, or give it vigilance, and it attacks every turn.",
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Traxos. It can block at once."
+          },
+          {
+            "step": "Turn 5",
+            "play": "A cheap artifact first if it is tapped: it untaps. Then attack."
+          },
+          {
+            "step": "After combat",
+            "play": "Cast a creature or an artifact: Traxos untaps and can block."
+          },
+          {
+            "step": "Their turn",
+            "play": "Bear Trap or Goblin Firebomb have flash: cast one, and Traxos untaps to block."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "After an attack, a crew or a station it stays tapped until you cast an artifact or creature spell."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Only casting: copies and cards put into play don't untap it."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "doesnt_untap",
+            "severity": 2,
+            "note": "It doesn't untap in your untap step. Cast an artifact or creature spell each turn, or give it vigilance."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "It stays tapped",
+          "explanation": "Traxos skips your untap step. After an attack it stays tapped until you cast an artifact or creature spell.",
+          "rules": [
+            "502.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Cast before combat",
+          "explanation": "A cheap artifact or creature in your first main phase untaps it: then attack.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Flash to block",
+          "explanation": "Bear Trap or Goblin Firebomb have flash: cast one in their turn, and Traxos untaps to block.",
+          "rules": [
+            "702.8a",
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Vigilance keeps it up",
+          "explanation": "With vigilance, attacking doesn't tap it: Command Subadjunct gives that to artifact creatures.",
+          "rules": [
+            "702.20b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Crewing and stationing tap it",
+          "explanation": "Tapping Traxos to crew or station leaves it tapped. Without a cast it won't untap next turn.",
+          "rules": [
+            "702.184a",
+            "502.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only a cast untaps it",
+          "explanation": "A copied spell or a card put into play is no cast: Traxos stays tapped.",
+          "rules": [
+            "707.10"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bear Trap",
+            "score": 82,
+            "reason": "One mana with flash: cast it in their turn and Traxos untaps to block. Later {3}, sacrifice it: 3 damage to a creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Goblin Firebomb",
+            "score": 80,
+            "reason": "One mana with flash, so Traxos untaps when you need it. Late, {7} destroys any permanent.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sewer-veillance Cam",
+            "score": 78,
+            "reason": "Cast with flash: Traxos untaps, and as the Cam enters you may untap a creature as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Command Subadjunct",
+            "score": 86,
+            "reason": "Artifact creatures you control have vigilance: Traxos attacks every turn and never stays tapped.",
+            "rules": [
+              "702.20b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "doesnt_untap"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Wrench",
+            "score": 80,
+            "reason": "Equipped, Traxos has vigilance and +1/+1: a 6/5 that attacks without tapping.",
+            "rules": [
+              "702.20b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "doesnt_untap"
           }
         ]
       }
