@@ -1022,7 +1022,10 @@
            "no_legend_rule",
            "cast_elsewhere",
            "prepares",
-           "spell_tax"
+           "spell_tax",
+           "etb_silencer",
+           "impending",
+           "animates"
           ]
          },
          "src": {
@@ -1308,7 +1311,13 @@
            "bounced_permanent",
            "recursion_enters",
            "recursion_enters",
-           "prepared"
+           "prepared",
+           "library_to_graveyard",
+           "high_toughness",
+           "high_power",
+           "spell_to_recast",
+           "opponent_graveyard",
+           "untap_skip"
           ]
          },
          "src": {
@@ -2102,6 +2111,10 @@
     },
     "curated": {
      "type": "boolean"
+    },
+    "limitOf": {
+     "type": "integer",
+     "description": "This row is no ability of its own: it is the \"Activate only if ...\" sentence of the ability with this number, and its condition stands in that ability's limitsAndTiming.text."
     }
    },
    "required": [
@@ -2434,7 +2447,10 @@
          "no_legend_rule",
          "cast_elsewhere",
          "prepares",
-         "spell_tax"
+         "spell_tax",
+         "etb_silencer",
+         "impending",
+         "animates"
         ]
        },
        "src": {
@@ -2581,6 +2597,10 @@
          "other": {
           "type": "boolean",
           "description": "The card that has the ability does not count itself."
+         },
+         "ptMax": {
+          "type": "integer",
+          "description": "Power or toughness this or less."
          }
         },
         "required": [],
@@ -2669,6 +2689,132 @@
        "holder": {
         "type": "string",
         "description": "Whose ability or counter it is, when that is not the card itself, such as its token."
+       },
+       "partial": {
+        "type": "string",
+        "description": "On a grant: the keyword is limited. its_colors: hexproof from the creature's own colors only, so it does nothing on a colorless creature (rule 702.11d)."
+       },
+       "colorless": {
+        "type": "boolean",
+        "description": "On tokens: they are colorless."
+       },
+       "legendary": {
+        "type": "boolean",
+        "description": "On tokens: the token is legendary, so a second one is lost to the legend rule (rule 704.5j)."
+       },
+       "castOnly": {
+        "type": [
+         "boolean",
+         "string"
+        ],
+        "description": "On enters_value: the bonus needs the card to be cast. true, or what has to be paid: kicked, bargained, web-slinging, gift, sneak, evidence, x."
+       },
+       "legendToken": {
+        "type": "boolean",
+        "description": "On enters_value: all it does is make a legendary token."
+       },
+       "only": {
+        "type": "string",
+        "description": "On token_multiplier: the kind of token it works on (artifact, creature)."
+       },
+       "types": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "On tokens, enters_value, sac_fodder and etb_silencer: the card types meant."
+       },
+       "gone": {
+        "type": "string",
+        "description": "On tokens: when they leave again. combat: at end of combat."
+       },
+       "hasty": {
+        "type": "boolean",
+        "description": "On tokens: they have haste only for the turn they arrive."
+       },
+       "attacking": {
+        "type": "boolean",
+        "description": "On tokens: they enter tapped and attacking, so they were never declared as attackers (rule 508.4)."
+       },
+       "sick": {
+        "type": "boolean",
+        "description": "It has to tap, and it is a creature without haste: it waits a turn (rule 302.6)."
+       },
+       "taps": {
+        "type": "boolean",
+        "description": "On removal and grant: the ability's cost holds {T}."
+       },
+       "zone": {
+        "type": "string",
+        "description": "On removal: the ability works from your hand or graveyard. On cheat_into_play: opponent_graveyard."
+       },
+       "alone": {
+        "type": "boolean",
+        "description": "On grant and pump: only a creature that attacks alone gets it."
+       },
+       "notFor": {
+        "type": "string",
+        "description": "On mana: what this mana can't pay for, as printed: spells from your hand."
+       },
+       "perLand": {
+        "type": "string",
+        "description": "On mana: one more mana for each land of this type that you tap that turn."
+       },
+       "whose": {
+        "type": "string",
+        "description": "On draw: who draws. each player, or its controller (whoever controls the enchanted creature)."
+       },
+       "anchor": {
+        "type": "string",
+        "description": "The Siege mode this belongs to. Only one mode is chosen as the Siege enters."
+       },
+       "modes": {
+        "type": "integer",
+        "description": "On modal_choice: how many modes are printed."
+       },
+       "aimedModes": {
+        "type": "integer",
+        "description": "On modal_choice: how many of the modes have a target."
+       },
+       "singleTarget": {
+        "type": "boolean",
+        "description": "On modal_choice: you may choose more than one mode, and only some have a target. If its one target is gone, the whole spell or ability does nothing (rule 608.2b)."
+       },
+       "loyaltyCost": {
+        "type": "integer",
+        "description": "On draw from a planeswalker token: the loyalty it costs."
+       },
+       "later": {
+        "type": "boolean",
+        "description": "On draw from a Jace token: the token needs a second Empower before it holds enough loyalty."
+       },
+       "proliferate": {
+        "type": "boolean",
+        "description": "On counters: it proliferates. n is how many times."
+       },
+       "wearsIt": {
+        "type": "boolean",
+        "description": "On tokens: Job select. The token arrives wearing the Equipment."
+       },
+       "saves": {
+        "type": "integer",
+        "description": "On impending: how much cheaper the impending cost is than the mana cost."
+       },
+       "power": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "toughness": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "free": {
+        "type": "boolean",
+        "description": "On cast_elsewhere: the cost can be {0}."
        }
       },
       "required": [
@@ -2730,7 +2876,13 @@
          "bounced_permanent",
          "recursion_enters",
          "recursion_enters",
-         "prepared"
+         "prepared",
+         "library_to_graveyard",
+         "high_toughness",
+         "high_power",
+         "spell_to_recast",
+         "opponent_graveyard",
+         "untap_skip"
         ]
        },
        "src": {
@@ -2877,6 +3029,10 @@
          "other": {
           "type": "boolean",
           "description": "The card that has the ability does not count itself."
+         },
+         "ptMax": {
+          "type": "integer",
+          "description": "Power or toughness this or less."
          }
         },
         "required": [],
@@ -2942,6 +3098,71 @@
        "prepared": {
         "type": "boolean",
         "description": "Counts only prepared spells."
+       },
+       "capped": {
+        "type": "boolean",
+        "description": "The trigger works only once each turn, or all it gives is a keyword for the turn: making it trigger twice adds nothing (rule 603.2d)."
+       },
+       "colored": {
+        "type": "boolean",
+        "description": "On creature_bodies: colorless creatures gain nothing."
+       },
+       "hasteOnly": {
+        "type": "boolean",
+        "description": "On creature_bodies: it only gives haste, so a token that arrives attacking gains nothing."
+       },
+       "onNewcomer": {
+        "type": "boolean",
+        "description": "On creature_enters: it puts a lasting bonus on the creature that entered, so a token that is gone the same turn is no use."
+       },
+       "counts": {
+        "type": "boolean",
+        "description": "It counts how much there was that turn (life gained, cards discarded, cards put into a graveyard from a library)."
+       },
+       "only": {
+        "type": [
+         "string",
+         "array"
+        ],
+        "description": "The one kind that counts."
+       },
+       "swaps": {
+        "type": "boolean",
+        "description": "On tokens_made: it puts other tokens in place of the ones made."
+       },
+       "ptMax": {
+        "type": "integer",
+        "description": "On creature_enters and creature_dies: power or toughness this or less."
+       },
+       "ptMin": {
+        "type": "integer"
+       },
+       "how": {
+        "type": "string",
+        "description": "On high_power and high_toughness: cost (the card gets cheaper) or damage (toughness deals the damage). On spell_to_recast: flashback or harmonize."
+       },
+       "to": {
+        "type": "string",
+        "description": "On high_toughness: team, or attached for an Equipment."
+       },
+       "splitSecond": {
+        "type": "boolean",
+        "description": "On instant_or_sorcery: it gives those spells split second. It is no trigger."
+       },
+       "unless": {
+        "type": "string",
+        "description": "On untap_skip: the printed condition under which the card untaps after all."
+       },
+       "ownUntap": {
+        "type": "boolean",
+        "description": "On untap_skip: the card has an untap of its own."
+       },
+       "anchor": {
+        "type": "string",
+        "description": "The Siege mode this belongs to."
+       },
+       "free": {
+        "type": "boolean"
        }
       },
       "required": [
@@ -3020,6 +3241,84 @@
     },
     "acts": {
      "$ref": "#/$defs/deeds"
+    },
+    "host": {
+     "type": "object",
+     "description": "For an Aura: what it may enchant, as printed after \"Enchant\". types, sub, notSub, theirs (an opponent's permanent), player."
+    },
+    "ward": {
+     "type": "object",
+     "description": "Ward as printed. mana: its price in mana. nonMana with cost: a price that mana does not pay, such as \"discard a card\" (rule 702.21a).",
+     "properties": {
+      "mana": {
+       "type": "integer"
+      },
+      "nonMana": {
+       "type": "boolean"
+      },
+      "cost": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "loyalty": {
+     "type": "object",
+     "description": "A planeswalker's loyalty as printed. start: its starting loyalty. steps: one entry per loyalty ability with its line (src) and its change (n: a number, \"+X\" or \"-X\"). zero marks a 0 ability. plus: the biggest step up (0 if none). noPlus: nothing on it adds loyalty.",
+     "properties": {
+      "start": {
+       "type": "integer"
+      },
+      "steps": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "src": {
+          "type": "integer"
+         },
+         "n": {
+          "type": [
+           "integer",
+           "string"
+          ]
+         },
+         "zero": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "src",
+         "n"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "plus": {
+       "type": [
+        "integer",
+        "string"
+       ]
+      },
+      "zero": {
+       "type": "boolean"
+      },
+      "noPlus": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "steps",
+      "plus"
+     ],
+     "additionalProperties": false
+    },
+    "anchors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The two names a Siege chooses between as it enters. An offer or a want that belongs to one of them says so in anchor, and only one of the two is ever on."
     }
    },
    "required": [
@@ -3174,7 +3473,9 @@
       "grown",
       "storied",
       "no_life",
-      "uncast"
+      "uncast",
+      "creature_died",
+      "no_spell"
      ],
      "description": "Something that has to be done, instead of a kind of card. max_speed means that your speed is 4 (rule 702.178a), and no card gets you there at once. exhaust to dilemma are named mechanics (warp is void: a nonland permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend (a permanent card was put into it, never a token) look at your graveyard. colorless_spell, multicolored_spell and x_spell are about the spell you cast. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about. uncast is a nontoken creature of yours that enters without being cast, or without mana spent on it."
     },
@@ -3204,6 +3505,14 @@
      "items": {
       "$ref": "#/$defs/gate"
      }
+    },
+    "ptMax": {
+     "type": "integer",
+     "description": "A creature whose power or toughness is this or less. One of the two is enough."
+    },
+    "ptMin": {
+     "type": "integer",
+     "description": "A creature whose power or toughness is this or greater. One of the two is enough."
     }
    },
    "required": [
@@ -3598,6 +3907,20 @@
      ]
     },
     "no_life": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "creature_died": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "no_spell": {
      "enum": [
       0,
       1,
