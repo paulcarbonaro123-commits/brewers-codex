@@ -1,0 +1,3345 @@
+{
+  "spec": "v2.0-codex-signals",
+  "layer": "curated",
+  "set": "HOB",
+  "about": "Hand-written notes for HOB. Entries here win over seed_overrides.json and over the automatic layer. Add to them with: node curate_codex.js merge patch.json",
+  "cards": {
+    "HOB-belladonna-took": {
+      "name": "Belladonna Took",
+      "oracleHash": "48a0562f",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "A 2/2 for two. In each turn your first token is 1 life, the second a card, the third a +1/+1 counter on each of your creatures. Three tokens a turn, every turn, is an engine.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Belladonna Took."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Hop to It: three Rabbits. 1 life, a card, and a counter on each creature: she is a 3/3 and the Rabbits are 2/2s."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Dalkovan Packbeasts."
+          },
+          {
+            "step": "Turn 5 on",
+            "play": "Attack with the Packbeasts: three Warriors, so 1 life, a card and a counter on each creature before blocks."
+          },
+          {
+            "step": "Their turn",
+            "play": "Resolute Reinforcements or Long-Bodied Grey Dog with flash: her count starts again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "She counts how often this ability has resolved in the turn. Each token is its own trigger, and any token counts: a creature, a Treasure, a Clue, an Axe."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Three tokens, three triggers",
+          "explanation": "Tokens that enter together trigger her once each. Hop to It is all three steps from one card.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It counts resolutions",
+          "explanation": "She asks how often the ability has resolved this turn, not how many tokens came. A trigger that is countered does not count.",
+          "rules": [
+            "608.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The fourth is nothing",
+          "explanation": "After the third time in a turn the ability does nothing. Four Dogs pay no more than three Rabbits.",
+          "rules": [
+            "608.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Every turn starts at one",
+          "explanation": "The count is per turn, theirs too. A flash creature with a token, or a Bird from The Eagles Are Coming! in their upkeep, starts it again.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The new tokens get the counter",
+          "explanation": "All the tokens are in play before her first trigger resolves. The third step puts a counter on each of them too.",
+          "rules": [
+            "603.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Their gift is theirs",
+          "explanation": "A token an opponent gets, like the Treasure from Bilbo's Gambit, is not yours. A token that an opponent's card gives you does count.",
+          "rules": [
+            "111.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A new Belladonna counts anew",
+          "explanation": "A second copy is a new object. Its ability has not resolved yet this turn. Keep the new one, and the next token is a first again.",
+          "rules": [
+            "400.7",
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mobilize tokens leave",
+          "explanation": "Warriors from mobilize are sacrificed at the end step, and their counters go with them. The counters on your other creatures stay.",
+          "rules": [
+            "702.181a",
+            "122.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 86,
+            "reason": "Mobilize 3 in every attack: 1 life, a card, and a counter on each creature before blocks.",
+            "rules": [
+              "702.181a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 86,
+            "reason": "Three Rabbits: 1 life, a card, and a +1/+1 counter on each creature, from one uncommon.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 78,
+            "reason": "Four Dogs: all three steps. The fourth token adds nothing.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 78,
+            "reason": "Flash: a token in their turn, when her count is fresh.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Eagles Are Coming!",
+            "score": 78,
+            "reason": "Kicked, it turns your tokens into 4/4 Birds at the next upkeep. Three Birds are all three steps.",
+            "rules": [
+              "111.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "An Unexpected Party // At the Door",
+            "score": 76,
+            "reason": "At the Door with X = 3: three Dwarf tokens, all three steps. Then the Party from exile.",
+            "rules": [
+              "716.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tinker's Tote",
+            "score": 76,
+            "reason": "Two Gnome tokens: 1 life and a card for three mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Novice Inspector",
+            "score": 72,
+            "reason": "A Clue token for {W}. Any token counts, and the Clue is a card later.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Long-Bodied Grey Dog",
+            "score": 70,
+            "reason": "Flash and a tapped Treasure: a token in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 76,
+            "reason": "Concerted Care: hexproof and indestructible for {1}{W}. Bofur himself is a 1/1 with lifelink.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 72,
+            "reason": "{1}, {T}, discard a second Belladonna: draw two cards.",
+            "direction": "fixes_me",
+            "flaw": "legendary_duplicate_friction"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fíli the Pathfinder",
+            "score": 76,
+            "reason": "Each Dwarf card brings a token for her. Her counters and his +1/+1 add up.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Esgaroth Garrison",
+            "score": 70,
+            "reason": "Tokens feed both: her three steps, and one power each for the Garrison. Its Soldier counts for her.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Bilbo's Gambit",
+            "title": "The Treasure is theirs",
+            "reason": "Its gift goes to an opponent. Belladonna counts only tokens that enter under your control.",
+            "rules": [
+              "702.174h"
+            ]
+          },
+          {
+            "name": "Conductive Machete",
+            "title": "A manifested card is no token",
+            "reason": "Manifest dread puts a card into play face down. It is a creature, but no token.",
+            "rules": [
+              "111.1"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-bilbos-gambit": {
+      "name": "Bilbo's Gambit",
+      "oracleHash": "295999df",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Two mana: return a spell to its owner's hand, even one that can't be countered. Promise an opponent a Treasure, and no player can cast spells for the rest of the turn. A trick, not an engine.",
+        "archetypeLanes": [
+          {
+            "laneId": "flash_ambush",
+            "seat": "interaction"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Their turn",
+            "play": "They cast their best spell: return it to their hand. They have lost the mana and the turn."
+          },
+          {
+            "step": "Your big turn",
+            "play": "If they counter your spell, return it to your hand with the gift promised. Their counterspell finds nothing, and nobody casts again this turn."
+          },
+          {
+            "step": "Before your attack",
+            "play": "Cast a cheap spell, answer it yourself with the Gambit and the gift. Your combat is safe from instants."
+          },
+          {
+            "step": "Remember",
+            "play": "They keep the Treasure. Promise the gift only when the turn is worth a mana to them."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "An additional cost you may choose as you cast it: you name an opponent. They get the Treasure first, when the Gambit resolves."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any spell, yours or theirs. It goes back to its owner's hand, so nothing is countered. With the gift promised, no player casts spells for the rest of the turn, you included."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "It counters nothing",
+          "explanation": "The spell is returned, not countered. A spell that can't be countered goes back to its owner's hand all the same.",
+          "rules": [
+            "701.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The gift comes first",
+          "explanation": "As the Gambit resolves they create the Treasure, then the spell returns, then the lock starts. They can't use that Treasure to answer the Gambit.",
+          "rules": [
+            "702.174j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The lock holds you too",
+          "explanation": "No player can cast spells: that is everyone. Activated abilities, Treasures and land drops still work.",
+          "rules": [
+            "101.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Save your own spell",
+          "explanation": "Target your own spell when they counter it. It returns to your hand, and their counterspell finds no target.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A spell just to lock the turn",
+          "explanation": "The Gambit needs a spell to target. Cast a cheap one of your own and return it with the gift: no more spells this turn, and you keep the card.",
+          "rules": [
+            "702.174k",
+            "115.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Countered, no gift",
+          "explanation": "If the Gambit is countered, nothing happens: no Treasure, no return, no lock.",
+          "rules": [
+            "702.174j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Cast triggers stay",
+          "explanation": "A trigger from casting the returned spell is already on the stack. It still resolves.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Flashback spells are exiled",
+          "explanation": "A spell cast with flashback is exiled when it would leave the stack. Returned by the Gambit it is gone: good against theirs, bad for yours.",
+          "rules": [
+            "702.34a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A copy just vanishes",
+          "explanation": "A copy of a spell that is returned to a hand ceases to exist.",
+          "rules": [
+            "704.5e"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Jolly Gerbils",
+            "score": 82,
+            "reason": "Whenever you give a gift, you draw a card: the promised Gambit replaces itself.",
+            "rules": [
+              "702.174c"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Squire's Lightblade",
+            "score": 76,
+            "reason": "A {W} spell with flash. Cast it in their upkeep and return it with the gift: they cast nothing all turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Queen of Dale",
+            "score": 74,
+            "reason": "They cast a noncreature spell: you recruit. Then the Gambit sends that spell back to their hand.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Moment of Glory",
+            "score": 70,
+            "reason": "A {W} sorcery to cast and return before your attack. The lock costs three mana and you keep the card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 70,
+            "reason": "A flash creature to cast in their turn as the Gambit's target, if they cast nothing themselves.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Belladonna Took",
+            "title": "The Treasure is theirs",
+            "reason": "The gift goes to an opponent. It is no token of yours, so Belladonna counts nothing.",
+            "rules": [
+              "702.174h"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-dain-lord-of-the-iron-hills": {
+      "name": "Dáin, Lord of the Iron Hills",
+      "oracleHash": "d6c73039",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 2/2 with vigilance for two. With an enduring story each creature that attacks you costs its controller {1}. A tax that slows them down, not an engine: nothing in your deck grows with it.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "interaction"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Lunatic Pandora, or Bofur."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Dáin."
+          },
+          {
+            "step": "Turn 3",
+            "play": "A third artifact, legend or Saga: Thrór's Map, Gold Pan, Roads Go Ever, Ever On. The tax is on from now."
+          },
+          {
+            "step": "Their turns",
+            "play": "Each attacker costs them {1}, paid as they declare the attack. A wide board stays home or taps out."
+          },
+          {
+            "step": "Your turns",
+            "play": "Dáin has vigilance: he attacks and still blocks."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Dáin is one of the three. Two more artifacts, legends or Sagas and you have the story for good."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "A cost to attack: {1} for each creature that attacks you, paid as attackers are declared. Your planeswalkers are not covered."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "story_needs_three",
+            "severity": 2,
+            "note": "Without the story Dáin is a 2/2 with vigilance. He needs two more artifacts, legends or Sagas beside him, once."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Paid as they declare",
+          "explanation": "The {1}s are a cost of attacking. They are paid in the declare attackers step, with mana abilities only. It is no trigger, and nobody can respond.",
+          "rules": [
+            "508.1h",
+            "508.1i",
+            "508.1j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "You, not your planeswalkers",
+          "explanation": "Only attacks on you are taxed. A creature that attacks your planeswalker or battle pays nothing.",
+          "rules": [
+            "508.1h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Forced attackers stay home",
+          "explanation": "A creature that must attack does not have to pay. If you are the only one it could attack, it stays back.",
+          "rules": [
+            "508.1d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens that enter attacking",
+          "explanation": "A creature put into play attacking was never declared, so it pays no {1}. Mobilize goes around the tax.",
+          "rules": [
+            "508.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The tax needs Dáin",
+          "explanation": "The story lasts for the rest of the game, but the tax is Dáin's own ability. If he dies it ends. A new Dáin has it at once.",
+          "rules": [
+            "702.195a",
+            "702.195b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Storied is no trigger",
+          "explanation": "It is a standing check. The moment you control a Storied card and three artifacts, legends or Sagas, you have the story. Nobody can respond.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One permanent counts once",
+          "explanation": "A legendary artifact is one of the three, not two. Tokens do count: a Treasure, a Map, an Axe.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Each combat again",
+          "explanation": "In an extra combat phase they pay again for every attacker.",
+          "rules": [
+            "500.8",
+            "508.1h"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lunatic Pandora",
+            "score": 82,
+            "reason": "A legendary artifact for {1}. With Dáin you need only one more.",
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Gold Pan",
+            "score": 80,
+            "reason": "An Equipment and a Treasure: with Dáin that is three at once, on turn 3.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 78,
+            "reason": "A legend for {W}, and Concerted Care saves Dáin from removal for {1}{W}.",
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Thrór's Map",
+            "score": 78,
+            "reason": "A legendary artifact that finds a land: the third piece, and a loot each turn later.",
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 76,
+            "reason": "{1}, {T}, discard a second Dáin: draw two cards. An artifact for the story as well.",
+            "direction": "fixes_me",
+            "flaw": "legendary_duplicate_friction"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Roads Go Ever, Ever On",
+            "score": 74,
+            "reason": "A Saga counts, and this one stays four turns. It also puts two Plains into your hand.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fíli the Pathfinder",
+            "score": 78,
+            "reason": "Dáin is a Dwarf card and a legend: a token from Fíli and a third of the story. Then both bonuses are on.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kíli the Resourceful",
+            "score": 74,
+            "reason": "Two Storied legends for two mana each. One artifact more and the story is yours on turn 3.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Settle the Wreckage",
+            "title": "The tax keeps them home",
+            "reason": "Settle the Wreckage wants a big attack. Dáin makes them attack with fewer creatures, so it exiles less."
+          }
+        ]
+      }
+    },
+    "HOB-the-eagles-are-coming": {
+      "name": "The Eagles Are Coming!",
+      "oracleHash": "d296f63b",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Two mana at instant speed: a creature you own returns to your hand, and a 4/4 flying Bird comes at the next upkeep. Kicked for six, every creature you choose becomes a Bird, tokens too.",
+        "archetypeLanes": [
+          {
+            "laneId": "self_bounce",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "flash_ambush",
+            "seat": "interaction"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Hop to It, or Dalkovan Packbeasts."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Hold {1}{W}. If they aim removal at your creature, return it: it is safe, and a 4/4 flier comes at the next upkeep."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Kicked, in your own turn after combat: return three tokens. Three 4/4 fliers arrive in their upkeep."
+          },
+          {
+            "step": "Turn 7",
+            "play": "The Birds were yours when your turn began: attack for 12 in the air."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Kicker {2}{W}{W} turns one target into any number. You decide as you cast it."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Only creatures you own, whoever controls them. A returned token is gone, but it counts for a Bird."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A token still counts",
+          "explanation": "A token returned to your hand ceases to exist there. It was returned all the same, so it brings its Bird.",
+          "rules": [
+            "111.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Birds in your upkeep can't attack",
+          "explanation": "A creature must be yours since your turn began. Cast it in your own turn: the Birds come in their upkeep and attack in your next turn.",
+          "rules": [
+            "302.6",
+            "603.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The next upkeep, whoever's",
+          "explanation": "The Birds come at the very next upkeep. Cast during an upkeep, that is the following player's.",
+          "rules": [
+            "603.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Tokens that would leave anyway",
+          "explanation": "Mobilize Warriors are sacrificed at the end step. After combat, return them kicked: each becomes a 4/4 flier that stays.",
+          "rules": [
+            "702.181a",
+            "702.33d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A creature you own",
+          "explanation": "It asks who owns the creature, not who controls it. A creature an opponent took from you comes back to your hand.",
+          "rules": [
+            "108.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One target gone, no Bird",
+          "explanation": "Unkicked, it has one target. If that creature leaves in response, the spell does nothing and no Bird comes.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Counters and Auras are lost",
+          "explanation": "The creature returns as a card. Its counters are gone, its Auras go to the graveyard, and its Equipment stays in play unattached.",
+          "rules": [
+            "122.2",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Save the team from a sweeper",
+          "explanation": "Kicked in response to a destroy-all: your creatures wait in your hand, and a 4/4 flier for each comes at the next upkeep.",
+          "rules": [
+            "702.33a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "tokens",
+            "src": 2,
+            "window": "upkeep_delayed",
+            "repeat": "one_shot",
+            "n": 1,
+            "power": 4,
+            "toughness": 4,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Bird",
+              "Soldier"
+            ],
+            "kw": [
+              "flying"
+            ],
+            "perEach": "creature returned to your hand this way"
+          },
+          {
+            "kind": "pick_up",
+            "src": 2,
+            "window": "instant_any",
+            "repeat": "one_shot",
+            "speed": "instant",
+            "what": {
+              "types": [
+                "creature"
+              ]
+            }
+          }
+        ],
+        "wants": [
+          {
+            "kind": "enters_value",
+            "src": 2,
+            "weight": 2,
+            "effect": "its enters bonus again, and a 4/4 Bird"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 84,
+            "reason": "Its three Warriors leave at the end step anyway. Return them after combat, kicked: three 4/4 fliers.",
+            "rules": [
+              "702.181a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 82,
+            "reason": "Three Rabbits now, three 4/4 fliers later, for the kicked cost.",
+            "rules": [
+              "111.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Belladonna Took",
+            "score": 80,
+            "reason": "Three Birds in one upkeep are three tokens: 1 life, a card, and a counter on each creature.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fíli the Pathfinder",
+            "score": 80,
+            "reason": "Return Fíli in response to removal. Cast again he brings another Dwarf token, and the Bird is extra.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 80,
+            "reason": "Four 1/1 Dogs become four 4/4 fliers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspiring Overseer",
+            "score": 76,
+            "reason": "Return it for a Bird, then cast it again: 1 life and a card once more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 74,
+            "reason": "Return the 2/2 for a Bird. Cast again with flash, it brings a second Soldier.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Esgaroth Garrison",
+            "score": 72,
+            "reason": "Return it for a Bird and cast it again: recruit a second time.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Moment of Glory",
+            "title": "Counters don't come back",
+            "reason": "A returned creature loses its +1/+1 counters. Return tokens and plain bodies, not the creature you built up.",
+            "rules": [
+              "122.2"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-esgaroth-garrison": {
+      "name": "Esgaroth Garrison",
+      "oracleHash": "1fb52cca",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 0/5 for five whose power is the number of your creatures. As it enters you recruit: draw, discard, and a 1/1 Soldier if the card was no land. In a wide deck a 6/5 with a Soldier beside it.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "remove": true
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "finisher"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 and 3",
+            "play": "Bodies: Resolute Reinforcements, Hop to It."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Lake-town Toymaker, or Dalkovan Packbeasts."
+          },
+          {
+            "step": "Turn 5",
+            "play": "The Garrison in your first main phase. Recruit: draw, then discard a spare nonland card for a Soldier. It counts itself and the Soldier."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Key to the Side-Door: {2}, {T}, and nobody blocks it."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It counts itself, tokens and creature cards alike, all the time. Alone it is a 1/5."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Recruit as it enters: one card deeper, and a 1/1 Human Soldier if you discard a nonland card. The Soldier is one more power for the Garrison."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "One move, no gap",
+          "explanation": "Recruit is a draw, a discard and maybe a token in one step. Nobody can act in between. Any response comes before the draw.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A land makes no Soldier",
+          "explanation": "Discard a land and no token comes. The draw and the discard still count for your other cards.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "With an empty hand",
+          "explanation": "You draw first, so there is always a card to discard. If it is a nonland card, the Soldier comes anyway.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It counts itself, in every zone",
+          "explanation": "Its power comes from a characteristic-defining ability, which works everywhere. In your hand or graveyard its power is your creature count as well.",
+          "rules": [
+            "604.3",
+            "208.2a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The number is never locked",
+          "explanation": "Its power is counted all the time. If a block or a sweeper kills two of your creatures before damage, it deals two less.",
+          "rules": [
+            "613.4a",
+            "510.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second card of the turn",
+          "explanation": "Recruit is a real draw. In your first main phase it is your second card: Lake-town Toymaker triggers in the same turn.",
+          "rules": [
+            "121.1",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The discard is a discard",
+          "explanation": "The card goes to your graveyard: a creature for chapter II of The Mountain-king's Return, or Moment of Glory for its flashback.",
+          "rules": [
+            "701.9a",
+            "702.34a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_outlet",
+            "src": 2,
+            "window": "etb_immediate",
+            "repeat": "one_shot",
+            "mana": 0,
+            "n": 1,
+            "when": "~ enters",
+            "draws": 1,
+            "once": true
+          },
+          {
+            "kind": "tokens",
+            "src": 2,
+            "window": "etb_immediate",
+            "repeat": "one_shot",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "power": 1,
+            "toughness": 1,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Human",
+              "Soldier"
+            ]
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 2,
+            "repeat": "one_shot",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "what": "tokens",
+            "types": [
+              "creature"
+            ]
+          }
+        ],
+        "wants": [
+          {
+            "kind": "discard_fodder",
+            "src": 2,
+            "window": "etb_immediate",
+            "repeat": "one_shot",
+            "weight": 1,
+            "n": 1,
+            "effect": "a card and a 1/1 Soldier",
+            "loot": true
+          },
+          {
+            "kind": "creature_bodies",
+            "src": 1,
+            "weight": 2,
+            "effect": "its power",
+            "counts": true
+          }
+        ],
+        "acts": {
+          "graveyard": 1,
+          "descend": 1,
+          "second_draw": 1,
+          "anyone_discards": 1,
+          "discard": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 80,
+            "reason": "Three Rabbits for three mana: the Garrison enters as a 4/5 or better.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Toymaker",
+            "score": 80,
+            "reason": "Recruit in your first main phase is your second card. At combat the Toymaker gives another creature +3/+0 and first strike.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 78,
+            "reason": "Two bodies for two mana, with flash.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 76,
+            "reason": "Four Dogs from one card: four power for the Garrison.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 74,
+            "reason": "Three Warriors join each attack. While they are there the Garrison has 3 more power.",
+            "rules": [
+              "702.181a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Moment of Glory",
+            "score": 74,
+            "reason": "Discard it to recruit: a Soldier now. Later its flashback puts a counter on every creature you control.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Belladonna Took",
+            "score": 72,
+            "reason": "The Soldier is a token for her, and every token she rewards is power for the Garrison.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tinker's Tote",
+            "score": 72,
+            "reason": "Two Gnome tokens from a common. Artifact creatures count like any other.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 84,
+            "reason": "{2}, {T}: the Garrison can't be blocked this turn. One mana to cast.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dragoon's Lance",
+            "score": 70,
+            "reason": "Flying in your turn for a creature with 5 toughness.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Crusader of Odric",
+            "score": 72,
+            "reason": "The same count on a three-mana body. Every token feeds both.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Mountain-king's Return",
+            "title": "Too big to come back",
+            "reason": "Chapter II returns mana value 3 or less. The Garrison costs five: discard a cheaper creature to its recruit instead.",
+            "rules": [
+              "202.3"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-fili-the-pathfinder": {
+      "name": "Fíli the Pathfinder",
+      "oracleHash": "b0834680",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "A 2/2 for four that brings a 2/2 Dwarf, and one more for each Dwarf card after it. With an enduring story your whole team has +1/+1. He is one of the three himself.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Bofur, Reliable Guardian: a legend and a Dwarf for {W}."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Kíli the Resourceful: the second legend, and he has Storied."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Iron Hills Blacksmith. Bofur, Kíli and the Axe token are three: the story begins. Kíli draws."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Fíli. The story is already yours, so he and his Dwarf token stand as 3/3s."
+          },
+          {
+            "step": "Later",
+            "play": "Each Dwarf card brings a 2/2 that the story makes a 3/3. Stockpiling Celebrant returns Fíli to your hand to cast him again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Storied counts Fíli as well: a legend is one of the three. Two more artifacts, legends or Sagas, and the story is yours."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A standing +1/+1 for all your creatures, tokens too. It needs the story and Fíli in play."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "His own arrival counts. After that only Dwarf cards do: a Dwarf token brings no second token."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "story_needs_three",
+            "severity": 2,
+            "note": "The +1/+1 waits for the story: Fíli and two more artifacts, legends or Sagas. Cheap ones are Bofur, Lunatic Pandora, and Gold Pan with its Treasure."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Storied is no trigger",
+          "explanation": "It is a standing check. The moment you control a Storied card and three artifacts, legends or Sagas, you have the story. Nobody can respond.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The story stays",
+          "explanation": "An enduring story lasts for the rest of the game. A Fíli cast later has his +1/+1 from the first moment.",
+          "rules": [
+            "702.195a",
+            "702.195b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One permanent counts once",
+          "explanation": "A legendary artifact is one of the three, not two. Tokens do count: a Treasure, a Map, an Axe.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No Storied card, no story",
+          "explanation": "Three artifacts alone give nothing. A card with Storied has to be in play at the same moment.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A second Fíli pays twice",
+          "explanation": "Cast a second Fíli. Both copies see a Dwarf enter: two Dwarf tokens. Then the legend rule takes one Fíli, and the tokens stay.",
+          "rules": [
+            "603.6a",
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The spare copy counts for the story",
+          "explanation": "For a moment you control two legendary Fílis. With one more artifact or legend that is three, before the legend rule looks.",
+          "rules": [
+            "702.195a",
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Dwarf tokens bring nothing",
+          "explanation": "Only a nontoken Dwarf makes a token. The Dwarf from Dwarven Shortsword and Fíli's own tokens trigger nothing.",
+          "rules": [
+            "111.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Changelings are Dwarves",
+          "explanation": "A changeling has every creature type. Three Tree Mascot and Flock Impostor each bring a Dwarf token.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The bonus is there at once",
+          "explanation": "When you get the story, the +1/+1 applies before the game looks for triggers.",
+          "rules": [
+            "702.195c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 82,
+            "reason": "A legend and a Dwarf for {W}: one of the three, and cast after Fíli he brings a 2/2 Dwarf. Concerted Care saves Fíli for {1}{W}.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 82,
+            "reason": "A Dwarf card with an Axe token: one 2/2 from Fíli, and the Axe is an artifact for the story.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stockpiling Celebrant",
+            "score": 80,
+            "reason": "A Dwarf card: one token. Its arrival may return Fíli to your hand: cast him again for one more.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dáin, Lord of the Iron Hills",
+            "score": 76,
+            "reason": "A legendary Dwarf for two: a token, one of the three, and with the story each attacker costs them {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ori, Keeper of Songs",
+            "score": 72,
+            "reason": "A common legendary Dwarf: a token and one of the three. With the story and Fíli a 5/4 with vigilance.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 72,
+            "reason": "A changeling for {2} is a Dwarf card: Fíli makes a token. It is an artifact too, one of the three.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Castle Guard",
+            "score": 68,
+            "reason": "A common Dwarf for two: a 2/2 token on arrival, and a Hero token when it dies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Gold Pan",
+            "score": 80,
+            "reason": "Two of the three in one card: the Equipment and its Treasure token.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lunatic Pandora",
+            "score": 80,
+            "reason": "A legendary artifact for {1}: one of the three on turn 1.",
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 76,
+            "reason": "{1}, {T}, discard your second Fíli: draw two cards. An artifact for the story as well.",
+            "direction": "fixes_me",
+            "flaw": "legendary_duplicate_friction"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Thrór's Map",
+            "score": 74,
+            "reason": "A legendary artifact that finds a basic land: one of the three, and a loot each turn later.",
+            "direction": "fixes_me",
+            "flaw": "story_needs_three"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Flock Impostor",
+            "score": 80,
+            "reason": "A changeling with flash: a Dwarf token at instant speed. Its arrival can return Fíli to your hand in response to removal.",
+            "rules": [
+              "702.73a",
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kíli the Resourceful",
+            "score": 80,
+            "reason": "Each Dwarf card brings a token from Fíli and a card from Kíli, once a turn. Two legends toward the story.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Dwarven Shortsword",
+            "title": "Its Dwarf is a token",
+            "reason": "Fíli asks for a nontoken Dwarf. The Shortsword's Dwarf brings no second token. The Equipment is still an artifact for the story.",
+            "rules": [
+              "111.1"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-gleaming-splendor": {
+      "name": "Gleaming Splendor",
+      "oracleHash": "8152e296",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A two-mana enchantment. {2}{W}: two players each draw a card. When an opponent draws their second card in a turn, you get a Treasure. In their turn one use is a card and a Treasure for you.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "flash_ambush",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Gleaming Splendor."
+          },
+          {
+            "step": "Their turns",
+            "play": "After their draw step, {2}{W}: you and they each draw. It is their second card: a Treasure for you."
+          },
+          {
+            "step": "Your turn",
+            "play": "The Treasure pays a third of the next use. In your first main phase that use is your own second card."
+          },
+          {
+            "step": "Later",
+            "play": "Two uses in one of their turns are two cards for you, but one Treasure."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Once in each turn for each opponent, at their second card. Splendor only has to be in play when that card is drawn."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Two different players, and one of them may be you. At any time you have priority."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "gives_opponent_value",
+            "severity": 2,
+            "note": "Each use gives an opponent a card as well. You are ahead by the Treasure only."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Their draw step is card one",
+          "explanation": "In their turn they draw in the draw step. One use of {2}{W} is their second card: a Treasure, every turn.",
+          "rules": [
+            "504.1",
+            "121.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One Treasure a turn",
+          "explanation": "It triggers at the second card only. A third and a fourth card in the same turn give nothing more.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two different players",
+          "explanation": "The two targets must be two players. In a two-player game that is always you and your opponent.",
+          "rules": [
+            "115.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They draw too",
+          "explanation": "Every use hands them a card. Use it at their end step, when they can do the least with it."
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Not needed for the first card",
+          "explanation": "Splendor may arrive after their first draw. It only has to be in play when the second card is drawn.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put into hand is no draw",
+          "explanation": "A card that an opponent puts into their hand without the word draw is not counted.",
+          "rules": [
+            "121.5"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Your second card, too",
+          "explanation": "In your first main phase one use is your own second card: Lake-town Toymaker is on. Use it twice and the Treasure comes as well.",
+          "rules": [
+            "121.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Treasure pays at once",
+          "explanation": "A Treasure's ability is a mana ability. The one you get in their turn helps pay the next {2}{W}.",
+          "rules": [
+            "111.10a",
+            "605.1a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Prophesied End",
+            "score": 80,
+            "reason": "Destroy their creature in their turn, outside combat: its controller draws, the second card of the turn. A Treasure.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scrawling Crawler",
+            "score": 80,
+            "reason": "Each player draws in your upkeep, and they lose 1 life for each card. One use of {2}{W} is then their second card of your turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Toymaker",
+            "score": 78,
+            "reason": "{2}{W} in your first main phase is your second card: +3/+0 and first strike at combat.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Belladonna Took",
+            "score": 74,
+            "reason": "The Treasure is a token in their turn: 1 life, and with a second token a card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dáin, Lord of the Iron Hills",
+            "score": 72,
+            "reason": "Each Treasure is an artifact for his story. His tax then takes the mana they need for the cards you gave them.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Friendly Teddy",
+            "score": 72,
+            "reason": "When it dies each player draws a card. In their turn that is their second.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Test of Conviction",
+            "score": 70,
+            "reason": "They draw one card and you draw two. With one use of {2}{W} in the same turn, a Treasure.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Collector's Vault",
+            "title": "Your cards don't count",
+            "reason": "Splendor counts cards that an opponent draws. Your own loots make no Treasure."
+          }
+        ]
+      }
+    },
+    "HOB-iron-hills-blacksmith": {
+      "name": "Iron Hills Blacksmith",
+      "oracleHash": "6d8005ff",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/1 with double strike for two that brings an Axe: an Equipment token with +1/+0 and equip {2}. Every point of power counts twice. A Dwarf card and an artifact for Fíli, Kíli and the story.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "The Blacksmith and its Axe."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Equip the Axe for {2}: a 2/1 with double strike, 4 damage. One mana is left."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Lake-town Toymaker, or a second Equipment."
+          },
+          {
+            "step": "Later",
+            "play": "Each +1 power is 2 damage. The Axe stays when the Blacksmith dies: equip it to the next creature."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It deals damage twice, in the first-strike step and the regular one. Any power bonus counts twice."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The Axe is an artifact token and an Equipment. It enters unattached and costs {2} to equip."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Every bonus counts twice",
+          "explanation": "Double strike deals damage in both damage steps. +3/+0 from Lake-town Toymaker is 6 more damage.",
+          "rules": [
+            "702.4b",
+            "510.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Axe arrives loose",
+          "explanation": "A token Equipment is created unattached. The first equip costs {2}, or {0} with Kíli and an enduring story.",
+          "rules": [
+            "301.5e",
+            "702.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "One arrival, two pieces",
+          "explanation": "A Dwarf card and an artifact token: Fíli makes a 2/2, Kíli draws, and the Axe is one of the three for the story.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Kíli draws once",
+          "explanation": "The Dwarf and the Axe both trigger Kíli, but his ability works only once each turn. One card, not two.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hone counters fit the Axe",
+          "explanation": "A hone counter can go on any Equipment, the Axe token too. Each one is +1/+0 for its wearer, so 2 damage here.",
+          "rules": [
+            "122.1j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "First strike adds nothing",
+          "explanation": "Double strike already hits in the first-strike step. The first strike from Squire's Lightblade or the Toymaker is no extra damage.",
+          "rules": [
+            "510.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Back from the graveyard",
+          "explanation": "Its mana value is 2. Chapter II of The Mountain-king's Return puts it into play again, with a new Axe.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Axe outlives it",
+          "explanation": "When the Blacksmith dies, the Axe just becomes unattached and stays. Equip it to your next creature.",
+          "rules": [
+            "704.5n"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "An Unexpected Party // At the Door",
+            "score": 76,
+            "reason": "Name Dwarf: +2/+2 is 4 more damage, and the Blacksmith survives a block.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vow to Erebor",
+            "score": 76,
+            "reason": "Untap, +2/+2, and it attaches the Axe at instant speed. After blockers that is 8 damage from a 1/1.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Moment of Glory",
+            "score": 72,
+            "reason": "{W}: a +1/+1 counter, 2 more damage every turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dwarven Mattock",
+            "score": 82,
+            "reason": "It attaches itself to a Dwarf as it enters: a 3/3 double striker with ward {1} for two mana.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 80,
+            "reason": "{2}, {T}: it can't be blocked. Both hits land.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Paladin's Arms",
+            "score": 76,
+            "reason": "+2/+1 and ward {1}: each hit is 3, so 6 a turn, and their removal costs {1} more.",
+            "direction": "fixes_me",
+            "flaw": "low_base_power"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dragoon's Lance",
+            "score": 74,
+            "reason": "Flying in your turn and +1/+0: 4 damage in the air.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Well-Worn Spatula",
+            "score": 70,
+            "reason": "+1/+1 and equip {1}: toughness 2, and 2 more damage a turn.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Lake-town Toymaker",
+            "score": 84,
+            "reason": "+3/+0 on a double striker is 6 more damage. With the Axe: a 5/1 that hits twice, 10 damage.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sting, Bilbo's Sword",
+            "score": 80,
+            "reason": "A hone counter for each of their creatures. On a double striker each counter is 2 damage.",
+            "rules": [
+              "122.1j"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kíli the Resourceful",
+            "score": 80,
+            "reason": "The Blacksmith and the Axe draw for Kíli, and with the story the Axe costs {0} to equip.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fíli the Pathfinder",
+            "score": 78,
+            "reason": "A Dwarf card for two: a 2/2 token from Fíli. The Axe is an artifact for his story.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Rover Blades",
+            "title": "Double strike only once",
+            "reason": "The Blacksmith has double strike already. A second one adds nothing: give the Blades to another creature.",
+            "rules": [
+              "702.4b"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-kili-the-resourceful": {
+      "name": "Kíli the Resourceful",
+      "oracleHash": "e366e4c8",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/2 for two that draws when another Dwarf or Equipment enters, once each turn, tokens too. With an enduring story your first equip each turn costs {0}, whatever its price.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Bofur, Reliable Guardian, or Lunatic Pandora: the first of the three."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Kíli."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Gold Pan: Kíli draws. Kíli, the Pan and its Treasure are three, so the story begins. Equip it for {0}."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Paladin's Arms: draw again. It arrives on its own Hero token."
+          },
+          {
+            "step": "Turn 5 on",
+            "play": "Each turn, move your costliest Equipment for {0}: equip {4} for nothing. One Dwarf or Equipment a turn keeps the cards coming."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Kíli is one of the three himself. An Equipment and the token it brings, or any two artifacts, finish the story."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Another way to pay for the first equip ability you activate in a turn. The {0} replaces the whole equip cost."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Tokens count: a Dwarf token or an Axe token draws too. One card in each turn, yours and theirs."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "story_needs_three",
+            "severity": 1,
+            "note": "The free equip waits for the story: Kíli and two more artifacts, legends or Sagas. Any Equipment is one, and a token it brings can be another."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Storied is no trigger",
+          "explanation": "It is a standing check. The moment you control a Storied card and three artifacts, legends or Sagas, you have the story. Nobody can respond.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The story stays, the discount doesn't",
+          "explanation": "The story is yours for the rest of the game. The {0} equip is Kíli's own ability: when he leaves, you pay again.",
+          "rules": [
+            "702.195a",
+            "702.195b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "{0} replaces the whole cost",
+          "explanation": "You pay {0} in place of the complete equip cost. An equip cost that includes life, like {2} and 2 life, costs nothing at all.",
+          "rules": [
+            "702.6a",
+            "602.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only the first equip",
+          "explanation": "It is the first equip ability you activate in the turn, free or paid. Equip the costly one first. If you equipped before the story came, that was it.",
+          "rules": [
+            "702.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Still a sorcery",
+          "explanation": "Free is not fast. Equip works only in your main phase with an empty stack.",
+          "rules": [
+            "702.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens draw too",
+          "explanation": "Kíli does not say nontoken. Fíli's Dwarf token, a changeling token or the Axe from Iron Hills Blacksmith each draw.",
+          "rules": [
+            "111.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One card a turn",
+          "explanation": "Two Dwarves at once still draw one card. But each turn is new: The Black Arrow has flash and draws in their turn as well.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "An Equipment and its token",
+          "explanation": "Gold Pan brings a Treasure. With Kíli that is three for the story on turn 3.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hone counters move with the blade",
+          "explanation": "Each hone counter on an Equipment is +1/+0 for the creature that wears it. Move Sting for {0} and the bonus moves along.",
+          "rules": [
+            "122.1j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Rover Blades: wear it or crew it",
+          "explanation": "Crewed, it is a creature, and a creature can't equip: it falls off. Keep it an Equipment and move it for {0}.",
+          "rules": [
+            "301.5c"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "cost_reducer",
+            "src": 2,
+            "n": 4,
+            "filter": {
+              "sub": [
+                "Equipment"
+              ]
+            },
+            "gate": {
+              "on": "event",
+              "act": "storied",
+              "when": "you have an enduring story"
+            },
+            "what": "the first equip ability each turn",
+            "abilities": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 84,
+            "reason": "An Equipment and a Treasure: a card from Kíli, and with him three for the story on turn 3.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 82,
+            "reason": "A Dwarf and an Axe token: a card, and two pieces of the story with Kíli. A double striker for the free equip.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stalactite Dagger",
+            "score": 78,
+            "reason": "An Equipment with a changeling token, and the token is a Dwarf. Kíli draws. Its wearer becomes a Dwarf for Vow to Erebor.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 76,
+            "reason": "A legendary Dwarf for {W}: one of the three. Cast after Kíli, he draws a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Shortsword",
+            "score": 74,
+            "reason": "An Equipment and a Dwarf token in one card: Kíli draws, and the Equipment is an artifact for the story.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 74,
+            "reason": "{1}, {T}, discard a second Kíli: draw two cards. An artifact for the story as well.",
+            "direction": "fixes_me",
+            "flaw": "legendary_duplicate_friction"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Paladin's Arms",
+            "score": 84,
+            "reason": "Equip {4} for {0}. It arrives on its own Hero token and draws for Kíli. Next turn it moves to your best creature for nothing.",
+            "rules": [
+              "702.6a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rover Blades",
+            "score": 82,
+            "reason": "Double strike with equip {4}: Kíli pays {0}. On a creature with power 2 that is 4 damage a turn.",
+            "rules": [
+              "702.4b",
+              "702.6a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sting, Bilbo's Sword",
+            "score": 80,
+            "reason": "Flash: a card in their turn. One hone counter for each of their creatures, +1/+0 each, and equip {3} for {0}.",
+            "rules": [
+              "122.1j"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Dwarven Mattock",
+            "score": 78,
+            "reason": "It attaches itself to a Dwarf as it enters and draws for Kíli. Moving it later costs {0} instead of {3}.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Vow to Erebor",
+            "score": 76,
+            "reason": "On a Dwarf it attaches an Equipment at instant speed. That is no equip ability, so your free equip is still there.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Dragoon's Lance",
+            "score": 74,
+            "reason": "Equip {4} for {0}: the wearer flies in your turn.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fíli the Pathfinder",
+            "score": 80,
+            "reason": "Every Dwarf card brings a token from Fíli, and a Dwarf that enters draws for Kíli. Two legends toward the story.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Danitha, Sword of Hope",
+            "score": 74,
+            "reason": "An Equipment spell draws for her when you cast it and for Kíli when it enters: two cards. She is a legend for the story.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Weapons Vendor",
+            "title": "Its attach is no equip",
+            "reason": "The Vendor attaches for {1} with its own ability. Kíli's {0} covers equip abilities only, so you still pay.",
+            "rules": [
+              "702.6a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-lake-town-toymaker": {
+      "name": "Lake-town Toymaker",
+      "oracleHash": "8019582a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/4 for four. At the beginning of your combat, if you have drawn two cards this turn, another creature gets +3/+0 and first strike. The draw step is one card: one more each turn turns it on.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A draw for every turn: Thrór's Map, or Kíli with Dwarves to follow."
+          },
+          {
+            "step": "Turn 3",
+            "play": "A creature worth the bonus: Iron Hills Blacksmith with its Axe."
+          },
+          {
+            "step": "Turn 4",
+            "play": "The Toymaker."
+          },
+          {
+            "step": "Turn 5 on",
+            "play": "First main phase: {2}, {T} on the Map, or recruit. That is card two. At combat, +3/+0 on the Blacksmith: 10 damage."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It looks twice: as combat begins and as it resolves. Draw the second card before combat. It needs another creature as its target."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "needs_a_second_draw",
+            "severity": 2,
+            "note": "It does nothing without a second card in your own turn, before combat. Build in one for each turn: Thrór's Map, Collector's Vault, Kíli, recruit."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "The draw step is card one",
+          "explanation": "Your draw step gives the first card. Any one draw before combat is the second. On the play, your first turn has no draw step.",
+          "rules": [
+            "504.1",
+            "121.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late in combat",
+          "explanation": "It checks as combat begins. A card drawn during combat, from Adventurer's Airship or a trick, comes too late.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Recruit and loots count",
+          "explanation": "Recruit, Thrór's Map and Collector's Vault say draw. Each is a real draw, whatever you discard after.",
+          "rules": [
+            "701.70a",
+            "121.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put into your hand is no draw",
+          "explanation": "Roads Go Ever, Ever On puts Plains into your hand, and Thrór's Map finds a land. Neither says draw.",
+          "rules": [
+            "121.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Another creature",
+          "explanation": "It can't target itself. With no other creature the ability is removed from the stack and does nothing.",
+          "rules": [
+            "603.3d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Double strike doubles it",
+          "explanation": "+3/+0 on a double striker is 6 damage. The first strike is wasted there, but nothing is lost.",
+          "rules": [
+            "702.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two cards from one ability",
+          "explanation": "Cards are drawn one at a time. The two cards from Key to the Side-Door are a first and a second, even in your upkeep.",
+          "rules": [
+            "121.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Thrór's Map",
+            "score": 84,
+            "reason": "{2}, {T}: draw, then discard, every turn in your first main phase. A legendary artifact as well.",
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Collector's Vault",
+            "score": 82,
+            "reason": "{2}, {T}: draw, discard, and a Treasure. The Treasure pays half of the next use.",
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Scrawling Crawler",
+            "score": 82,
+            "reason": "Each player draws in your upkeep. With your draw step that is two cards every turn, for no mana.",
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Kíli the Resourceful",
+            "score": 80,
+            "reason": "Play a Dwarf or an Equipment before combat: Kíli draws, and that is card two.",
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 76,
+            "reason": "Two cards for a spare legend. Or {2}, {T}: the creature with +3/+0 can't be blocked.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Novice Inspector",
+            "score": 74,
+            "reason": "Its Clue is a second card for {2}, in the turn you choose.",
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Danitha, Sword of Hope",
+            "score": 72,
+            "reason": "Her card for an Equipment spell, or for a spell that targets your creature, is card two.",
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Esgaroth Garrison",
+            "score": 72,
+            "reason": "Recruit as it enters: card two, in your first main phase.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "The Mountain-king's Return",
+            "score": 72,
+            "reason": "Chapter I recruits as the Saga enters: card two this turn.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Inspiring Overseer",
+            "score": 70,
+            "reason": "Card two as it enters, and from the next turn a flier for the +3/+0.",
+            "direction": "fixes_me",
+            "flaw": "needs_a_second_draw"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Iron Hills Blacksmith",
+            "score": 86,
+            "reason": "+3/+0 on double strike is 6 damage. With its Axe: a 5/1 that hits twice.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Adventurer's Airship",
+            "title": "It loots too late",
+            "reason": "It draws when it attacks. By then the Toymaker has looked, at the beginning of combat.",
+            "rules": [
+              "603.4"
+            ]
+          },
+          {
+            "name": "The Queen of Dale",
+            "title": "She draws in their turn",
+            "reason": "Her recruit comes when an opponent casts a spell, mostly in their turn. The Toymaker counts your turn only.",
+            "rules": [
+              "603.4"
+            ]
+          },
+          {
+            "name": "Stormbeacon Blade",
+            "title": "It draws as you attack",
+            "reason": "Its card comes when the equipped creature attacks. The beginning of combat is already over.",
+            "rules": [
+              "603.4"
+            ]
+          },
+          {
+            "name": "Rent Is Due",
+            "title": "It draws at your end step",
+            "reason": "That card comes after combat. It is no second card when the Toymaker looks.",
+            "rules": [
+              "603.4"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-the-mountain-kings-return": {
+      "name": "The Mountain-king's Return",
+      "oracleHash": "e5f08264",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A three-mana Saga. I: recruit, so you discard the very creature that II puts into play, mana value 3 or less. III: a +1/+1 counter. Stockpiling Celebrant picks the Saga up to start again.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Iron Hills Blacksmith, or keep a three-drop in hand."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Saga. Chapter I: draw, then discard Stockpiling Celebrant. A Soldier comes."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Chapter II returns the Celebrant. Its arrival returns the Saga to your hand, and you scry 2. Cast the Saga again and recruit."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Chapter II again, for the creature you discarded on turn 4."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Chapter I happens as the Saga enters. Discard a creature card with mana value 3 or less: a Soldier now, and chapter II has its target."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The target is chosen when chapter II triggers, in your next first main phase. The creature enters, so its enters abilities happen again."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Up to one target creature, yours or not. After this chapter the Saga is sacrificed."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "It feeds itself",
+          "explanation": "Recruit discards, chapter II returns. Discard a three-drop in chapter I: a Soldier now, and the creature in play next turn.",
+          "rules": [
+            "701.70a",
+            "715.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Chapter I at once",
+          "explanation": "A Saga enters with a lore counter, so chapter I triggers as it arrives. The next counter comes in your first main phase.",
+          "rules": [
+            "715.3a",
+            "715.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana value 3 or less",
+          "explanation": "X counts as 0 in the graveyard. Esgaroth Garrison and Fíli are too big. Kíli, Belladonna Took and Iron Hills Blacksmith fit.",
+          "rules": [
+            "202.3e"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "An empty graveyard, an empty chapter",
+          "explanation": "Chapter II needs its target when it triggers. If chapter I discarded a land or a spell, nothing returns.",
+          "rules": [
+            "603.3d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Pick it up after chapter II",
+          "explanation": "Stockpiling Celebrant returns the Saga to your hand as it enters. Cast it again: chapter I once more, and a new chapter II next turn.",
+          "rules": [
+            "400.7",
+            "715.3a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Saga is one of the three",
+          "explanation": "While it is in play the Saga counts toward an enduring story, like an artifact or a legend.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It leaves after chapter III",
+          "explanation": "The Saga is sacrificed once chapter III has left the stack. Until then it is an enchantment in play, for three of your turns.",
+          "rules": [
+            "715.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Returned, not cast",
+          "explanation": "The creature is put into play. Abilities that ask whether you cast it do nothing. Enters abilities work.",
+          "rules": [
+            "601.2",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One move, no gap",
+          "explanation": "Recruit is a draw, a discard and maybe a token in one step. Nobody can act in between. Any response comes before the draw.",
+          "rules": [
+            "701.70a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_outlet",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "mana": 0,
+            "n": 1,
+            "when": "chapter I",
+            "draws": 1,
+            "once": true
+          },
+          {
+            "kind": "tokens",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "power": 1,
+            "toughness": 1,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Human",
+              "Soldier"
+            ]
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 1,
+            "repeat": "one_shot",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "what": "tokens",
+            "types": [
+              "creature"
+            ]
+          }
+        ],
+        "wants": [
+          {
+            "kind": "discard_fodder",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "one_shot",
+            "weight": 1,
+            "n": 1,
+            "effect": "a creature for chapter II",
+            "loot": true
+          }
+        ],
+        "acts": {
+          "graveyard": 1,
+          "descend": 1,
+          "second_draw": 1,
+          "anyone_discards": 1,
+          "discard": 1
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 82,
+            "reason": "Discard it or lose it, and chapter II brings it back with a second Axe.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspiring Overseer",
+            "score": 78,
+            "reason": "Returned by chapter II: a 2/1 flier, 1 life and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kíli the Resourceful",
+            "score": 78,
+            "reason": "Mana value 2: he returns in chapter II. The Saga is one of the three for his story.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Belladonna Took",
+            "score": 76,
+            "reason": "She returns in chapter II, and the Soldier from chapter I is a token for her.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fíli the Pathfinder",
+            "score": 76,
+            "reason": "Chapter II returns a Dwarf card with mana value 3 or less. It enters, so Fíli makes a 2/2.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Toymaker",
+            "score": 74,
+            "reason": "Chapter I recruits in your first main phase: your second card, so the Toymaker's bonus is on that turn.",
+            "rules": [
+              "603.4"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 74,
+            "reason": "Back in chapter II with a second Soldier token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Thrór's Map",
+            "score": 74,
+            "reason": "{2}, {T}: draw, then discard. It puts the right creature into your graveyard before chapter II.",
+            "direction": "fixes_me",
+            "flaw": "requires_stocked_graveyard"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Collector's Vault",
+            "score": 70,
+            "reason": "A loot each turn with a Treasure on top: the creature for chapter II is in the graveyard in time.",
+            "direction": "fixes_me",
+            "flaw": "requires_stocked_graveyard"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Stockpiling Celebrant",
+            "score": 88,
+            "reason": "Mana value 3. Chapter II returns it, and its arrival picks the Saga up: cast it again for a new chapter I. You scry 2 as well.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sunpearl Kirin",
+            "score": 78,
+            "reason": "A flier with mana value 2. Returned by chapter II, it picks the Saga up: cast it again.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Esgaroth Garrison",
+            "title": "Mana value 5",
+            "reason": "Chapter II returns mana value 3 or less. Discard a cheaper creature in chapter I and cast the Garrison yourself.",
+            "rules": [
+              "202.3"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-the-queen-of-dale": {
+      "name": "The Queen of Dale",
+      "oracleHash": "cdc00434",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 2/1 for two. When an opponent casts their first noncreature spell in a turn, you recruit: a card deeper, and a 1/1 Soldier for a nonland discard. They decide how often. Not an engine.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "The Queen, before they cast their removal or their card draw."
+          },
+          {
+            "step": "Their turn",
+            "play": "Their first noncreature spell: you recruit before it resolves. Discard a spare nonland card for a Soldier."
+          },
+          {
+            "step": "Your turn",
+            "play": "If they answer you with an instant, you recruit again: each turn counts anew."
+          },
+          {
+            "step": "Against creatures",
+            "play": "A deck of creatures never triggers her. Then she is a 2/1 and a legend for the story."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It triggers when they cast the spell, so you recruit first. Once in each turn for each opponent, and only for a noncreature spell."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "they_hold_the_key",
+            "severity": 2,
+            "note": "She triggers only when an opponent casts a noncreature spell. No card of yours makes that happen."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "You recruit first",
+          "explanation": "A cast trigger resolves before the spell. If that spell kills the Queen, you have already drawn, discarded and made the Soldier.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Their first, even before she came",
+          "explanation": "If an opponent has already cast a noncreature spell this turn when the Queen enters, their next one is not the first. No recruit.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Each turn, each opponent",
+          "explanation": "Their turn and yours count apart. An instant in your turn is their first of that turn: you recruit again.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Copies are not cast",
+          "explanation": "A copy of a spell is put on the stack, not cast. Only a spell they cast counts.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Countered spells count",
+          "explanation": "The spell only has to be cast. If you counter it, or Bilbo's Gambit returns it, you have recruited anyway.",
+          "rules": [
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One move, no gap",
+          "explanation": "Recruit is a draw, a discard and maybe a token in one step. Nobody can act in between. Any response comes before the draw.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A land makes no Soldier",
+          "explanation": "Discard a land and no token comes. The draw and the discard still count for your other cards.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A legend for the story",
+          "explanation": "She is legendary: one of the three for an enduring story.",
+          "rules": [
+            "702.195a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_outlet",
+            "src": 1,
+            "window": "instant_any",
+            "repeat": "once_per_turn",
+            "mana": 0,
+            "n": 1,
+            "gate": {
+              "on": "cast",
+              "notTypes": [
+                "creature"
+              ],
+              "theirs": true,
+              "when": "an opponent casts their first noncreature spell each turn"
+            },
+            "when": "an opponent casts their first noncreature spell each turn",
+            "draws": 1
+          },
+          {
+            "kind": "tokens",
+            "src": 1,
+            "window": "instant_any",
+            "repeat": "once_per_turn",
+            "n": 1,
+            "gate": {
+              "on": "cast",
+              "notTypes": [
+                "creature"
+              ],
+              "theirs": true,
+              "when": "an opponent casts their first noncreature spell each turn"
+            },
+            "power": 1,
+            "toughness": 1,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Human",
+              "Soldier"
+            ]
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 1,
+            "repeat": "once_per_turn",
+            "n": 1,
+            "gate": {
+              "on": "cast",
+              "notTypes": [
+                "creature"
+              ],
+              "theirs": true,
+              "when": "an opponent casts their first noncreature spell each turn"
+            },
+            "what": "tokens",
+            "types": [
+              "creature"
+            ]
+          }
+        ],
+        "wants": [
+          {
+            "kind": "discard_fodder",
+            "src": 1,
+            "window": "instant_any",
+            "repeat": "once_per_turn",
+            "weight": 1,
+            "n": 1,
+            "effect": "a card and a 1/1 Soldier",
+            "loot": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Moment of Glory",
+            "score": 76,
+            "reason": "Discard it to her recruit for a Soldier. Later its flashback puts a counter on every creature you control.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Monument to Endurance",
+            "score": 76,
+            "reason": "Each recruit is a discard: a card, a Treasure, or 3 life from each opponent. One of each in a turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Belladonna Took",
+            "score": 74,
+            "reason": "Each Soldier is a token in their turn, when her count is fresh.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Mountain-king's Return",
+            "score": 74,
+            "reason": "Her recruit discards a creature card in their turn. Chapter II returns it in yours.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo's Gambit",
+            "score": 72,
+            "reason": "They cast a noncreature spell: you recruit. Then the Gambit sends that spell back to their hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 74,
+            "reason": "{1}, {T}, discard a second Queen: draw two cards.",
+            "direction": "fixes_me",
+            "flaw": "legendary_duplicate_friction"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 72,
+            "reason": "Concerted Care: hexproof and indestructible for {1}{W} when they aim at her.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Dáin, Lord of the Iron Hills",
+            "score": 70,
+            "reason": "Two legends for two mana each. With one artifact Dáin has his story, and his tax leaves them less mana.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Lake-town Toymaker",
+            "title": "Mostly their turn",
+            "reason": "Her recruit comes when they cast a spell, mostly in their turn. The Toymaker looks only at cards drawn in your turn.",
+            "rules": [
+              "603.4"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-roads-go-ever-ever-on": {
+      "name": "Roads Go Ever, Ever On",
+      "oracleHash": "233fc83f",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A two-mana Saga: two basic Plains into exile, then into your hand over two turns, and 2 life. Chapter IV: in each attack that turn a creature gets +1/+1 for each Plains. Steady, not an engine.",
+        "archetypeLanes": [
+          {
+            "laneId": "self_bounce",
+            "remove": true
+          },
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "The Saga. Chapter I: two basic Plains into exile, and 2 life."
+          },
+          {
+            "step": "Turns 3 and 4",
+            "play": "One Plains into your hand each turn: your land drops are safe."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Chapter IV before combat. When you attack, one creature gets +1/+1 for each Plains you control: about +5/+5."
+          },
+          {
+            "step": "All along",
+            "play": "The Saga is one of the three for an enduring story, for four turns."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Only basic Plains. They wait in exile, tied to this Saga."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "One card each time, in chapters II and III. It finds only the Plains that this same Saga exiled."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Chapter IV sets up a trigger for the whole turn. Each time you attack, the Plains are counted as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Blink it and the Plains are lost",
+          "explanation": "Chapters II and III find only cards that this Saga exiled. Flickered or cast again it is a new object: the old Plains stay in exile.",
+          "rules": [
+            "607.2a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "If it dies early",
+          "explanation": "Destroyed before chapter III, the Saga leaves its Plains in exile for good.",
+          "rules": [
+            "607.2a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Pick it up after chapter III",
+          "explanation": "With both Plains in hand, Stockpiling Celebrant or Sunpearl Kirin returns the Saga. Cast it again: two more Plains and 2 life.",
+          "rules": [
+            "715.3a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Basic Plains only",
+          "explanation": "A nonbasic land with the type Plains can't be found. Count the basic Plains left in your library.",
+          "rules": [
+            "205.4c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Counted when it resolves",
+          "explanation": "Chapter IV counts your Plains each time its trigger resolves. Play your land before combat.",
+          "rules": [
+            "608.2h",
+            "603.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The trigger outlives the Saga",
+          "explanation": "After chapter IV the Saga is sacrificed. The attack trigger still works for the rest of the turn, in every combat.",
+          "rules": [
+            "715.4",
+            "603.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Saga for four turns",
+          "explanation": "It counts toward an enduring story the whole time, and it costs two mana.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put, not drawn",
+          "explanation": "The Plains are put into your hand. That is no draw: Lake-town Toymaker does not count it.",
+          "rules": [
+            "121.5"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Koth of the Homestead",
+            "score": 80,
+            "reason": "Each Plains you play from the Saga: 1 life and a +1/+1 counter on a creature.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 78,
+            "reason": "Chapter IV on a double striker: with five Plains, +5/+5 and 12 damage.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dáin, Lord of the Iron Hills",
+            "score": 76,
+            "reason": "The Saga is one of the three for four turns. With Dáin and one artifact the tax is on by turn 3.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kíli the Resourceful",
+            "score": 74,
+            "reason": "Kíli, the Saga and one Equipment are three: the free equip is on by turn 3.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gather the White Lotus",
+            "score": 72,
+            "reason": "A 1/1 Ally for each Plains you control. The Saga makes sure you play a Plains every turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspiring Overseer",
+            "score": 70,
+            "reason": "A common flier to carry the +1/+1 for each Plains.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Stockpiling Celebrant",
+            "score": 82,
+            "reason": "After chapter III it returns the Saga to your hand: cast it again for two more Plains.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sunpearl Kirin",
+            "score": 78,
+            "reason": "The same pick-up at instant speed, on a flier with flash.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Clay-Fired Bricks // Cosmium Kiln",
+            "title": "The same few Plains",
+            "reason": "Both search for basic Plains. With too few in the deck, chapter I finds one or none.",
+            "rules": [
+              "205.4c"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-an-unexpected-party": {
+      "name": "An Unexpected Party // At the Door",
+      "oracleHash": "ae873f07",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "At the Door: X 2/2 Dwarf tokens for {X}{2}{W}. Then cast the Party from exile for four: creatures of the type you choose get +2/+2. Two spells from one card, and the Dwarves are 4/4s.",
+        "archetypeLanes": [
+          {
+            "laneId": "tribal:Dwarf",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 and 3",
+            "play": "Kíli the Resourceful, Iron Hills Blacksmith."
+          },
+          {
+            "step": "Turn 5",
+            "play": "At the Door with X = 2: two Dwarf tokens. Kíli draws. The card waits in exile."
+          },
+          {
+            "step": "Turn 6",
+            "play": "An Unexpected Party from exile, type Dwarf: the tokens are 4/4s, Kíli a 3/4, the Blacksmith a 3/3 with double strike."
+          },
+          {
+            "step": "Late",
+            "play": "With eight lands: X = 5, and the Party a turn later."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A choice as it enters, not a trigger. Nobody can respond between the choice and the +2/+2."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Only the chosen type, and only your creatures. A changeling has every type."
+        },
+        {
+          "abIndex": 3,
+          "face": "back",
+          "strategicRole": "The Adventure, a sorcery. When it resolves the card is exiled, and you may cast the Party from there later."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two spells from one card",
+          "explanation": "Cast At the Door first. It resolves, goes to exile, and from there you cast An Unexpected Party at its normal time and cost.",
+          "rules": [
+            "716.3d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Countered, no Party",
+          "explanation": "If At the Door is countered, the card goes to your graveyard. Nothing is exiled and the Party can't be cast.",
+          "rules": [
+            "716.3d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No response to the choice",
+          "explanation": "You choose the type as it enters. The bonus applies at once.",
+          "rules": [
+            "614.1c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One type, for good",
+          "explanation": "The choice stays while the Party is in play. A second Party may name another type, or the same one for +4/+4.",
+          "rules": [
+            "614.1c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "X is 0 when it is free",
+          "explanation": "Cast without paying its cost, At the Door has X = 0 and makes nothing.",
+          "rules": [
+            "107.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Elsewhere it is an enchantment",
+          "explanation": "In your hand, library and graveyard the card is only An Unexpected Party: an enchantment with mana value 4.",
+          "rules": [
+            "716.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Humans work too",
+          "explanation": "Name Human and every Soldier from recruit is a 3/3. Name Dwarf for Fíli's tokens and At the Door.",
+          "rules": [
+            "205.3m"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The tokens skip Fíli",
+          "explanation": "Dwarf tokens are no Dwarf cards. Fíli makes nothing for them, and Kíli draws one card.",
+          "rules": [
+            "111.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 82,
+            "reason": "A Dwarf with double strike: +2/+2 from the Party is 4 more damage.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Belladonna Took",
+            "score": 78,
+            "reason": "At the Door with X = 3 is three tokens: 1 life, a card, and a counter on each creature.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kíli the Resourceful",
+            "score": 78,
+            "reason": "The Dwarf tokens from At the Door draw him a card, and the Party makes him a 3/4.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 74,
+            "reason": "A Dwarf with lifelink for {W}: a 3/3 under the Party.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stalactite Dagger",
+            "score": 74,
+            "reason": "Its token is a changeling, and its wearer becomes every type: both get +2/+2.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Shortsword",
+            "score": 72,
+            "reason": "A Dwarf token with +1/+2 from the sword: under the Party a 5/6.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Esgaroth Garrison",
+            "score": 70,
+            "reason": "Each Dwarf token is one more power for the Garrison.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 70,
+            "reason": "A changeling has every type: +2/+2 whatever you name. It adds a mana toward X.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fíli the Pathfinder",
+            "score": 80,
+            "reason": "His tokens are Dwarves too. With his +1/+1 and the Party they are 5/5s.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Patchwork Banner",
+            "score": 74,
+            "reason": "The same choice on a mana rock: +1/+1 more for the same type.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Dwarven Provisioner",
+            "score": 68,
+            "reason": "A common Dwarf that gives the team +1/+1 for {3}{W}.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hop to It",
+            "title": "Rabbits or Dwarves, not both",
+            "reason": "The Party names one type. Rabbit tokens get nothing while it says Dwarf.",
+            "rules": [
+              "614.1c"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
