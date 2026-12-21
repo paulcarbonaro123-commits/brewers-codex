@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.6a-signals-and-gates.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.6b-prose-sketchpad-and-hobbit-map.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -31,7 +31,7 @@ git push -u origin main
 
 ## Add hand-written sheets, set by set
 
-Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node curate_codex.js status TRK` shows which. With the commands below you can go through a color again, or start on another set. Reality Fracture comes next, and its collector numbers are in place. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
+Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node curate_codex.js status TRK` shows which. With the commands below you can go through a color again, or start on another set. Reality Fracture is done as well, with 124 of its 279 cards. The Hobbit comes next, and its collector numbers are in place: `node curate_codex.js status HOB` shows the map. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
 
 | Star Trek | Cards | Start with |
 | --- | --- | --- |

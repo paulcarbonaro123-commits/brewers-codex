@@ -22686,6 +22686,10 @@
           {
             "step": "With Warrior's Blades",
             "play": "Each counter makes the equip {1} cheaper."
+          },
+          {
+            "step": "With Mobilize",
+            "play": "Dalkovan Packbeasts attacks: three Warriors enter attacking, so three counters. On the Warriors they are 6 damage instead of 3. On a creature you cast before combat they stay."
           }
         ]
       },
@@ -22729,10 +22733,21 @@
           ]
         },
         {
-          "kind": "nonbo_trap",
-          "title": "Doomed tokens",
-          "explanation": "Mobilize tokens are sacrificed at the end step, and their counters go with them. Aim at a creature that stays.",
+          "kind": "hidden_mode",
+          "title": "Mobilize: damage now",
+          "explanation": "Mobilize makes its Warriors tapped and attacking, before blockers. Each one triggers Mabel. A counter on a Warrior is 1 more damage in that combat.",
           "rules": [
+            "702.181a",
+            "508.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Mobilize: counters that stay",
+          "explanation": "A creature you cast in your first main phase entered this turn too. Aim the Mobilize triggers at it and the counters stay. The Warriors are sacrificed at the end step, and counters on them go with them.",
+          "rules": [
+            "115.1",
+            "603.2c",
             "400.7"
           ]
         }
@@ -22741,11 +22756,34 @@
         "pin": [
           {
             "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 88,
+            "reason": "Mobilize 3: three Warriors enter attacking each combat, for no mana. Three counters turn their 3 damage into 6, or stay on a creature that entered before combat.",
+            "rules": [
+              "702.181a",
+              "508.4",
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
             "name": "Release the Dogs",
             "score": 84,
             "reason": "Four Dogs at once: four counters, all on one Dog if you like.",
             "rules": [
               "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shock Brigade",
+            "score": 82,
+            "reason": "Mobilize 1 on a two-mana creature: one counter each combat. On the Warrior it is 2 damage instead of 1, or it stays on a creature that entered before combat.",
+            "rules": [
+              "702.181a",
+              "508.4"
             ],
             "direction": "feeds_me"
           },
@@ -22796,14 +22834,6 @@
           }
         ],
         "avoid": [
-          {
-            "name": "Dalkovan Packbeasts",
-            "title": "Counters on doomed tokens",
-            "reason": "Its Warriors enter attacking and are sacrificed at the end step. Counters on them are lost unless another creature entered this turn.",
-            "rules": [
-              "400.7"
-            ]
-          },
           {
             "name": "Hardlight Containment",
             "title": "For artifacts only",
