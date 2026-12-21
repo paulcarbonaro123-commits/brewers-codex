@@ -3340,6 +3340,2880 @@
           }
         ]
       }
+    },
+    "HOB-bilbo-luckwearer": {
+      "name": "Bilbo, Luckwearer // Burglar's Plot",
+      "oracleHash": "8401ec09",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/1 for two that can't be blocked: a loot in every turn, which is your second card. Burglar's Plot, {4}{U}: exchange control of two permanents that share a type, for good. Then Bilbo from exile.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Bilbo, with Lakeshore Apothecary or Master's Councillors next to him."
+          },
+          {
+            "step": "Turn 3 on",
+            "play": "Attack. Nobody can block him: draw, then discard. It is your second card every turn."
+          },
+          {
+            "step": "Or turn 5",
+            "play": "Burglar's Plot first: give them a Treasure or a Soldier, take their best artifact or creature. The card goes to exile."
+          },
+          {
+            "step": "After",
+            "play": "Cast Bilbo from exile for {1}{U}, and start looting."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "No blocker at all. Only removal stops the damage."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A loot for each hit: draw first, then discard. In your turn it is your second card."
+        },
+        {
+          "abIndex": 3,
+          "face": "back",
+          "strategicRole": "The Adventure, a sorcery. The exchange has no end. The two permanents must share a card type, and both must still be legal targets when it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The second card, every turn",
+          "explanation": "His loot comes after your draw step. Lakeshore Apothecary, Master's Councillors and Mischievous Mystic trigger in every attack.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The exchange is for good",
+          "explanation": "Burglar's Plot has no duration. The two permanents change sides until something else changes control.",
+          "rules": [
+            "611.2a",
+            "701.12b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "All or nothing",
+          "explanation": "If one of the two targets is gone or illegal when the Plot resolves, nothing is exchanged.",
+          "rules": [
+            "701.12a",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A token for their best",
+          "explanation": "A Treasure is an artifact, so it trades for their artifact creature. A 1/1 Soldier trades for their best creature.",
+          "rules": [
+            "701.12b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Give away a spent Saga",
+          "explanation": "Trade a Saga on its last chapter for their best enchantment. They get what is left of it.",
+          "rules": [
+            "701.12b",
+            "715.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two spells from one card",
+          "explanation": "Cast Burglar's Plot first. It is exiled as it resolves, and you cast Bilbo from exile later.",
+          "rules": [
+            "716.3d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Countered, no Bilbo",
+          "explanation": "If the Plot is countered, the card goes to your graveyard and Bilbo is lost with it.",
+          "rules": [
+            "716.3d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "In the graveyard he is a creature card",
+          "explanation": "Outside the stack the card is only Bilbo, a creature card with mana value 2. Gleam of Death and Speak Secrets look for instant and sorcery cards and do not find him.",
+          "rules": [
+            "716.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Plot from the graveyard",
+          "explanation": "Bilbo, Thief in the Night may cast a sorcery spell from your graveyard. Only the Adventure half is checked, so he casts Burglar's Plot there, for {3}{U}.",
+          "rules": [
+            "601.3e",
+            "716.3a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Three Bilbos, three names",
+          "explanation": "Bilbo, Luckwearer, Bilbo, Thief in the Night and Bilbo Baggins, Burglar have different names. The legend rule lets all three stay.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Never blink what you took",
+          "explanation": "A permanent you took that is exiled and returned comes back under its owner's control.",
+          "rules": [
+            "110.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Lakeshore Apothecary",
+            "score": 84,
+            "reason": "A +1/+1 counter in every attack: Bilbo's loot is the second card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Master's Councillors",
+            "score": 84,
+            "reason": "Three cards milled in every attack: Bilbo's loot is the second card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Plunder the Trollshaws",
+            "score": 82,
+            "reason": "The card to discard: its flashback draws two cards later.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 80,
+            "reason": "A Faerie flier in every attack: Bilbo's loot is the second card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravenhill Flock",
+            "score": 76,
+            "reason": "A +1/+1 counter for each card Bilbo draws.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scrounging Skyray",
+            "score": 76,
+            "reason": "Each loot discards: a +1/+1 counter on a flier.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cryotheory Adept",
+            "score": 72,
+            "reason": "A card to discard: from the graveyard it still taps and stuns a creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Goldvein Pick",
+            "score": 78,
+            "reason": "+1/+1, and a Treasure for each hit. A Treasure is what Burglar's Plot trades for their artifact.",
+            "direction": "fixes_me",
+            "flaw": "low_base_power"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 74,
+            "reason": "Hexproof, so only a sweeper stops the loot.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Wizard's Staff",
+            "score": 80,
+            "reason": "Equip {3}: prowess, and each hit loots twice.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Great Gilded Boat",
+            "score": 76,
+            "reason": "Its Soldiers are creatures to trade away with Burglar's Plot, and the Boat recruits when Bilbo attacks.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Forecasting Fortune Teller",
+            "score": 74,
+            "reason": "Its Clue is an artifact: Burglar's Plot trades it for their best artifact.",
+            "rules": [
+              "701.12b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Old Fat Spider Can't See Me",
+            "score": 74,
+            "reason": "After chapter III, trade the Saga for their best enchantment.",
+            "rules": [
+              "701.12b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bilbo, Thief in the Night",
+            "score": 80,
+            "reason": "Luckwearer's loot fills the graveyard for him. He casts Burglar's Plot from there for {3}{U}, then Luckwearer from exile for {U}.",
+            "rules": [
+              "704.5j",
+              "601.3e"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Roll-Roll-Roll-Roll",
+            "title": "It gives the creature back",
+            "reason": "A creature you took with Burglar's Plot returns to its owner when the Saga exiles it.",
+            "rules": [
+              "110.2"
+            ]
+          },
+          {
+            "name": "Elvenking's Harper",
+            "title": "He can't be blocked already",
+            "reason": "Bilbo needs no help to connect. Spend the {4}{U} on another creature."
+          }
+        ]
+      }
+    },
+    "HOB-bilbo-thief-in-the-night": {
+      "name": "Bilbo, Thief in the Night",
+      "oracleHash": "26629a79",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 for two. Each attack lets you cast an artifact, instant or sorcery from your graveyard, and every spell cast from outside your hand costs {1} less. An artifact that costs {1} comes back free, every turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "spellslinger",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Fountainport Bell."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Bilbo."
+          },
+          {
+            "step": "Turn 3",
+            "play": "{1}, sacrifice the Bell: a card. Attack: cast the Bell again from your graveyard for nothing. Two mana are left."
+          },
+          {
+            "step": "Turn 4 on",
+            "play": "Each attack: an artifact back, or Plunder the Trollshaws from the graveyard for {U}, which draws two cards."
+          },
+          {
+            "step": "All along",
+            "play": "Adventure cards work from the graveyard too: the Adventure half in the attack, then the creature from exile, each for {1} less."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "For every spell you cast from a graveyard, from exile or from your library: flashback, an Adventure creature, his own attack trigger. It lowers generic mana only."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "You cast the spell as the trigger resolves, in the declare attackers step, and you pay for it. An artifact returns to play and can be cast again later. An instant or sorcery is exiled after."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Cast in the attack, at any speed",
+          "explanation": "You cast the spell while the trigger resolves. A sorcery or an artifact works there, before blockers are declared.",
+          "rules": [
+            "608.2g"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Artifacts come back again and again",
+          "explanation": "Only instants and sorceries are exiled. An artifact that sacrifices itself can be cast from the graveyard in every attack.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One mana less, generic only",
+          "explanation": "The discount lowers generic mana. {U} stays {U}, and a spell that costs {1} is free.",
+          "rules": [
+            "601.2f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Flashback, Adventures and more",
+          "explanation": "Every spell cast from outside your hand is cheaper: flashback, harmonize, an Adventure creature from exile.",
+          "rules": [
+            "702.34a",
+            "716.3d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Adventures from the graveyard",
+          "explanation": "Only the Adventure half is checked when you cast it. Bilbo casts Speak Secrets, Take a Glance or Gone Fishing from your graveyard, in the attack.",
+          "rules": [
+            "601.3e",
+            "716.3a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Then the creature from exile",
+          "explanation": "Two rules exile an Adventure cast this way as it resolves. Apply the Adventure's own, and you may cast the creature from exile, for {1} less again.",
+          "rules": [
+            "716.3d",
+            "616.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Cheaper than its flashback",
+          "explanation": "Cast through Bilbo, a flashback card costs its mana cost less {1}, not its flashback cost. Plunder the Trollshaws is {U} that way.",
+          "rules": [
+            "702.34a",
+            "118.9a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled either way",
+          "explanation": "An instant or sorcery cast through Bilbo is exiled when it would go to your graveyard, also when it is countered.",
+          "rules": [
+            "701.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Nothing to counter",
+          "explanation": "A spell that needs a target can't be cast without one. In your own attack a counterspell has no spell to aim at.",
+          "rules": [
+            "601.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Three Bilbos, three names",
+          "explanation": "Bilbo, Thief in the Night, Bilbo, Luckwearer and Bilbo Baggins, Burglar have different names. The legend rule lets all three stay.",
+          "rules": [
+            "704.5j"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Cryogen Relic",
+            "score": 84,
+            "reason": "A card when it enters and one when it leaves. From the graveyard it costs {U}. Sacrifice it for {1}{U} and cast it again next attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Orazca Puzzle-Door",
+            "score": 84,
+            "reason": "It costs {U}, and a colored cost is not lowered: {U} in each attack. Then {1}: look at two cards and keep one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Plunder the Trollshaws",
+            "score": 84,
+            "reason": "From the graveyard through Bilbo it costs {U} and draws two cards.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fountainport Bell",
+            "score": 80,
+            "reason": "It costs {1}, so it is free from the graveyard. {1}, sacrifice: a card. Every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Most Decrepit Old Bird // Speak Secrets",
+            "score": 80,
+            "reason": "Discard it. Speak Secrets from the graveyard for {U}: mill four and take an instant or sorcery. Then the Bird from exile.",
+            "rules": [
+              "601.3e",
+              "716.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Glamdring, Foe-hammer // Gleam of Death",
+            "score": 78,
+            "reason": "Gleam of Death mills six and returns the instants and sorceries. Then Glamdring from exile for {1}: on Bilbo your instants cost {2} less.",
+            "rules": [
+              "716.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo Baggins, Burglar // Take a Glance",
+            "score": 74,
+            "reason": "Take a Glance from the graveyard for {U}: scry 2. Then Bilbo Baggins from exile for {1}{U}: a card.",
+            "rules": [
+              "601.3e",
+              "716.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Candy Trail",
+            "score": 74,
+            "reason": "Free from the graveyard: scry 2 in each attack, then 3 life and a card for {2}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Retrieve the Esper",
+            "score": 74,
+            "reason": "Cast from the graveyard for {2}{U} in the attack: a 5/5 Robot before blockers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Mariners // Gone Fishing",
+            "score": 72,
+            "reason": "Gone Fishing from the graveyard for {2}{U}. Then the 6/5 with ward {2} from exile for {3}{U}{U}.",
+            "rules": [
+              "601.3e",
+              "716.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Think Twice",
+            "score": 72,
+            "reason": "A card for {U} from the graveyard through Bilbo. With its own flashback it costs {1}{U}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Bilbo, Luckwearer // Burglar's Plot",
+            "score": 78,
+            "reason": "Each hit is a loot: discard the artifact or spell that Bilbo casts next turn. From exile Luckwearer costs {U}.",
+            "direction": "fixes_me",
+            "flaw": "requires_stocked_graveyard"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 76,
+            "reason": "Haste: he attacks the turn he comes. +1/+0 and ward {1} as well.",
+            "direction": "fixes_me",
+            "flaw": "attack_trigger_waits_a_turn"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 74,
+            "reason": "Hexproof and haste for the 2/2 that has to attack.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Thrór's Map",
+            "score": 72,
+            "reason": "{2}, {T}: draw, then discard. It puts the right card into your graveyard.",
+            "direction": "fixes_me",
+            "flaw": "requires_stocked_graveyard"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fateful Discovery",
+            "score": 76,
+            "reason": "Every artifact he casts again enters again: a card in each attack.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Uncover the Moon-Letters",
+            "score": 74,
+            "reason": "It counts mana spent, and its two discards put the next spell where Bilbo finds it.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Sound the Trumpets",
+            "title": "No spell to counter",
+            "reason": "Bilbo casts in your own attack. With no spell on the stack a counterspell can't be cast at all.",
+            "rules": [
+              "601.2c"
+            ]
+          },
+          {
+            "name": "Roll-Roll-Roll-Roll",
+            "title": "A Saga is none of the three",
+            "reason": "He casts artifacts, instants and sorceries. An enchantment stays in the graveyard."
+          }
+        ]
+      }
+    },
+    "HOB-elrond-moon-reader": {
+      "name": "Elrond, Moon-Reader",
+      "oracleHash": "55bb7cf9",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/3 for three. Once each turn, when you activate an ability of a creature, you draw a card: a mana creature is enough. For seven mana he exiles two of your permanents until the end step.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Guidelight Optimizer, or Hydro-Channeler: a creature that taps for mana."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Elrond."
+          },
+          {
+            "step": "Turn 4 on",
+            "play": "Tap the mana creature in your turn: a card. In their turn use an instant-speed ability, like Spectral Sailor's: a second card."
+          },
+          {
+            "step": "Turn 7",
+            "play": "{5}{U}{U} in response to a sweeper: two permanents leave and return at the end step. The activation itself draws."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Any activated ability of a creature on the battlefield counts, mana abilities too. One card in each turn, theirs as well."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "His own ability is an ability of a creature, so it draws a card. The two permanents return as new objects at the beginning of the next end step."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Mana abilities count",
+          "explanation": "Tapping a creature for mana is activating an ability of a creature. Elrond draws, and the mana comes at once.",
+          "rules": [
+            "605.1a",
+            "605.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A card in each turn",
+          "explanation": "It triggers once each turn, not once each round. An instant-speed ability in their turn draws a second card.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only creatures on the battlefield",
+          "explanation": "A creature card in your graveyard or hand is no creature. Renew, cycling and exile-from-graveyard abilities draw nothing.",
+          "rules": [
+            "109.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Crew and equip belong to the artifact",
+          "explanation": "Crew is an ability of the Vehicle, equip of the Equipment. They count only if that artifact is a creature already.",
+          "rules": [
+            "702.122a",
+            "702.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "His own ability draws",
+          "explanation": "{5}{U}{U} is an activated ability of a creature. It draws as well, if Elrond has not drawn this turn.",
+          "rules": [
+            "602.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Safe from a sweeper",
+          "explanation": "Exile your two best permanents in response. They return at the beginning of the next end step, untapped.",
+          "rules": [
+            "603.7b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens, counters and Auras are lost",
+          "explanation": "An exiled token never returns. A card returns as a new object: no counters, no Auras, no Equipment, and a Saga starts at chapter I.",
+          "rules": [
+            "111.7",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "In an end step, they stay away a turn",
+          "explanation": "Used during an end step, the next end step is the following turn's. Your permanents skip that whole turn.",
+          "rules": [
+            "603.7b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Stolen permanents go home",
+          "explanation": "They return under their owner's control. A permanent you took with Burglar's Plot or cast with Thranduil's Decree goes back to its owner.",
+          "rules": [
+            "110.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Spectral Sailor",
+            "score": 84,
+            "reason": "Flash, and {3}{U}: draw a card at instant speed. Used in their turn it is two cards, its own and Elrond's.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Guidelight Optimizer",
+            "score": 82,
+            "reason": "{T} for {U}: Elrond's card in every turn of yours, at no cost.",
+            "rules": [
+              "605.1a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hydro-Channeler",
+            "score": 80,
+            "reason": "A mana creature for two: tap it for an instant or sorcery, and Elrond draws.",
+            "rules": [
+              "605.1a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pit Automaton",
+            "score": 78,
+            "reason": "{T} for {C}{C} for abilities only: it pays two of Elrond's seven, and tapping it draws.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Strix Lookout",
+            "score": 78,
+            "reason": "{1}{U}, {T}: a loot, and Elrond's card on top.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Elvenking's Harper",
+            "score": 76,
+            "reason": "An Elf with {4}{U}: a creature can't be blocked, and Elrond draws.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Forensic Researcher",
+            "score": 76,
+            "reason": "{T}: untap another permanent. Elrond draws, and a land untaps toward his seven mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 72,
+            "reason": "{1}: a mana, once each turn. A changeling, so an Elf as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 74,
+            "reason": "{1}, {T}, discard a second Elrond: draw two cards.",
+            "direction": "fixes_me",
+            "flaw": "legendary_duplicate_friction"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 72,
+            "reason": "Hexproof for a mythic that every removal spell is aimed at.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Cryogen Relic",
+            "score": 78,
+            "reason": "Exiled and returned by Elrond: a card when it leaves and a card when it comes back.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bilbo Baggins, Burglar // Take a Glance",
+            "score": 76,
+            "reason": "Exiled and returned by Elrond he draws a card again.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Long Lake Nuisance",
+            "score": 74,
+            "reason": "Returned by Elrond it recruits again.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ravenhill Flock",
+            "score": 76,
+            "reason": "A +1/+1 counter for each card Elrond draws, in your turn and in theirs.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Master's Councillors",
+            "score": 74,
+            "reason": "Elrond's card in your turn is your second: three cards milled each turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Great Gilded Boat",
+            "title": "Crew is the Boat's ability",
+            "reason": "Crew belongs to the Vehicle, which is no creature until it is crewed. Elrond does not draw.",
+            "rules": [
+              "702.122a"
+            ]
+          },
+          {
+            "name": "Cryotheory Adept",
+            "title": "Not from the graveyard",
+            "reason": "Its stun ability works from the graveyard. A card there is no creature, so Elrond draws nothing.",
+            "rules": [
+              "109.2"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-elven-raft-steerer": {
+      "name": "Elven Raft-Steerer",
+      "oracleHash": "0fbc3b3e",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 for three. Each land that enters under your control taps one of their creatures or untaps one of yours. A fetch land held for their turn taps their attacker before it can attack.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "The Steerer, with a land still to play if you can."
+          },
+          {
+            "step": "Your turns",
+            "play": "Land before combat: tap their best blocker. Or land after combat: untap your attacker, so it can block."
+          },
+          {
+            "step": "Their turn",
+            "play": "Keep Escape Tunnel or Hobbit Hole untapped. At their beginning of combat, sacrifice it: the basic land enters, and their best attacker is tapped."
+          },
+          {
+            "step": "Later",
+            "play": "PuPu UFO puts lands from your hand into play at instant speed. Untap the UFO with the trigger and do it again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "You choose the mode and the target as the trigger goes on the stack. It triggers for every land, played or put into play."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "In your turn before blockers it removes a blocker. In their turn, before attackers are declared, it stops an attack."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "It untaps an attacker, or a creature with a {T} ability for a second use."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Landfall in their turn",
+          "explanation": "A land that fetches a basic does so at instant speed. In their beginning of combat step the new land taps their attacker before it is declared.",
+          "rules": [
+            "508.1a",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late once it attacks",
+          "explanation": "A creature that is already attacking stays in combat when it is tapped, and it deals its damage.",
+          "rules": [
+            "506.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tapped creatures can't block",
+          "explanation": "In your turn play the land before combat: their best blocker is tapped and can't block.",
+          "rules": [
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Put into play counts",
+          "explanation": "Landfall asks for a land that enters. A land put into play by an effect triggers it, on top of your land drop.",
+          "rules": [
+            "701.18a",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Mode and target on the stack",
+          "explanation": "You choose as the trigger is put on the stack. If the target is gone when it resolves, nothing happens.",
+          "rules": [
+            "603.3c",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Untap for a second use",
+          "explanation": "Untap a creature with a {T} ability: Arni loots twice, a mana creature taps twice.",
+          "rules": [
+            "701.26b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "PuPu UFO chains",
+          "explanation": "{T}: put a land from your hand into play. The Steerer untaps the UFO: again, for every land in your hand, at instant speed.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They untap in their untap step",
+          "explanation": "A creature you tap in your own end step is untapped before it matters. Tap blockers before your combat and attackers in their turn.",
+          "rules": [
+            "502.3"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 86,
+            "reason": "It fetches a basic land at instant speed: two landfalls from one land drop, the second in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hobbit Hole",
+            "score": 84,
+            "reason": "The same fetch on a Hobbit common: play it, hold it, and tap their attacker in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Demolition Field",
+            "score": 78,
+            "reason": "It destroys their nonbasic land and finds you a basic, at instant speed.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Promising Vein",
+            "score": 78,
+            "reason": "A land that taps for mana and later fetches a basic for {1}: a second landfall when you need it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Roll-Roll-Roll-Roll",
+            "score": 74,
+            "reason": "An exiled land returns at your end step: landfall, to untap your attacker.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scampering Surveyor",
+            "score": 74,
+            "reason": "A basic land put into play as it enters: an extra landfall.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "H.E.R.B.I.E. Scout Unit",
+            "score": 72,
+            "reason": "A card, and a land from your hand into play: an extra landfall.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "PuPu UFO",
+            "score": 84,
+            "reason": "{T}: a land from your hand into play, at instant speed. Untap the UFO with the trigger and repeat.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Arni, Humble Scribe",
+            "score": 78,
+            "reason": "{T}: a loot. Untap him with each land for a second loot.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mirkwood Meditator",
+            "score": 74,
+            "reason": "The same landfall makes this Elf a 4/2 for the turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Elrond, Moon-Reader",
+            "score": 72,
+            "reason": "Untap a creature with a {T} ability and use it again: Elrond's card.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Thrór's Map",
+            "title": "A land in hand is no landfall",
+            "reason": "The Map puts a basic land into your hand. Nothing triggers until you play it as your land for the turn.",
+            "rules": [
+              "701.18a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-fateful-discovery": {
+      "name": "Fateful Discovery",
+      "oracleHash": "0b52de2e",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A five-mana enchantment: whenever an artifact you control enters, you draw a card. Tokens count: every Treasure, Clue, Map and Thopter is a card. No limit in a turn, and it is not optional.",
+        "turnPlan": [
+          {
+            "step": "Turns 2 to 4",
+            "play": "Artifacts that work alone: Cryogen Relic, Collector's Vault, Thrór's Map."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Fateful Discovery."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Collector's Vault: {2}, {T} is a loot and a Treasure, and the Treasure draws. Then Forecasting Fortune Teller: its Clue draws."
+          },
+          {
+            "step": "Later",
+            "play": "Each Clue you crack has been two cards. Watch your library: the draws are not optional."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Any artifact that enters under your control: cast, a token, or returned from exile or the graveyard. One card for each."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens count",
+          "explanation": "A Treasure, a Clue, a Map, a Food or a Thopter token is an artifact that enters. Each one draws.",
+          "rules": [
+            "111.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Each artifact is its own trigger",
+          "explanation": "Two artifacts that enter together draw two cards.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not optional",
+          "explanation": "It says draw, not may draw. With a small library a pile of Treasures can make you lose.",
+          "rules": [
+            "104.3c",
+            "704.5b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Becoming an artifact is not entering",
+          "explanation": "A permanent that turns into an artifact later draws nothing. It has to enter as one.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Leave and return",
+          "explanation": "An artifact exiled by Elrond returns as a new object: it enters again and draws.",
+          "rules": [
+            "400.7",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It has to be there first",
+          "explanation": "Discovery sees only artifacts that enter after it. Play it before your token makers.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "In their turn too",
+          "explanation": "A Treasure made in their turn, or an artifact with flash, draws at once.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Every card is a draw",
+          "explanation": "Each card counts for Ravenhill Flock, and the second one in a turn for Master's Councillors and Lakeshore Apothecary.",
+          "rules": [
+            "121.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Collector's Vault",
+            "score": 86,
+            "reason": "{2}, {T}: a loot and a Treasure, and the Treasure draws. Two cards and a mana every turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Forecasting Fortune Teller",
+            "score": 80,
+            "reason": "A body and a Clue: a card now, and a card when you crack it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cryogen Relic",
+            "score": 78,
+            "reason": "Three cards from one artifact: one from Discovery, one as it enters, one when it leaves.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deduce",
+            "score": 78,
+            "reason": "An instant: a card, a Clue, and the Clue draws.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 78,
+            "reason": "Two artifacts from one card: the Equipment and its Treasure. Two cards for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spyglass Siren",
+            "score": 78,
+            "reason": "A flier for {U} with a Map token: one card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thopter Fabricator",
+            "score": 78,
+            "reason": "Your second card makes a Thopter, and the Thopter draws a third.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Careening Mine Cart",
+            "score": 76,
+            "reason": "A Treasure in every attack: a card in every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nimble Thopterist",
+            "score": 74,
+            "reason": "Its Thopter is an artifact creature token: a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Long-Bodied Grey Dog",
+            "score": 72,
+            "reason": "Flash and a tapped Treasure: a card in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bilbo, Thief in the Night",
+            "score": 80,
+            "reason": "He casts a cheap artifact from your graveyard in each attack. It enters again: a card.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Elrond, Moon-Reader",
+            "score": 76,
+            "reason": "He exiles two artifacts and returns them at the end step: two cards, and his own.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ravenhill Flock",
+            "score": 78,
+            "reason": "Each card from Discovery is a +1/+1 counter on a flier.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Master's Councillors",
+            "score": 72,
+            "reason": "The second artifact in a turn is the second card: three cards milled.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "An Offer You Can't Refuse",
+            "title": "The Treasures are theirs",
+            "reason": "Its two Treasure tokens go to the controller of the countered spell. Against their spell it draws nothing for you.",
+            "rules": [
+              "111.2"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-great-gilded-boat": {
+      "name": "Great Gilded Boat",
+      "oracleHash": "e9f0e9f7",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 4/4 Vehicle for three. Whenever you attack, with anything, you recruit: draw, discard, and a 1/1 Soldier for a nonland card. A loot in every turn you attack, and the Soldiers crew the Boat.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Bilbo, Luckwearer, or Lakeshore Apothecary."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Boat."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack with one creature: recruit. Discard Plunder the Trollshaws for a Soldier. It is your second card: the Apothecary grows."
+          },
+          {
+            "step": "Turn 6 on",
+            "play": "Two Soldiers crew the Boat: a 4/4 joins the attack, and you recruit again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It triggers when you declare attackers, whoever attacks. The Boat itself may stay at home, uncrewed."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any creatures with total power 2, also ones that came this turn. Two Soldiers from recruit do it."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Any attack will do",
+          "explanation": "\"Whenever you attack\" asks for one or more attackers of yours. The Boat does not have to attack or be crewed.",
+          "rules": [
+            "508.3d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The Soldier comes too late to attack",
+          "explanation": "Recruit happens after attackers are declared. The new Soldier can't join this attack, but it can crew the Boat as a blocker later.",
+          "rules": [
+            "508.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "New creatures can crew",
+          "explanation": "Crew taps creatures without the {T} symbol. A Soldier made this turn may crew at once.",
+          "rules": [
+            "702.122a",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Once in each combat",
+          "explanation": "An extra combat phase is another attack: another recruit.",
+          "rules": [
+            "500.8"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One move, no gap",
+          "explanation": "Recruit is a draw, a discard and maybe a token in one step. Nobody can act in between. Any response comes before the draw.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A land makes no Soldier",
+          "explanation": "Discard a land and no token comes. The draw and the discard still count for your other cards.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "With an empty hand",
+          "explanation": "You draw first, so there is always a card to discard. If it is a nonland card, the Soldier comes anyway.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second card after the draw step",
+          "explanation": "In your turn the recruit is your second card. Lakeshore Apothecary, Master's Councillors and Mischievous Mystic trigger in combat.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An artifact for other cards",
+          "explanation": "The Boat is an artifact that enters: a card from Fateful Discovery. From the graveyard Bilbo, Thief in the Night casts it again.",
+          "rules": [
+            "603.6a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_outlet",
+            "src": 1,
+            "window": "combat",
+            "repeat": "repeatable",
+            "mana": 0,
+            "n": 1,
+            "when": "you attack",
+            "draws": 1
+          },
+          {
+            "kind": "tokens",
+            "src": 1,
+            "window": "combat",
+            "repeat": "repeatable",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "power": 1,
+            "toughness": 1,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Human",
+              "Soldier"
+            ]
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 1,
+            "repeat": "repeatable",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "what": "tokens",
+            "types": [
+              "creature"
+            ]
+          }
+        ],
+        "wants": [
+          {
+            "kind": "discard_fodder",
+            "src": 1,
+            "window": "combat",
+            "repeat": "repeatable",
+            "weight": 1,
+            "n": 1,
+            "effect": "a card and a 1/1 Soldier",
+            "loot": true
+          }
+        ],
+        "acts": {
+          "graveyard": 2,
+          "descend": 2,
+          "second_draw": 2,
+          "anyone_discards": 2,
+          "discard": 2
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo, Luckwearer // Burglar's Plot",
+            "score": 84,
+            "reason": "He can't be blocked: a safe attack every turn. His loot and the recruit are two more cards a turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Plunder the Trollshaws",
+            "score": 84,
+            "reason": "The card to discard: a Soldier now, and its flashback draws two cards later.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lakeshore Apothecary",
+            "score": 82,
+            "reason": "Recruit is your second card: a +1/+1 counter in every attack.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Master's Councillors",
+            "score": 82,
+            "reason": "Recruit is your second card: three cards milled in every attack.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 80,
+            "reason": "Recruit is your second card: a Faerie flier in every attack.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Monument to Endurance",
+            "score": 78,
+            "reason": "Each recruit discards: a card, a Treasure or 3 life from each opponent.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Otter-Penguin",
+            "score": 78,
+            "reason": "The recruit comes before blockers: the Penguin gets +1/+2 and can't be blocked this turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravenhill Flock",
+            "score": 78,
+            "reason": "A +1/+1 counter for the card, in every attack.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scrounging Skyray",
+            "score": 76,
+            "reason": "Each recruit discards: a +1/+1 counter on a flier.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spyglass Siren",
+            "score": 76,
+            "reason": "A 1/1 flier for {U} that attacks safely, with a Map token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cryotheory Adept",
+            "score": 74,
+            "reason": "Discard it for a Soldier. From the graveyard it still taps and stuns a creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Think Twice",
+            "score": 74,
+            "reason": "Discard it for a Soldier, then cast it from the graveyard for {2}{U}.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bilbo, Thief in the Night",
+            "score": 76,
+            "reason": "What recruit discards, he casts from the graveyard in his next attack. One attack feeds both.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Elrond, Moon-Reader",
+            "title": "Crew is no creature's ability",
+            "reason": "Crew belongs to the Vehicle. Elrond draws only if the Boat is a creature already when you crew it again.",
+            "rules": [
+              "702.122a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-masters-councillors": {
+      "name": "Master's Councillors",
+      "oracleHash": "55eac087",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/3 with vigilance for two. Your second card each turn mills three cards from a player you choose, and it gets +2/+0 for each graveyard with seven cards. Fill both graveyards and it is a 5/3.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "The Councillors."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Strix Lookout, or Bilbo, Luckwearer: a second card in every turn."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Second card: mill three, yourself first. Your graveyard reaches seven quickly: +2/+0, and threshold cards turn on."
+          },
+          {
+            "step": "Turn 6 on",
+            "play": "Now mill them. At seven cards in their graveyard it is a 5/3 with vigilance, and three cards a turn empty a library."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "It counts graveyards, not cards: +2/+0 for yours and +2/+0 for each opponent's, once each holds seven cards."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Any player may be the target, you too. It triggers once in each turn, at the second card you draw."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "You are a player too",
+          "explanation": "Mill yourself first. Seven cards in your own graveyard are +2/+0, turn on threshold and feed Bilbo, Thief in the Night.",
+          "rules": [
+            "701.17a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Each graveyard once",
+          "explanation": "A graveyard with fourteen cards still gives +2/+0. In a two-player game the most is +4/+0."
+        },
+        {
+          "kind": "loophole",
+          "title": "In their turn as well",
+          "explanation": "\"Each turn\" means every turn. Draw two cards with instants in their turn and it mills again.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The draw step is card one",
+          "explanation": "In your own turn any one extra draw is the second card. Bilbo, Luckwearer's loot in combat counts.",
+          "rules": [
+            "504.1",
+            "121.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Milled cards are not drawn",
+          "explanation": "Mill puts cards into the graveyard. That is no draw, for the Councillors or for anyone.",
+          "rules": [
+            "701.17a",
+            "121.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A small library mills what it has",
+          "explanation": "With fewer than three cards left, the player mills the rest. They lose only when they must draw from the empty library.",
+          "rules": [
+            "701.17b",
+            "104.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The bonus can go away",
+          "explanation": "If a graveyard drops below seven cards, the +2/+0 for it is gone at once. Their graveyard removal hits your creature.",
+          "rules": [
+            "613.4c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Put into hand is no draw",
+          "explanation": "Thrór's Map finds its land without drawing it. Only the word draw counts.",
+          "rules": [
+            "121.5"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo, Luckwearer // Burglar's Plot",
+            "score": 86,
+            "reason": "Nobody can block him, and each hit is a loot: your second card, every turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Arni, Humble Scribe",
+            "score": 80,
+            "reason": "{T}: a loot, with no mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Strix Lookout",
+            "score": 80,
+            "reason": "{1}{U}, {T}: a loot in every turn, on a flier with vigilance.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo, Thief in the Night",
+            "score": 78,
+            "reason": "The artifacts and spells you mill are his to cast in each attack.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Great Gilded Boat",
+            "score": 78,
+            "reason": "It recruits in each attack: your second card. The Councillors have vigilance, so they attack and still block.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thrór's Map",
+            "score": 78,
+            "reason": "{2}, {T}: a loot each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cephalid Inkmage",
+            "score": 76,
+            "reason": "With seven cards in your graveyard it can't be blocked.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Collector's Vault",
+            "score": 76,
+            "reason": "{2}, {T}: a loot each turn, and a Treasure.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spectral Sailor",
+            "score": 76,
+            "reason": "{3}{U} at instant speed: with one more draw in their turn, a second mill.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Most Decrepit Old Bird // Speak Secrets",
+            "score": 74,
+            "reason": "Mill yourself: at seven cards the Bird is a 2/2 flier for {U}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Qiqirn Merchant",
+            "score": 74,
+            "reason": "{1}, {T}: a loot each turn on a common.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thought Shucker",
+            "score": 72,
+            "reason": "With seven cards in your graveyard: {1}{U} for a counter and a card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 80,
+            "reason": "{2}, {T}: the Councillors can't be blocked this turn.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Elvenking's Harper",
+            "score": 76,
+            "reason": "{4}{U}: the Councillors can't be blocked. A 5/3 that connects.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mischievous Mystic",
+            "score": 76,
+            "reason": "The same second card makes a 1/1 Faerie flier.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lakeshore Apothecary",
+            "score": 74,
+            "reason": "The same second card puts a +1/+1 counter on it.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Riddles in the Dark",
+            "title": "No draw at all",
+            "reason": "It puts one pile into your hand and the other into your graveyard. Good for the count of seven, but it is no second card.",
+            "rules": [
+              "121.5"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-old-fat-spider-cant-see-me": {
+      "name": "Old Fat Spider Can't See Me",
+      "oracleHash": "5fdb3fea",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A three-mana Saga. I: one of your creatures has hexproof while the Saga stays. II: one creature deals no damage while the Saga stays. III and IV: a card each. Good value, and both effects end with the Saga.",
+        "turnPlan": [
+          {
+            "step": "Turn 2 or 3",
+            "play": "Your best creature: Bilbo, Thief in the Night, or Elrond."
+          },
+          {
+            "step": "Next turn",
+            "play": "The Saga. Chapter I: hexproof for that creature, through three of their turns."
+          },
+          {
+            "step": "A turn later",
+            "play": "Chapter II: their best attacker deals no damage, in combat or otherwise, through two of their turns."
+          },
+          {
+            "step": "Then",
+            "play": "A card, and a card. After chapter IV the Saga is sacrificed, and hexproof and the prevention end together."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Hexproof lasts exactly as long as this Saga is in play. If the creature leaves and returns, it is a new object without it."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "All damage that creature would deal, in combat or not, to anything. Up to one target, any creature. It ends when the Saga leaves."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "A card in each of the last two chapters. After chapter IV the Saga is sacrificed."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Both effects end with the Saga",
+          "explanation": "\"For as long as this Saga remains\" ends when it leaves for any reason. Their enchantment removal ends hexproof and the prevention at once.",
+          "rules": [
+            "611.2a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No blink upside",
+          "explanation": "Exiled and returned, the Saga is a new object. The old hexproof and prevention are over; chapter I only starts one new hexproof.",
+          "rules": [
+            "400.7",
+            "611.2a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Gone first, nothing happens",
+          "explanation": "If the Saga leaves play before chapter I or II resolves, that effect never starts.",
+          "rules": [
+            "611.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Three of their turns, then two",
+          "explanation": "Hexproof holds from the turn you cast it until chapter IV has resolved, three turns later. The prevention holds one turn less.",
+          "rules": [
+            "715.4",
+            "715.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "All damage, not only combat",
+          "explanation": "Prevented damage is never dealt: no combat damage, no fight, no ping. Lifelink and deathtouch get nothing from it.",
+          "rules": [
+            "615.1a",
+            "615.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A new object loses hexproof",
+          "explanation": "If the protected creature is exiled and returned, by Elrond or Roll-Roll-Roll-Roll, it comes back without hexproof.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hexproof stops only them",
+          "explanation": "You can still target your own creature: Equipment, Auras and your own spells work.",
+          "rules": [
+            "702.11b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Chapter I at once",
+          "explanation": "The Saga enters with a lore counter: hexproof comes as you cast it, at sorcery speed. It can't answer a removal spell.",
+          "rules": [
+            "715.3a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo, Thief in the Night",
+            "score": 78,
+            "reason": "Hexproof for the 2/2 that has to attack every turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravenhill Flock",
+            "score": 78,
+            "reason": "Hexproof for the flier that grows with every card, and chapters III and IV are two more counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Elrond, Moon-Reader",
+            "score": 76,
+            "reason": "Hexproof for a mythic that every removal spell is aimed at.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Master's Councillors",
+            "score": 76,
+            "reason": "The cards from chapters III and IV come in your main phase: your second card, so three cards milled each time.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lakeshore Apothecary",
+            "score": 74,
+            "reason": "The cards from chapters III and IV are second cards in your turn: two counters.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bilbo, Luckwearer // Burglar's Plot",
+            "score": 74,
+            "reason": "After chapter III, Burglar's Plot trades the Saga for their best enchantment.",
+            "rules": [
+              "701.12b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Roll-Roll-Roll-Roll",
+            "title": "It strips the hexproof",
+            "reason": "A creature exiled and returned by Roll-Roll-Roll-Roll is a new object. The Spider's hexproof does not follow it.",
+            "rules": [
+              "400.7"
+            ]
+          },
+          {
+            "name": "Desculpting Blast",
+            "title": "Picking it up ends both",
+            "reason": "Returned to your hand, the Saga takes hexproof and the prevention with it. Cast again, it starts from chapter I.",
+            "rules": [
+              "611.2a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-roll-roll-roll-roll": {
+      "name": "Roll-Roll-Roll-Roll",
+      "oracleHash": "0a1bf502",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A three-mana Saga with four chapters. Each one exiles a creature or land of yours and returns it at the end step: four enters abilities again, or four lands that come back untapped.",
+        "archetypeLanes": [
+          {
+            "laneId": "landfall",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Forecasting Fortune Teller. Or hold Bilbo Baggins, Burglar for turn 3."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Saga. Chapter I: exile the creature. It returns at your end step and its enters ability happens again."
+          },
+          {
+            "step": "Turns 4 to 6",
+            "play": "Three more chapters, each in your first main phase. Or tap a land for mana, then exile it: it returns untapped at the end step."
+          },
+          {
+            "step": "Mind",
+            "play": "The exiled creature misses your combat. Choose one that does not need to attack, or a land."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Four times, once a turn, before combat. Up to one target, so you may choose none. The card returns at the beginning of the next end step, in the same turn."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "It misses combat",
+          "explanation": "The chapter comes in your first main phase, and the creature is away until the end step. It can't attack this turn.",
+          "rules": [
+            "715.3c",
+            "603.7b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A land that taps twice",
+          "explanation": "Tap the land for mana in response, then let it be exiled. It returns untapped at the end step: one more mana for an instant.",
+          "rules": [
+            "605.3b",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Enters abilities again",
+          "explanation": "The card returns as a new object. A creature's enters ability happens again, and a land is a land that enters: landfall.",
+          "rules": [
+            "400.7",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens don't return",
+          "explanation": "An exiled token ceases to exist. Counters, Auras and Equipment are lost as well.",
+          "rules": [
+            "111.7",
+            "122.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Stolen cards go home",
+          "explanation": "The card returns under its owner's control. A creature you took with Burglar's Plot, or cast with Thranduil's Decree, goes back to them.",
+          "rules": [
+            "110.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Chapter IV still returns",
+          "explanation": "After chapter IV the Saga is sacrificed. The card it exiled still returns at the end step: that trigger no longer needs the Saga.",
+          "rules": [
+            "715.4",
+            "603.7b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Chapter I at once",
+          "explanation": "A Saga enters with a lore counter. The first exile happens the turn you cast it.",
+          "rules": [
+            "715.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Your main phase only",
+          "explanation": "The chapters come in your own first main phase. The Saga saves nothing from removal in their turn.",
+          "rules": [
+            "715.3c"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "flicker",
+            "src": 1,
+            "window": "precombat_main",
+            "repeat": "repeatable",
+            "speed": "trigger",
+            "own": true,
+            "delayed": true,
+            "what": {
+              "types": [
+                "creature",
+                "land"
+              ]
+            }
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo Baggins, Burglar // Take a Glance",
+            "score": 82,
+            "reason": "A card each time he returns. Cast Take a Glance first for {U}, then him from exile.",
+            "rules": [
+              "716.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Long Lake Nuisance",
+            "score": 80,
+            "reason": "Each return is a recruit: a card deeper, and a Soldier for a nonland discard.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Exclusion Mage",
+            "score": 78,
+            "reason": "Each return sends one of their creatures back to its owner's hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Forecasting Fortune Teller",
+            "score": 78,
+            "reason": "A Clue each time it returns.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deluge Virtuoso",
+            "score": 76,
+            "reason": "Each return taps and stuns another of their creatures.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Elven Raft-Steerer",
+            "score": 76,
+            "reason": "An exiled land returns at your end step: landfall. Untap the creature that attacked.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Codecracker Hound",
+            "score": 74,
+            "reason": "Each return: look at two cards, one to hand and one to the graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nimble Thopterist",
+            "score": 74,
+            "reason": "A Thopter each time it returns.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "H.E.R.B.I.E. Scout Unit",
+            "score": 72,
+            "reason": "Each return: a card, and a land from your hand into play.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lake-town Mariners // Gone Fishing",
+            "score": 76,
+            "reason": "Gone Fishing exiles and returns two creatures or lands at once, at instant speed. Then a 6/5 from exile.",
+            "rules": [
+              "716.3d"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Elrond, Moon-Reader",
+            "score": 74,
+            "reason": "The same exile at instant speed, for two permanents, once you have seven mana.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Fateful Discovery",
+            "score": 72,
+            "reason": "An artifact creature that returns is an artifact that enters: a card.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Bilbo, Luckwearer // Burglar's Plot",
+            "title": "Burglar's Plot is undone",
+            "reason": "A creature you got in the exchange returns under its owner's control. Never exile what you took.",
+            "rules": [
+              "110.2"
+            ]
+          },
+          {
+            "name": "Ravenhill Flock",
+            "title": "Its counters are lost",
+            "reason": "A creature that returns is a new object without counters. Don't exile the one you built up.",
+            "rules": [
+              "122.2"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-thranduils-decree": {
+      "name": "Thranduil's Decree",
+      "oracleHash": "46750d79",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Six mana: counter a spell. If it was a permanent spell, it is exiled and you may cast it for nothing while it stays there. What you get is what they cast. A strong answer, not an engine.",
+        "archetypeLanes": [
+          {
+            "laneId": "flash_ambush",
+            "seat": "interaction"
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "interaction"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Their turn",
+            "play": "Hold six mana. Counter their best creature, artifact, enchantment or planeswalker: it goes to exile."
+          },
+          {
+            "step": "Your turn",
+            "play": "Cast it from exile for nothing, at the time its type allows. You control it from then on."
+          },
+          {
+            "step": "Instants and sorceries",
+            "play": "They are only countered. There is no card for you."
+          },
+          {
+            "step": "Remember",
+            "play": "Exiled and returned by one of your own cards it goes back to its owner. Keep it away from Roll-Roll-Roll-Roll and Elrond."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A hard counter. Only a countered permanent spell is exiled, and only you may cast it, for as long as it stays in exile. No time limit."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "they_hold_the_key",
+            "severity": 2,
+            "note": "What the Decree gives you is whatever they cast. Against instants and sorceries it is a six-mana counterspell."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "No rush",
+          "explanation": "You may cast the card at any later time, as long as it stays in exile. The Decree sets no end.",
+          "rules": [
+            "611.2a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Its own timing",
+          "explanation": "The Decree does not say when. A creature or artifact card is cast in your main phase with an empty stack, unless it has flash.",
+          "rules": [
+            "601.3",
+            "117.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "X is 0",
+          "explanation": "A card with {X} in its cost is cast with X = 0. Additional costs still have to be paid.",
+          "rules": [
+            "107.3b",
+            "118.9d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Can't be countered, can't be taken",
+          "explanation": "If the spell can't be countered, nothing is countered this way and nothing is exiled.",
+          "rules": [
+            "701.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "You control it, they own it",
+          "explanation": "The permanent you cast is yours to control, but they own it. Exiled and returned \"under its owner's control\", it goes to them.",
+          "rules": [
+            "110.2",
+            "108.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Save your own spell",
+          "explanation": "If they counter your permanent spell, counter it yourself with the Decree in response. It waits in exile, and you cast it again for nothing.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "An Adventure is no permanent spell",
+          "explanation": "A card cast as an Adventure is an instant or sorcery on the stack. Countered, it goes to the graveyard.",
+          "rules": [
+            "716.3b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copy leaves nothing",
+          "explanation": "A copy of a permanent spell is exiled and ceases to exist. There is no card to cast.",
+          "rules": [
+            "704.5e"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A real cast, from exile",
+          "explanation": "You cast the card, so its cast and enters abilities work for you. It is a spell cast from outside your hand.",
+          "rules": [
+            "601.2i"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Uncover the Moon-Letters",
+            "score": 80,
+            "reason": "Six mana spent: draw six, discard two, before the Decree resolves.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stormkeld Prowler",
+            "score": 76,
+            "reason": "The Decree has mana value 6: two +1/+1 counters. A card of five or more that you cast from exile gives two more.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tanufel Rimespeaker",
+            "score": 76,
+            "reason": "A card when you cast the Decree, and another when you cast their card of four or more.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Galvanic Giant // Storm Reading",
+            "score": 72,
+            "reason": "A spell of five or more: tap and stun one of their creatures.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Sound the Trumpets",
+            "score": 72,
+            "reason": "The cheap counterspell beside it: three mana, and a recruit when the spell cost two or less.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Roll-Roll-Roll-Roll",
+            "title": "It gives the card back",
+            "reason": "Exiled and returned by the Saga, their card returns under its owner's control. You lose what the Decree gave you.",
+            "rules": [
+              "110.2"
+            ]
+          },
+          {
+            "name": "Elrond, Moon-Reader",
+            "title": "His exile returns it to them",
+            "reason": "Elrond's ability returns cards under their owner's control. Don't exile a permanent you cast with the Decree.",
+            "rules": [
+              "110.2"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-uncover-the-moon-letters": {
+      "name": "Uncover the Moon-Letters",
+      "oracleHash": "881ce37c",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A four-mana enchantment. Each noncreature spell lets you draw as many cards as the mana you spent, then discard two. A three-mana spell is a card ahead, a six-mana spell four ahead.",
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "Uncover the Moon-Letters."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Think Twice for {1}{U}: draw two, discard two, and Think Twice draws. Then its flashback for {2}{U}: draw three, discard two."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Thranduil's Decree in their turn: draw six, discard two, and their permanent spell is yours to cast."
+          },
+          {
+            "step": "Always",
+            "play": "Discard what works from the graveyard: Plunder the Trollshaws, Cryotheory Adept. Say no when the spell cost one mana."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It triggers on the cast and resolves before the spell. X is the mana you really paid. You may say no; if you draw, you discard two."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Mana spent, not mana value",
+          "explanation": "X counts what you paid: flashback, kicker and {X} included, cost reductions taken off. A free spell has X = 0.",
+          "rules": [
+            "601.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Before the spell",
+          "explanation": "The trigger resolves first: you draw and discard, then the spell resolves. If they counter the spell, you have drawn anyway.",
+          "rules": [
+            "601.2i",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One mana is a loss",
+          "explanation": "A one-mana spell draws one card and discards two. The ability is optional: say no there.",
+          "rules": [
+            "603.5"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second card in every turn",
+          "explanation": "Two mana or more are two cards: Lakeshore Apothecary, Master's Councillors and Mischievous Mystic trigger, in their turn too with an instant.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "All X or none",
+          "explanation": "You can't draw fewer than X. With a thin library a big spell can make you lose, so say no in time.",
+          "rules": [
+            "104.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two discards each time",
+          "explanation": "Two triggers for Monument to Endurance, two counters for Scrounging Skyray, and cards in the graveyard for Bilbo, Thief in the Night.",
+          "rules": [
+            "701.9a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An Adventure is a noncreature spell",
+          "explanation": "Cast as an Adventure, the card is an instant or sorcery on the stack. Gone Fishing for four mana draws four.",
+          "rules": [
+            "716.3b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Creature spells don't count",
+          "explanation": "Only noncreature spells trigger it. An artifact creature is a creature spell.",
+          "rules": [
+            "109.2b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Plunder the Trollshaws",
+            "score": 84,
+            "reason": "Discard it, then cast it from the graveyard for {3}{U}: Uncover draws four and Plunder draws two.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravenhill Flock",
+            "score": 82,
+            "reason": "A +1/+1 counter for every card: a three-mana spell is three counters.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Think Twice",
+            "score": 82,
+            "reason": "Two spells in one common: two mana, then three from the graveyard.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Monument to Endurance",
+            "score": 80,
+            "reason": "Two discards: two of its three modes in the same turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scrounging Skyray",
+            "score": 80,
+            "reason": "Two discards each time: two +1/+1 counters on a flier.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thranduil's Decree",
+            "score": 80,
+            "reason": "Six mana at instant speed: draw six, discard two, and their permanent spell is yours to cast.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo, Thief in the Night",
+            "score": 78,
+            "reason": "The discards are his supply, and a spell he casts for three mana draws three.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Master's Councillors",
+            "score": 78,
+            "reason": "The second card of the turn mills three. The discards help it reach seven cards.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 78,
+            "reason": "Your second card each turn, in their turn too: a Faerie flier.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dreams of Laguna",
+            "score": 76,
+            "reason": "Two mana, then flashback for four: Uncover draws six and discards four, from one common.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lakeshore Apothecary",
+            "score": 76,
+            "reason": "A +1/+1 counter for the second card, each turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deduce",
+            "score": 74,
+            "reason": "An instant for two: draw two, discard two, then a card and a Clue.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Mariners // Gone Fishing",
+            "score": 74,
+            "reason": "Gone Fishing is an instant for four: draw four, discard two.",
+            "rules": [
+              "716.3b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cryotheory Adept",
+            "score": 72,
+            "reason": "A card to discard: from the graveyard it still taps and stuns a creature.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Glamdring, Foe-hammer // Gleam of Death",
+            "title": "Cheaper spells draw less",
+            "reason": "Glamdring lowers what you pay, and Uncover counts mana spent. A spell made free draws nothing.",
+            "rules": [
+              "601.2f"
+            ]
+          },
+          {
+            "name": "Bilbo Baggins, Burglar // Take a Glance",
+            "title": "A creature spell",
+            "reason": "Cast as a creature he triggers nothing. Take a Glance costs one mana: one card, two discards.",
+            "rules": [
+              "109.2b"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-wizards-staff": {
+      "name": "Wizard's Staff",
+      "oracleHash": "22c7b57c",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "An Equipment for two. The creature that wears it has prowess, and each of its triggered abilities triggers twice. A Wizard wears it for {1}. Attacks, draws, ward and prowess itself all double.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "hero"
+          },
+          {
+            "laneId": "spellslinger",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Mischievous Mystic, or Muse Seeker: a Wizard with a trigger."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Staff, and equip the Wizard for {1}."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Your second card makes two Faeries with the Mystic. An instant is two loots with Muse Seeker. Each noncreature spell is +2/+2 from prowess."
+          },
+          {
+            "step": "Later",
+            "play": "Move it for {1} to the Wizard whose trigger matters most this turn. On any other creature it costs {3}."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Prowess that the creature has itself, so the Staff doubles it: +2/+2 for each noncreature spell."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any triggered ability of the creature that wears it, printed or granted. It triggers one more time; nothing is copied."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Only a Wizard is a legal target for the cheap equip. Once on, the Staff stays, whatever the creature becomes."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "The price for any other creature. Both equips work at sorcery speed."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "It triggers twice, nothing is copied",
+          "explanation": "The ability simply triggers one more time. Each of the two can have its own target and its own choices.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Prowess counts double",
+          "explanation": "Prowess from the Staff is an ability of the creature. It triggers twice: +2/+2 for each noncreature spell, and +4/+4 on a creature with prowess of its own.",
+          "rules": [
+            "702.108a",
+            "702.108b",
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Ward twice",
+          "explanation": "Ward is a triggered ability. On Gandalf, Wandering Wizard they pay {3} twice, or their spell is countered.",
+          "rules": [
+            "702.21a",
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Enters abilities come too soon",
+          "explanation": "When a creature enters, the Staff is not on it yet. Its enters ability triggers once.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Dies triggers look back",
+          "explanation": "A leaves-the-battlefield ability sees the creature as it last was, with the Staff on it. It triggers twice.",
+          "rules": [
+            "603.10a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only its wearer's abilities",
+          "explanation": "The Staff doubles triggered abilities of the creature that wears it. A trigger of another permanent, or of an Aura on it, is not doubled.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Activated abilities are no triggers",
+          "explanation": "A {T} ability, or a loot you pay for, is activated. The Staff does nothing for it.",
+          "rules": [
+            "113.3b",
+            "113.3c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Wizard is asked only once",
+          "explanation": "The {1} equip needs a Wizard as its target. That limits the target, not what the Staff may stay attached to.",
+          "rules": [
+            "702.6c",
+            "702.6d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Think Twice",
+            "score": 70,
+            "reason": "Two noncreature spells from one common: four prowess triggers with the Staff.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Mischievous Mystic",
+            "score": 86,
+            "reason": "A Wizard for the {1} equip. Your second card each turn makes two Faerie fliers, not one.",
+            "rules": [
+              "603.2d"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Muse Seeker",
+            "score": 84,
+            "reason": "A Wizard: each instant or sorcery is two loots, or two cards for a spell of five mana.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Clinquant Skymage",
+            "score": 80,
+            "reason": "A flying Wizard: two +1/+1 counters for each card you draw.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Tanufel Rimespeaker",
+            "score": 80,
+            "reason": "A Wizard: two cards for each spell with mana value 4 or greater.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bilbo, Luckwearer // Burglar's Plot",
+            "score": 78,
+            "reason": "No Wizard, so equip {3}. Nobody can block him, and each hit loots twice.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Gandalf, Wandering Wizard",
+            "score": 78,
+            "reason": "A common Wizard with ward {3}. With the Staff they pay {3} twice.",
+            "rules": [
+              "702.21a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Ruric Thar, Biomagus",
+            "score": 78,
+            "reason": "A Wizard with prowess twice. With the Staff that is six triggers: +6/+6 for a spell, and two cards when they target it.",
+            "rules": [
+              "702.108b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Erudite Wizard",
+            "score": 76,
+            "reason": "A common Wizard: two counters for your second card each turn.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Glamer Gifter",
+            "score": 76,
+            "reason": "As it enters, another creature gains all creature types for the turn. It is a Wizard then: equip it for {1}.",
+            "rules": [
+              "702.6c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Wanderwine Distracter",
+            "score": 76,
+            "reason": "A common Wizard. Each time it becomes tapped, two of their creatures get -3/-0, or one gets -6/-0.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Storyteller Pixie",
+            "score": 74,
+            "reason": "A flying Wizard: two cards for each Adventure spell.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Elementalist Adept",
+            "score": 72,
+            "reason": "A common Wizard with flash and prowess: +4/+4 for each noncreature spell.",
+            "rules": [
+              "702.108b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Exclusion Mage",
+            "title": "Its trigger is over",
+            "reason": "An enters ability triggers before the Staff can be on the creature. The Mage returns one creature, not two.",
+            "rules": [
+              "603.6a"
+            ]
+          },
+          {
+            "name": "Arni, Humble Scribe",
+            "title": "His loot is activated",
+            "reason": "Arni's loot is a {T} ability, not a trigger. The Staff doubles only his untap, and a second untap gains nothing.",
+            "rules": [
+              "113.3b"
+            ]
+          }
+        ]
+      }
     }
   }
 }
