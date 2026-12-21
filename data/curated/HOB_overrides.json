@@ -6214,6 +6214,2640 @@
           }
         ]
       }
+    },
+    "HOB-along-the-crooked-way": {
+      "name": "Along the Crooked Way",
+      "oracleHash": "a8a644cc",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A three-mana enchantment. It returns a creature card to your hand, and whenever a creature card leaves your graveyard you amass Goblins 1. Creatures that come back by themselves grow an Army every turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "skies_tempo",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Reassembling Skeleton, or Project Deathlok Soldier. Trade it in combat or sacrifice it."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Way: it returns a creature card to your hand. That card left your graveyard: amass 1 at once."
+          },
+          {
+            "step": "Turn 4 on",
+            "play": "{1}{B}: the Skeleton returns from your graveyard. Amass 1 each time, at instant speed."
+          },
+          {
+            "step": "Later",
+            "play": "{1}{B} before blockers: the Army and your other Goblins have menace for the turn."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The card it returns leaves your graveyard while the Way is in play, so the second ability triggers: an Army at once."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any creature card, any way out: to your hand, into play, to exile, to your library. One trigger for each card. Tokens and noncreature cards don't count."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Menace until end of turn for the Army, which is a Goblin, and for every other Goblin and Orc of yours. At instant speed."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "It pays for itself",
+          "explanation": "The enters ability resolves with the Way in play. The returned card leaves your graveyard: amass 1 right away.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any way out counts",
+          "explanation": "Returned to hand, put into play, cast, exiled, shuffled away, put on the bottom of your library: each is a creature card leaving your graveyard.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "One trigger for each card",
+          "explanation": "Bonebind Orator exiles itself and returns another creature card. Two cards leave: amass 1 twice.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Exile as a cost works",
+          "explanation": "Renew and similar abilities exile the card from your graveyard as a cost. The Way triggers at once and resolves before that ability.",
+          "rules": [
+            "602.2",
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their graveyard hate feeds you",
+          "explanation": "If an opponent exiles creature cards from your graveyard, each one is a trigger. The Way has to be in play at that moment.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It asks for a creature card",
+          "explanation": "A creature token that dies never stays in the graveyard. A card with an Adventure counts: in the graveyard it is only its creature half.",
+          "rules": [
+            "111.7",
+            "716.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One Army, and it grows",
+          "explanation": "Amass makes a token only if you control no Army. Otherwise the counters go on the Army you have. Three amass cards are one big creature, not three.",
+          "rules": [
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Changeling takes the counter",
+          "explanation": "Graveshifter and Barkform Harvester are Armies. With one in play and no token, amass 1 puts the counter on it. It is a Goblin and an Orc too, so {1}{B} gives it menace.",
+          "rules": [
+            "702.73a",
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Menace before blockers",
+          "explanation": "Menace matters as blockers are declared. Pay {1}{B} before that. Afterwards it changes nothing.",
+          "rules": [
+            "702.111b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Reassembling Skeleton",
+            "score": 86,
+            "reason": "{1}{B}: it returns from your graveyard to the battlefield. Amass 1 each time, and a body to sacrifice again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gollum the Abandoned",
+            "score": 84,
+            "reason": "He returns to your hand for {2} and a sacrifice: amass 1. Cast again he takes 2 life from each opponent.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cybernetic Specialist",
+            "score": 82,
+            "reason": "{1}, {T}: a card from your graveyard to the bottom of your library. A creature card each turn is amass 1 each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bonebind Orator",
+            "score": 80,
+            "reason": "{3}{B}: it exiles itself from your graveyard and returns another creature card. Two cards leave: amass 1 twice.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Project Deathlok Soldier",
+            "score": 80,
+            "reason": "{2}{B}: back to your hand from the graveyard, and amass 1. A one-mana artifact creature to trade again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Barkform Harvester",
+            "score": 78,
+            "reason": "{2}: a card from your graveyard to the bottom of your library, as often as you pay. A Changeling: it is an Army and can take the counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gathering of Darkness",
+            "score": 78,
+            "reason": "It returns a creature card and amasses 3: four counters from one uncommon.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Theoretical Necromancer",
+            "score": 76,
+            "reason": "A common 4/1. From the graveyard it exiles itself and returns another creature card: two triggers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Graveshifter",
+            "score": 74,
+            "reason": "It returns a creature card as it enters. A Changeling, so it is an Army itself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Merchant of Many Hats",
+            "score": 74,
+            "reason": "{2}{B}: back to your hand from the graveyard, and amass 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Adorned Crocodile",
+            "score": 72,
+            "reason": "Renew for {B}: exiled from your graveyard it puts a +1/+1 counter on a creature, and the Way amasses 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Carrion Cruiser",
+            "score": 74,
+            "reason": "It mills two cards and returns a creature card to your hand: it fills the graveyard and triggers the Way.",
+            "direction": "fixes_me",
+            "flaw": "requires_stocked_graveyard"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Great Ugly-Looking Goblin // Clap! Snap!",
+            "score": 78,
+            "reason": "Clap! Snap! starts the Army with two counters. The Goblin gives it menace for good.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Rhovanion Rampager",
+            "score": 76,
+            "reason": "It sacrifices the Skeleton that returns each turn, or the Army itself.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Supper for Spiders",
+            "title": "Their graveyard, not yours",
+            "reason": "It takes creature cards out of your opponents' graveyards. The Way watches only your own.",
+            "rules": [
+              "603.2"
+            ]
+          },
+          {
+            "name": "Stalactite Dagger",
+            "title": "Its token is an Army",
+            "reason": "The Shapeshifter token has changeling. While it lives, amass makes no Goblin token and may put the counters on it.",
+            "rules": [
+              "702.73a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-azog-morias-ruin": {
+      "name": "Azog, Moria's Ruin",
+      "oracleHash": "d1f83a63",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 1/3 for three that destroys a creature as it enters. The controller of that creature then amasses Goblins equal to its power. Kill theirs and they keep the power. Kill your own and you keep it, with a card.",
+        "turnPlan": [
+          {
+            "step": "Against them",
+            "play": "Aim at a creature with little power and a strong ability. They amass only that little."
+          },
+          {
+            "step": "On your own",
+            "play": "Destroy a creature of yours: you amass its power and draw a card."
+          },
+          {
+            "step": "Best",
+            "play": "Your own Goblin Army. It is destroyed, a new Army of the same size comes, and you draw a card."
+          },
+          {
+            "step": "Never",
+            "play": "Their biggest attacker. They get an Army just as big."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Up to one other creature, yours or theirs. The amass belongs to its controller. The card is yours only if the creature was."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "gives_opponent_value",
+            "severity": 2,
+            "note": "The controller of the destroyed creature amasses Goblins equal to its power. Against a big creature that is a big Army for them."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "They keep the power",
+          "explanation": "Destroy their 5/5 and they amass Goblins 5: a 5/5 Army, or five counters on the Army they have. Azog removes abilities, not power.",
+          "rules": [
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Power as it last was",
+          "explanation": "X is the creature's power as it last existed in play, with counters and pumps. Shrink it first and X is smaller.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Your own creature",
+          "explanation": "Aim at a creature of yours: you amass its power and draw a card. A creature about to die becomes an Army of the same size.",
+          "rules": [
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Your own Army",
+          "explanation": "Destroy your Army with X counters. With no Army left, amass X makes a new token with X counters, and you draw. A token died and a creature entered.",
+          "rules": [
+            "701.47a",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Zero power is a clean kill",
+          "explanation": "Their creature with power 0: they amass 0. With no Army they get a 0/0 token that dies at once.",
+          "rules": [
+            "701.47a",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No target, no amass",
+          "explanation": "\"Up to one\": with no target chosen nobody amasses and nobody draws. Azog can simply be a 1/3.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A lost target stops everything",
+          "explanation": "If the target is gone or illegal when the ability resolves, nothing is destroyed, nobody amasses and nobody draws.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "With Head of the Hunt",
+          "explanation": "Their creature is exiled instead of going to the graveyard, and you get a Wolf. They still amass its power.",
+          "rules": [
+            "614.6"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gathering of Darkness",
+            "score": 74,
+            "reason": "Azog back from the graveyard to your hand, and amass 3 on the Army he made.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Graveshifter",
+            "score": 72,
+            "reason": "It returns Azog from the graveyard to your hand for a second use.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 70,
+            "reason": "{1}, {T}, discard a second Azog: two cards.",
+            "direction": "fixes_me",
+            "flaw": "legendary_duplicate_friction"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rhovanion Rampager",
+            "score": 82,
+            "reason": "Destroy your own Rampager: it amasses its power and Azog amasses it again. An Army with six counters, and a card.",
+            "rules": [
+              "701.47a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Great Ugly-Looking Goblin // Clap! Snap!",
+            "score": 78,
+            "reason": "Clap! Snap! makes the Army that Azog renews for a card. The Goblin gives the new Army menace.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Gollum the Abandoned",
+            "score": 76,
+            "reason": "Destroy Gollum: amass 2 and a card. He returns from the graveyard to take 2 life again.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Monoist Sentry",
+            "score": 76,
+            "reason": "A 4/1 defender for {B}. Destroyed by Azog it is an Army with four counters that can attack, and a card.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 74,
+            "reason": "A 7/2 that dies to anything. Destroyed by Azog: an Army with seven counters, and a card.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Front Porch Sentries",
+            "score": 72,
+            "reason": "Destroy it: amass 2, a card, and -1/-1 for one of their creatures.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Buzzard-Wasp Colony",
+            "score": 74,
+            "reason": "Destroy your Army: its counters move to the Colony, and the new Army gets as many again.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Head of the Hunt",
+            "score": 72,
+            "reason": "Their creature is exiled, and you get a Wolf. They still amass.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Heirloom Auntie",
+            "title": "Power 2, not 4",
+            "reason": "X is her power in play. With two -1/-1 counters that is 2.",
+            "rules": [
+              "608.2h",
+              "122.1a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-gollum-riddle-master": {
+      "name": "Gollum, Riddle Master",
+      "oracleHash": "cc293257",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 3/1 for two. When an opponent casts a spell of the parity you chose, you take one of three small rewards, each of them once. The opponent pulls the trigger, and after three it is spent.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Gollum. Choose the parity of most of their spells: look at what they have cast so far."
+          },
+          {
+            "step": "Their turns",
+            "play": "First trigger: draw a card. Second: 2 life each way. Third: a +1/+1 counter."
+          },
+          {
+            "step": "After that",
+            "play": "He is a 4/1 with no text left. Trade him or sacrifice him."
+          },
+          {
+            "step": "Again",
+            "play": "Return him from the graveyard and cast him: a new Gollum, a new choice, three new rewards."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A choice as he enters: no trigger and no response. Zero is even."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Their spell triggers it as it is cast, whether it resolves or not. You pick the mode as the trigger goes on the stack. A mode that was picked is gone for this Gollum."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "they_hold_the_key",
+            "severity": 2,
+            "note": "He triggers only when an opponent casts a spell of the chosen parity, and each of the three rewards comes once."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Their choice, not yours",
+          "explanation": "No card of yours makes them cast a spell. Against a deck of the other parity, or a player with an empty hand, he does nothing.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Three rewards, then nothing",
+          "explanation": "Each mode once. With all three taken, the trigger can choose no mode and is removed. Gollum stays as a body.",
+          "rules": [
+            "700.2b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A new Gollum forgets",
+          "explanation": "Returned to your hand or brought back from the graveyard, he is a new object: a new parity and all three modes again.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second copy",
+          "explanation": "Cast a second Gollum and keep the new one under the legend rule: three fresh rewards for two mana.",
+          "rules": [
+            "704.5j",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "As he enters, no response",
+          "explanation": "The choice is part of entering. Nobody can respond to it, and he is never in play without a parity.",
+          "rules": [
+            "614.1c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "On the cast",
+          "explanation": "It triggers when their spell is cast and resolves before that spell. Countering the spell changes nothing.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Zero is even, and X counts",
+          "explanation": "A spell with mana value 0 is even. For a spell with {X}, the chosen X is part of its mana value on the stack.",
+          "rules": [
+            "202.3e"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Discard starves him",
+          "explanation": "Every card you make them discard is a spell they will not cast."
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gathering of Darkness",
+            "score": 78,
+            "reason": "It returns Gollum from the graveyard to your hand: a new Gollum with three new rewards, and amass 3.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mourner's Surprise",
+            "score": 74,
+            "reason": "Two mana: Gollum back to your hand, and a token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Along the Crooked Way",
+            "score": 72,
+            "reason": "It returns Gollum as it enters, and that is amass 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Graveshifter",
+            "score": 72,
+            "reason": "It returns Gollum to your hand as it enters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 72,
+            "reason": "Hexproof for a 3/1 that has to live through their turns.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Key to the Side-Door",
+            "score": 78,
+            "reason": "Discard a second Gollum for two cards. Or cast the second one and keep it: three new rewards.",
+            "rules": [
+              "704.5j"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Umbral Collar Zealot",
+            "score": 74,
+            "reason": "It sacrifices the spent Gollum for nothing. Then return him as a new one.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "The Master of Lake-town",
+            "score": 72,
+            "reason": "Gollum's 2 life is two cards milled as well.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Down, Down to Goblin-town",
+            "title": "Discard starves him",
+            "reason": "Chapter I takes a spell out of their hand. Gollum needs them to cast it."
+          },
+          {
+            "name": "Seeker's Folly",
+            "title": "Two fewer spells",
+            "reason": "Its first mode makes them discard two cards. Those are two triggers Gollum will not get."
+          }
+        ]
+      }
+    },
+    "HOB-gollum-the-abandoned": {
+      "name": "Gollum the Abandoned",
+      "oracleHash": "cdc39273",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 for two that can't block. Each time he enters, every opponent loses 2 life. From the graveyard he returns to your hand for {2} and a sacrificed artifact or creature. A token is enough.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Gollum: each opponent loses 2 life."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Attack. He can't block, so trade him, or sacrifice him to something useful."
+          },
+          {
+            "step": "Turn 4",
+            "play": "{2}, sacrifice a Treasure: he is back in your hand. Cast him: 2 more life."
+          },
+          {
+            "step": "Each turn after",
+            "play": "The same again for four mana and one token."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "He never blocks. Use him as an attacker and as a creature to sacrifice."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Up to one target. With no target chosen the life loss still happens. With a target that becomes illegal, nothing happens at all."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "It works only from your graveyard and at sorcery speed. The sacrifice is a cost. He returns to your hand, not to play."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "A lost target stops the drain",
+          "explanation": "Choose a card in their graveyard and the ability has a target. If that card is gone when it resolves, nobody loses life. With no target chosen it can't fail.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "From the graveyard only",
+          "explanation": "The third ability moves Gollum out of your graveyard, so it works only there. He has to die or be discarded first.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The sacrifice is a cost",
+          "explanation": "You pay it as you activate. Nobody can respond by killing the thing you sacrifice.",
+          "rules": [
+            "602.2",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A token is enough",
+          "explanation": "A Treasure, a Food, a Clue or a Goblin Army pays the sacrifice.",
+          "rules": [
+            "111.10a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sorcery speed",
+          "explanation": "Your own main phase with an empty stack. You can't bring him back in their turn or in response to anything.",
+          "rules": [
+            "117.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "However he comes",
+          "explanation": "Cast, returned to play from a graveyard, or put into play: each time he enters, every opponent loses 2 life.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "He leaves your graveyard",
+          "explanation": "His return is a creature card leaving your graveyard. Along the Crooked Way amasses Goblins 1 each time.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Discard him on purpose",
+          "explanation": "Key to the Side-Door discards a second Gollum for two cards. That Gollum is in your graveyard, ready to return.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Each opponent",
+          "explanation": "The life loss hits every opponent and targets nobody. Hexproof on a player does not stop it.",
+          "rules": [
+            "115.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Along the Crooked Way",
+            "score": 84,
+            "reason": "Each return is amass Goblins 1, and the Army pays for the next return.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Treasure Dredger",
+            "score": 82,
+            "reason": "A Treasure each turn for the sacrifice.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Sackville-Bagginses",
+            "score": 80,
+            "reason": "Sacrifice a token for his return: 1 more life.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Master of Lake-town",
+            "score": 78,
+            "reason": "Each opponent loses 2 life and mills two cards, every time he enters.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Experimental Confectioner",
+            "score": 76,
+            "reason": "Its Food pays for his return, and the sacrificed Food leaves a Rat to pay for the next.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Greedy Freebooter",
+            "score": 76,
+            "reason": "It dies and leaves a Treasure: the token that pays for Gollum's return.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dreaded Bat-Cloud",
+            "score": 72,
+            "reason": "Gollum died this turn: the 4/2 flier with deathtouch costs {1}{B}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rage into the Valley",
+            "score": 72,
+            "reason": "A Goblin Army token to sacrifice for his return, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Reassembling Skeleton",
+            "score": 80,
+            "reason": "The sacrifice that comes back for {1}{B}, every turn.",
+            "direction": "fixes_me",
+            "flaw": "requires_sac_fodder"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Umbral Collar Zealot",
+            "score": 80,
+            "reason": "It sacrifices Gollum for nothing, so he can return and take 2 life again.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Hungry Ghoul",
+            "score": 78,
+            "reason": "{1}, sacrifice Gollum: a +1/+1 counter, and he is in the graveyard, ready to return.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Stir Up Trouble",
+            "score": 78,
+            "reason": "Sacrifice Gollum as its cost: destroy a creature for {B}. Then bring him back.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Key to the Side-Door",
+            "score": 76,
+            "reason": "{1}, {T}, discard a second Gollum: two cards, and that Gollum returns from the graveyard later.",
+            "rules": [
+              "704.5j"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rhovanion Rampager",
+            "score": 74,
+            "reason": "It sacrifices Gollum in the attack for two counters. He returns in your next main phase.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Tomb Trawler",
+            "title": "The wrong way out",
+            "reason": "It puts a card from your graveyard on the bottom of your library. Gollum has to stay in the graveyard to return to your hand.",
+            "rules": [
+              "113.6m"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-great-ugly-looking-goblin": {
+      "name": "Great Ugly-Looking Goblin // Clap! Snap!",
+      "oracleHash": "4a641f02",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Two cards in one. Clap! Snap! is amass Goblins 2 for two mana: a 2/2 Army on turn 2. Later the 4/4 gives menace to every creature of yours with a +1/+1 counter, and the Army always has one.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          },
+          {
+            "laneId": "ramp_stompy",
+            "remove": true
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Clap! Snap!: a Goblin Army token with two +1/+1 counters. The card waits in exile."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Rage into the Valley: a card, and the Army is a 4/4."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Gathering of Darkness: a creature card back to your hand, and the Army is a 7/7."
+          },
+          {
+            "step": "Turn 6",
+            "play": "The Goblin from exile: the Army and every other creature with a counter have menace."
+          },
+          {
+            "step": "Mind",
+            "play": "One Army only. Each amass grows it. A new token comes only when you control no Army."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A static ability: each creature of yours with a +1/+1 counter has menace while the Goblin is in play. The Goblin itself has none unless it gets a counter."
+        },
+        {
+          "abIndex": 2,
+          "face": "back",
+          "strategicRole": "Amass Goblins 2 as a sorcery: with no Army, a 0/0 black Goblin Army token first, then two +1/+1 counters on an Army you choose."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "One Army, and it grows",
+          "explanation": "Amass makes a token only if you control no Army. Otherwise the counters go on the Army you have. Three amass cards are one big creature, not three.",
+          "rules": [
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A fresh Army after a sacrifice",
+          "explanation": "Sacrifice the Army and the next amass makes a new token. That is a creature entering and a token sacrificed, for cards that count either.",
+          "rules": [
+            "701.47a",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Changeling is an Army",
+          "explanation": "A creature with changeling has every creature type, Army too. With Three Tree Mascot in play and no token, amass puts its counters there and makes no token.",
+          "rules": [
+            "702.73a",
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It enters as a 0/0",
+          "explanation": "The token enters first, then the counters are put on it. An ability that looks at its power as it enters sees 0. An ability that counts counters put on a creature sees them.",
+          "rules": [
+            "701.47a",
+            "122.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Amass 0 still makes the token",
+          "explanation": "With no Army, amass Goblins 0 creates the 0/0 token and adds nothing. It dies at once with toughness 0: a creature entered and a creature died.",
+          "rules": [
+            "701.47a",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "You choose the Army",
+          "explanation": "With two Armies, a token and a Changeling say, you choose one as amass resolves. \"The amassed Army\" is the one you chose.",
+          "rules": [
+            "701.47a",
+            "701.47c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Menace for any creature with a counter",
+          "explanation": "The Goblin looks at every creature of yours, not only Armies, and it looks all the time. A creature that loses its last +1/+1 counter loses menace.",
+          "rules": [
+            "702.111b",
+            "122.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "-1/-1 counters eat the counters",
+          "explanation": "A +1/+1 counter and a -1/-1 counter on one creature remove each other. An Army left with no counters is a 0/0 and dies.",
+          "rules": [
+            "704.5q",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two spells from one card",
+          "explanation": "Cast Clap! Snap! first. It is exiled as it resolves, and the Goblin is cast from exile later. If it is countered, the card goes to your graveyard.",
+          "rules": [
+            "716.3d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Rage into the Valley",
+            "score": 84,
+            "reason": "Amass 2 and a card for three mana. On top of Clap! Snap! the Army is a 4/4 on turn 3.",
+            "rules": [
+              "701.47a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gathering of Darkness",
+            "score": 80,
+            "reason": "Amass 3, and a creature card back from your graveyard to your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gollum, Silent Slinker // Meager Meal",
+            "score": 76,
+            "reason": "Meager Meal: a +1/+1 counter on any creature for {B}. With the Goblin that creature has menace. Later a 4/3 with menace from exile.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hungry Ghoul",
+            "score": 76,
+            "reason": "{1}, sacrifice another creature: a +1/+1 counter. With the Goblin it has menace from then on.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Down, Down to Goblin-town",
+            "score": 74,
+            "reason": "Chapter II is amass 1, between a discard and two small drains.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pirate Peddlers",
+            "score": 74,
+            "reason": "A +1/+1 counter for each permanent you sacrifice: deathtouch and menace on one common.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cost of Brilliance",
+            "score": 72,
+            "reason": "Two cards, and a +1/+1 counter on the creature that needs menace.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "My Precious // Allure of Power",
+            "score": 74,
+            "reason": "Hexproof and can't be blocked for the one Army that holds all your counters. Or Allure of Power: sacrifice the Army in response and draw two.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rhovanion Rampager",
+            "score": 80,
+            "reason": "Sacrifice the Army to it: the counters move to the Rampager, which has menace then. The next amass makes a new Army.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Buzzard-Wasp Colony",
+            "score": 76,
+            "reason": "When the Army dies, its counters move to this flier. With the Goblin it has menace as well.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Along the Crooked Way",
+            "score": 80,
+            "reason": "Amass 1 whenever a creature card leaves your graveyard. Its {1}{B} gives Goblins menace before the Goblin is in play.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Delta Bloodflies",
+            "score": 74,
+            "reason": "It attacks while you control a creature with a counter: each opponent loses 1 life. The Army always has one.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Three Tree Mascot",
+            "title": "It is your Army",
+            "reason": "A Changeling is an Army. With the Mascot in play, amass makes no token and puts the counters on the Mascot.",
+            "rules": [
+              "702.73a"
+            ]
+          },
+          {
+            "name": "Azog, Moria's Ruin",
+            "title": "Their Army, not yours",
+            "reason": "Azog makes the controller of the destroyed creature amass. Destroy their creature and they get the Army.",
+            "rules": [
+              "701.47a"
+            ]
+          },
+          {
+            "name": "Heirloom Auntie",
+            "title": "No counter, no menace",
+            "reason": "She enters with two -1/-1 counters. A +1/+1 counter put on her is removed with one of them, so the Goblin gives her nothing.",
+            "rules": [
+              "704.5q"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-head-of-the-hunt": {
+      "name": "Head of the Hunt",
+      "oracleHash": "e3c05020",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 4/3 with flash for four. While it is in play, each creature of theirs that would die is exiled instead, and you get a 2/2 Wolf for it. Your removal and your blocks make Wolves. Their dies triggers never happen.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          },
+          {
+            "laneId": "control_sweep",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 and 3",
+            "play": "Removal in hand, and Ravening Warg in play."
+          },
+          {
+            "step": "Turn 4",
+            "play": "In their turn, after blockers: flash in the Head. What would die on their side in that combat is exiled, and each is a Wolf."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Gnashing of Teeth, second mode: -1/-1 for their team. A Wolf for each creature that would die."
+          },
+          {
+            "step": "Later",
+            "play": "The Head has power 4: Nighthowl Pursuer and Ravening Warg attack with Ferocious."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Cast it after blockers are declared, in their end step, or in response to your own removal spell."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A replacement effect with a trigger behind it. It covers every way of dying: damage, destroy, sacrifice, toughness 0. One Wolf for each creature, tokens too."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Every way to die",
+          "explanation": "Dies means going from play to a graveyard. Combat, a destroy spell, a sacrifice, a -1/-1 effect: each is replaced by exile.",
+          "rules": [
+            "700.4",
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their dies triggers never happen",
+          "explanation": "A replaced event never happens. No creature of theirs dies: no dies trigger of theirs, and nothing of theirs comes back from the graveyard.",
+          "rules": [
+            "614.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Yours see nothing either",
+          "explanation": "Your own cards that watch for any creature dying see nothing on their side: Great Fierce Bee, Vengeance Mission, Dreaded Bat-Cloud's discount.",
+          "rules": [
+            "614.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Wolf for each",
+          "explanation": "\"When you do\" triggers once for each creature exiled this way. A sweeper that would kill five of theirs makes five Wolves.",
+          "rules": [
+            "603.12"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two exile effects: they choose",
+          "explanation": "If your spell also says \"exile it instead\", two replacement effects want the same creature. Its controller chooses one, and they will choose yours without the Wolf.",
+          "rules": [
+            "616.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tokens count",
+          "explanation": "A token of theirs that would die is exiled instead as well, and it is a Wolf for you.",
+          "rules": [
+            "111.7",
+            "614.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Flash, when it matters",
+          "explanation": "It only has to be in play at the moment the creature would die. If it would die in the same event as their creatures, they are still exiled.",
+          "rules": [
+            "702.8a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only creatures that would die",
+          "explanation": "Cards they discard or mill go to the graveyard as usual. Creatures returned to hand are untouched.",
+          "rules": [
+            "700.4"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "tokens",
+            "src": 2,
+            "window": "instant_any",
+            "repeat": "repeatable",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "theirs": true,
+              "when": "a creature an opponent controls would die"
+            },
+            "power": 2,
+            "toughness": 2,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Wolf"
+            ]
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 2,
+            "repeat": "repeatable",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "theirs": true,
+              "when": "a creature an opponent controls would die"
+            },
+            "what": "tokens",
+            "types": [
+              "creature"
+            ]
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gnashing of Teeth",
+            "score": 84,
+            "reason": "Second mode: creatures one player controls get -1/-1. A Wolf for each one that would die. Never the first mode.",
+            "rules": [
+              "603.12"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo's Deadly Slice",
+            "score": 80,
+            "reason": "An instant for three: their creature is exiled, and you get a 2/2 Wolf.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravening Warg",
+            "score": 80,
+            "reason": "Deathtouch: each creature it fights is a Wolf. The Head's power 4 turns on its Ferocious.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nighthowl Pursuer",
+            "score": 78,
+            "reason": "The Head is a creature with power 4: the Pursuer attacks as a 3/3 with menace.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Seeker's Folly",
+            "score": 78,
+            "reason": "Second mode: creatures your opponents control get -1/-1. A Wolf for each small one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stir Up Trouble",
+            "score": 78,
+            "reason": "One mana and a sacrifice. Sacrifice a Wolf to make a Wolf.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Crude Bent Blade",
+            "score": 76,
+            "reason": "They sacrifice a creature. A sacrifice is a death: it is exiled, and you get a Wolf.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ruinous Waterbending",
+            "score": 74,
+            "reason": "-2/-2 for all creatures. The Head lives as a 2/1, and each of theirs that falls is a Wolf that comes after the spell.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Sackville-Bagginses",
+            "score": 74,
+            "reason": "Each Wolf is a token to sacrifice: 1 life.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tithing Blade // Consuming Sepulcher",
+            "score": 74,
+            "reason": "Each opponent sacrifices a creature as it enters: exiled, and a Wolf for each.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rhovanion Rampager",
+            "score": 72,
+            "reason": "A Wolf sacrificed in the attack is two counters for the Rampager.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Savor",
+            "score": 72,
+            "reason": "-2/-2 at instant speed: a Wolf and a Food token.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Supper for Spiders",
+            "title": "Nothing reaches the graveyard",
+            "reason": "Supper takes creature cards that died this turn. With the Head in play theirs are exiled and never get there.",
+            "rules": [
+              "614.6"
+            ]
+          },
+          {
+            "name": "Malicious Eclipse",
+            "title": "Their choice of exile",
+            "reason": "It exiles their creatures that would die as well. They choose which effect applies, and choose the one without your Wolf.",
+            "rules": [
+              "616.1"
+            ]
+          },
+          {
+            "name": "Dreaded Bat-Cloud",
+            "title": "No creature died",
+            "reason": "Its discount asks for a creature that died this turn. A creature of theirs exiled by the Head did not die.",
+            "rules": [
+              "614.6",
+              "700.4"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-the-master-of-lake-town": {
+      "name": "The Master of Lake-town",
+      "oracleHash": "25faed6b",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 with deathtouch for three. Whenever a player loses life, that player mills that many cards. Every point of damage and every drain is a card from their library. Your own life payments fill your graveyard.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Sanguine Syphoner, with Gollum the Abandoned in hand."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Master."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Gollum: each opponent loses 2 life and mills two cards. Attack: each point of damage is a card as well."
+          },
+          {
+            "step": "Later",
+            "play": "Life you pay mills you: seven cards in your graveyard for threshold, and for the Master's last ability."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A blocker nobody attacks into, and an attacker they must chump."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any player, any loss of life: damage, a drain, life paid. One trigger for each player in each event, for the full amount."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "A dies trigger: one card for each graveyard with seven or more cards at that moment, yours and theirs. He is in your graveyard by then and counts."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "can_lose_you_the_game",
+            "severity": 1,
+            "note": "Life you pay or lose mills your own library too."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Damage is life lost",
+          "explanation": "Damage dealt to a player makes that player lose that much life. Combat damage, burn and drains all mill.",
+          "rules": [
+            "120.3a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Life paid is life lost",
+          "explanation": "Life you pay is life you lose. Desolation Prowler's 2 life puts two of your own cards into your graveyard.",
+          "rules": [
+            "119.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two libraries",
+          "explanation": "It watches every player. Their library is a second life total. Yours fills your graveyard without a card spent.",
+          "rules": [
+            "701.17a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It can deck you",
+          "explanation": "Milling is not losing, but drawing from an empty library is. Count your own payments.",
+          "rules": [
+            "104.3c",
+            "701.17b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One event, one trigger",
+          "explanation": "Creatures that deal combat damage together cause one loss of life: one trigger, for the total.",
+          "rules": [
+            "510.2",
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He counts himself",
+          "explanation": "When his last ability resolves he is already in your graveyard. Six other cards there are enough.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Dying while they lose life",
+          "explanation": "If he dies as a player loses life, both abilities trigger and you order them. Let the mill resolve first: the milled cards count for the draw.",
+          "rules": [
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two cards at most, one on one",
+          "explanation": "He counts graveyards, not cards: yours and theirs, each with seven or more. In a two-player game that is two cards."
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gollum the Abandoned",
+            "score": 84,
+            "reason": "Each time he enters: 2 life and two cards from each opponent. He returns from the graveyard for more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sanguine Syphoner",
+            "score": 80,
+            "reason": "In each attack every opponent loses 1 life and mills a card, blocked or not.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pulse Tracker",
+            "score": 78,
+            "reason": "A one-drop: in each attack every opponent loses 1 life and mills a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Acolyte of Aclazotz",
+            "score": 76,
+            "reason": "{T}, sacrifice a creature or artifact: 1 life and a card from each opponent.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Desolation Prowler",
+            "score": 76,
+            "reason": "Pay 2 life: +2/+2, and two cards into your own graveyard, toward seven.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vengeful Bloodwitch",
+            "score": 76,
+            "reason": "Whenever a creature of yours dies: 1 life and a card from an opponent.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Crypt Feaster",
+            "score": 74,
+            "reason": "Threshold: with seven cards in your graveyard it attacks as a 5/4 with menace.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Down, Down to Goblin-town",
+            "score": 74,
+            "reason": "Chapters III and IV: 1 life and a card each. Chapter I takes a card from their hand first.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Proft, Sinister Mastermind",
+            "score": 74,
+            "reason": "A 5/5 with menace for three, once your graveyard holds seven cards.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Sackville-Bagginses",
+            "score": 74,
+            "reason": "Each token you sacrifice: 1 life and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Along the Crooked Way",
+            "score": 72,
+            "reason": "The creature cards you mill are there to return. Amass 1 for each one that leaves.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Reassembling Skeleton",
+            "score": 72,
+            "reason": "Milled, it returns from your graveyard to the battlefield for {1}{B}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Treasure Dredger",
+            "score": 72,
+            "reason": "Pay 1 life for a Treasure: a card into your graveyard each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 72,
+            "reason": "Hexproof for a 3/2 that the whole plan rests on.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Inside Information",
+            "title": "Your life, your library",
+            "reason": "Each spell cast with it is paid in life equal to its mana value. With the Master in play you mill that many cards.",
+            "rules": [
+              "119.4"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-nighthowl-pursuer": {
+      "name": "Nighthowl Pursuer",
+      "oracleHash": "80817acc",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/1 with menace for {B}. It attacks as a 3/3 with menace whenever you control a creature with power 4 or greater. The check comes once, as attackers are declared.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "The Pursuer."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Monoist Sentry, a 4/1 defender for {B}, before combat. The Pursuer attacks as a 3/3 with menace."
+          },
+          {
+            "step": "Turn 3 on",
+            "play": "The same each turn, while the Sentry stays at home."
+          },
+          {
+            "step": "Or turn 2",
+            "play": "Desolation Prowler. From turn 3, pay 2 life in your beginning of combat: it is a 4/4, and both Wolves attack."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Two blockers or none. On a one-drop that is real evasion early."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Checked once, as the Pursuer is declared as an attacker. The big creature need not attack, and it may leave play afterwards."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Checked as it attacks",
+          "explanation": "The condition is part of the trigger. With no creature of power 4 at that moment there is no trigger, and later is too late.",
+          "rules": [
+            "508.1m",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Not checked again",
+          "explanation": "There is no \"if\" after the trigger condition. If the big creature dies in response, the Pursuer still gets +2/+2.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Pump before attackers",
+          "explanation": "In your beginning of combat step make something power 4: Desolation Prowler's 2 life, or Reverent Howl. Then declare attackers.",
+          "rules": [
+            "117.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Pump after attackers is too late",
+          "explanation": "Once attackers are declared, the trigger has happened or it has not. A pump spell then only pumps.",
+          "rules": [
+            "508.1m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Defenders count",
+          "explanation": "A creature that can't attack still counts. Monoist Sentry turns Ferocious on from home."
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Counters and Equipment count",
+          "explanation": "Power is what it is at that moment: a Goblin Army with four counters, a creature that carries Equipment.",
+          "rules": [
+            "122.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Vehicle has to be crewed first",
+          "explanation": "Tundra Tank has power 4 only while it is a creature. Crew it before attackers are declared.",
+          "rules": [
+            "702.122a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Menace is not protection",
+          "explanation": "Two creatures can block a 3/3 with menace and kill it. Attack where they have one blocker.",
+          "rules": [
+            "702.111b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Reverent Howl",
+            "score": 72,
+            "reason": "+2/+2 and lifelink at instant speed, before attackers: a 2-power creature is power 4 for the turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Crude Bent Blade",
+            "score": 70,
+            "reason": "+2/+1 for the Pursuer, and an opponent sacrifices a creature as it enters.",
+            "direction": "fixes_me",
+            "flaw": "low_base_power"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Monoist Sentry",
+            "score": 88,
+            "reason": "Power 4 for {B}. It can't attack and need not: Ferocious only asks that you control it.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Desolation Prowler",
+            "score": 82,
+            "reason": "Pay 2 life in your beginning of combat: a 4/4, and Ferocious is on for the Pursuer.",
+            "rules": [
+              "117.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 78,
+            "reason": "A 7/2 for three.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Gollum, Silent Slinker // Meager Meal",
+            "score": 76,
+            "reason": "A common 4/3 with menace. Meager Meal first: a +1/+1 counter on the Pursuer for {B}.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Head of the Hunt",
+            "score": 76,
+            "reason": "A 4/3 with flash: cast it in their end step, and the Pursuer attacks as a 3/3 next turn.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Great Ugly-Looking Goblin // Clap! Snap!",
+            "score": 74,
+            "reason": "Clap! Snap! and one more amass make an Army with power 4. Later the Goblin itself is a 4/4.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Rhovanion Rampager",
+            "score": 74,
+            "reason": "After its first meal it has power 4 or more for good.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Theoretical Necromancer",
+            "score": 74,
+            "reason": "A common 4/1 for three.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Tundra Tank",
+            "score": 72,
+            "reason": "A 4/4 Vehicle with crew 1. Crew it before attackers are declared.",
+            "rules": [
+              "702.122a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ravening Warg",
+            "score": 84,
+            "reason": "The other Ferocious Wolf: deathtouch, and 2 life in each attack under the same condition.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Heirloom Auntie",
+            "title": "A 2/2 in play",
+            "reason": "She is a 4/4 with two -1/-1 counters: power 2 until other creatures of yours have died.",
+            "rules": [
+              "122.1a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-rhovanion-rampager": {
+      "name": "Rhovanion Rampager",
+      "oracleHash": "7df723bd",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 for three. In each attack it may sacrifice another creature and keep that creature's power as +1/+1 counters. When it dies, all of its power becomes a Goblin Army. The counters only move.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "seat": "hero"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Monoist Sentry: a 4/1 defender for {B}."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Rampager."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack and sacrifice the Sentry: four +1/+1 counters. A 7/6 attacks."
+          },
+          {
+            "step": "When it dies",
+            "play": "Amass Goblins 7: an Army with seven counters. If you have an Army already, the counters go there."
+          },
+          {
+            "step": "Mind",
+            "play": "The sacrifice happens as the trigger resolves: after attackers are declared, before blockers."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Optional, in each attack, as the trigger resolves. One creature only. Its power is counted as it last was in play."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A dies trigger. X is the Rampager's power as it last was, counters and bonuses included. Exiled or returned to hand, it leaves no Army."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Power as it last was",
+          "explanation": "The counters equal the sacrificed creature's power as it last existed in play: its own counters, Equipment and pumps included.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Feed it the Army, get the Army back",
+          "explanation": "Sacrifice the Army: its counters move to the Rampager. When the Rampager dies, amass X makes a new Army with all of them and the Rampager's own 3 on top.",
+          "rules": [
+            "701.47a",
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Before blockers",
+          "explanation": "It triggers as attackers are declared and resolves in that step. Blockers face the full size.",
+          "rules": [
+            "508.1m"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Your choice as it resolves",
+          "explanation": "You decide whether and what to sacrifice while the trigger resolves. Nobody can respond to that choice by killing the creature.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A sacrifice is a death",
+          "explanation": "The sacrificed creature dies. Its own dies trigger works, and your cards that watch for a death or a sacrifice see it.",
+          "rules": [
+            "700.4",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile is not dying",
+          "explanation": "Dies means put into a graveyard from play. Exiled, or returned to your hand, the Rampager leaves no Army and its counters are gone.",
+          "rules": [
+            "700.4",
+            "614.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It has to attack, and it has no haste",
+          "explanation": "It needs a turn in play first, and it must be declared as an attacker. Lavaspur Boots give haste.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Zero power, zero counters",
+          "explanation": "A creature with power 0 gives nothing. Sacrifice the most power you can spare: Monoist Sentry is 4 for one mana.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Amass X with an Army in play",
+          "explanation": "If you control an Army when the Rampager dies, the X counters go on it. Otherwise a new token takes them.",
+          "rules": [
+            "701.47a"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "evasion",
+            "weight": 3,
+            "effect": "getting its growing power through"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Monoist Sentry",
+            "score": 86,
+            "reason": "A 4/1 defender for {B}. Sacrificed in the attack: four +1/+1 counters for one mana.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Great Ugly-Looking Goblin // Clap! Snap!",
+            "score": 82,
+            "reason": "Clap! Snap! makes the best food: all the Army's counters move to the Rampager. Later the Goblin gives the Rampager menace.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Reassembling Skeleton",
+            "score": 80,
+            "reason": "One counter in each attack, and it returns from the graveyard for {1}{B}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gollum the Abandoned",
+            "score": 78,
+            "reason": "Two counters, and he comes back from the graveyard to take 2 life again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kalakscion, Hunger Tyrant",
+            "score": 78,
+            "reason": "A 7/2 for three. Sacrificed: seven counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rage into the Valley",
+            "score": 74,
+            "reason": "An Army with two counters and a card. Sacrificed, it is two counters on the Rampager and room for a new Army.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Theoretical Necromancer",
+            "score": 74,
+            "reason": "A common 4/1: four counters, and from the graveyard it returns another creature card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Front Porch Sentries",
+            "score": 72,
+            "reason": "Two counters, and its death gives one of their creatures -1/-1 before blockers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 80,
+            "reason": "Haste: it attacks and eats the turn it comes. +1/+0 and ward {1} as well.",
+            "direction": "fixes_me",
+            "flaw": "attack_trigger_waits_a_turn"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "My Precious // Allure of Power",
+            "score": 74,
+            "reason": "Hexproof and can't be blocked: every counter is damage to the player.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 74,
+            "reason": "Hexproof and haste for the creature that carries all your counters.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Azog, Moria's Ruin",
+            "score": 78,
+            "reason": "Azog destroys your own Rampager: you amass its power twice, once for each card, and draw.",
+            "rules": [
+              "701.47a"
+            ],
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Buzzard-Wasp Colony",
+            "score": 76,
+            "reason": "When the Rampager dies, its counters move to this flier, and the amass still makes the Army.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Nighthowl Pursuer",
+            "score": 72,
+            "reason": "After its first meal the Rampager has power 4 or more: the Pursuer attacks as a 3/3 with menace.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Ravening Warg",
+            "title": "Ferocious looks too early",
+            "reason": "Ferocious is checked as attackers are declared. The Rampager's counters come after that: in its first attack it is still a 3/2.",
+            "rules": [
+              "508.1m"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-the-sackville-bagginses": {
+      "name": "The Sackville-Bagginses",
+      "oracleHash": "e699b751",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 for two. As they enter, sacrifice a creature or artifact for a card and a Treasure. From then on every token you sacrifice costs an opponent 1 life: Treasure, Food, Clue, Map, the Goblin Army.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Greedy Freebooter."
+          },
+          {
+            "step": "Turn 2",
+            "play": "The Sackville-Bagginses: sacrifice the Freebooter. A card and two Treasures, one of them from the Freebooter."
+          },
+          {
+            "step": "Turn 3 on",
+            "play": "Spend a Treasure: 1 life. Crack a Food or a Clue: 1 life."
+          },
+          {
+            "step": "Later",
+            "play": "Umbral Collar Zealot sacrifices tokens for nothing, at instant speed: 1 life each."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Optional, as the trigger resolves. Sacrifice a token here and the second ability triggers too. The Treasure is a token for later."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any token, sacrificed for any reason: a cost, a mana ability, an effect. It targets an opponent each time. A token that is destroyed or dies in combat does not count."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Mana from a Treasure hurts them",
+          "explanation": "A Treasure is sacrificed for its mana. That is a token you sacrificed: 1 life, every time you spend one.",
+          "rules": [
+            "111.10a",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any token",
+          "explanation": "Treasure, Food, Clue, Map, a Goblin Army, a Rat: all are tokens. A token creature counts like any other.",
+          "rules": [
+            "111.1",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sacrificed, not destroyed",
+          "explanation": "Only a sacrifice counts. A token that dies in combat, is destroyed or is exiled triggers nothing.",
+          "rules": [
+            "701.21a",
+            "701.8b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Supper's Food is no token",
+          "explanation": "Supper for Spiders turns their creature cards into Food artifacts. They are cards. Sacrificing one triggers nothing here.",
+          "rules": [
+            "111.1",
+            "111.10b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The enters sacrifice counts twice",
+          "explanation": "Sacrifice a token as they enter: a card, a Treasure, and 1 life from the second ability.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A sacrifice as a cost",
+          "explanation": "Costs count. Stir Up Trouble, Gollum the Abandoned and Allure of Power each take a token.",
+          "rules": [
+            "601.2h",
+            "602.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Army dies for a point and comes back",
+          "explanation": "Sacrifice the Goblin Army: 1 life. With no Army left, the next amass makes a new token to sacrifice.",
+          "rules": [
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Each token is a trigger",
+          "explanation": "Two tokens sacrificed at once are two triggers, and each may target a different opponent.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A second copy still pays",
+          "explanation": "They are legendary: one of two goes to your graveyard. The new one's enters ability still resolves: a card and a Treasure for a sacrifice.",
+          "rules": [
+            "704.5j"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Experimental Confectioner",
+            "score": 84,
+            "reason": "A Food as it enters, and a Rat token for every Food you sacrifice. Sacrifice the Rat too: 2 life from one Food.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Treasure Dredger",
+            "score": 82,
+            "reason": "{1}, {T}, pay 1 life: a Treasure each turn. Each one is 1 life when you spend it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Greedy Freebooter",
+            "score": 80,
+            "reason": "A one-drop to sacrifice as they enter: its death makes a Treasure of its own.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 78,
+            "reason": "A common Equipment that brings a Treasure token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "June, Bounty Hunter",
+            "score": 78,
+            "reason": "{1}, sacrifice another creature: a Clue. A token creature goes in, a token comes out: 2 life in the end.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sweettooth Witch",
+            "score": 78,
+            "reason": "A Food as it enters. {2}, sacrifice a Food: 2 life, and 1 more from the Sackville-Bagginses.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rage into the Valley",
+            "score": 74,
+            "reason": "A Goblin Army token to sacrifice, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Long-Bodied Grey Dog",
+            "score": 72,
+            "reason": "Flash, and a Treasure token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Savor",
+            "score": 72,
+            "reason": "-2/-2 at instant speed, and a Food token.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 70,
+            "reason": "Hexproof for a 2/2 that every removal spell is aimed at.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Umbral Collar Zealot",
+            "score": 84,
+            "reason": "Sacrifice another creature or artifact for nothing, at instant speed. Every token is 1 life when you need it.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Acolyte of Aclazotz",
+            "score": 80,
+            "reason": "{T}, sacrifice a token: 1 life from the Acolyte and 1 from the Sackville-Bagginses.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Stir Up Trouble",
+            "score": 76,
+            "reason": "Sacrifice a Treasure as its cost: destroy a creature for {B}, and 1 life.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "My Precious // Allure of Power",
+            "score": 72,
+            "reason": "Allure of Power: sacrifice a creature token, draw two cards, and 1 life.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Gollum the Abandoned",
+            "score": 80,
+            "reason": "His return costs a sacrifice. A Treasure does it, for 1 life, and he takes 2 more when you cast him.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lightless Evangel",
+            "score": 74,
+            "reason": "A +1/+1 counter for each creature or artifact you sacrifice, tokens too.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Supper for Spiders",
+            "title": "Cards, not tokens",
+            "reason": "Its Food artifacts are your opponents' creature cards. Only a token triggers the Sackville-Bagginses.",
+            "rules": [
+              "111.1"
+            ]
+          },
+          {
+            "name": "Dubious Delicacy",
+            "title": "A Food, but a card",
+            "reason": "It is an artifact card with the Food type. Sacrificed it triggers nothing: it is no token.",
+            "rules": [
+              "111.1"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-supper-for-spiders": {
+      "name": "Supper for Spiders",
+      "oracleHash": "e94a6779",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Two mana at instant speed: every creature card that went from play to an opponent's graveyard this turn comes to you as a Food artifact. It is worth what died on their side this turn, and nothing without that.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Before",
+            "play": "Hold it together with removal or a sweeper, or wait for a combat."
+          },
+          {
+            "step": "The turn",
+            "play": "Gnashing of Teeth, second mode, or a block with deathtouch. Their creatures die."
+          },
+          {
+            "step": "Then",
+            "play": "Supper, still in that turn: each of those cards is a Food artifact under your control."
+          },
+          {
+            "step": "After",
+            "play": "{2}, {T}, sacrifice: 3 life each. Or feed them to Sweettooth Witch and to Gollum the Abandoned."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It looks at this turn only, and at cards: tokens that died are gone. The cards stay Food for as long as they stay in play, with their names, costs and abilities."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "they_hold_the_key",
+            "severity": 2,
+            "note": "It counts their creature cards that died this turn. You have to kill them first, in the same turn."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Cards, not tokens",
+          "explanation": "A Food token is a token. These are their cards with the Food ability. A card that rewards sacrificing a token sees nothing.",
+          "rules": [
+            "111.1",
+            "111.10b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Food all the same",
+          "explanation": "Each one has the Food type. Cards that ask you to sacrifice a Food take them: Sweettooth Witch, Experimental Confectioner.",
+          "rules": [
+            "205.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They keep their abilities",
+          "explanation": "Only types and subtypes go. Name, mana value and abilities stay, and a legendary card stays legendary: two with one name fall to the legend rule.",
+          "rules": [
+            "205.1a",
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Theirs by ownership",
+          "explanation": "You control the Food, they own the card. Sacrificed, it goes to their graveyard. Returned to hand it goes to their hand.",
+          "rules": [
+            "108.3",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled and returned, it is theirs",
+          "explanation": "A Food that is exiled and returned \"under its owner's control\" comes back to them, as the creature it was.",
+          "rules": [
+            "110.2",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "This turn, from play",
+          "explanation": "Only creature cards put into a graveyard from the battlefield this turn. Discarded or milled cards and older deaths don't count.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exiled creatures are not there",
+          "explanation": "A creature that was exiled instead of dying never reached the graveyard. Head of the Hunt and the first mode of Gnashing of Teeth leave nothing.",
+          "rules": [
+            "614.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "For good",
+          "explanation": "The change has no end. The cards stay Food artifacts until they leave play.",
+          "rules": [
+            "611.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An artifact for other cards",
+          "explanation": "Each Food is an artifact that enters under your control: a thing to sacrifice, and a piece toward an enduring story.",
+          "rules": [
+            "702.195a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "cheat_into_play",
+            "src": 1,
+            "remove": true
+          },
+          {
+            "kind": "life_gain",
+            "src": 1,
+            "window": "instant_any",
+            "repeat": "one_shot",
+            "n": 3
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Gnashing of Teeth",
+            "score": 82,
+            "reason": "Second mode: their creatures get -1/-1. Each one that dies is a Food when you cast Supper in the same turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sweettooth Witch",
+            "score": 80,
+            "reason": "{2}, sacrifice a Food: 2 life. Supper's Foods are Food, card or not.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Experimental Confectioner",
+            "score": 78,
+            "reason": "A 1/1 Rat for each Food you sacrifice, Supper's Foods too.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Seeker's Folly",
+            "score": 78,
+            "reason": "Second mode: -1/-1 for creatures your opponents control. Then Supper.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bilbo's Deadly Slice",
+            "score": 76,
+            "reason": "An instant: destroy a creature, then Supper takes the card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gollum the Abandoned",
+            "score": 76,
+            "reason": "Each Food pays the sacrifice for his return from the graveyard.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ruinous Waterbending",
+            "score": 76,
+            "reason": "-2/-2 for all creatures: their small team dies, and Supper takes all of it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Stir Up Trouble",
+            "score": 76,
+            "reason": "Destroy a creature for {B} and a sacrifice. Supper turns it into a Food.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Crude Bent Blade",
+            "score": 74,
+            "reason": "They sacrifice a creature. A sacrifice puts it into the graveyard from play: Supper takes it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tithing Blade // Consuming Sepulcher",
+            "score": 74,
+            "reason": "Each opponent sacrifices a creature as it enters. Supper takes each card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravening Warg",
+            "score": 72,
+            "reason": "A deathtouch blocker. What it kills in combat is Food after damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 72,
+            "reason": "It sacrifices a Food for nothing when you would lose it: surveil 1.",
+            "direction": "i_feed_it"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Head of the Hunt",
+            "title": "It exiles your supper",
+            "reason": "With the Head in play their creatures are exiled instead of dying. Nothing reaches the graveyard for Supper.",
+            "rules": [
+              "614.6"
+            ]
+          },
+          {
+            "name": "The Sackville-Bagginses",
+            "title": "No life for a card",
+            "reason": "They reward sacrificing a token. Supper's Foods are cards.",
+            "rules": [
+              "111.1"
+            ]
+          },
+          {
+            "name": "Malicious Eclipse",
+            "title": "Exile instead",
+            "reason": "Its -2/-2 exiles their creatures that would die. Supper finds nothing.",
+            "rules": [
+              "614.6"
+            ]
+          }
+        ]
+      }
     }
   }
 }
