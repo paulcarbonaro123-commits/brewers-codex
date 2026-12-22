@@ -14843,6 +14843,4139 @@
           }
         ]
       }
+    },
+    "HOB-bard-king-of-dale": {
+      "name": "Bard, King of Dale",
+      "oracleHash": "3d0dd8da",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Every card you would draw is two cards, except the first in each of your draw steps. Every token you would create is two. One recruit is two cards and two Soldiers. The rest of the deck counts double.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "remove": true
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 5",
+            "play": "Hold your token makers and draw spells if you can: they are worth twice as much later."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Bard, King of Dale. He does nothing at once, so protect him."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Hop to It: six Rabbits. Or Think Twice: two cards, and two more from the graveyard."
+          },
+          {
+            "step": "Each turn",
+            "play": "Any draw outside your first one is two cards, in their turn too."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 3,
+          "strategicRole": "A replacement, no trigger: nobody can respond. Your first draw in your own draw step stays one card."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "All tokens: creatures, Clues, Food, Roles. Each kind is doubled."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Draw by draw",
+          "explanation": "Cards are drawn one at a time, and each draw becomes two. Quick Study is four cards.",
+          "rules": [
+            "121.2",
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Recruit twice as deep",
+          "explanation": "A recruit draws two cards, you discard one, and a nonland discard makes two Soldiers.",
+          "rules": [
+            "701.70a",
+            "614.11a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "One draw is a second draw",
+          "explanation": "Outside your draw step a single draw is two cards: your second card of the turn, in their turn as well.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Several kinds at once",
+          "explanation": "If one effect makes two kinds of tokens, you get twice of each. The tokens enter together.",
+          "rules": [
+            "616.1",
+            "701.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Copied spells are not created",
+          "explanation": "A copy of a permanent spell becomes a token as it resolves, but it is not created. Bard does not double it.",
+          "rules": [
+            "608.3f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two Armies, one survivor",
+          "explanation": "Amass with no Army makes two 0/0 tokens. The counters go on one, the other dies, unless Bard's Company gives it +1/+1.",
+          "rules": [
+            "701.47a",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Your library is the clock",
+          "explanation": "Every draw is doubled whether you like it or not. An empty library loses the game at the next draw.",
+          "rules": [
+            "104.3c",
+            "121.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Putting into hand is not drawing",
+          "explanation": "A card that an effect puts into your hand without the word draw is not doubled.",
+          "rules": [
+            "121.5"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 86,
+            "reason": "Three mana: six Rabbits.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 82,
+            "reason": "Mobilize 3: six attackers in every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Think Twice",
+            "score": 82,
+            "reason": "Two cards for two mana, two more from the graveyard. An instant for their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Patient Instructor",
+            "score": 80,
+            "reason": "One recruit: two cards and two Soldiers.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Quick Study",
+            "score": 80,
+            "reason": "Four cards for three mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tinker's Tote",
+            "score": 78,
+            "reason": "Four Gnomes from one common.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deduce",
+            "score": 76,
+            "reason": "Two cards and two Clues, and each Clue is two more cards.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Great Gilded Boat",
+            "score": 76,
+            "reason": "A recruit in each attack: two Soldiers crew it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 76,
+            "reason": "With flash: a 1/1 and two Soldiers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 80,
+            "reason": "Hexproof for the card they must remove.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bard the Bowman",
+            "score": 84,
+            "reason": "Any single draw is your second card: a counter in every turn in which you draw.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bard's Company",
+            "score": 82,
+            "reason": "Each attack: two cards deeper and two Soldiers, all with +1/+1.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mischievous Mystic",
+            "score": 80,
+            "reason": "The second card of each turn is two Faeries.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Combadge",
+            "title": "Its copy is not created",
+            "reason": "Cast, it copies itself. That copy turns into a token without being created: you get one, not two.",
+            "rules": [
+              "608.3f"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-bard-the-bowman": {
+      "name": "Bard the Bowman",
+      "oracleHash": "0cf9bb5c",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 1/3 with reach for three. Your second card each turn is a +1/+1 counter for good and lifelink for the turn, on any creature. After your draw step one more draw does it. In their turn it takes two.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Lakeshore Apothecary, or a flier to carry the counters."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Bard the Bowman."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Patient Instructor: the recruit is your second card. The counter may go on the new Soldier."
+          },
+          {
+            "step": "Each turn",
+            "play": "Keep a cheap draw for each turn: Opt, a Clue, the back half of Think Twice."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Once a turn at most, in every turn. Any creature: a flier or an unblockable one makes the lifelink count."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Your draw step counts",
+          "explanation": "The card of your draw step is the first. One more draw in your turn is enough.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Soldier is there in time",
+          "explanation": "If a recruit draws your second card, the discard and the token come first. The trigger goes on the stack afterwards and can target the new Soldier.",
+          "rules": [
+            "701.70a",
+            "603.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In their turn too",
+          "explanation": "Two cards in their turn trigger it again: Think Twice with its flashback, or Quick Study.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He has to see it",
+          "explanation": "Bard must be in play as you draw the second card. Cast him first, draw afterwards.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once each turn",
+          "explanation": "The third and fourth card do nothing for him. Spread your draws over the turns.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Before damage",
+          "explanation": "Draw at instant speed after blockers are declared: the counter and the lifelink are there for damage.",
+          "rules": [
+            "117.1b",
+            "702.15b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not every card is drawn",
+          "explanation": "Thrór's Map puts a land into your hand as it enters. That is no draw. Its second ability is one.",
+          "rules": [
+            "121.5"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Boimler adds one",
+          "explanation": "Once Brad Boimler is tapped, each such counter is two until end of turn.",
+          "rules": [
+            "614.1a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Patient Instructor",
+            "score": 84,
+            "reason": "A recruit: the second card, and a Soldier to carry the counter.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Think Twice",
+            "score": 84,
+            "reason": "One draw in your turn, one from the graveyard in the next. Both in their turn work too.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Great Gilded Boat",
+            "score": 80,
+            "reason": "A recruit in every attack: the counter comes before blocks.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 80,
+            "reason": "One mana at instant speed: after blockers.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Strix Lookout",
+            "score": 80,
+            "reason": "{1}{U}, {T}: a draw each turn, on a 1/2 flier that carries the counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Lookout",
+            "score": 78,
+            "reason": "It dies: a recruit, in any turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Long Lake Nuisance",
+            "score": 76,
+            "reason": "A recruit on a flier.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Novice Inspector",
+            "score": 76,
+            "reason": "A Clue: a draw when you need it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 70,
+            "reason": "Hexproof for the 1/3.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 76,
+            "reason": "Tapped, he adds one counter to each that you place.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bard's Company",
+            "score": 82,
+            "reason": "A recruit as it enters and in each attack.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lakeshore Apothecary",
+            "score": 82,
+            "reason": "The same trigger: it grows beside Bard's counter.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mischievous Mystic",
+            "score": 82,
+            "reason": "The same card is a 1/1 flier, which can take the counter next turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Otter-Penguin",
+            "score": 76,
+            "reason": "The second card makes it unblockable: give it the lifelink.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Thrór's Map",
+            "title": "The land is not drawn",
+            "reason": "As it enters it puts a land into your hand. Only its {2}, {T} ability draws.",
+            "rules": [
+              "121.5"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-bards-company": {
+      "name": "Bard's Company",
+      "oracleHash": "3d5dd7f9",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/3 for four that gives your other creatures +1/+1 and recruits as it enters and in each attack: a card deeper and a 2/2 Soldier. With a Human in play you may cast it as a trick in combat.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Lake-town Lookout, a Human."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Resolute Reinforcements: two bodies, one of them a Human."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack first. After blocks cast the Company with flash: +1/+1 for the team, and a recruit."
+          },
+          {
+            "step": "Turn 5 on",
+            "play": "Attack with it: a recruit each turn, and the Soldier is a 2/2."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The Human is needed only as you begin to cast."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Other creatures only. Two Companies give each other +1/+1."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Twice in the first two turns already. The Soldier enters with the bonus."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "One move, no gap",
+          "explanation": "Recruit is a draw, a discard and maybe a token in one step. Nobody can act in between. Any response comes before the draw.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A land makes no Soldier",
+          "explanation": "Discard a land and no token comes. The draw and the discard still count for your other cards.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Human is checked once",
+          "explanation": "You need the Human as you begin to cast. If it dies afterwards the spell resolves all the same.",
+          "rules": [
+            "601.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "After blocks",
+          "explanation": "With flash the bonus comes after blockers are declared: your small attackers win their fights.",
+          "rules": [
+            "702.8a",
+            "611.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Its Soldiers are Humans",
+          "explanation": "The recruit token is a Human Soldier. It keeps the flash open for the second Company.",
+          "rules": [
+            "701.70a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second card",
+          "explanation": "In your turn a recruit is your second card, after the draw step. Bard the Bowman and Mischievous Mystic trigger.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The bonus goes with it",
+          "explanation": "If the Company dies in combat, every creature is one smaller at once, and damage already dealt may kill it.",
+          "rules": [
+            "611.3a",
+            "704.5g"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Attack means declared",
+          "explanation": "It recruits when it is declared as an attacker. It need not survive.",
+          "rules": [
+            "508.3a"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "discard_outlet",
+            "src": 3,
+            "window": "instant_any",
+            "repeat": "repeatable",
+            "mana": 0,
+            "n": 1,
+            "when": "it enters or attacks",
+            "draws": 1
+          },
+          {
+            "kind": "tokens",
+            "src": 3,
+            "window": "instant_any",
+            "repeat": "repeatable",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "power": 1,
+            "toughness": 1,
+            "types": [
+              "creature"
+            ],
+            "sub": [
+              "Human",
+              "Soldier"
+            ]
+          },
+          {
+            "kind": "sac_fodder",
+            "src": 3,
+            "repeat": "repeatable",
+            "n": 1,
+            "gate": {
+              "on": "event",
+              "act": "discard",
+              "self": true,
+              "when": "you discarded a nonland card this way"
+            },
+            "what": "tokens",
+            "types": [
+              "creature"
+            ]
+          }
+        ],
+        "wants": [
+          {
+            "kind": "discard_fodder",
+            "src": 3,
+            "window": "instant_any",
+            "repeat": "repeatable",
+            "weight": 1,
+            "n": 1,
+            "effect": "a card and a 1/1 Soldier",
+            "loot": true
+          }
+        ],
+        "acts": {
+          "graveyard": 2,
+          "descend": 2,
+          "second_draw": 2,
+          "anyone_discards": 2,
+          "discard": 2
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Lookout",
+            "score": 82,
+            "reason": "A Human for {W}. When it dies it recruits too.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 82,
+            "reason": "A Human with flash, and a second body for the bonus.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hop to It",
+            "score": 80,
+            "reason": "Three Rabbits, each a 2/2.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Patient Instructor",
+            "score": 78,
+            "reason": "A Human that recruits: with the Company on turn 4 you have four bodies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Plunder the Trollshaws",
+            "score": 78,
+            "reason": "Discard it to the recruit: a Soldier now, and two cards from the graveyard later.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 76,
+            "reason": "Three 2/2 attackers in each attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Esgaroth Garrison",
+            "score": 76,
+            "reason": "As big as your number of creatures, and a recruit.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Knight Luminary",
+            "score": 74,
+            "reason": "A Human, and a Human Soldier token beside it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 76,
+            "reason": "Haste for a recruit in the turn it comes, and hexproof.",
+            "direction": "fixes_me",
+            "flaw": "attack_trigger_waits_a_turn"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bard the Bowman",
+            "score": 82,
+            "reason": "The recruit is your second card: a counter on the new Soldier.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bard, King of Dale",
+            "score": 80,
+            "reason": "Each recruit is two cards and two Soldiers.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mischievous Mystic",
+            "score": 80,
+            "reason": "A Human flier. Each recruit in your turn is a Faerie as well.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Great Gilded Boat",
+            "score": 76,
+            "reason": "A second recruit in the same attack.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Aerith Rescue Mission",
+            "title": "Heroes are not Humans",
+            "reason": "Three bodies for the bonus, but the Hero tokens have no type Human. They don't open the flash.",
+            "rules": [
+              "109.2"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-bifur-melodic-rider": {
+      "name": "Bifur, Melodic Rider",
+      "oracleHash": "2f1c62bf",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "With an enduring story every triggered ability of your Dwarves happens twice, Bifur's own counter as well. Two Treasures from Dori, two Axes from Dáin, two damage triggers from Balin. He costs six and needs the story.",
+        "archetypeLanes": [
+          {
+            "laneId": "tribal:Dwarf",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 and 3",
+            "play": "Nori, then Dori: two legends, and a Treasure."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Spend the Treasure on Bifur. Two legends are left, he is the third piece and has Storied: his own trigger already comes twice."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Attack: two counters. Every Dwarf you cast now arrives twice."
+          },
+          {
+            "step": "Mind",
+            "play": "Triggers only. Activated abilities, combat and static bonuses are not doubled."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Bifur is a legend and has Storied: with two more pieces in play he brings the story himself."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any creature, twice with the story: two targets or one."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "All Dwarves, himself too. An ability is one trigger if its text says when, whenever or at."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "He counts himself in",
+          "explanation": "If Bifur is the piece that completes the story, his own enters trigger already comes twice.",
+          "rules": [
+            "702.195a",
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two triggers, two choices",
+          "explanation": "The second one is a trigger of its own, no copy. Choose targets and modes anew for each.",
+          "rules": [
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not the second half",
+          "explanation": "A reflexive trigger, \"when you do\", is not doubled itself. Dáin's enters trigger comes twice, so you still get two Axes, each attached.",
+          "rules": [
+            "603.2d",
+            "603.12"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Triggers only",
+          "explanation": "Whatever has a colon is an activated ability and happens once: Óin's rummage, or an equip.",
+          "rules": [
+            "602.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It needs a Storied card in play",
+          "explanation": "Three pieces alone give nothing. A permanent with Storied has to be in play at that moment. Bifur has it, so he does the job himself.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "No trigger, no response",
+          "explanation": "Storied is a static ability. The moment you control three such permanents you have the story, for the rest of the game. Nobody can respond to that.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hone twice",
+          "explanation": "Dwalin puts two hone counters on each Equipment, in each attack.",
+          "rules": [
+            "122.1j",
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Changeling is a Dwarf",
+          "explanation": "Sizzling Changeling's death trigger comes twice as well: two cards to play.",
+          "rules": [
+            "702.73a",
+            "603.2d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The story outlives the pieces",
+          "explanation": "Spend the Treasures afterwards. The story stays for the rest of the game.",
+          "rules": [
+            "702.195a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Dori, Bearer of Friends",
+            "score": 86,
+            "reason": "Two pieces of the story on turn 3. After Bifur: two Treasures.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwalin, Weaponmaster",
+            "score": 84,
+            "reason": "Two hone counters on each Equipment in every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Balin, Loremaster",
+            "score": 82,
+            "reason": "Each Dwarf: two wheels, and with the story both deal damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Glóin the Mighty // Easy Pickings",
+            "score": 82,
+            "reason": "{R}{R} twice in each first main phase.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 82,
+            "reason": "Two Axes, which are two more artifacts, and a double striker to carry them.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fíli the Pathfinder",
+            "score": 80,
+            "reason": "Each nontoken Dwarf brings two 2/2 Dwarves.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Castle Guard",
+            "score": 78,
+            "reason": "It dies: two Heroes.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Giott, King of the Dwarves",
+            "score": 78,
+            "reason": "A legend for two: each Dwarf and each Equipment is two rummages.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nori, Teller of Tales",
+            "score": 78,
+            "reason": "A legend for two. With Bifur two attackers have first strike.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 76,
+            "reason": "An Equipment and a Treasure: the other two pieces on turn 2.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rubble Rouser",
+            "score": 74,
+            "reason": "Two rummages as it enters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Skewer Slinger",
+            "score": 74,
+            "reason": "Each block is 2 damage before combat damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thunderdrum Soloist",
+            "score": 74,
+            "reason": "2 damage for each instant or sorcery, 6 for one of five mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 74,
+            "reason": "Haste: two attack triggers in the turn he comes. A piece as well.",
+            "direction": "fixes_me",
+            "flaw": "attack_trigger_waits_a_turn"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Óin the Brave",
+            "title": "His rummage is no trigger",
+            "reason": "{1}, {T}, discard: draw. That is an activated ability and happens once. As a legend with Storied he still helps.",
+            "rules": [
+              "602.1",
+              "603.2d"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-bolg-of-the-north": {
+      "name": "Bolg of the North",
+      "oracleHash": "f7dfcd8a",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 5/5 for five. As he enters you may sacrifice another creature: he deals its power in damage to a creature, and the excess becomes an Army. One removal spell on a big body, once.",
+        "turnPlan": [
+          {
+            "step": "Turns 2 to 4",
+            "play": "Something that wants to die, or something big that has done its work."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Bolg. The trigger resolves: now decide on the sacrifice, then choose the target."
+          },
+          {
+            "step": "Best case",
+            "play": "Sacrifice Gutsplitter Gang, 6 damage to a 2/2: the creature dies and you amass 4."
+          },
+          {
+            "step": "Without a victim",
+            "play": "If they have no creature, sacrifice nothing."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "One creature at most. Its power as it left play. The target is chosen after the sacrifice, and it may not be Bolg."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Sacrifice first, target second",
+          "explanation": "The damage is a second trigger. It gets its target after the sacrifice, so they learn it only then.",
+          "rules": [
+            "603.12"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The power it had",
+          "explanation": "Pump the creature first: its power as it last was in play counts.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Damage first, more Army",
+          "explanation": "Excess counts damage already marked. A creature that was hurt this turn leaves more over.",
+          "rules": [
+            "120.10"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two things at once",
+          "explanation": "Sacrifice Fearsome Goblin Pair for its own amass 4. The damage is only 1, but the Army is there.",
+          "rules": [
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Your own side",
+          "explanation": "The damage needs a target. If the only other creature is yours, it is hit. Decline the sacrifice then.",
+          "rules": [
+            "603.12",
+            "115.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No excess, no Army",
+          "explanation": "Damage that just kills, or does not kill, makes nothing. Amass comes only with excess damage.",
+          "rules": [
+            "120.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once",
+          "explanation": "It is an enters ability. He does nothing in later turns except attack.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One Army, and it grows",
+          "explanation": "Amass makes a token only if you control no Army. Otherwise the counters go on the Army you have.",
+          "rules": [
+            "701.47a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Fearsome Goblin Pair",
+            "score": 82,
+            "reason": "It dies: amass 4, whatever Bolg hits.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gutsplitter Gang",
+            "score": 82,
+            "reason": "6 power for four mana, with a cost each turn that you are glad to end.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Chaos Spewer",
+            "score": 78,
+            "reason": "A 5/4 for three: 5 damage, and its own cost no longer matters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Involuntary Employment",
+            "score": 76,
+            "reason": "With eight lands and its Treasure both fit in one turn: borrow, attack, sacrifice it to Bolg.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Common Crook",
+            "score": 74,
+            "reason": "2 damage, and a Treasure as it dies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Front Porch Sentries",
+            "score": 74,
+            "reason": "2 damage, and -1/-1 beside it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Goblin-town Flunkies",
+            "score": 74,
+            "reason": "Two small bodies: the Army stays and grows.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bolg's Company",
+            "score": 78,
+            "reason": "{B}{R} from a Goblin: Bolg a turn or two early.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Goblin-town",
+            "score": 74,
+            "reason": "Late in the game the land puts two counters on Bolg.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Warren Torchmaster",
+            "score": 72,
+            "reason": "Haste for the 5/5 in the turn he comes.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "The Great Goblin",
+            "score": 82,
+            "reason": "The sacrificed Goblin is a card, the amass is 2 damage.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bothersome Noisemaker",
+            "score": 76,
+            "reason": "It keeps feeding the Army that Bolg starts.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Great Ugly-Looking Goblin // Clap! Snap!",
+            "score": 74,
+            "reason": "The Army has menace, and so has everything with a +1/+1 counter.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Expose the Culprit",
+            "title": "It makes no token",
+            "reason": "Its second mode turns your creatures with disguise face down. It adds no body that Bolg could sacrifice.",
+            "rules": [
+              "701.58a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-bolgs-company": {
+      "name": "Bolg's Company",
+      "oracleHash": "2c2db449",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 for two with haste beside another Goblin. {T}, sacrifice another Goblin: {B}{R}, as a mana ability nobody can answer. Goblins that pay when they die become mana and value in one move, once a turn.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Reckless Lackey, or another Goblin."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Bolg's Company. With the Goblin it has haste."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Fearsome Goblin Pair."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Sacrifice the Pair: {B}{R} on top of four lands, and amass 4. Six mana: Bolg of the North a turn early."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Checked all the time. It loses haste as the last other Goblin leaves."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Once a turn, because it taps. Armies are Goblins if you amassed Goblins."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "A true mana ability",
+          "explanation": "It has no target and adds mana: it uses no stack, and they can't respond to the sacrifice.",
+          "rules": [
+            "605.1a",
+            "605.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "While you cast",
+          "explanation": "Activate it as you pay for a spell. The trigger of the dead Goblin goes on the stack above that spell.",
+          "rules": [
+            "601.2g",
+            "603.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In response to removal",
+          "explanation": "They aim at your Goblin: sacrifice it for {B}{R} and cast something at instant speed.",
+          "rules": [
+            "605.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Haste pays for itself",
+          "explanation": "With another Goblin it has haste, so it can tap at once, and that same Goblin may be the one you sacrifice.",
+          "rules": [
+            "302.6",
+            "702.10b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Army is a Goblin",
+          "explanation": "An Army made by amass Goblins can be sacrificed. The next amass makes a new one.",
+          "rules": [
+            "701.47a",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Changeling is a Goblin",
+          "explanation": "Three Tree Mascot gives it haste and can be sacrificed.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Use it or lose it",
+          "explanation": "The mana is gone as the phase ends. Have the spell in hand first.",
+          "rules": [
+            "500.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Another Goblin",
+          "explanation": "It can't sacrifice itself, and without other Goblins it is a 2/2.",
+          "rules": [
+            "701.21a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Fearsome Goblin Pair",
+            "score": 86,
+            "reason": "Two mana and a 4/4 Army for a 1/1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Goblin-town Flunkies",
+            "score": 82,
+            "reason": "Two Goblins for two mana: haste, and one to spend.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bothersome Noisemaker",
+            "score": 80,
+            "reason": "The mana casts a noncreature spell, the spell makes the next Army.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dragon Fodder",
+            "score": 80,
+            "reason": "Two Goblins for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mudbutton Cursetosser",
+            "score": 80,
+            "reason": "With a Goblin in hand or play it costs {B}. As it dies it destroys a creature with power 2 or less.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bile-Vial Boggart",
+            "score": 78,
+            "reason": "A one-drop: haste for the Company, and a -1/-1 counter as it dies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bolg of the North",
+            "score": 78,
+            "reason": "On turn 3 with three lands the two mana cast him. He wants a creature to sacrifice too.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Front Porch Sentries",
+            "score": 76,
+            "reason": "As it dies it shrinks a creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sourbread Auntie",
+            "score": 76,
+            "reason": "Two Goblin tokens from blight 2.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tidings of War",
+            "score": 76,
+            "reason": "An Army for {R}, and again from the graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Magic Pot",
+            "score": 74,
+            "reason": "A Goblin Construct: sacrificed it leaves a Treasure, three mana in all.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 68,
+            "reason": "Hexproof, and haste without another Goblin.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "The Great Goblin",
+            "score": 84,
+            "reason": "Each sacrificed Goblin exiles a card, and you have two mana for it.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Boggart Cursecrafter",
+            "score": 82,
+            "reason": "Each sacrificed Goblin is 1 damage to each opponent.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Goblin Plate Mail",
+            "title": "The Mail is no Goblin",
+            "reason": "Only its 1/1 Army can be sacrificed. The Mail is an Equipment: it stays behind, with equip {4}.",
+            "rules": [
+              "701.47a",
+              "205.3m"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-the-chief-warg": {
+      "name": "The Chief Warg",
+      "oracleHash": "3d72f944",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/3 with menace for four. Whenever you attack, with anything, while you control a creature with power 4 or more, you draw a card and lose 1 life. One counter on him and he meets the condition himself.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A small attacker: Wargling, or Infestation Sage on turn 1."
+          },
+          {
+            "step": "Turn 3",
+            "play": "A creature with power 4: Ambush Wolf, or Thawbringer."
+          },
+          {
+            "step": "Turn 4",
+            "play": "The Chief Warg. Attack with one creature that can afford it: a card at once."
+          },
+          {
+            "step": "Each turn",
+            "play": "One attacker is enough. The Chief may stay home."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Two blockers or none."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any attack of yours. One card for each combat, not for each attacker."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "He need not attack",
+          "explanation": "The ability says you attack. Send one creature and keep the Chief home: you still draw.",
+          "rules": [
+            "508.3d"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Checked once",
+          "explanation": "The 4 power is needed as attackers are declared. If that creature dies in response, you draw anyway.",
+          "rules": [
+            "508.3d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In the turn he comes",
+          "explanation": "He needs no haste: attack with another creature after casting him.",
+          "rules": [
+            "508.3d",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "One counter is enough",
+          "explanation": "Snakeskin Veil or Mirkwood makes him a 4/4 or 5/5 for good. From then on he is his own condition.",
+          "rules": [
+            "613.4c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A wall counts",
+          "explanation": "The creature with 4 power may be a defender or tapped.",
+          "rules": [
+            "109.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The life is part of it",
+          "explanation": "1 life with every card. You can't draw without losing it.",
+          "rules": [
+            "119.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Vehicle is no creature",
+          "explanation": "Fire Nation Warship counts only once it is crewed, before attackers.",
+          "rules": [
+            "702.122a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One card a combat",
+          "explanation": "Five attackers are one attack: one card.",
+          "rules": [
+            "508.3d"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Ambush Wolf",
+            "score": 84,
+            "reason": "4 power for three, with flash at the end of their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Krotiq Nestguard",
+            "score": 80,
+            "reason": "A 4/4 wall for three: the condition without risk.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mirkwood",
+            "score": 80,
+            "reason": "A land that puts two counters on a Wolf: the Chief is a 5/5.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thawbringer",
+            "score": 80,
+            "reason": "4 power for three, and a surveil as it comes and goes.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Apex Witchstalker",
+            "score": 74,
+            "reason": "A 6/4 with menace, or a land for {2}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Infestation Sage",
+            "score": 74,
+            "reason": "A one-drop that can attack without regret: it leaves a flier.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Snakeskin Veil",
+            "score": 84,
+            "reason": "Hexproof, and the counter that makes him a 4/4.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 74,
+            "reason": "+1/+0: 4 power. Haste and ward {1} as well.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Chief Warg's Company",
+            "score": 82,
+            "reason": "A 5/3 on turn 3, and a Wolf each upkeep to attack with.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Wargling",
+            "score": 80,
+            "reason": "The same condition: trample for the attack that draws.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Wilderland Scrounger",
+            "score": 80,
+            "reason": "A counter on everything in each attack: the Chief reaches 4 power.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Nighthowl Pursuer",
+            "score": 78,
+            "reason": "The same condition: a 3/3 with menace for {B}.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ravening Warg",
+            "score": 78,
+            "reason": "The same condition: 2 life back for the 1 you pay.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Fire Nation Warship",
+            "title": "An artifact until crewed",
+            "reason": "4 power on turn 3, but it is a creature only while crewed. Crew it before you attack.",
+            "rules": [
+              "702.122a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-chief-wargs-company": {
+      "name": "Chief Warg's Company",
+      "oracleHash": "1476017a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 5/3 trampler for three that makes a 2/2 Wolf in each of your upkeeps. It can't attack without two other Wolves, and it brings them itself: cast on turn 3 it attacks on turn 5, with a Wolf before it on turn 4.",
+        "archetypeLanes": [
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          },
+          {
+            "laneId": "suitup_heroic",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A Wolf: Wargling, Ravening Warg or Torgal."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Company. It blocks as a 5/3 already."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Upkeep: a Wolf. Two other Wolves: attack for 5 with trample."
+          },
+          {
+            "step": "Each turn",
+            "play": "One more 2/2. Its 5 power turns on every Ferocious card you have."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Asked only as attackers are declared. It can block without restriction."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "No cost, no condition. In your upkeep only, so the first Wolf comes a turn later."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Checked at declaration",
+          "explanation": "You need the two Wolves as you declare attackers. If one dies afterwards the Company keeps attacking.",
+          "rules": [
+            "508.1c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They may stay home",
+          "explanation": "The other Wolves only have to be in play. A new token counts at once, though it can't attack yet.",
+          "rules": [
+            "508.1c",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Changeling is a Wolf",
+          "explanation": "Three Tree Mascot is one of the two.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Wolf need not be a creature",
+          "explanation": "The text says Wolves, not Wolf creatures. Firdoch Core counts, and no sweeper takes it.",
+          "rules": [
+            "109.2",
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "5 power on turn 3",
+          "explanation": "It turns on Ferocious from the moment it is in play, attacking or not.",
+          "rules": [
+            "109.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Alone it is slow",
+          "explanation": "With no other Wolf it attacks on turn 5 at the earliest, after two upkeeps.",
+          "rules": [
+            "503.1a",
+            "508.1c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A body each turn to spend",
+          "explanation": "If you sacrifice the tokens, keep two. Spend the third and later ones.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Werewolf is no Wolf",
+          "explanation": "Werewolf is a type of its own. It does not count.",
+          "rules": [
+            "205.3m"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Wargling",
+            "score": 86,
+            "reason": "A Wolf on turn 2: the Company attacks on turn 4. Its 5 power gives the team trample.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravening Warg",
+            "score": 82,
+            "reason": "A Wolf on turn 2 with deathtouch. 2 life in each attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ambush Wolf",
+            "score": 78,
+            "reason": "With flash at the end of their turn: a second Wolf out of nowhere.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bristlepack Sentry",
+            "score": 78,
+            "reason": "A 3/3 Wolf for two. With the Company in play it may attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 78,
+            "reason": "A Wolf for two in any deck.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Torgal, A Fine Hound",
+            "score": 78,
+            "reason": "A Wolf on turn 2 that makes mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Territorial Witchstalker",
+            "score": 76,
+            "reason": "A Wolf that blocks, and attacks once the Company gives it the 4 power.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mirkwood",
+            "score": 74,
+            "reason": "Two counters on any of your Wolves, from a land.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Umbral Collar Zealot",
+            "score": 72,
+            "reason": "A Wolf token each turn to sacrifice for a surveil.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Snakeskin Veil",
+            "score": 80,
+            "reason": "Hexproof and a counter for the 5/3.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Firdoch Core",
+            "score": 72,
+            "reason": "A Wolf that is no creature.",
+            "rules": [
+              "109.2"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "The Chief Warg",
+            "score": 82,
+            "reason": "The Company is the 4 power, the tokens are the attackers: a card each turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Nighthowl Pursuer",
+            "score": 78,
+            "reason": "A Wolf for {B}: with the Company it attacks as a 3/3 with menace.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Wilderland Scrounger",
+            "score": 78,
+            "reason": "Each attack puts a counter on every Wolf.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Edgar, Moonlit Sovereign",
+            "title": "A Werewolf is no Wolf",
+            "reason": "A good five-drop, but its type is Werewolf. It is none of the two Wolves.",
+            "rules": [
+              "205.3m"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-dwalin-weaponmaster": {
+      "name": "Dwalin, Weaponmaster",
+      "oracleHash": "347ade3b",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/1 first striker for two. As he enters and in each attack every Equipment you control gets a hone counter: +1/+0 for whoever carries it, for good. Three Equipment and three attacks are nine power.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "hero"
+          },
+          {
+            "laneId": "aristocrats",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Lavaspur Boots, or another cheap Equipment."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Dwalin: the first hone counter."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Equip and attack: a second counter before blocks. With one Boots on him he hits for 5 with first strike."
+          },
+          {
+            "step": "Later",
+            "play": "Add Equipment. Each new blade gets a counter in every attack."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "If his power is at least the blocker's toughness he takes no damage back."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Every Equipment, also the ones nobody carries. The counters stay on the Equipment when Dwalin dies."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "The counter does the work",
+          "explanation": "+1/+0 comes from the counter itself, on any Equipment, also on one whose text knows nothing of it.",
+          "rules": [
+            "122.1j"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Equipment remembers",
+          "explanation": "The counters stay on the blade. Move it, or lose the creature: the next one gets the full bonus.",
+          "rules": [
+            "122.1j",
+            "702.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two at once with haste",
+          "explanation": "Lavaspur Boots in play first: one trigger as he enters, one as he attacks in the same turn.",
+          "rules": [
+            "702.10b",
+            "508.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Double strike counts it twice",
+          "explanation": "On a creature with double strike each hone counter is 2 damage.",
+          "rules": [
+            "702.4b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Leaving play resets it",
+          "explanation": "An Equipment that returns to your hand or is sacrificed loses its counters.",
+          "rules": [
+            "122.2",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Unattached is nothing",
+          "explanation": "A hone counter helps only while the Equipment is attached to a creature.",
+          "rules": [
+            "122.1j"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Boimler adds one",
+          "explanation": "Attack with Brad Boimler too and let his trigger resolve first: two hone counters on each Equipment.",
+          "rules": [
+            "603.3b",
+            "614.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Before blocks",
+          "explanation": "The attack trigger resolves in the declare attackers step. They block knowing the new power.",
+          "rules": [
+            "508.3a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 84,
+            "reason": "A double striker with an Axe: each hone counter is 2 damage.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Mauler",
+            "score": 80,
+            "reason": "Equip costs {2} less: every blade moves to it for nothing or next to it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 80,
+            "reason": "A common Equipment with a Treasure, equip {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Goldvein Pick",
+            "score": 80,
+            "reason": "Equip {1}, and a Treasure for each hit.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hard-Won Jitte",
+            "score": 80,
+            "reason": "Double strike for two mana, equip {2}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Mattock",
+            "score": 78,
+            "reason": "It attaches to a Dwarf as it enters: Dwalin is a 4/3 with ward {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Squire's Lightblade",
+            "score": 78,
+            "reason": "{W}, with flash, and it attaches itself. A counter in every attack from then on.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sting, Bilbo's Sword",
+            "score": 76,
+            "reason": "It brings its own hone counters. Dwalin adds one in each attack.",
+            "rules": [
+              "122.1j"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vibranium Energy Daggers",
+            "score": 74,
+            "reason": "One mana, +2/+2, and indestructible: its counters are safe.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 82,
+            "reason": "Haste, ward {1}, and an Equipment for the counters.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Bifur, Melodic Rider",
+            "score": 82,
+            "reason": "With the story: two counters on each Equipment, each time.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 76,
+            "reason": "One more counter on each Equipment in the same attack.",
+            "rules": [
+              "603.3b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Dáin Ironfoot",
+            "score": 80,
+            "reason": "An Axe that arrives attached, and double strike for each equipped attacker.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "The Lonely Mountain",
+            "score": 72,
+            "reason": "Each Equipment makes its Dwarf tokens cheaper: someone to carry the next blade.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Trusty Boomerang",
+            "title": "It goes home without them",
+            "reason": "Each use returns the Boomerang to your hand, and its hone counters are gone.",
+            "rules": [
+              "122.2",
+              "400.7"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-eagles-rescue": {
+      "name": "Eagle's Rescue",
+      "oracleHash": "875da69c",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "+2/+2 and flying for four mana, and it comes back. From the graveyard {2}{W/U}{W/U} puts it on a creature of yours with power 1 or less, as often as you can pay. Discard it early and it is a free card.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Patient Instructor: recruit, discard Eagle's Rescue. It is a nonland card, so you get a 1/1 Soldier."
+          },
+          {
+            "step": "Turn 4",
+            "play": "{2}{W/U}{W/U}: the Rescue returns to the Soldier, a 3/3 flier."
+          },
+          {
+            "step": "Later",
+            "play": "The Soldier dies, the Rescue goes to the graveyard, and you pay for the next small creature."
+          },
+          {
+            "step": "Best host",
+            "play": "Iron Hills Blacksmith: a 1/1 with double strike is a 3/3 with double strike in the air."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "On any creature if you cast it from your hand."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "From the graveyard only, at sorcery speed. The creature needs power 1 or less at that moment. No cast, so no card in hand needed."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Discard it for value",
+          "explanation": "It is a nonland card: a recruit gives a Soldier for it, and the Rescue still works from the graveyard.",
+          "rules": [
+            "701.70a",
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two for one, if they answer",
+          "explanation": "If the target is gone or has power 2 as the ability resolves, the Rescue stays in the graveyard and your mana is spent.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Small only for a moment",
+          "explanation": "Power 1 or less is asked as you activate and as it resolves. Afterwards the creature may grow as it likes.",
+          "rules": [
+            "608.2b",
+            "303.4c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "From your hand on anything",
+          "explanation": "Cast as a spell it can enchant any creature. Only the return asks for power 1 or less.",
+          "rules": [
+            "702.5a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile ends it",
+          "explanation": "The ability works from the graveyard. A Rescue in exile or back in your hand has to be cast.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Double strike in the air",
+          "explanation": "The bonus counts twice on a creature with double strike.",
+          "rules": [
+            "702.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Returned is not cast",
+          "explanation": "Cast triggers and counterspells for spells miss it. Triggers for an enchantment entering do not.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A new object each time",
+          "explanation": "The Rescue that returns is a new object. A Knight of Doves makes a Bird each time it falls off.",
+          "rules": [
+            "400.7"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "sac_fodder",
+            "src": 3,
+            "n": 1,
+            "what": "an Aura that comes back",
+            "types": [
+              "enchantment"
+            ]
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 84,
+            "reason": "A 1/1 with double strike: 3/3 in the air, 6 damage a turn. Its Axe adds 2 more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Patient Instructor",
+            "score": 84,
+            "reason": "A recruit: discard the Rescue, get the 1/1 Soldier that will wear it.",
+            "rules": [
+              "701.70a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Knight of Doves",
+            "score": 80,
+            "reason": "Power 1, and a 1/1 flier each time the Rescue falls off: the next host.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bellowing Crier",
+            "score": 78,
+            "reason": "Two mana: draw, then discard the Rescue.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Strix Lookout",
+            "score": 78,
+            "reason": "A rummage each turn, and a 1/2 body the Rescue can return to.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lake-town Lookout",
+            "score": 76,
+            "reason": "A 1/1 that recruits when it dies: the next host is a Soldier.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lakeshore Apothecary",
+            "score": 74,
+            "reason": "A 1/2 with vigilance. Put the Rescue on it before it has grown.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Long Lake Nuisance",
+            "score": 74,
+            "reason": "A recruit: the Rescue away, a Soldier in.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Danitha, Sword of Hope",
+            "score": 72,
+            "reason": "Cast from your hand it targets your creature: a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 74,
+            "reason": "Hexproof: no removal in response, no two for one.",
+            "direction": "fixes_me",
+            "flaw": "aura_2for1_risk"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Resolute Reinforcements",
+            "score": 76,
+            "reason": "Two hosts with power 1, at instant speed at the end of their turn.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Otter-Penguin",
+            "title": "Power 2 is one too many",
+            "reason": "From the graveyard the Rescue can't go to it. From your hand it can.",
+            "rules": [
+              "608.2b"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-the-great-goblin": {
+      "name": "The Great Goblin",
+      "oracleHash": "490c6873",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 for three. Whenever you put counters on a Goblin, Orc or Army of yours, 2 damage. Any kind of counter: amass and blight both do it. Each other Goblin, Orc or Army that dies is a card to play.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Gristle Glutton, or Bothersome Noisemaker."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Great Goblin."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Glutton: {T}, blight 1: 2 damage and a new card. Tidings of War: 2 more."
+          },
+          {
+            "step": "Each turn",
+            "play": "Every amass and every blight is 2 damage. When the Goblin is used up it dies, and you exile a card to play."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Once for each time counters are put on one of them, however many. The Great Goblin is a Goblin himself. The damage goes to an opponent only."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Not for himself. A land from exile needs your land play."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Minus counters too",
+          "explanation": "The text says counters, not +1/+1 counters. Blight puts -1/-1 counters on your Goblin: 2 damage.",
+          "rules": [
+            "701.68a",
+            "122.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One amass, one trigger",
+          "explanation": "Amass 4 is one placement on one Army: 2 damage, not 8. Four small amasses are 8.",
+          "rules": [
+            "603.2c",
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Enters with counters",
+          "explanation": "A Goblin that enters with counters on it was given them: Heirloom Auntie is 2 damage as she arrives.",
+          "rules": [
+            "122.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Death pays as well",
+          "explanation": "A Goblin that dies from its last -1/-1 counter is a card in exile. You have this turn and your whole next turn to play it.",
+          "rules": [
+            "704.5f",
+            "611.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Play, not only cast",
+          "explanation": "A land from exile uses your land play, in your main phase. Spells cost what they cost.",
+          "rules": [
+            "305.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Equipment does not count",
+          "explanation": "A hone counter lies on the Equipment, not on the Goblin. No trigger.",
+          "rules": [
+            "122.1j"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One Army, and it grows",
+          "explanation": "Amass makes a token only if you control no Army. Otherwise the counters go on the Army you have.",
+          "rules": [
+            "701.47a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not for himself",
+          "explanation": "The second line says another. If he dies you exile nothing, so protect him.",
+          "rules": [
+            "603.6c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bothersome Noisemaker",
+            "score": 86,
+            "reason": "Each noncreature spell is an amass: 2 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gristle Glutton",
+            "score": 86,
+            "reason": "{T}, blight 1: 2 damage and a rummage, each turn. As it dies, a card.",
+            "rules": [
+              "701.68a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tidings of War",
+            "score": 86,
+            "reason": "One mana: 2 damage. From the graveyard: 2 more and three counters.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sting-Slinger",
+            "score": 84,
+            "reason": "{1}{R}, {T}, blight 1: 2 damage from it, 2 from the Great Goblin.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Warren Torchmaster",
+            "score": 82,
+            "reason": "Blight 1 at each combat of yours: 2 damage and haste for a creature.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fearsome Goblin Pair",
+            "score": 80,
+            "reason": "It dies: a card, then amass 4 and 2 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Goblin-town Flunkies",
+            "score": 80,
+            "reason": "Haste, and an amass as it enters: 2 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Misty Mountains Raider",
+            "score": 80,
+            "reason": "Amass 2 whenever you attack: 2 damage before blocks.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sourbread Auntie",
+            "score": 80,
+            "reason": "Blight 2 for two Goblins: 2 damage at once.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rage into the Valley",
+            "score": 78,
+            "reason": "A card, two counters and 2 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Heirloom Auntie",
+            "score": 76,
+            "reason": "She enters with two counters: 2 damage. Each time another creature dies she loses one.",
+            "rules": [
+              "122.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 74,
+            "reason": "Hexproof for the 3/2.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Boggart Cursecrafter",
+            "score": 80,
+            "reason": "Another Goblin dies: 1 damage from it, a card from him.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Bolg's Company",
+            "score": 78,
+            "reason": "Each Goblin it sacrifices is two mana and a card to spend it on.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Sting, Bilbo's Sword",
+            "title": "Its counters lie on the sword",
+            "reason": "Hone counters are put on Sting, an artifact. No Goblin gets a counter, so no damage.",
+            "rules": [
+              "122.1j"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-silvan-reveler": {
+      "name": "Silvan Reveler",
+      "oracleHash": "e15461b4",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 for four that draws and discards, and a discarded land enters play. From the graveyard each land you control entering lets you pay {1}{G}{U} to take it back to your hand. It blocks, dies and returns.",
+        "archetypeLanes": [
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "control_sweep",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "The Reveler: draw, then discard a land. It enters tapped: five lands."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Trade it off in combat, or chump with it."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Your land for the turn: pay {1}{G}{U}, the Reveler is back in your hand."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Cast it again: another card, another land."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The discard is part of the ability. A land goes into play only if it was discarded this way."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "From the graveyard only. You pay as the trigger resolves, once for each land."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Discard a land, gain a land",
+          "explanation": "The discarded land enters tapped. You are a card deeper and a land ahead.",
+          "rules": [
+            "608.2c",
+            "305.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Any land card",
+          "explanation": "Not only basics: a fetch land discarded this way enters and can be used next turn.",
+          "rules": [
+            "305.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The graveyard line",
+          "explanation": "The second ability works only while the Reveler is in your graveyard as the land enters.",
+          "rules": [
+            "113.6k"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two Revelers",
+          "explanation": "The first one's discarded land triggers the second one in the graveyard. With seven mana it is back in your hand at once.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Discard the Reveler",
+          "explanation": "Any other loot can throw it away. Your next land brings it to your hand for three mana.",
+          "rules": [
+            "113.6k"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile ends it",
+          "explanation": "Exiled, by them or by your own cards, it does not come back.",
+          "rules": [
+            "113.6k"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One payment per land",
+          "explanation": "Two lands are two triggers, but one Reveler returns only once. Keep the second land for later.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It draws your second card",
+          "explanation": "In your turn the card it draws comes after your draw step: the second of the turn.",
+          "rules": [
+            "121.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 84,
+            "reason": "Two chances to pay in one turn. Discarded to the Reveler it enters and fetches later.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Evolving Wilds",
+            "score": 82,
+            "reason": "The second land comes when you have the three mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aftermath Analyst",
+            "score": 80,
+            "reason": "It mills three, and later brings back all lands.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mirkwood Nurturer",
+            "score": 80,
+            "reason": "It returns the Reveler to your hand from play: the enters ability again. Two Elves.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thranduil, Sindarin Liege // Silvan Rally",
+            "score": 80,
+            "reason": "Silvan Rally mills four cards, maybe the Reveler. His Elf tokens come from the same lands.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Springbloom Druid",
+            "score": 78,
+            "reason": "Two lands enter for one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Strix Lookout",
+            "score": 78,
+            "reason": "A rummage each turn: throw the Reveler away, a land brings it back.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cycle of Renewal",
+            "score": 76,
+            "reason": "Two lands at instant speed: the Reveler returns in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sazh's Chocobo",
+            "score": 76,
+            "reason": "The discarded land is a counter for it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bellowing Crier",
+            "score": 74,
+            "reason": "Turn 2: discard the Reveler. From turn 3 on a land can return it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Thranduil's Company",
+            "score": 82,
+            "reason": "A second land drop each turn, and the Reveler finds the lands. It is the other Elf.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Woodland Weavemaster",
+            "score": 76,
+            "reason": "Its mana casts the Reveler, and the Reveler makes it bigger.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hedge Whisperer",
+            "title": "It eats your graveyard",
+            "reason": "Collect evidence exiles cards from your graveyard. A Reveler that is exiled does not return.",
+            "rules": [
+              "113.6k"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-smaug-wicked-worm": {
+      "name": "Smaug, Wicked Worm",
+      "oracleHash": "06fd4506",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 5/5 flier for five. Each spell you cast with at least one mana from a Treasure draws a card for 1 life. As he enters he takes a tapped Treasure for each artifact your opponents control. Your own Treasures do the rest.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "remove": true
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 4",
+            "play": "Treasures, and keep them: Stark Industries Executive, Treasure Dredger, Redcap Thief."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Smaug from your lands. The Treasures stay for later."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Two cheap spells, one Treasure for each: two cards, 2 life."
+          },
+          {
+            "step": "Mind",
+            "play": "One Treasure per spell is enough. More of them on one spell draw nothing more."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Counted as it resolves, tokens included. It may be none. They enter tapped."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "On the cast. One mana from one Treasure is enough. The card comes before the spell resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "One Treasure, one card",
+          "explanation": "The ability asks if mana from a Treasure was spent, not how much. Pay the rest with lands.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They come tapped",
+          "explanation": "A tapped Treasure can't be used: its ability has {T}. Smaug's own Treasures wait for your next untap.",
+          "rules": [
+            "111.10a",
+            "118.3"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not his own cast",
+          "explanation": "Smaug has to be in play as you cast. The Treasure that pays for him draws nothing.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "On the cast",
+          "explanation": "The card is drawn even if the spell is countered.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sacrificed for something else",
+          "explanation": "Only mana counts. A Treasure given to another card's sacrifice draws nothing.",
+          "rules": [
+            "111.10a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "1 life each",
+          "explanation": "The life is not optional. Count it when you are low.",
+          "rules": [
+            "119.3"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Their artifacts, all of them",
+          "explanation": "Treasures, Clues, Food, Vehicles, Equipment of every opponent count as he enters.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Treasure for Treasure",
+          "explanation": "Seize the Spoils paid with a Treasure: a card from Smaug, two from the spell, and the Treasure is back.",
+          "rules": [
+            "111.10a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Stark Industries Executive",
+            "score": 86,
+            "reason": "{2}, {T}: a Treasure each turn, which is a card each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Treasure Dredger",
+            "score": 84,
+            "reason": "{1}, {T}, 1 life: a Treasure each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Collector's Vault",
+            "score": 82,
+            "reason": "{2}, {T}: a rummage and a Treasure each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Seize the Spoils",
+            "score": 82,
+            "reason": "It replaces the Treasure you pay with, and draws three in all.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Diamond Pick-Axe",
+            "score": 80,
+            "reason": "On Smaug: a Treasure in each attack, at +1/+1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Flick a Coin",
+            "score": 80,
+            "reason": "An instant that draws and gives the Treasure back.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Death to Our Enemies",
+            "score": 78,
+            "reason": "Each noncreature spell brings a tapped Treasure, up to four times.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dori, Bearer of Friends",
+            "score": 76,
+            "reason": "A 3/2 trampler with a Treasure.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Korvold and the Noble Thief",
+            "score": 76,
+            "reason": "Two Treasures, then three of their cards to cast with them.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Redcap Thief",
+            "score": 76,
+            "reason": "A 2/3 with a Treasure.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Common Crook",
+            "score": 72,
+            "reason": "A Treasure when it dies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 74,
+            "reason": "Hexproof and haste for the 5/5 flier.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Dragonlord's Servant",
+            "score": 82,
+            "reason": "Smaug on turn 4.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Smaug the Magnificent",
+            "score": 78,
+            "reason": "A Treasure each upkeep. Two different legends, so both stay.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Snowslope Hunter",
+            "title": "It eats the Treasure, not the mana",
+            "reason": "A Treasure sacrificed to the Hunter makes no mana, so no card from Smaug. Sacrifice something else.",
+            "rules": [
+              "111.10a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-thorin-oakenshield": {
+      "name": "Thorin Oakenshield",
+      "oracleHash": "a5104e9f",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 3/2 trampler for two. With an enduring story all your artifacts and creatures have ward {1}: each removal spell costs one more, for the rest of his life. A shield for the deck, no engine.",
+        "archetypeLanes": [
+          {
+            "laneId": "borg_swarm",
+            "remove": true
+          },
+          {
+            "laneId": "station_spacecraft",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Bofur, Reliable Guardian: a legend."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Thorin: the second piece, and he has Storied."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Any artifact, legend or Saga: the story. From now on all of them have ward {1}."
+          },
+          {
+            "step": "Then",
+            "play": "Play your best targets while they are short on mana."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Thorin is a legend: one of the three pieces himself."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Thorin himself and your Treasures have it too. It ends if he leaves, the story does not."
+        }
+      ],
+      "bottlenecks": {
+        "extraHazards": [
+          {
+            "flag": "story_needs_three",
+            "severity": 1,
+            "note": "Without three artifacts, legends or Sagas he is a 3/2 trampler for two."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "No trigger, no response",
+          "explanation": "Storied is a static ability. The moment you control three such permanents you have the story, for the rest of the game. Nobody can respond to that.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It needs a Storied card in play",
+          "explanation": "Three pieces alone give nothing. A permanent with Storied has to be in play at that moment. Thorin has it, so he does the job himself.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ward is a trigger",
+          "explanation": "It triggers when an opponent's spell or ability targets your permanent, and counters it unless they pay {1}.",
+          "rules": [
+            "702.21a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two wards, two payments",
+          "explanation": "A creature with Lavaspur Boots has ward twice. Each one triggers on its own: they pay {1} and {1}.",
+          "rules": [
+            "702.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sweepers don't target",
+          "explanation": "Ward does nothing against a spell that names no target, or that makes you sacrifice.",
+          "rules": [
+            "702.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It hangs on Thorin",
+          "explanation": "If he dies the ward is gone at once. The story stays, so the next Thorin gives it back immediately.",
+          "rules": [
+            "611.3a",
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One permanent, one piece",
+          "explanation": "A legendary artifact is one piece, not two. Tokens count: a Treasure, an Axe, a Gnome.",
+          "rules": [
+            "702.195a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Also on what comes later",
+          "explanation": "The effect is static: a creature that enters later has ward from the first moment.",
+          "rules": [
+            "611.3a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 84,
+            "reason": "A legend for {W}: turn 1, Thorin turn 2, any artifact turn 3.",
+            "rules": [
+              "702.195a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gold Pan",
+            "score": 84,
+            "reason": "Two pieces from one common: an Equipment and a Treasure.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dori, Bearer of Friends",
+            "score": 82,
+            "reason": "A legend and a Treasure.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tinker's Tote",
+            "score": 82,
+            "reason": "Three artifacts at once: the story by itself with Thorin in play.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dáin, Lord of the Iron Hills",
+            "score": 80,
+            "reason": "A second Storied legend: they pay to attack you as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Hills Blacksmith",
+            "score": 78,
+            "reason": "An Axe token, and a double striker that ward protects.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwalin, Weaponmaster",
+            "score": 76,
+            "reason": "The story guards his Equipment and himself.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nori, Teller of Tales",
+            "score": 76,
+            "reason": "A legend for two: he gives Thorin first strike in the attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ori, Keeper of Songs",
+            "score": 76,
+            "reason": "A second card with Storied: a 4/3 with vigilance once you have the story.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thrór's Map",
+            "score": 74,
+            "reason": "A legendary artifact for two: a piece, and a land.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 74,
+            "reason": "Haste, and a second ward.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Arabella, Abandoned Doll",
+            "score": 74,
+            "reason": "A legend for two that drains with small creatures, and wants the protection.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Lonely Mountain",
+            "title": "A Mountain, not a legend",
+            "reason": "It is not legendary, no artifact and no Saga: it is no piece of the story.",
+            "rules": [
+              "702.195a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-thranduil-sindarin-liege": {
+      "name": "Thranduil, Sindarin Liege // Silvan Rally",
+      "oracleHash": "ea7c5bc4",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "Each land you control entering is an Elf token, and other Elves get +1/+1: a 2/2 for every land, two for a fetch land. Silvan Rally first fills your hand with up to two lands. Each half feeds the other.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Silvan Rally: mill four, take up to two lands. Thranduil waits in exile."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Thranduil from exile. If you kept your land for the turn, play it now: an Elf."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Escape Tunnel, and crack it: two more Elves."
+          },
+          {
+            "step": "Then",
+            "play": "Woodland Weavemaster or Imperious Perfect: every token counts again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Other Elves only. A second lord makes the tokens 3/3."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Every land, in any turn. The token gets the bonus as it enters."
+        },
+        {
+          "abIndex": 3,
+          "face": "back",
+          "strategicRole": "Two cards from one: the sorcery now, the legend later."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Any way a land enters",
+          "explanation": "A land you play and a land an effect puts into play both trigger it. A fetch land is two: itself, then the land it finds.",
+          "rules": [
+            "305.4",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Cast him before the land",
+          "explanation": "Thranduil has to be in play as the land enters. Hold your land until he has resolved.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two spells from one card",
+          "explanation": "Silvan Rally is exiled as it resolves, and Thranduil is cast from exile. If the Rally is countered there is no Thranduil.",
+          "rules": [
+            "716.3d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In their turn",
+          "explanation": "Crack a fetch land as they attack: a 2/2 blocker at instant speed.",
+          "rules": [
+            "117.1b",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The tokens are Elves",
+          "explanation": "They count for Woodland Weavemaster, for Elvish Archdruid and for the other lords.",
+          "rules": [
+            "111.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Changeling is an Elf",
+          "explanation": "Three Tree Mascot gets +1/+1.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They go together",
+          "explanation": "If he leaves, every token is a 1/1 again. Sweepers and removal in combat hurt.",
+          "rules": [
+            "611.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Milled lands are not lost",
+          "explanation": "Silvan Rally puts two lands into your hand at most. The rest lies in the graveyard for Aftermath Analyst.",
+          "rules": [
+            "608.2c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 86,
+            "reason": "Two lands: two 2/2 Elves for one land drop.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wood Elves",
+            "score": 86,
+            "reason": "An Elf, a Forest, and an Elf for the Forest.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Evolving Wilds",
+            "score": 84,
+            "reason": "Two Elves, the second one when you want it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Springbloom Druid",
+            "score": 84,
+            "reason": "An Elf, and two lands that enter: three bodies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aftermath Analyst",
+            "score": 80,
+            "reason": "An Elf. Late, all your lands come back from the graveyard: an Elf for each.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cycle of Renewal",
+            "score": 78,
+            "reason": "An instant: two lands enter, two Elves in the middle of combat.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "PuPu UFO",
+            "score": 74,
+            "reason": "A second land each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Snakeskin Veil",
+            "score": 80,
+            "reason": "Hexproof, and a counter: he is a 3/4.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Galion, Elvenking's Butler",
+            "score": 72,
+            "reason": "In each attack one token is as big as he is.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Woodland Weavemaster",
+            "score": 86,
+            "reason": "Each token is one more mana, and the mana casts more Elves.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Imperious Perfect",
+            "score": 84,
+            "reason": "Tokens as 3/3, and one more each turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Thranduil's Company",
+            "score": 84,
+            "reason": "A second land drop each turn, and two counters for each land.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Dwynen, Gilt-Leaf Daen",
+            "score": 78,
+            "reason": "A second lord for the whole team.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Self-Reflection",
+            "title": "The copy is a legend too",
+            "reason": "A token copy of Thranduil is legendary: you keep one of the two.",
+            "rules": [
+              "704.5j",
+              "707.2"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-thranduil-the-elvenking": {
+      "name": "Thranduil, the Elvenking",
+      "oracleHash": "40aaa4aa",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 5/6 for five with all activated abilities of the Elf cards in your graveyard. Topiary Lecturer there is {T}: five mana. Each other legendary Elf that enters draws two, then a discard.",
+        "archetypeLanes": [
+          {
+            "laneId": "graveyard_leaves",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 4",
+            "play": "Elves that trade, mill or get discarded: Scarblade Scout, Dawnhand Eulogist, Iron-Shield Elf."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Thranduil. If Iron-Shield Elf is in the graveyard he can become indestructible at once."
+          },
+          {
+            "step": "Turn 6",
+            "play": "{T}: Topiary Lecturer's mana, five {G}. Spend it on Wildheart Invoker's {8} ability."
+          },
+          {
+            "step": "Then",
+            "play": "Each legendary Elf: draw two, and discard the next Elf for its ability."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "All of them at the same time, as long as the cards lie there. Each cost is paid in full. Only one {T} a turn."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Another legendary Elf, a nontoken or a token. Two cards, then the discard."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "His power is 5",
+          "explanation": "An ability that says \"this creature's power\" looks at Thranduil. Topiary Lecturer or Woodland Weavemaster in the graveyard: five mana.",
+          "rules": [
+            "605.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A shield for a card",
+          "explanation": "Iron-Shield Elf in the graveyard: discard a card, and he taps and is indestructible this turn. Discard an Elf and he learns its ability too.",
+          "rules": [
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Its name means him",
+          "explanation": "Where an Elf's ability names its own card, read Thranduil instead. That is a ruling from the release notes."
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sacrifice this creature",
+          "explanation": "Aftermath Analyst's ability on Thranduil sacrifices Thranduil.",
+          "rules": [
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Abilities of the graveyard",
+          "explanation": "An ability that exiles its card from the graveyard works only there. Thranduil has it and can't use it.",
+          "rules": [
+            "113.6m"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He has to wait for {T}",
+          "explanation": "Abilities with {T} need a turn, like those of any creature. The others work at once.",
+          "rules": [
+            "302.6",
+            "602.5a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Activated abilities only",
+          "explanation": "No keywords, no triggers, no static bonuses. Look for the colon.",
+          "rules": [
+            "602.1"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Their graveyard hate",
+          "explanation": "If the cards leave the graveyard the abilities are gone at once. One already on the stack still resolves.",
+          "rules": [
+            "611.3a",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two Thranduils",
+          "explanation": "The Sindarin Liege has another name. Both stay, and he is a legendary Elf: two cards.",
+          "rules": [
+            "704.5j"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "subtype_bodies",
+            "src": 2,
+            "weight": 3,
+            "effect": "abilities, or cards for a legend",
+            "sub": [
+              "Elf"
+            ],
+            "nontoken": true,
+            "onEnter": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Thranduil, Sindarin Liege // Silvan Rally",
+            "score": 84,
+            "reason": "A legendary Elf: two cards. Silvan Rally mills four before that.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Marwyn, the Preserver",
+            "score": 80,
+            "reason": "A legendary Elf for two mana: two cards. Later her {2} ability takes lands back.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scarblade Scout",
+            "score": 80,
+            "reason": "An Elf that mills two.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dawnhand Eulogist",
+            "score": 78,
+            "reason": "An Elf that mills three, and drains 2 with an Elf in the graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Galion, Elvenking's Butler",
+            "score": 78,
+            "reason": "A legendary Elf: two cards.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lathril, Blade of the Elves",
+            "score": 74,
+            "reason": "A legendary Elf. In the graveyard: tap ten Elves with him for 10 damage.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Snakeskin Veil",
+            "score": 76,
+            "reason": "Hexproof for one mana, and a sixth point of power.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Iron-Shield Elf",
+            "score": 86,
+            "reason": "It throws itself away for nothing, and then guards him from the graveyard.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Topiary Lecturer",
+            "score": 86,
+            "reason": "In the graveyard: {T}: {G} for each point of his power.",
+            "rules": [
+              "605.1a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Wildheart Invoker",
+            "score": 82,
+            "reason": "In the graveyard: {8}: +5/+5 and trample for any creature.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Woodland Weavemaster",
+            "score": 82,
+            "reason": "In the graveyard: five mana of one color for Elves. In play: the Elves feed it.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Elvenking's Harper",
+            "score": 80,
+            "reason": "In the graveyard: {4}{U}: Thranduil can't be blocked.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Imperious Perfect",
+            "score": 80,
+            "reason": "In the graveyard: {G}, {T}: an Elf token each turn.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Greenbelt Guardian",
+            "score": 78,
+            "reason": "In the graveyard: {G}: trample for him, each turn.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Guardian of the Halls",
+            "score": 76,
+            "reason": "In the graveyard: {5}{G}{G}: three counters on him, for good.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Aftermath Analyst",
+            "title": "It would sacrifice him",
+            "reason": "As a miller she is fine. On Thranduil her ability reads: sacrifice this creature. That is Thranduil.",
+            "rules": [
+              "701.21a"
+            ]
+          },
+          {
+            "name": "Stoic Grove-Guide",
+            "title": "Only from the graveyard",
+            "reason": "Its ability exiles the card from the graveyard. Use it there. On Thranduil it does nothing.",
+            "rules": [
+              "113.6m"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-thranduils-company": {
+      "name": "Thranduil's Company",
+      "oracleHash": "6b4a7d0f",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/4 for four. Each land you control entering puts two +1/+1 counters on a creature of yours and gives it vigilance for the turn. Beside another Elf you may play a second land each turn: four counters, for no mana.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "An Elf: Druid of the Cowl, or Woodland Weavemaster."
+          },
+          {
+            "step": "Turn 3 or 4",
+            "play": "The Company. Then play your land: two counters."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Two lands: four counters. A fetch land among them makes it six."
+          },
+          {
+            "step": "Mind",
+            "play": "Lands run out. Silvan Reveler, Arid Archway and PuPu UFO keep them coming."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The Elf is needed as you play the second land. If the Company leaves, the extra drop goes too."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any creature you control, the Company too. The vigilance lasts for the turn, the counters stay."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Any way a land enters",
+          "explanation": "A land you play and a land an effect puts into play both trigger it. A fetch land is two: itself, then the land it finds.",
+          "rules": [
+            "305.4",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Before combat",
+          "explanation": "Play your lands first: the creature has vigilance, attacks and still blocks.",
+          "rules": [
+            "702.20b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A second trigger in combat",
+          "explanation": "Crack a fetch land after blocks: two counters at instant speed.",
+          "rules": [
+            "117.1b",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Archway loop",
+          "explanation": "Arid Archway returns a land to your hand as it enters. Play that land as your second drop: four counters, and no land lost.",
+          "rules": [
+            "305.2a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Extra drops add up",
+          "explanation": "The extra land adds to those of other cards. Each one says how many more you may play.",
+          "rules": [
+            "305.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Another Elf",
+          "explanation": "The Company does not count itself. Without a second Elf there is no extra land drop.",
+          "rules": [
+            "109.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A Changeling will do",
+          "explanation": "Three Tree Mascot is an Elf: a second land each turn.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Aim with care",
+          "explanation": "If they remove the target in response, the counters are lost. Spread them, or protect the one.",
+          "rules": [
+            "608.2b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 86,
+            "reason": "Two lands for one drop: four counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Evolving Wilds",
+            "score": 84,
+            "reason": "Two triggers, one of them in combat.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Arid Archway",
+            "score": 82,
+            "reason": "It hands you the land for your second drop, each time you play it.",
+            "rules": [
+              "305.2a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Druid of the Cowl",
+            "score": 82,
+            "reason": "An Elf on turn 2: the Company on turn 3, and the second land drop.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Silvan Reveler",
+            "score": 82,
+            "reason": "It finds lands, and each land may bring it back. The extra drop uses them.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Springbloom Druid",
+            "score": 82,
+            "reason": "An Elf, and two lands that enter: four counters.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "PuPu UFO",
+            "score": 76,
+            "reason": "A third land from your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 74,
+            "reason": "An Elf for the extra land.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Snakeskin Veil",
+            "score": 80,
+            "reason": "Hexproof for the creature that carries everything.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Woodland Weavemaster",
+            "score": 84,
+            "reason": "Two counters are two more mana, each turn.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Greenbelt Guardian",
+            "score": 80,
+            "reason": "An Elf. {G}: trample for the creature with the counters.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Elvenking's Harper",
+            "score": 78,
+            "reason": "An Elf. {4}{U}: the creature with the counters can't be blocked.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Thranduil, Sindarin Liege // Silvan Rally",
+            "score": 84,
+            "reason": "Each land is an Elf as well as two counters.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Sazh's Chocobo",
+            "score": 80,
+            "reason": "It grows with the same lands.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hedge Whisperer",
+            "title": "That land is in play already",
+            "reason": "It turns a land into a 5/5. Nothing enters: no counters, and the land may die.",
+            "rules": [
+              "603.6a"
+            ]
+          }
+        ]
+      }
+    },
+    "HOB-tom-bert-and-william": {
+      "name": "Tom, Bert, and William",
+      "oracleHash": "f669e11a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 5/5 for five. {1}, sacrifice another creature: draw cards equal to its power, then discard one. When they die they come back as an artifact that keeps the ability.",
+        "archetypeLanes": [
+          {
+            "laneId": "aristocrats",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 4",
+            "play": "Creatures with more power than they cost, or that leave something behind."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Tom, Bert, and William."
+          },
+          {
+            "step": "Turn 6",
+            "play": "{1}: sacrifice a 5/2 that is about to die: five cards, discard one."
+          },
+          {
+            "step": "If they die",
+            "play": "They return as an artifact. Creature removal and sweepers no longer touch them. The ability still works."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "At instant speed, as often as you can pay {1}. The discard comes after the draw, and it is not optional."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Once: as an artifact they don't return a second time. As an artifact they have no power and can't attack or block."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "In response",
+          "explanation": "A creature that blocked, or that is the target of removal, becomes cards before anything happens to it.",
+          "rules": [
+            "602.2",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The power it had",
+          "explanation": "Its power as it last was in play counts. Pump it first, then sacrifice.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "0 power costs you a card",
+          "explanation": "Draw none, then discard one. Tokens with 1 power only change a card for another.",
+          "rules": [
+            "608.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The artifact keeps working",
+          "explanation": "They come back as an artifact with the same ability. It has no {T}, so it works at once.",
+          "rules": [
+            "205.1a",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It returns only once",
+          "explanation": "The return asks if they were a creature. The artifact that is destroyed stays in the graveyard.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Keep them as creatures",
+          "explanation": "With Not Dead After All two abilities want to bring them back. Let that one resolve first: they return as a creature.",
+          "rules": [
+            "603.3b",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Exile gets around it",
+          "explanation": "They have to die. Exile or a return to hand triggers nothing.",
+          "rules": [
+            "700.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The discard is fuel",
+          "explanation": "Discard Reassembling Skeleton or Tunnel Rats: they come back by themselves to be sacrificed again.",
+          "rules": [
+            "113.6m"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Primordial Gnawer",
+            "score": 84,
+            "reason": "5 power: five cards, and discover 3 as it dies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Adorned Crocodile",
+            "score": 82,
+            "reason": "5 power: five cards, and a 2/2 Zombie stays.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mirkwood Pathmaker",
+            "score": 80,
+            "reason": "As many cards as you have lands.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ambush Wolf",
+            "score": 78,
+            "reason": "4 power with flash: block, then draw four.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bashful Beastie",
+            "score": 78,
+            "reason": "5 power: five cards, and a 2/2 face down stays.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thawbringer",
+            "score": 78,
+            "reason": "4 cards for {1}, and a surveil.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Chief Warg's Company",
+            "score": 76,
+            "reason": "A 2/2 each turn: two cards for {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Reassembling Skeleton",
+            "score": 76,
+            "reason": "{1}{B} brings it back: a rummage for each round.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resurrected Cultist",
+            "score": 76,
+            "reason": "4 power for three, and it can come back from the graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Agents of HYDRA",
+            "score": 74,
+            "reason": "It leaves a 2/1: a card, then two more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Gravpack Monoist",
+            "score": 74,
+            "reason": "Two cards, and a 2/2 Robot for two more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Teacher's Pest",
+            "score": 74,
+            "reason": "{B}{G} brings it back. It gains life when it attacks.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Snakeskin Veil",
+            "score": 74,
+            "reason": "Hexproof against exile, which their own line does not cover.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Not Dead After All",
+            "score": 78,
+            "reason": "For {B} Tom, Bert, and William come back as a creature, with a Role.",
+            "rules": [
+              "603.3b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Gleaming Barrier",
+            "title": "0 power draws nothing",
+            "reason": "You draw no card and discard one. The Treasure is all you get.",
+            "rules": [
+              "608.2c"
+            ]
+          }
+        ]
+      }
     }
   }
 }
