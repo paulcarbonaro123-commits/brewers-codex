@@ -1025,7 +1025,13 @@
            "spell_tax",
            "etb_silencer",
            "impending",
-           "animates"
+           "animates",
+           "attack_tax",
+           "free_attach",
+           "sets_size",
+           "doubles_wearer_triggers",
+           "mills_them",
+           "strips_a_name"
           ]
          },
          "src": {
@@ -1250,6 +1256,11 @@
          "holder": {
           "type": "string",
           "description": "Whose ability or counter it is, when that is not the card itself, such as its token."
+         },
+         "nth": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Two of a kind on one line: 2 means the second one, counted as the automatic record lists them."
          }
         },
         "required": [
@@ -1317,7 +1328,13 @@
            "high_power",
            "spell_to_recast",
            "opponent_graveyard",
-           "untap_skip"
+           "untap_skip",
+           "storied",
+           "land_count",
+           "small_attackers",
+           "opponent_life_loss",
+           "creature_died",
+           "graveyard_abilities"
           ]
          },
          "src": {
@@ -1498,6 +1515,11 @@
          "prepared": {
           "type": "boolean",
           "description": "Counts only prepared spells."
+         },
+         "nth": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Two of a kind on one line: 2 means the second one, counted as the automatic record lists them."
          }
         },
         "required": [
@@ -2450,7 +2472,13 @@
          "spell_tax",
          "etb_silencer",
          "impending",
-         "animates"
+         "animates",
+         "attack_tax",
+         "free_attach",
+         "sets_size",
+         "doubles_wearer_triggers",
+         "mills_them",
+         "strips_a_name"
         ]
        },
        "src": {
@@ -2815,6 +2843,65 @@
        "free": {
         "type": "boolean",
         "description": "On cast_elsewhere: the cost can be {0}."
+       },
+       "each": {
+        "type": "string",
+        "description": "On attack_tax: what the opponent pays for. attacking creature."
+       },
+       "walkers": {
+        "type": "boolean",
+        "description": "On attack_tax: it covers your planeswalkers as well."
+       },
+       "own": {
+        "type": "boolean",
+        "description": "On free_attach: the Equipment attaches itself. Without it, the card attaches any Equipment of yours. On flicker: only your own permanents."
+       },
+       "firstEquip": {
+        "type": "boolean",
+        "description": "On cost_reducer: the first equip ability you activate each turn costs {0}."
+       },
+       "forLands": {
+        "type": "integer",
+        "description": "On land_enters: how many lands you sacrifice for it."
+       },
+       "wardMana": {
+        "type": "integer",
+        "description": "On grant with ward: its price in mana."
+       },
+       "gives": {
+        "type": "string",
+        "description": "On counters: what each counter does. A hone counter gives the creature that wears the Equipment +1/+0 (rule 122.1j)."
+       },
+       "newcomer": {
+        "type": "boolean",
+        "description": "On pump: the creature that has just entered gets it."
+       },
+       "orYou": {
+        "type": "boolean",
+        "description": "On mills_them: any player may be the target, you included."
+       },
+       "zones": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "On strips_a_name: the zones that are searched for cards of that name."
+       },
+       "locks": {
+        "type": "boolean",
+        "description": "On tempo: the creature can't attack, block or use its abilities for good."
+       },
+       "sheds": {
+        "type": "boolean",
+        "description": "On tempo: the creature loses its abilities."
+       },
+       "edict": {
+        "type": "boolean",
+        "description": "On shrink_or_stun: the opponent sacrifices a creature of their choice."
+       },
+       "arrives": {
+        "type": "string",
+        "description": "On land_card: when the cards reach your hand, for a Saga that hands them out chapter by chapter (rule 607.2a)."
        }
       },
       "required": [
@@ -2882,7 +2969,13 @@
          "high_power",
          "spell_to_recast",
          "opponent_graveyard",
-         "untap_skip"
+         "untap_skip",
+         "storied",
+         "land_count",
+         "small_attackers",
+         "opponent_life_loss",
+         "creature_died",
+         "graveyard_abilities"
         ]
        },
        "src": {
@@ -3081,7 +3174,7 @@
        },
        "unlocks": {
         "type": "boolean",
-        "description": "\"If you've cast an instant or sorcery spell this turn\": one such spell in a turn is enough."
+        "description": "\"If you've cast an instant or sorcery spell this turn\": one such spell in a turn is enough. Having one, or doing it once, is enough: it switches on a bonus of the card, or its attack. The card does something without it."
        },
        "lord": {
         "type": "boolean",
@@ -3163,6 +3256,53 @@
        },
        "free": {
         "type": "boolean"
+       },
+       "behold": {
+        "type": "boolean",
+        "description": "On subtype_bodies: a permanent of that kind or a card shown from your hand will do (rule 701.4a)."
+       },
+       "creatures": {
+        "type": "boolean",
+        "description": "On subtype_bodies: only creatures count. Without it, an artifact or enchantment of that type counts too (rule 109.2)."
+       },
+       "chosen": {
+        "type": "boolean",
+        "description": "On creature_bodies: only creatures of the type you choose as the card enters."
+       },
+       "discount": {
+        "type": "boolean",
+        "description": "On instant_or_sorcery: it makes them cheaper, so those with much generic mana gain the most."
+       },
+       "perMana": {
+        "type": "boolean",
+        "description": "On noncreature_spell: the effect counts the mana you spend on the spell (rule 601.2f)."
+       },
+       "beforeBlocks": {
+        "type": "boolean",
+        "description": "On mana_sink: the ability only helps before blockers are declared (rule 509.1h)."
+       },
+       "before_combat": {
+        "type": "boolean",
+        "description": "On draw and opponent_life_loss: it has to have happened before combat begins."
+       },
+       "once": {
+        "type": "boolean",
+        "description": "On mana_sink: you can pay for it one time. On storied: once it was true, the bonus stays (rule 702.195)."
+       },
+       "yours": {
+        "type": "boolean",
+        "description": "On creature_died: only a creature under your control counts."
+       },
+       "leavesCombat": {
+        "type": "boolean",
+        "description": "On connect: the creature that hit leaves combat, so a second hit of double strike never comes."
+       },
+       "types": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "On spell_to_recast: the kinds of card it casts from your graveyard. An Adventure half that is an instant or a sorcery counts (rule 601.3e)."
        }
       },
       "required": [
@@ -3475,9 +3615,10 @@
       "no_life",
       "uncast",
       "creature_died",
-      "no_spell"
+      "no_spell",
+      "opp_life_loss"
      ],
-     "description": "Something that has to be done, instead of a kind of card. max_speed means that your speed is 4 (rule 702.178a), and no card gets you there at once. exhaust to dilemma are named mechanics (warp is void: a nonland permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend (a permanent card was put into it, never a token) look at your graveyard. colorless_spell, multicolored_spell and x_spell are about the spell you cast. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about. uncast is a nontoken creature of yours that enters without being cast, or without mana spent on it."
+     "description": "Something that has to be done, instead of a kind of card. max_speed means that your speed is 4 (rule 702.178a), and no card gets you there at once. exhaust to dilemma are named mechanics (warp is void: a nonland permanent left the battlefield or a spell was warped this turn). leaves_graveyard, graveyard (n cards in it) and descend (a permanent card was put into it, never a token) look at your graveyard. colorless_spell, multicolored_spell and x_spell are about the spell you cast. second_spell, second_draw, elsewhere (cast or played from somewhere other than your hand), their_turn (cast in an opponent's turn) and two_enter look at one turn. burn is noncombat damage, own_target your own creature as the target, aimed_spell a spell that targets a creature, tap_theirs tapping an opponent's creature, pick_up a permanent that returns to its owner's hand, own_leaves one of yours that leaves. counters are +1/+1 counters on your creatures and any_counter counters of any kind, built_up is a number of counters on the card itself, grown its own power, storied an artifact, legend or Saga. no_life is a total of 0 life, which no partner brings about. uncast is a nontoken creature of yours that enters without being cast, or without mana spent on it. opp_life_loss: an opponent lost life this turn, from combat damage or without it."
     },
     "other": {
      "type": "boolean",
@@ -3520,7 +3661,23 @@
     "when"
    ],
    "additionalProperties": false,
-   "description": "What an ability waits for: a special kind of card (a subtype, a rare card type, a token, a legend), a size (power 4 or greater, total power 8, a spell of mana value 4) or a deed (act). Creatures, lands, instants, sorceries, attacks and your own steps are no gate, because every deck has them. On a want it is what the payoff takes besides its fuel."
+   "description": "What an ability waits for: a special kind of card (a subtype, a rare card type, a token, a legend), a size (power 4 or greater, total power 8, a spell of mana value 4) or a deed (act). Creatures, lands, instants, sorceries, attacks and your own steps are no gate, because every deck has them. On a want it is what the payoff takes besides its fuel. act and theirs never stand together: act is about what your cards do, and theirs about what an opponent does.",
+   "anyOf": [
+    {
+     "properties": {
+      "theirs": {
+       "const": false
+      }
+     }
+    },
+    {
+     "properties": {
+      "act": {
+       "const": null
+      }
+     }
+    }
+   ]
   },
   "per": {
    "type": "object",
@@ -3921,6 +4078,13 @@
      ]
     },
     "no_spell": {
+     "enum": [
+      0,
+      1,
+      2
+     ]
+    },
+    "opp_life_loss": {
      "enum": [
       0,
       1,

@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.6b-prose-sketchpad-and-hobbit-map.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.7-post-hobbit-cleanup.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -31,7 +31,7 @@ git push -u origin main
 
 ## Add hand-written sheets, set by set
 
-Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node curate_codex.js status TRK` shows which. With the commands below you can go through a color again, or start on another set. Reality Fracture is done as well, with 124 of its 279 cards. The Hobbit comes next, and its collector numbers are in place: `node curate_codex.js status HOB` shows the map. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
+Star Trek is done: 110 of its 306 cards have a hand-written sheet, and `node curate_codex.js status TRK` shows which. With the commands below you can go through a color again, or start on another set. Reality Fracture is done as well, with 124 of its 279 cards, and so is The Hobbit, with 92 of 188: `node curate_codex.js status HOB` shows the map. The program needs Node 18 or newer (nodejs.org). Open a terminal in this folder.
 
 | Star Trek | Cards | Start with |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Other sets work the same way: `node curate_codex.js scan BLB`. A single card: `n
 
 - Write only what you want to change. Everything else stays automatic.
 - A patch adds and changes. It never drops a note that it does not name.
-- Lists are matched item by item: clauses by `abIndex`, bottlenecks by `flag`, rules notes by `title`, seats by `laneId`, turn steps by `step`, partners by `name` and `channel`, signals by `kind` and `src`.
+- Lists are matched item by item: clauses by `abIndex`, bottlenecks by `flag`, rules notes by `title`, seats by `laneId`, turn steps by `step`, partners by `name` and `channel`, signals by `kind` and `src`. If one line gives two signals of the same kind, `"nth": 2` means the second one.
 - `"remove": true` takes an item out. `"replaces": "<id>"` puts your rules note in the place of an automatic one. The scan lists the ids as "automatic notes".
 - A card of tier 0 or 1 can't be a hero.
 
@@ -138,7 +138,7 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | A bottleneck with rescues | Click it and channel 2 shows only the cards that fix it |
 | Giant-Killer low-rarity mode | On from the start. Commons and uncommons fill the lists, the two best rares or mythics of each channel stand apart |
 | + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
-| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. A land next to a colored card adds the color of its ability too. Press the deck colors first if you want others. A partner whose ability costs a color that the deck does not have stays out. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
+| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. Next to a colored card, an ability that costs another color adds that color, on a land and on any other pin. A hybrid symbol such as {B/R} is content with one of its two colors. Press the deck colors first if you want others. A partner whose ability costs a color that the deck does not have stays out. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
 
 | Channel | Question it answers |
 | --- | --- |

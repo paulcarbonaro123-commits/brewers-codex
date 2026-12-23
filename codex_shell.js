@@ -4,8 +4,9 @@
  *
  * 1. Your pins stay, with the copies you chose. If none of them has a colored mana cost (artifacts, Spacecraft, lands) and you chose no colors, the list
  *    gets the two colors that bring the best partners along. A pin that needs green mana for its ability, or makes it, always gets a deck with green in it.
- *    A land next to a colored pin adds the colors that its abilities cost, unless you chose the colors. So does a colorless card with such an ability
- *    (Mardu Monument), and a card whose Adventure or Omen half has a color that its own cost lacks (Twining Twins).
+ *    A land next to a colored pin adds the colors that its abilities cost, unless you chose the colors. So does any other card with such an ability
+ *    (Mardu Monument, Koya with her {2}{W}{B}), and a card whose Adventure or Omen half has a color that its own cost lacks (Twining Twins).
+ *    Hybrid mana needs one of its two colors. A {B/R} card beside a black pin does not make the deck red, and it may join a deck with only one of the two.
  * 2. The commons and uncommons that reach out to your pins on the four channels come next (codex_match.js, the same partners the page shows). A card whose
  *    ability costs a color that the deck does not have stays out.
  * 3. The frozen deck engine (event_ledger_v06_2.js, used exactly as it is) fills the rest: removal, card flow and the curve. Its allocateLands() deals the lands.
@@ -42,6 +43,19 @@
     return (ready = { pool: pool, ctx: engine.preparePool(pool), byName: byName });
   }
 
+  // What a card needs. firm: the colors of its plain symbols. either: its hybrid symbols, each of which one of two colors pays ({2/W} counts as white). A color of the other half that no hybrid symbol of the front holds is a firm one
+  function needs(c) {
+    const either = [], firm = {}; let m; const re = /\{([^}]+)\}/g;
+    while ((m = re.exec(c.cost))) { const l = m[1].split("").filter(x => WUBRG.indexOf(x) >= 0); if (l.length === 2) either.push(l); else l.forEach(x => { firm[x] = true; }); }
+    c.colors.split("").forEach(x => { if (!either.some(l => l.indexOf(x) >= 0)) firm[x] = true; }); return { firm: Object.keys(firm), either: either };
+  }
+  // The card as a deck of these colors plays it: a {B/R} card in a black-green deck is a black card. Without a hybrid symbol, or if the deck can't pay for it, it stays as it is
+  function played(lib, c, cols) {
+    if (!c || c.cost.indexOf("/") < 0 || !c.colors || c.colors.split("").every(x => cols.indexOf(x) >= 0)) return c;
+    const n = needs(c); if (!n.either.length || !n.firm.every(x => cols.indexOf(x) >= 0) || !n.either.every(l => l.some(x => cols.indexOf(x) >= 0))) return c;
+    const pips = {}; WUBRG.split("").forEach(x => { pips[x] = cols.indexOf(x) >= 0 ? c.pips[x] : 0; }); return Object.assign({}, c, { colors: c.colors.split("").filter(x => cols.indexOf(x) >= 0).join(""), pips: pips });
+  }
+
   // every common and uncommon that shakes hands with at least one pin, best first, with the sentence that explains it
   // open: the pins leave the colors open, so the list is about them and nothing else. Then the strongest of them speaks with a full voice, even if it is a quiet land
   function reachOut(o, pins, traps, open) {
@@ -67,12 +81,12 @@
   }
   function partnerList(list, lib, colors, traps, room, spells) {
     const out = [], kinds = {}, swift = f => f.best.kind.indexOf("haste_") === 0; let slots = 0, shields = 0, quick = 0, dear = sum(spells.filter(p => p.card.mv >= 4), p => p.copies);
-    const fits = c => c && low(c) && !isLand(c) && c.standard !== false && c.mv <= 5 && !traps[c.name] && c.colors.split("").every(x => colors.indexOf(x) >= 0), pool = list.filter(f => fits(lib.byName[f.name]));
+    const fits = c => c && low(c) && !isLand(c) && c.standard !== false && c.mv <= 5 && !traps[c.name] && c.colors.split("").every(x => colors.indexOf(x) >= 0), seen = {}, cardOf = f => seen[f.name] || (seen[f.name] = played(lib, lib.byName[f.name], colors)), pool = list.filter(f => fits(cardOf(f)));
     while (slots < room && pool.length) {
       let at = -1, top = BAR;
-      pool.forEach((f, i) => { const c = lib.byName[f.name], n = pickCopies(c); if (c.mv >= 4 && dear + n > 8 || f.best.kind === "protection" && shields >= 4 || swift(f) && quick >= SWIFT) return; const v = f.value * Math.pow(0.93, kinds[f.best.kind] || 0); if (v > top) { top = v; at = i; } });
+      pool.forEach((f, i) => { const c = cardOf(f), n = pickCopies(c); if (c.mv >= 4 && dear + n > 8 || f.best.kind === "protection" && shields >= 4 || swift(f) && quick >= SWIFT) return; const v = f.value * Math.pow(0.93, kinds[f.best.kind] || 0) * (c === lib.byName[f.name] ? 1 : 0.93); if (v > top) { top = v; at = i; } });
       if (at < 0) break;
-      const f = pool.splice(at, 1)[0], c = lib.byName[f.name], n = Math.min(pickCopies(c), room - slots, swift(f) ? SWIFT - quick : 4); kinds[f.best.kind] = (kinds[f.best.kind] || 0) + 1;
+      const f = pool.splice(at, 1)[0], c = cardOf(f), n = Math.min(pickCopies(c), room - slots, swift(f) ? SWIFT - quick : 4); kinds[f.best.kind] = (kinds[f.best.kind] || 0) + 1;
       if (n < 2 && !c.legendary) continue; slots += n; if (c.mv >= 4) dear += n; if (f.best.kind === "protection") shields += n; if (swift(f)) quick += n;
       out.push({ card: c, copies: n, why: f.best.why, pins: f.pins });
     }
@@ -91,10 +105,11 @@
   }
   // beside colored pins: what a pin costs beyond its own mana cost. A land and a colorless card pay for their abilities, and an Adventure or Omen card
   // pays for its other half. half: the color comes from that other half
-  function dye(p) {
+  // The abilities of a colored card ask for the colors that its cost lacks, unless it is a card for all five. A hybrid symbol in an ability is content with one color of the deck
+  function dye(p, have) {
     const land = isLand(p.card), t = land ? tint(p) : null, r = p.record, id = r.identity || "", own = p.card.colors || "", five = id.length > 4, other = !five && !!r.back && /Adventure|Omen/.test(r.back.typeLine || "");
     if (land && !other) return t;
-    const abil = land ? t.pays.split("") : five || own ? [] : abilityColors(r).filter(x => id.indexOf(x) >= 0), half = other ? id.split("").filter(x => own.indexOf(x) < 0 && abil.indexOf(x) < 0) : [];
+    const known = own + have, abil = land ? t.pays.split("") : five ? [] : paidWith(r).reduce((a, w) => a.concat(!w.hybrid ? w.colors : w.colors.some(x => known.indexOf(x) >= 0) ? w.colors.filter(x => known.indexOf(x) >= 0) : w.colors.slice(0, 1)), []).filter(x => id.indexOf(x) >= 0 && own.indexOf(x) < 0), half = other ? id.split("").filter(x => own.indexOf(x) < 0 && abil.indexOf(x) < 0) : [];
     return { name: p.name.split(" // ")[0].split(", ")[0], need: land ? t.need : "", among: land ? t.among : "", pays: WUBRG.split("").filter(x => abil.indexOf(x) >= 0 || half.indexOf(x) >= 0).join(""), half: half.length > 0 };
   }
   // choose(colors) gives the partners that would make the list. A pair is worth these, playset by playset, and every hand-picked partner that it allows. If that is the same, the next best decide
@@ -131,9 +146,12 @@
     const landCount = Math.max(nLandPins, Math.min(LANDS, SIZE - nSpells)), need = SIZE - landCount - nSpells, room = Math.max(0, Math.min(PARTNER_SLOTS, need - KEEP_FOR_ENGINE));
 
     // colors: yours plus those of the pins. With pins of one color and no choice of yours, the color that brings the best partners joins in. Without any color, openColors() chooses
-    const has = {}; String(o.colors || "").split("").forEach(x => { if (WUBRG.indexOf(x) >= 0) has[x] = true; }); spells.forEach(p => p.card.colors.split("").forEach(x => { has[x] = true; }));
+    const has = {}; String(o.colors || "").split("").forEach(x => { if (WUBRG.indexOf(x) >= 0) has[x] = true; }); const wish = spells.map(p => needs(p.card)); wish.forEach(n => n.firm.forEach(x => { has[x] = true; }));
+    // hybrid symbols that these colors do not pay yet: both halves, as long as that makes two colors. Otherwise the fewest colors that pay for all of them
+    const firm = Object.keys(has), unpaid = [].concat.apply([], wish.map(n => n.either)).filter(l => !l.some(x => has[x])), both = WUBRG.split("").filter(x => unpaid.some(l => l.indexOf(x) >= 0));
+    if (unpaid.length) { let pick = both; if (o.colors || firm.length + both.length > 2) for (let bits = 1; bits < 1 << both.length; bits++) { const set = both.filter((x, i) => bits >> i & 1); if (set.length < pick.length && unpaid.every(l => l.some(x => set.indexOf(x) >= 0))) pick = set; } pick.forEach(x => { has[x] = true; }); }
     // A land next to a colored pin has a say as well: Temporal Anomaly costs green mana to use, so beside a white card the deck is white and green. Colors that you chose yourself stay as they are
-    const dyers = spells.some(p => p.card.colors) ? pins.map(dye).filter(t => t.pays) : [], asked = o.colors ? [] : dyers.filter(t => t.pays.split("").some(x => !has[x])), news = WUBRG.split("").filter(x => !has[x] && asked.some(t => t.pays.indexOf(x) >= 0)); news.forEach(x => { has[x] = true; });
+    const mine = Object.keys(has).join(""), dyers = spells.some(p => p.card.colors) ? pins.map(p => dye(p, mine)).filter(t => t.pays) : [], asked = o.colors ? [] : dyers.filter(t => t.pays.split("").some(x => !has[x])), news = WUBRG.split("").filter(x => !has[x] && asked.some(t => t.pays.indexOf(x) >= 0)); news.forEach(x => { has[x] = true; });
     // "Whenever another Shrine you control enters" does nothing in a deck without Shrines, however well the engine prices it. A card that lives on a subtype joins
     // only when a pin has, makes or asks for that subtype. One that lives on artifacts, enchantments or tokens joins when the list holds enough of them.
     // The same goes for what has to happen: exhaust, explore or a dilemma comes from a pin or not at all, while crimes, cheap second spells, a filled graveyard,
@@ -145,7 +163,7 @@
     const open = pins.length > 0 && !spells.some(p => p.card.colors), guests = open ? pins : spells;
     const traps = {}, reach = guests.length ? reachOut(o, guests, traps, open) : [], value = {}; reach.forEach(f => { value[f.name] = f.value; }); const link = {}; reach.forEach(f => { link[f.name] = f.best; });
     // a partner also has to fit with its abilities: the engine never picks a card whose ability costs a color that the deck does not have
-    const payable = (f, cols) => canPay(recOf[f.name], cols), castable = (f, cols) => { const c = lib.byName[f.name]; return !!c && low(c) && !isLand(c) && !traps[f.name] && c.colors.split("").every(x => cols.indexOf(x) >= 0) && payable(f, cols); };
+    const payable = (f, cols) => canPay(recOf[f.name], cols), castable = (f, cols) => { const c = played(lib, lib.byName[f.name], cols); return !!c && low(c) && !isLand(c) && !traps[f.name] && c.colors.split("").every(x => cols.indexOf(x) >= 0) && payable(f, cols); };
     const choose = cols => choosePartners(reach.filter(f => payable(f, cols)), lib, cols, traps, room, spells, deal).map(x => Object.assign(x, { value: value[x.card.name] }));
     const auto = open && !o.colors ? openColors(pins, reach, choose, castable) : null; let colors = auto ? auto.cols : WUBRG.split("").filter(x => has[x]), partners = auto ? auto.partners : choose(colors);
     if (news.length) { const who = asked.filter(t => news.some(x => t.pays.indexOf(x) >= 0)), names = who.map(t => t.name).join(", ").replace(/, ([^,]*)$/, " and $1"), halves = who.filter(t => t.half).length;
@@ -159,12 +177,13 @@
       WUBRG.split("").forEach(x => { if (has[x]) return; const cols = WUBRG.split("").filter(y => y === x || has[y]), P = choose(cols), s = strength(P); if (!best || s > best.s) best = { x: x, s: s, cols: cols, partners: P }; });
       if (best && best.s > mono * 1.04) { notes.push("Added " + NAMES[best.x] + ", the color with the best partners for your pins. Choose the deck colors yourself to change that."); colors = best.cols; partners = best.partners; }
     }
+    spells.forEach(p => { p.card = played(lib, p.card, colors); });
     if (colors.length >= 4) notes.push("These pins need " + colors.length + " colors. With mostly basic lands the deck will often be short of one.");
 
     // what the engine may pick from: Standard commons and uncommons without the traps and without cards that would find nothing to live on. Pins and partners are
     // handed over as the cards to build around.
     const pinned = {}, joined = {}; pins.forEach(p => { pinned[p.name] = p; }); partners.forEach(p => { joined[p.card.name] = p; });
-    const base = spells.concat(partners), sub = lib.pool.filter(c => pinned[c.name] || joined[c.name] || c.standard !== false && (low(c) || c.basic) && !traps[c.name] && deal.joins(c, base) && !(auto && !colors.length && auto.among && c.colors.split("").some(x => auto.among.indexOf(x) < 0)));
+    const base = spells.concat(partners), sub = (colors.length ? lib.pool.map(c => played(lib, c, colors)) : lib.pool).filter(c => pinned[c.name] || joined[c.name] || c.standard !== false && (low(c) || c.basic) && !traps[c.name] && deal.joins(c, base) && !(auto && !colors.length && auto.among && c.colors.split("").some(x => auto.among.indexOf(x) < 0)));
     // the strongest pin leads. Only as many pins are handed over as fill the same number of slots, because the engine deals its own playsets
     const ranked = list => list.slice().sort((a, b) => b.tier - a.tier || b.copies - a.copies || a.at - b.at), order = ranked(spells), lead = ranked(guests)[0], seeds = []; let slots = 0;
     order.forEach(p => { const n = seedCopies(p.card); if (!seeds.length || slots + n <= nSpells) { seeds.push(p.name); slots += n; } }); partners.forEach(p => seeds.push(p.card.name));
@@ -204,8 +223,8 @@
     more(false);                                                   // then more copies of the rest
     const rows = spells.map(p => ({ card: p.card, copies: p.copies })).concat(partners, fill), lands = [], spare = landCount - nLandPins + Math.max(0, left);
     if (left > 0) notes.push("The engine ran out of good cards in these colors, so " + plural(left, "extra land") + " fill the deck. Add a color to get better cards.");
-    // the lands are dealt by the mana symbols in the list. Without a colored cost on your pins, the colors of their abilities count as well, and so do those of a pinned land, of a colorless pin and of an Adventure or Omen half
-    const mana = rows.concat((open ? pins.map(p => [p, tint(p)]) : pins.map(p => [p, dye(p)]).filter(x => isLand(x[0].card) || x[1].pays)).map(x => ({ card: { pips: WUBRG.split("").reduce((a, c) => { a[c] = colors.indexOf(c) >= 0 && x[1].pays.indexOf(c) >= 0 ? 1 : 0; return a; }, {}) }, copies: x[0].copies })));
+    // the lands are dealt by the mana symbols in the list. Without a colored cost on your pins, the colors of their abilities count as well, and so do those of a pinned land, of the abilities of any other pin and of an Adventure or Omen half
+    const mana = rows.concat((open ? pins.map(p => [p, tint(p)]) : pins.map(p => [p, dye(p, colors.join(""))]).filter(x => isLand(x[0].card) || x[1].pays)).map(x => ({ card: { pips: WUBRG.split("").reduce((a, c) => { a[c] = colors.indexOf(c) >= 0 && x[1].pays.indexOf(c) >= 0 ? 1 : 0; return a; }, {}) }, copies: x[0].copies })));
     if (spare > 0) o.engine.allocateLands(mana, sub.filter(c => !pinned[c.name]), spare, "giant_killer").lands.forEach(l => lands.push({ name: l.basic || l.card.name, copies: l.copies, basic: !!l.basic, rarity: l.card ? l.card.rarity : "common", why: short(l.why) }));
 
     const row = (x, part, more) => Object.assign({ name: x.card.name, copies: x.copies, rarity: x.card.rarity, mv: x.card.mv, part: part }, more);
