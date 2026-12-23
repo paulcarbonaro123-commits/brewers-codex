@@ -1,0 +1,4487 @@
+{
+  "spec": "v2.0-codex-signals",
+  "layer": "curated",
+  "set": "MSH",
+  "about": "Hand-written notes for MSH. Entries here win over seed_overrides.json and over the automatic layer. Add to them with: node curate_codex.js merge patch.json",
+  "cards": {
+    "MSH-agent-13-sharon-carter": {
+      "name": "Agent 13, Sharon Carter",
+      "oracleHash": "9b782e41",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "One lone attacker a turn is one Clue a turn. A body that is hard to block attacks, the rest of the team stays home, and every {2} is a card. Slow cards, but the trigger itself costs no mana.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A flier: Sunpearl Kirin, with flash."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Agent 13 before combat, then the flier attacks alone: the first Clue on the same turn."
+          },
+          {
+            "step": "Turn 4 and later",
+            "play": "Attack alone, then spend spare mana: {2} a card."
+          },
+          {
+            "step": "When you are far ahead",
+            "play": "Attack with everybody and forget the Clue."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Any creature of yours, a token as well as Agent 13 herself. Once in each combat."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Mobilize still counts",
+          "explanation": "Only declared attackers matter. Dalkovan Packbeasts is declared alone, so you investigate. Its three Warriors join afterwards.",
+          "rules": [
+            "506.5",
+            "508.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two attackers, no Clue",
+          "explanation": "Declare two and there is no Clue, even if one of them leaves combat before the damage.",
+          "rules": [
+            "506.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Clue has no {T} symbol",
+          "explanation": "You can spend {2} on the turn it arrives, at any time, also in answer to removal on it.",
+          "rules": [
+            "111.10f",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The attacker may die",
+          "explanation": "If they kill the attacker with the trigger on the stack, you still investigate.",
+          "rules": [
+            "113.7a",
+            "701.16a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Clue comes before blocks",
+          "explanation": "The trigger resolves in the declare attackers step. A trick that you draw with {2} is in your hand before they block.",
+          "rules": [
+            "508.1m",
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Enters attacking is no attack",
+          "explanation": "A creature put onto the battlefield attacking never attacked, alone or not. It brings no Clue.",
+          "rules": [
+            "508.4"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "S.H.I.E.L.D. Spy Kit",
+            "score": 86,
+            "reason": "The lone attacker untaps: a Clue and a scry in your turn, a blocker in theirs. Two mana in all.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Builder's Talent",
+            "score": 80,
+            "reason": "At level 2 every Clue is a +1/+1 counter as well.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 80,
+            "reason": "Declared alone, so you investigate. Then three Warriors attack with it.",
+            "rules": [
+              "506.5",
+              "508.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sunpearl Kirin",
+            "score": 78,
+            "reason": "A 2/1 flier. Cast it in their turn, attack alone in yours.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kellan's Lightblades",
+            "score": 76,
+            "reason": "Bargain a Clue away, and it destroys an attacker or blocker of any size.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vanguard of the Rose",
+            "score": 76,
+            "reason": "{1} and a Clue: indestructible at instant speed.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dusk Rose Reliquary",
+            "score": 74,
+            "reason": "Sacrifice a Clue instead of a creature: removal for {W}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Key to the Side-Door",
+            "score": 74,
+            "reason": "{2}: the lone attacker can't be blocked. The Clue comes anyway, now the damage does, too.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "News Helicopter",
+            "score": 72,
+            "reason": "A 1/1 flier for the lone attack, and a second body that stays at home.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Agents of S.H.I.E.L.D.",
+            "score": 84,
+            "reason": "The same lone attacker: +1/+1 and a Clue.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Team Avatar",
+            "score": 82,
+            "reason": "The lone attacker gets +X/+X for all the creatures that stayed at home.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Luke Cage, Power Man",
+            "score": 78,
+            "reason": "He attacks alone as an indestructible 4/5: a safe Clue in every turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Crowd of True Believers",
+            "score": 74,
+            "reason": "It stays at home and taps for the lone attacker: +1/+0 and 1 life.",
+            "rules": [
+              "506.5"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Okoye, Dora Milaje Leader",
+            "title": "Her Soldiers attack together",
+            "reason": "Okoye pays you for attacking with several tokens. Agent 13 pays only when one creature attacks.",
+            "rules": [
+              "506.5"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-agent-maria-hill": {
+      "name": "Agent Maria Hill",
+      "oracleHash": "428196db",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "One mana. Each teamwork spell that taps her is a +1/+1 counter and a card. She pays for Helicarrier Strike all by herself. In white only two cards have teamwork: the full engine needs a second color.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Maria Hill."
+          },
+          {
+            "step": "Their next attack",
+            "play": "She stays untapped. Helicarrier Strike, tap her: 4 damage, a counter, a card."
+          },
+          {
+            "step": "From turn 4 on",
+            "play": "Murdock's Crusade: tap her with one more creature for a total power of 4."
+          },
+          {
+            "step": "Without a teamwork card",
+            "play": "She is a 2/1 for {W}. Don't trade her too early."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "The card comes on paying, before the spell itself does anything."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Block first, then pay",
+          "explanation": "She blocks, and then you tap her for Helicarrier Strike. She stays in combat, still blocks and still deals her damage.",
+          "rules": [
+            "506.4b",
+            "702.194a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "She pays on her first day",
+          "explanation": "Teamwork has no {T} symbol. A creature that came this turn may be tapped for it.",
+          "rules": [
+            "302.6",
+            "702.194a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "An attacker has nothing to pay with",
+          "explanation": "Attacking taps her, and a tapped creature can't become tapped again. She needs vigilance, or she stays at home.",
+          "rules": [
+            "701.26a",
+            "508.1f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The card is safe",
+          "explanation": "Her trigger resolves before the teamwork spell. If they counter the spell, you still have the counter and the card.",
+          "rules": [
+            "601.2h",
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only teamwork",
+          "explanation": "Tapped for crew, station, convoke or an attack she gives nothing. Her text names the teamwork cost.",
+          "rules": [
+            "702.194a",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "You may tap too many",
+          "explanation": "The number is a minimum. Tap her along even if the others already have enough power.",
+          "rules": [
+            "702.194a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copy pays nothing",
+          "explanation": "A copied teamwork spell keeps the stronger effect, but nobody is tapped for it: no card.",
+          "rules": [
+            "707.10",
+            "118.9d"
+          ]
+        }
+      ],
+      "signals": {
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "tapping_creatures",
+              "remove": true
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Helicarrier Strike",
+            "score": 92,
+            "reason": "Teamwork 2, and she has 2 power: she pays alone. {W} for 4 damage, a counter and a card.",
+            "rules": [
+              "702.194a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Murdock's Crusade",
+            "score": 86,
+            "reason": "Teamwork 4: with one more creature both modes, a counter and a card. After two counters she pays alone.",
+            "rules": [
+              "702.194a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dig Site Inventory",
+            "score": 78,
+            "reason": "A counter and vigilance, twice: she attacks and can still pay for a Strike on the blocker.",
+            "rules": [
+              "702.20b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Panther Pounce",
+            "score": 78,
+            "reason": "It untaps her for a second teamwork spell in the same turn, and investigates.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Alacrian Armory",
+            "score": 74,
+            "reason": "Vigilance for the team: all of them attack and can still pay for teamwork.",
+            "rules": [
+              "702.20b",
+              "702.194a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Acrobatic Leap",
+            "score": 72,
+            "reason": "She untaps, flies and has 3 more toughness, for {W}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brave Brawler",
+            "score": 70,
+            "reason": "2 power for two mana: the second half of Murdock's teamwork 4.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 74,
+            "reason": "One mana for the Dwarf, and before that a hexproof trick for her.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Captain America, Super-Soldier",
+            "score": 74,
+            "reason": "She is a Hero: as long as he has his shield, nobody can target her.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 70,
+            "reason": "With a few counters on her, {2} gets all of it through.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Agent of Atlas",
+            "score": 76,
+            "reason": "A teamwork spell gives him prowess, and his 2 power helps to pay.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Quake, Agent of S.H.I.E.L.D.",
+            "score": 76,
+            "reason": "Every teamwork spell taps something for Quake, and her 3 power helps to pay.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Magitek Armor",
+            "title": "Crew is not teamwork",
+            "reason": "Tapped for crew she gets no counter and no card, and then she can't pay for a teamwork spell.",
+            "rules": [
+              "702.194a",
+              "702.122a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-agent-phil-coulson": {
+      "name": "Agent Phil Coulson",
+      "oracleHash": "7b7caf94",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Every turn a +1/+1 counter on each other Hero, and it costs no mana. With vigilance he attacks and still taps. Three Heroes grow by 3 power a turn. Alone he does nothing, and any removal stops him.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Coulson."
+          },
+          {
+            "step": "Turn 3",
+            "play": "A Hero first, then tap Coulson: the new Hero has its counter at once."
+          },
+          {
+            "step": "Turn 4 and later",
+            "play": "All of them attack. After blocks you tap Coulson: +1/+1 for each Hero in combat."
+          },
+          {
+            "step": "At the latest in their turn",
+            "play": "If he did not have to tap, tap him at their end step."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "He attacks and can still be tapped for his ability."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "No mana. It counts the Heroes that are there as it resolves."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Attack and tap",
+          "explanation": "Vigilance keeps him untapped. Tapping an attacker doesn't take him out of combat: he still deals his damage.",
+          "rules": [
+            "702.20b",
+            "506.4b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "After the blocks",
+          "explanation": "The ability has no sorcery limit. They block small Heroes, and then the Heroes grow.",
+          "rules": [
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One turn of waiting",
+          "explanation": "His ability has the {T} symbol. It works from your next turn on, or at once with haste.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Heroes in answer",
+          "explanation": "The Heroes are counted as the ability resolves. A Hero that you flash in while it is on the stack gets a counter, too.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Changelings are Heroes",
+          "explanation": "A Changeling has every creature type, so it gets a counter each time.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Killed in answer",
+          "explanation": "Once he is tapped the ability no longer needs him. Your Heroes get their counters all the same.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Twice in one turn",
+          "explanation": "Panther Pounce untaps him for {W}: a second counter on every other Hero.",
+          "rules": [
+            "701.26b",
+            "602.5a"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "subtype_bodies",
+            "src": 2,
+            "weight": 3,
+            "effect": "adds counters",
+            "sub": [
+              "Hero"
+            ],
+            "lord": true,
+            "creatures": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Aerith Rescue Mission",
+            "score": 84,
+            "reason": "Three Hero tokens from one common: 3 more power in each turn after that.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Panther Pounce",
+            "score": 82,
+            "reason": "Untaps Coulson: a second round of counters for {W}, and a Clue.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Borough Backup",
+            "score": 78,
+            "reason": "Two 3/2 Heroes with vigilance. Early it is a land for {2}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brave Brawler",
+            "score": 78,
+            "reason": "A lifelinker that grows each turn, and that has two counters of its own.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "DOT-7 Repair Squad",
+            "score": 76,
+            "reason": "{1}{W} untaps him in your main phase, in each turn.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Monk's Fist",
+            "score": 74,
+            "reason": "{2}: a Hero token that already wears the Equipment.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Personify",
+            "score": 74,
+            "reason": "A Changeling token at instant speed: a Hero in time for the tap.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 74,
+            "reason": "A Changeling for {2}, so a Hero from turn 2 on.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Castle Guard",
+            "score": 70,
+            "reason": "No Hero itself, but it leaves one behind.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Captain America, Super-Soldier",
+            "score": 84,
+            "reason": "As long as he has his shield counter, nobody can target Coulson.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 78,
+            "reason": "{1}{W} saves him from any removal that targets or destroys.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 76,
+            "reason": "Haste and ward {1}: he taps on the turn you play him.",
+            "rules": [
+              "702.10c"
+            ],
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Invisible Woman, Sue Storm",
+            "score": 90,
+            "reason": "Each time Coulson taps, she makes a Wall.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 84,
+            "reason": "Boimler attacks and is tapped: this turn each counter from Coulson is two.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Red Guardian, Super-Soldier",
+            "title": "A Villain in the costume of a Hero",
+            "reason": "His types are Human, Soldier and Villain. Coulson gives him no counter.",
+            "rules": [
+              "205.3m"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-avengers-assemble": {
+      "name": "Avengers Assemble!",
+      "oracleHash": "8f71d53f",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "+2/+2 for every Hero at instant speed, and a card in each end step after a Hero attacked or arrived. With Heroes at instant speed that is two cards a round. Five mana, and without Heroes it is an empty card.",
+        "turnPlan": [
+          {
+            "step": "Turns 2 to 4",
+            "play": "Heroes, every turn."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Attack. After blocks cast it: +2/+2 for each Hero, and in this end step the first card."
+          },
+          {
+            "step": "In their turn",
+            "play": "A Hero with flash, or a Hero token at instant speed: a card in their end step as well."
+          },
+          {
+            "step": "Behind on the board",
+            "play": "Two Heroes are better than this card. Without a Hero it does nothing."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A trick for the whole team in combat, on either side of the table."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Static: Heroes that arrive later are bigger at once."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Each end step, yours and theirs. One card, no matter how many Heroes."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Cast it after the blocks",
+          "explanation": "They block 2/2 Heroes and lose to 4/4 Heroes. The same end step pays a card, because you attacked with a Hero.",
+          "rules": [
+            "702.8a",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late in the end step",
+          "explanation": "The condition is checked as the end step begins. A Hero that arrives during that step brings no card.",
+          "rules": [
+            "513.2",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Hero may be gone",
+          "explanation": "It asks what happened this turn. A Hero that attacked and died has done its job: you draw.",
+          "rules": [
+            "603.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "In their turn as well",
+          "explanation": "\"Each end step\" includes theirs. A Dwarven Castle Guard that dies as a blocker leaves a Hero token: a card.",
+          "rules": [
+            "513.1",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The size leaves with it",
+          "explanation": "If they destroy the enchantment after damage, the Heroes shrink with the damage still on them, and may die.",
+          "rules": [
+            "611.3a",
+            "704.5g"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Changelings",
+          "explanation": "They are Heroes: +2/+2 and a card for each turn in which one arrives.",
+          "rules": [
+            "702.73a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Night Nurse, Healer of Heroes",
+            "score": 86,
+            "reason": "A Hero with flash for {1}{W}: a card in their end step, and a permanent card back to your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aerith Rescue Mission",
+            "score": 84,
+            "reason": "Three Hero tokens: 3/3 each. The turn they come is a card, too.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Personify",
+            "score": 82,
+            "reason": "A Hero token at instant speed for {1}{W}, in their turn as well.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Borough Backup",
+            "score": 80,
+            "reason": "Two Heroes, 5/4 each with vigilance. A land for {2} if you need one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Flock Impostor",
+            "score": 80,
+            "reason": "A Changeling with flash: a 4/4 flier in their turn, and a card.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brave Brawler",
+            "score": 76,
+            "reason": "A 4/3 lifelinker for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dwarven Castle Guard",
+            "score": 74,
+            "reason": "It dies in combat, and its Hero token arrives as a 3/3: a card in that end step.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spectacular Spider-Man",
+            "score": 74,
+            "reason": "Flash, flying for {1}, and a sacrifice that protects all of them.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 74,
+            "reason": "A 4/3 for {2} that also filters mana.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Paladin's Arms",
+            "score": 72,
+            "reason": "A Hero token wearing it: 5/4 with ward {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Agent Phil Coulson",
+            "score": 78,
+            "reason": "One more Hero engine: size from both, each turn.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain America, Super-Soldier",
+            "score": 74,
+            "reason": "He keeps the Heroes safe from removal that targets.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Release the Dogs",
+            "title": "Four bodies, no Hero",
+            "reason": "The Dogs get no bonus, and their arrival draws no card.",
+            "rules": [
+              "205.3m"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-captain-america-super-soldier": {
+      "name": "Captain America, Super-Soldier",
+      "oracleHash": "0929e3c3",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 3/2 with first strike that survives the first removal spell or lost fight. Until then opponents can't target you or your other Heroes. They need two answers for one Hero, and the first one always goes to him.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A Hero that you want to keep: Agent Phil Coulson."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Captain. From now on nobody targets the others."
+          },
+          {
+            "step": "Turn 4 and later",
+            "play": "He attacks behind first strike. Don't give the shield away in a small fight."
+          },
+          {
+            "step": "When the shield is gone",
+            "play": "Blink him: he comes back with a new one."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "With 3 power he beats most small blockers before they hit back."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "One shield for one blow. It covers damage and destruction, and nothing else."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "You as well. He himself isn't covered."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A new shield",
+          "explanation": "Exiled and returned he is a new object, and he enters with a new shield counter.",
+          "rules": [
+            "400.7",
+            "614.1c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He has no hexproof himself",
+          "explanation": "It covers you and your other Heroes. The first removal spell can always aim at him.",
+          "rules": [
+            "702.11b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "One counter for one event",
+          "explanation": "Two blockers that hit him at the same time cost one counter. Against double strike the second hit goes through.",
+          "rules": [
+            "122.1c",
+            "510.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "What the shield doesn't stop",
+          "explanation": "Exile, a sacrifice, a bounce, and -X/-X. The counter helps only against damage and \"destroy\".",
+          "rules": [
+            "122.1c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Sweepers don't target",
+          "explanation": "\"Destroy all creatures\" ignores hexproof. He loses his shield and lives, the other Heroes die.",
+          "rules": [
+            "702.11b",
+            "122.1c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Nobody aims at you",
+          "explanation": "You have hexproof, too: no discard aimed at you, no burn to your face, no edict that targets you.",
+          "rules": [
+            "702.11c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two shields with Boimler",
+          "explanation": "If Brad Boimler became tapped this turn, the Captain enters with two shield counters.",
+          "rules": [
+            "122.6",
+            "614.16"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They can't do it in one move",
+          "explanation": "As long as the shield is there, a spell with several targets can't choose your other Heroes at all.",
+          "rules": [
+            "601.2c",
+            "702.11b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Daydream",
+            "score": 84,
+            "reason": "{W}: a new shield and a +1/+1 counter. With flashback a second time.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Personify",
+            "score": 80,
+            "reason": "A new shield at instant speed, and a Hero token that he protects.",
+            "rules": [
+              "400.7",
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Mind Stone",
+            "score": 80,
+            "reason": "Harnessed, it gives him a new shield in each of your end steps.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 78,
+            "reason": "Tapped this turn, he makes it two shield counters.",
+            "rules": [
+              "122.6",
+              "614.16"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aerith Rescue Mission",
+            "score": 74,
+            "reason": "Three more Heroes that nobody can target.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Parting Gust",
+            "score": 74,
+            "reason": "Out of a fight for {W}{W}, and back in the end step with a new shield and a +1/+1 counter.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Costume Closet",
+            "score": 72,
+            "reason": "The shield counter makes him modified. If he leaves, the Closet gets a counter.",
+            "rules": [
+              "700.9"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Agent Phil Coulson",
+            "score": 88,
+            "reason": "He needs a few turns alive. Behind the Captain he has them.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "i_fix_it",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Mockingbird, Ace Agent",
+            "score": 84,
+            "reason": "All her counters sit on one body. Now nobody can target it.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "i_fix_it",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Invisible Woman, Sue Storm",
+            "score": 80,
+            "reason": "A five-mana engine that they can't answer with a cheap removal spell.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "i_fix_it",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Quake, Agent of S.H.I.E.L.D.",
+            "score": 80,
+            "reason": "She controls the table for as long as she lives.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "i_fix_it",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Colleen Wing, Street Samurai",
+            "score": 78,
+            "reason": "A two-mana Hero that grows with each spell, safe from targeted removal.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "i_fix_it",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Avengers Assemble!",
+            "score": 76,
+            "reason": "The Heroes are safe, and now they are big as well.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Okoye, Dora Milaje Leader",
+            "title": "Her Soldiers aren't Heroes",
+            "reason": "He protects Okoye. Her two Soldier tokens have no hexproof.",
+            "rules": [
+              "205.3m",
+              "702.11b"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-captain-america-wings-of-freedom": {
+      "name": "Captain America, Wings of Freedom",
+      "oracleHash": "cb651fb7",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each attack gives every other Hero +X/+X, X being his toughness. As printed that is +1/+1. One trick for toughness makes it +4/+4. He has to attack for it, and he has only 1 toughness of his own.",
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "A Hero, or a card that makes one."
+          },
+          {
+            "step": "Turn 3",
+            "play": "The Captain. Three or more Heroes are the goal."
+          },
+          {
+            "step": "Turn 4",
+            "play": "All of them attack. With his trigger on the stack: Hamato Guardian Stance on him, and X is 4."
+          },
+          {
+            "step": "Later",
+            "play": "Equipment that adds toughness: the bonus is there in every attack."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Hard to block."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "He wins the fights in the air before damage comes back."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "A small tax. It doesn't stop a ping for good."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "Heroes that stayed at home get the bonus, too. He himself doesn't."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Make him tougher in answer",
+          "explanation": "X is read as the trigger resolves. Raise his toughness while the trigger is on the stack.",
+          "rules": [
+            "608.2h",
+            "117.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Afterwards is too late",
+          "explanation": "X is fixed once the trigger has resolved. More toughness later adds nothing to the others.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "If they kill him in answer",
+          "explanation": "The trigger uses the toughness he had last. A trick in the same moment still counts for the team.",
+          "rules": [
+            "608.2h",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Heroes that come later",
+          "explanation": "The bonus goes to the Heroes that are there as the trigger resolves. A Hero with flash after that gets nothing.",
+          "rules": [
+            "611.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Changelings are Heroes",
+          "explanation": "They get +X/+X like every other Hero.",
+          "rules": [
+            "702.73a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He has to be declared",
+          "explanation": "The trigger needs him as a declared attacker. If he is put into combat in another way, nothing happens.",
+          "rules": [
+            "508.3a",
+            "508.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Ward {1} is no hexproof",
+          "explanation": "It triggers when they target him, and they may simply pay. Count on it only early in the game.",
+          "rules": [
+            "702.21a"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "subtype_bodies",
+            "src": 4,
+            "weight": 3,
+            "effect": "adds power",
+            "sub": [
+              "Hero"
+            ],
+            "lord": true,
+            "creatures": true
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Captain America's Shield",
+            "score": 88,
+            "reason": "+0/+8: each other Hero gets +9/+9 in every attack. {2}, and {2} to equip.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hamato Guardian Stance",
+            "score": 88,
+            "reason": "{W} in answer to his trigger: each other Hero gets +4/+4.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Acrobatic Leap",
+            "score": 86,
+            "reason": "{W}: X is 4, and he untaps as a blocker.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aerith Rescue Mission",
+            "score": 82,
+            "reason": "Three Heroes for the bonus: with X at 1 that is 3 more power, with a trick 12.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lightshield Parry",
+            "score": 80,
+            "reason": "{W}: X is 3. If you don't need it, cycle it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Thinking Cap",
+            "score": 80,
+            "reason": "Common: X is 3 in every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vibranium Energy Daggers",
+            "score": 78,
+            "reason": "One mana, indestructible: X is 3 in every attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Borough Backup",
+            "score": 76,
+            "reason": "Two more Heroes with vigilance.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brave Brawler",
+            "score": 76,
+            "reason": "Lifelink, and +X/+X on top.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Alacrian Armory",
+            "score": 74,
+            "reason": "X is 2, and the whole team attacks without tapping.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Costume Closet",
+            "score": 74,
+            "reason": "Two counters before he attacks, one in each turn: X is 2, then 3.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Take Up the Shield",
+            "score": 80,
+            "reason": "He survives, X goes up by 1, and the counter stays.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Agent Phil Coulson",
+            "score": 82,
+            "reason": "Counters for good from Coulson, a bonus in combat from the Captain. Both want Heroes.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Fireshrieker",
+            "title": "Twice the damage, not twice the bonus",
+            "reason": "With double strike he hits twice, but he attacks once: one trigger for each combat.",
+            "rules": [
+              "508.3a",
+              "702.4b"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-captain-marvel-earths-protector": {
+      "name": "Captain Marvel, Earth's Protector",
+      "oracleHash": "5bba219c",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "For seven mana in one turn a 6/5 flier with lifelink that can't be destroyed, at instant speed and for good. But the power-up works once. One very strong body and no engine: tier 1.",
+        "turnPlan": [
+          {
+            "step": "Turn 5",
+            "play": "In their turn: she blocks as a 5/4 with lifelink."
+          },
+          {
+            "step": "Turn 7, the better plan",
+            "play": "In their turn: five mana for her and {2} for the power-up."
+          },
+          {
+            "step": "In a later turn",
+            "play": "The power-up costs the full {5}{W}{W}."
+          },
+          {
+            "step": "With a blink",
+            "play": "She is new again, and so is the power-up: {2}."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Seven mana open says nothing to them until she is there."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Twelve points of difference in life each turn: 6 to them, 6 to you."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "In the turn she enters it costs {2}."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "{2} instead of {5}{W}{W}",
+          "explanation": "In the turn she enters, the power-up costs her mana cost less. {W}{W} pays for {W}{W}, {3} comes off the {5}.",
+          "rules": [
+            "702.193a",
+            "702.193b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once, and then never again",
+          "explanation": "Each power-up works once for each object. One use even if the activation is countered.",
+          "rules": [
+            "702.193a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A blink opens it again",
+          "explanation": "She comes back as a new object that entered this turn: {2} once more. The old counters are gone.",
+          "rules": [
+            "400.7",
+            "702.193a",
+            "122.2"
+          ],
+          "replaces": "once_ever_new_object"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Indestructible for good",
+          "explanation": "It is a counter, so it doesn't wear off at the end of the turn. It goes only if she leaves.",
+          "rules": [
+            "122.1b",
+            "702.12b"
+          ],
+          "replaces": "keyword_counter"
+        },
+        {
+          "kind": "loophole",
+          "title": "In answer to removal",
+          "explanation": "The power-up is an ability at instant speed. With {2} open she is indestructible before their spell resolves.",
+          "rules": [
+            "117.1b",
+            "702.12b"
+          ],
+          "replaces": "instant_speed_combat"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "What still beats her",
+          "explanation": "Exile, bounce, a sacrifice and -X/-X. Indestructible stops only damage and \"destroy\".",
+          "rules": [
+            "702.12b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "She need not be cast",
+          "explanation": "Put onto the battlefield in any way she has entered this turn, and the discount is the same.",
+          "rules": [
+            "702.193a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Avengers Tower",
+            "score": 80,
+            "reason": "Any color for a Hero, and for the ability of a Hero.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Avengers Assemble!",
+            "score": 76,
+            "reason": "She has flash: a card in their end step, and she is a 7/6.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pit Automaton",
+            "score": 76,
+            "reason": "{C}{C} for abilities only: exactly the {2} that the power-up costs.",
+            "rules": [
+              "702.193a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Patchwork Banner",
+            "score": 74,
+            "reason": "Choose Hero: one mana more, and she is bigger.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Secluded Courtyard",
+            "score": 74,
+            "reason": "Choose Hero: colored mana for her and for the power-up.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unflinching Hortimancer",
+            "score": 74,
+            "reason": "Each hit with lifelink is a +1/+1 counter for him.",
+            "rules": [
+              "702.15b"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "White Auracite",
+            "score": 72,
+            "reason": "Removal on turn 4, and six mana on turn 5.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Personify",
+            "score": 82,
+            "reason": "A second power-up for {2}, at instant speed, and a Changeling token.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Daydream",
+            "score": 78,
+            "reason": "{W} and {2}: new counters, plus the one from Daydream.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Mind Stone",
+            "score": 78,
+            "reason": "Harnessed: in each of your end steps she is new, and {2} opens the power-up.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Parting Gust",
+            "score": 74,
+            "reason": "She escapes a removal spell. Back in the end step, the power-up costs {2} in that step.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Getaway Glamer",
+            "score": 72,
+            "reason": "{1}{W}: the same escape.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Lupinflower Village",
+            "title": "Its {W} pays for her, but not for the power-up",
+            "reason": "That mana is only for casting creature spells. The power-up is an ability.",
+            "rules": [
+              "106.6",
+              "602.1"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-invisible-woman-sue-storm": {
+      "name": "Invisible Woman, Sue Storm",
+      "oracleHash": "c263d61d",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each time you put +1/+1 counters on another Hero: a 0/4 Wall. With a source of counters that works every turn it is a Wall or two every turn. Meanwhile a 2/5 with lifelink holds the ground. Five mana.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Agent Phil Coulson, or Costume Closet."
+          },
+          {
+            "step": "Turns 3 and 4",
+            "play": "Heroes that can take the counters."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Invisible Woman, and then a counter at once: the first Wall on the same turn."
+          },
+          {
+            "step": "In combat",
+            "play": "Counters at instant speed before blocks: the new Wall can block."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "A blocker that wins races."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "No mana and no limit for each turn. Spread the counters over several events."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "One event, one Wall",
+          "explanation": "Coulson puts counters on three Heroes at the same moment: that is one Wall, not three.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two halves, two Walls",
+          "explanation": "Dig Site Inventory and its flashback are two events: two Walls for {W} and {W}.",
+          "rules": [
+            "603.2c",
+            "702.34a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Counters on arrival count",
+          "explanation": "A Hero that enters with a +1/+1 counter got it from you. Daydream on another Hero makes a Wall.",
+          "rules": [
+            "122.6",
+            "122.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A moved counter is a new one",
+          "explanation": "If you move a +1/+1 counter onto another Hero, you put it there: a Wall. Costume Closet does it every turn.",
+          "rules": [
+            "122.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not for herself",
+          "explanation": "The Hero must be another one. Counters on her alone make nothing.",
+          "rules": [
+            "603.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A blocker in time",
+          "explanation": "A Wall made before the blocks can block at once. Only attacking and {T} wait a turn.",
+          "rules": [
+            "509.1a",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The Walls stay at home",
+          "explanation": "They have defender and 0 power. They pay for no teamwork and add nothing to an attack.",
+          "rules": [
+            "702.3b",
+            "702.194a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Agent Phil Coulson",
+            "score": 90,
+            "reason": "A Wall every turn for no mana, two if you untap him.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Costume Closet",
+            "score": 88,
+            "reason": "Turn 2: two counters ready to move, one in each turn. Each one is a Wall.",
+            "rules": [
+              "122.5"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dig Site Inventory",
+            "score": 84,
+            "reason": "Two Walls for two mana from one common.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Predictive Preparations",
+            "score": 82,
+            "reason": "A Wall, and a second one from the graveyard. Each time two Heroes grow.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Silver Sable, Mercenary Leader",
+            "score": 80,
+            "reason": "A Hero that puts a counter on another one as she enters. Later counters go on her.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brave Brawler",
+            "score": 76,
+            "reason": "A Hero that puts two counters on itself: a Wall.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Political Triumph",
+            "score": 76,
+            "reason": "Each Wall is a creature that enters: a scry and a plan counter.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Felidar Savior",
+            "score": 74,
+            "reason": "Two Heroes grow, one Wall, and a second lifelinker.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Take Up the Shield",
+            "score": 74,
+            "reason": "A trick at instant speed, and the Wall is there for the next block.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Team Avatar",
+            "score": 74,
+            "reason": "Walls stay at home and count: +X/+X for the lone attacker.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vanguard of the Rose",
+            "score": 72,
+            "reason": "{1} and a Wall: indestructible.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Captain America, Super-Soldier",
+            "score": 80,
+            "reason": "Behind his shield nobody can target her.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Captain America, Wings of Freedom",
+            "score": 70,
+            "reason": "Another reason to fill the table with Heroes.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Brad Boimler, Eager Ensign",
+            "title": "More counters, not more Walls",
+            "reason": "He makes two counters out of one, but it stays one event: one Wall.",
+            "rules": [
+              "603.2c",
+              "614.16"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-jennifer-walters": {
+      "name": "Jennifer Walters // The Sensational She-Hulk",
+      "oracleHash": "94f1dccc",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "From turn 2 on nobody answers your turn with a spell. For six mana she is a 6/6 with reach and trample that turns the damage your creatures take into damage to any target, once each turn. Slow until then.",
+        "archetypeLanes": [
+          {
+            "laneId": "venom_fight",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Llanowar Elves."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Jennifer Walters. Your own turns are now safe from spells."
+          },
+          {
+            "step": "Turn 5 or 6",
+            "play": "{3}{G}{W}{W}: transform and attack at once with 6 power."
+          },
+          {
+            "step": "The turn after",
+            "play": "Bushwhack: She-Hulk fights a 5/5, and 5 damage go to any other target."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Play your best spell in your own turn. Nobody can counter it."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Six mana, only in your main phase. Nobody can answer it with a spell."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "She attacks at once",
+          "explanation": "Transforming makes no new object. If Jennifer has been with you since your last turn, She-Hulk can attack.",
+          "rules": [
+            "701.27c",
+            "712.15",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Abilities still work",
+          "explanation": "Opponents can't cast spells in your turn. They can still activate abilities, cycle, and use channel.",
+          "rules": [
+            "602.1",
+            "101.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It is only your turn",
+          "explanation": "In their own turn they cast what they want. Removal will come then.",
+          "rules": [
+            "101.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Choose the big hit",
+          "explanation": "\"May\", and only once each turn: decline 1 damage, and take the 5 damage from the fight later in the turn.",
+          "rules": [
+            "603.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "In both turns",
+          "explanation": "\"Each turn\" includes theirs. A block with a tough creature deals the same damage again.",
+          "rules": [
+            "603.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "She may be gone",
+          "explanation": "If she dies in the same fight, the trigger still deals the damage. It uses what she was like last.",
+          "rules": [
+            "603.10a",
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana value 2 forever",
+          "explanation": "The back face has the mana value of the front: 2. Cheap removal with a limit still hits the 6/6.",
+          "rules": [
+            "202.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Several hits at the same time",
+          "explanation": "A creature blocked by two others is dealt damage once, by both. The trigger counts the total.",
+          "rules": [
+            "510.2",
+            "603.2c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bushwhack",
+            "score": 88,
+            "reason": "{G}: a land early. Later a fight, and the damage she takes goes to any target.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Chelonian Tackle",
+            "score": 84,
+            "reason": "+0/+10, then the fight: she survives any creature and passes all its damage on.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Go Nuts!",
+            "score": 84,
+            "reason": "{G}: a fight. With teamwork 3 the counter comes first.",
+            "rules": [
+              "702.194a",
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Longstalk Brawl",
+            "score": 84,
+            "reason": "{G}: a fight, and nobody can answer it with a spell in your turn.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vigorbloom Charm",
+            "score": 80,
+            "reason": "A counter and a fight, or protection, or a card and 3 life.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Malamet Battle Glyph",
+            "score": 78,
+            "reason": "{G}: one more fight for one mana.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meltstrider's Resolve",
+            "score": 78,
+            "reason": "{G}: a fight as it enters, and she is harder to block after that.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Strength of Will",
+            "score": 76,
+            "reason": "Indestructible, and the damage counts twice: as counters and as damage to any target.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Troll Negotiations",
+            "score": 74,
+            "reason": "Two counters, then the fight.",
+            "rules": [
+              "701.14a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Llanowar Elves",
+            "score": 82,
+            "reason": "Jennifer on turn 2 with the Elf beside her, and She-Hulk one turn earlier.",
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Avengers Tower",
+            "score": 78,
+            "reason": "Any color for her, and for the ability that transforms her.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Great Forest Druid",
+            "score": 74,
+            "reason": "One mana of any color, and a body with 4 toughness that takes damage well.",
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Black Panther, Vanguard",
+            "score": 74,
+            "reason": "A Hero that pays for each further nontoken Hero.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Rabid Bite",
+            "title": "Your creature takes no damage",
+            "reason": "Only your creature deals damage here, and it isn't dealt any. She-Hulk's trigger needs a fight.",
+            "rules": [
+              "701.14a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-mockingbird-ace-agent": {
+      "name": "Mockingbird, Ace Agent",
+      "oracleHash": "a8a05da1",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each spell that targets a creature of yours is a +1/+1 counter for good, and double strike counts it twice. Tricks and Auras for one mana feed her. A 2/2 for four that needs a turn of peace and some protection.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Cheap creatures. Keep the spells in your hand."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Mockingbird. If they have cheap removal, wait one turn and keep {W} open for a trick."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Dig Site Inventory and its flashback before combat, two mana: a 6/6 with double strike."
+          },
+          {
+            "step": "After that",
+            "play": "Tricks after the blocks, or in answer to removal."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Every counter is 2 damage."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Any creature of yours may be the target. It need not be her."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "First the counter, then the spell",
+          "explanation": "The trigger resolves before the spell and also if they counter it. One trigger for each spell you cast.",
+          "rules": [
+            "601.2i",
+            "603.3b"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "loophole",
+          "title": "Dual-Sun Technique always draws",
+          "explanation": "Her trigger puts the counter on her first. As the spell resolves it finds a +1/+1 counter: a card.",
+          "rules": [
+            "603.3b",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Auras are spells with a target",
+          "explanation": "An Aura targets as you cast it. Feather of Flight: a counter, flying, and a card.",
+          "rules": [
+            "303.4a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Equip is no spell",
+          "explanation": "Equip abilities target her as well, but nobody casts them. No counter.",
+          "rules": [
+            "602.1",
+            "601.2i"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two targets, one counter",
+          "explanation": "She counts spells, not targets. Predictive Preparations on two creatures is one trigger.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Flashback counts again",
+          "explanation": "A spell cast from the graveyard is a cast spell with a target: a second counter from one card.",
+          "rules": [
+            "702.34a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Enters triggers don't count",
+          "explanation": "A creature that puts a counter on her as it enters targets with an ability. The spell itself had no target.",
+          "rules": [
+            "603.3d",
+            "601.2c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Dig Site Inventory",
+            "score": 90,
+            "reason": "{W} and {W}: four counters on her. A 2/2 becomes a 6/6.",
+            "rules": [
+              "702.34a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Feather of Flight",
+            "score": 84,
+            "reason": "Two mana: flying, a counter and a card.",
+            "rules": [
+              "303.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Honor",
+            "score": 84,
+            "reason": "{W}: two counters and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Take Up the Shield",
+            "score": 82,
+            "reason": "Two counters, lifelink for a double hit, and she survives.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Evershrike's Gift",
+            "score": 80,
+            "reason": "{W}: flying and a counter. It comes back from the graveyard for more.",
+            "rules": [
+              "303.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lightshield Parry",
+            "score": 80,
+            "reason": "{W}: +2/+2 and a counter: 6 more damage with double strike.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Moment of Glory",
+            "score": 80,
+            "reason": "{W}: two counters. Later the flashback: counters for the whole team.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rebellious Strike",
+            "score": 78,
+            "reason": "+3/+0, a counter and a card: 8 more damage with double strike.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dual-Sun Technique",
+            "score": 76,
+            "reason": "On her it always draws. On another creature with a counter it gives double strike as well.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Captain America, Super-Soldier",
+            "score": 80,
+            "reason": "As long as he has his shield, nobody can target her.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Restoration Magic",
+            "score": 78,
+            "reason": "{W}: she survives, and that is a counter as well.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Key to the Side-Door",
+            "score": 72,
+            "reason": "{2}: she can't be blocked. Both hits count.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Colleen Wing, Street Samurai",
+            "score": 90,
+            "reason": "The same trigger for {1}{W}: each spell is a counter on both, and a scry.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Danitha, Sword of Hope",
+            "score": 86,
+            "reason": "The first such spell in each turn draws a card.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Graduation Day",
+            "score": 82,
+            "reason": "Each instant or sorcery with a creature as the target is one more counter.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Fireshrieker",
+            "title": "She already has it",
+            "reason": "A second double strike adds nothing. And equipping her is no spell, so there is no counter.",
+            "rules": [
+              "702.4e",
+              "602.1"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-monica-rambeau": {
+      "name": "Monica Rambeau // Photon, Living Light",
+      "oracleHash": "5fd707c4",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Turn 3: a 3/3 flier with prowess. For {2}{R}{W}{W} a 4/4 with hexproof: each noncreature spell now puts a +1/+1 counter on every other creature of yours. A few bodies and cheap spells end the game fast.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "tokens_wide",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Bodies: Resolute Reinforcements, or Carrot Cake."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Monica Rambeau."
+          },
+          {
+            "step": "Turn 4",
+            "play": "One or two cheap spells, 4 or 5 damage in the air."
+          },
+          {
+            "step": "Turn 5",
+            "play": "{2}{R}{W}{W}: Photon, and attack at once."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Three cheap spells: three counters on each other creature. Attack with all of them."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Every cheap spell is 1 more damage in the air."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "In your main phase, all five mana at once. Wait for a moment when they are tapped out."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Photon attacks at once",
+          "explanation": "Transforming makes no new object. If Monica could attack this turn, Photon can, too.",
+          "rules": [
+            "701.27c",
+            "712.15",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Hexproof only on the back",
+          "explanation": "Until she transforms any removal can target her, also in answer to the ability.",
+          "rules": [
+            "702.11b",
+            "602.5d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "New tokens come too late",
+          "explanation": "The counters come before the spell resolves. The tokens that this same spell makes get none.",
+          "rules": [
+            "601.2i",
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "First the counters, then the spell",
+          "explanation": "Both triggers resolve before the spell, even if it is countered. Prowess is for Photon, the counters are for the others.",
+          "rules": [
+            "601.2i",
+            "603.3b",
+            "702.108a"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A copy is not cast",
+          "explanation": "Copies of a spell set off neither prowess nor the counters.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana value 3 on both sides",
+          "explanation": "Photon has the mana value of Monica. Removal without a target and with a limit can still find her.",
+          "rules": [
+            "202.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Monica is worthy",
+          "explanation": "Legendary, white or red, and no Villain: she may use Mjölnir's equip worthy for {1}, on both sides.",
+          "rules": [
+            "700.16",
+            "702.6c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Kill her in answer? Too late",
+          "explanation": "Once the trigger is on the stack it no longer needs Photon. The others get their counters.",
+          "rules": [
+            "113.7a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Crash Through",
+            "score": 86,
+            "reason": "{R}: a counter on each other creature, trample for all, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ancestral Anger",
+            "score": 82,
+            "reason": "{R}: a trigger, trample, and a card. Later copies hit harder.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Carrot Cake",
+            "score": 80,
+            "reason": "A noncreature spell and a body, and later a second body.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 80,
+            "reason": "Cast it before she transforms: four Dogs that grow with each spell after that.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 80,
+            "reason": "Two bodies for two mana that every spell makes bigger.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lightshield Parry",
+            "score": 78,
+            "reason": "{W}: 3 more damage in the air with prowess.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Might of the Meek",
+            "score": 78,
+            "reason": "{R}: a trigger, trample, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Panther Pounce",
+            "score": 76,
+            "reason": "{W}: a trigger, and a Clue.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pursue the Past",
+            "score": 76,
+            "reason": "Two triggers from one card, up to two new cards and 2 life each time.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mjölnir, Hammer of Thor",
+            "score": 74,
+            "reason": "4 damage and a trigger. She is worthy: for {1} her damage is doubled.",
+            "rules": [
+              "700.16"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Reroute Systems",
+            "score": 80,
+            "reason": "{W}: she survives removal, and that is a trigger.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_bolt_3dmg"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Restoration Magic",
+            "score": 78,
+            "reason": "{W}: hexproof for the turn in which they try, and a trigger.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_bolt_3dmg"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Avengers Tower",
+            "score": 74,
+            "reason": "The missing color for the ability of a Hero.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Agent of Atlas",
+            "score": 80,
+            "reason": "Prowess on turn 2. Beside Photon each spell is +2/+2 for him.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Quake, Agent of S.H.I.E.L.D.",
+            "score": 80,
+            "reason": "The same spells tap down the blockers.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Thor Odinson",
+            "score": 78,
+            "reason": "Two prowess triggers for each spell, on a flier with vigilance.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Hare Apparent",
+            "title": "Bodies, but no triggers",
+            "reason": "A deck full of creature spells sets off neither prowess nor Photon.",
+            "rules": [
+              "702.108a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-nick-fury-agent-of-shield": {
+      "name": "Nick Fury, Agent of S.H.I.E.L.D.",
+      "oracleHash": "b56dc29a",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Once in his life: two counters, seven cards deep, and any Hero, Equipment or Vehicle for no more mana. In the turn you cast him that is five mana in five colors. A big hit, but one hit and no engine: tier 1.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          },
+          {
+            "laneId": "combat_mana",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 4",
+            "play": "Lands and mana of all five colors. Keep Nick Fury in your hand."
+          },
+          {
+            "step": "Turn 5",
+            "play": "{W}, then {U}{B}{R}{G}: seven cards deep, and the best hit costs no more mana."
+          },
+          {
+            "step": "If you had to play him early",
+            "play": "The power-up costs all five colors in a later turn."
+          },
+          {
+            "step": "Later",
+            "play": "Blink him in a turn with four colors open: a second hit."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Build the deck around it: about ten cards worth more than five mana."
+        }
+      ],
+      "bottlenecks": {
+        "combatBlockers": [
+          {
+            "flag": "chump_blocked_no_evasion",
+            "severity": 1,
+            "note": "He is there for the power-up, not for the attack."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "One color is paid already",
+          "explanation": "In the turn he enters, the power-up costs {W} less: {U}{B}{R}{G}. With his own {W} it is five mana in all.",
+          "rules": [
+            "702.193a",
+            "702.193b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Generic reductions do nothing",
+          "explanation": "The power-up has no generic mana in it. Hulk, Gamma Goliath makes it no cheaper.",
+          "rules": [
+            "118.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Red mana pays one color",
+          "explanation": "Firebending gives only {R}. Sozin's Comet pays one of the five colors, not the whole power-up.",
+          "rules": [
+            "118.3"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The expensive side for free",
+          "explanation": "A double-faced card enters with its front up, and then you may transform it: The Incredible Hulk on turn 5.",
+          "rules": [
+            "712.11",
+            "701.27a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It has only just arrived",
+          "explanation": "Transformed or not, the creature came this turn. It attacks in your next turn.",
+          "rules": [
+            "302.6",
+            "701.27c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put, not cast",
+          "explanation": "No cast triggers and no additional costs. An X in its mana cost is 0.",
+          "rules": [
+            "601.2",
+            "107.3g"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A blink opens it again",
+          "explanation": "He is a new object that entered this turn: {U}{B}{R}{G} for seven more cards. His counters are gone.",
+          "rules": [
+            "400.7",
+            "702.193a",
+            "122.2"
+          ],
+          "replaces": "once_ever_new_object"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "In their end step",
+          "explanation": "No sorcery limit. Do it in their end step, and the creature can attack in your turn.",
+          "rules": [
+            "117.1b",
+            "302.6"
+          ],
+          "replaces": "instant_speed_combat"
+        },
+        {
+          "kind": "loophole",
+          "title": "They can't stop it with removal",
+          "explanation": "The ability has no target. If they kill him in answer, you still look at the seven cards.",
+          "rules": [
+            "113.7a",
+            "608.2b"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "cheat_into_play",
+            "src": 1,
+            "what": "a Hero, Equipment, or Vehicle card"
+          }
+        ],
+        "wants": [
+          {
+            "kind": "evasion",
+            "remove": true
+          },
+          {
+            "kind": "mana_sink",
+            "src": 1,
+            "onlyFor": "ability_mana"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Avengers Tower",
+            "score": 90,
+            "reason": "One mana of any color for the ability of a Hero. It also finds the next Hero.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bruce Banner // The Incredible Hulk",
+            "score": 86,
+            "reason": "Transform it as it arrives: a creature with reach, trample and extra combats, for no more mana.",
+            "rules": [
+              "701.27a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Sword",
+            "score": 84,
+            "reason": "Seven mana for nothing: destroy target permanent. After that +3/+3 for Fury.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Jennifer Walters // The Sensational She-Hulk",
+            "score": 82,
+            "reason": "Transform it as it arrives: a 6/6 that costs eight mana elsewhere.",
+            "rules": [
+              "701.27a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Secluded Courtyard",
+            "score": 82,
+            "reason": "Choose Hero: any color for Heroes and for the power-up.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Thing, Ben Grimm",
+            "score": 82,
+            "reason": "A 7/7 with trample that grows with each hit by a Hero, Fury included.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Detention Chariot",
+            "score": 78,
+            "reason": "Removal and a 6/6 Vehicle. In your hand it cycles for {W}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tony Stark // The Invincible Iron Man",
+            "score": 78,
+            "reason": "Transform it: each combat of yours puts an artifact from your hand onto the battlefield.",
+            "rules": [
+              "701.27a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Great Forest Druid",
+            "score": 76,
+            "reason": "One mana of any color on turn 2, and a blocker.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Patchwork Banner",
+            "score": 74,
+            "reason": "Choose Hero: any color, and +1/+1 for what he finds.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Prophetic Prism",
+            "score": 70,
+            "reason": "A card, and one mana of the color you don't have.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Wonder Man, Hollywood Hero",
+            "score": 82,
+            "reason": "Power-ups work one more time. In the same turn that is {U}{B}{R}{G} twice.",
+            "rules": [
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Personify",
+            "score": 80,
+            "reason": "A second power-up for {1}{W} and {U}{B}{R}{G}.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Daydream",
+            "score": 76,
+            "reason": "{W}: a second power-up. With flashback a third.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Parting Gust",
+            "score": 76,
+            "reason": "Saves him, and opens the power-up in the end step.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Agatha of the Vile Cauldron",
+            "title": "Nothing to reduce",
+            "reason": "She takes off generic mana. The power-up is {W}{U}{B}{R}{G}: it stays at five colors.",
+            "rules": [
+              "118.7a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-night-nurse-healer-of-heroes": {
+      "name": "Night Nurse, Healer of Heroes",
+      "oracleHash": "7278bd75",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Two mana at instant speed: a 2/1 with lifelink, and the best permanent card that went to your graveyard this turn. Once for each cast. Two copies return each other for {1}{W} each time, but one copy is a single use.",
+        "archetypeLanes": [
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Sacrifice Evolving Wilds, then cast her: a land for your next drop."
+          },
+          {
+            "step": "In answer to a trade",
+            "play": "A creature dies in combat. Cast her after damage: the card is back."
+          },
+          {
+            "step": "Against a sweeper",
+            "play": "Cast her after the sweeper has resolved, in the same turn."
+          },
+          {
+            "step": "With two copies",
+            "play": "{1}{W} at any time: one Nurse dies, the other returns her to your hand."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Hold her until something of yours is in the graveyard."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Creature, artifact, enchantment, land or planeswalker. Instants and sorceries stay there."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Two Nurses never run out",
+          "explanation": "Cast the second one beside the first. The legend rule puts one into the graveyard before the trigger looks for a target.",
+          "rules": [
+            "704.5j",
+            "117.5",
+            "603.3d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A land each time",
+          "explanation": "A fetch land that you sacrificed this turn is a permanent card. She returns it, and you can play it again.",
+          "rules": [
+            "110.4a",
+            "701.21a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "From anywhere",
+          "explanation": "It need not have died. A card that you discarded or milled this turn counts as well.",
+          "rules": [
+            "110.4a",
+            "701.9a",
+            "701.17a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not before it is dead",
+          "explanation": "The target is chosen as she enters. Wait until the removal spell has resolved, then cast her.",
+          "rules": [
+            "603.3d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tokens don't come back",
+          "explanation": "A token in the graveyard ceases to exist. She needs a card.",
+          "rules": [
+            "111.7",
+            "111.8"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They can answer",
+          "explanation": "It targets. If they exile the card with the trigger on the stack, you get nothing.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "After combat damage",
+          "explanation": "Your creature traded in combat? Cast her in the same combat, after the damage. She is a blocker in the next turn.",
+          "rules": [
+            "702.8a",
+            "510.2"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "recursion",
+            "src": 3,
+            "repeat": "one_shot",
+            "to": "hand",
+            "what": "permanent card that went there this turn"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Evolving Wilds",
+            "score": 86,
+            "reason": "Sacrifice it, and she returns it: the land drop of your next turn is safe.",
+            "rules": [
+              "110.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Avengers Assemble!",
+            "score": 82,
+            "reason": "A Hero with flash: a card in their end step for {1}{W}.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Carrot Cake",
+            "score": 80,
+            "reason": "Eat it: a Rabbit, 3 life, and the Cake is back in your hand.",
+            "rules": [
+              "110.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Escape Tunnel",
+            "score": 80,
+            "reason": "The same as Evolving Wilds. Late, it makes a small creature unblockable.",
+            "rules": [
+              "110.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spectacular Spider-Man",
+            "score": 80,
+            "reason": "{1}, sacrifice him: your team survives. She returns him in the same turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Duty Beyond Death",
+            "score": 78,
+            "reason": "The creature that you sacrifice for it is back in your hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Splitskin Doll",
+            "score": 76,
+            "reason": "Draw a card and discard a permanent card. She picks it up in the same turn.",
+            "rules": [
+              "701.9a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Agent Phil Coulson",
+            "score": 74,
+            "reason": "A Hero that comes in answer to his ability gets the counter as well.",
+            "rules": [
+              "608.2h"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Inspiring Overseer",
+            "score": 74,
+            "reason": "It blocks and dies, and then it draws a second card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ravenous Amulet",
+            "score": 74,
+            "reason": "Sacrifice a creature for a card, and she returns it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vanguard of the Rose",
+            "score": 74,
+            "reason": "{1} and a creature or an artifact: indestructible, and she returns the card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "The Mind Stone",
+            "score": 70,
+            "reason": "She enters in each of your end steps, and returns what you lost this turn.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Borough Backup",
+            "title": "A sorcery is no permanent card",
+            "reason": "Cast or cycled for a land, it lies in the graveyard. She can't return it.",
+            "rules": [
+              "110.4a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-origin-of-the-avengers": {
+      "name": "Origin of the Avengers",
+      "oracleHash": "c4d076c8",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Turn 2 the Saga, turn 3 a Hero for nothing with all your mana still open, turn 4 a counter on each creature. Three good turns from one card, and then it is gone: a strong one-shot, no engine.",
+        "archetypeLanes": [
+          {
+            "laneId": "tribal:Hero",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "The Saga: scry 2, look for a Hero that costs three."
+          },
+          {
+            "step": "Turn 3",
+            "play": "As your main phase begins: a free Hero. Then three mana for a second creature."
+          },
+          {
+            "step": "Turn 4",
+            "play": "A counter on each creature. Cast more bodies on turn 3, not after this chapter."
+          },
+          {
+            "step": "Without a Hero in hand",
+            "play": "Chapter II draws a card. It never does nothing."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Finds the Hero for the next turn."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Up to three mana saved, or a card."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Counts the creatures that are there at that moment."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A cheap power-up as well",
+          "explanation": "A Hero that was put onto the battlefield has entered this turn. Brave Brawler costs nothing, and his power-up costs {3}.",
+          "rules": [
+            "702.193a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Pick it up in answer to III",
+          "explanation": "Chapter III is on the stack: return the Saga to your hand. The counters still come, and you cast it again.",
+          "rules": [
+            "113.7a",
+            "715.4"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "As your main phase begins",
+          "explanation": "The lore counter comes right after your draw step. The Hero is there with all your lands still untapped.",
+          "rules": [
+            "715.3c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put, not cast",
+          "explanation": "Nothing that waits for a cast sees this Hero.",
+          "rules": [
+            "601.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "X is 0 in your hand",
+          "explanation": "A card with {X} counts X as 0. It may enter, but as a 0/0 it dies at once.",
+          "rules": [
+            "202.3",
+            "107.3g",
+            "704.5f"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Destroying the Saga is no answer",
+          "explanation": "A chapter that is on the stack resolves without the Saga.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Chapter III before new bodies",
+          "explanation": "Creatures that you cast in the main phase of that turn come after the counters.",
+          "rules": [
+            "715.3c",
+            "608.2h"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Captain America, Super-Soldier",
+            "score": 86,
+            "reason": "On turn 3 for nothing, with his shield counter. Your mana casts the Hero he protects.",
+            "rules": [
+              "614.1c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Quake, Agent of S.H.I.E.L.D.",
+            "score": 84,
+            "reason": "Free on turn 3, and three mana for spells that tap things down.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Silver Sable, Mercenary Leader",
+            "score": 80,
+            "reason": "Free on turn 3: a counter on another creature at once.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Agent 13, Sharon Carter",
+            "score": 78,
+            "reason": "Free on turn 3, and she works in the same combat.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brave Brawler",
+            "score": 78,
+            "reason": "For nothing on turn 3, and the power-up for {3} in the same turn: a 4/3 lifelinker.",
+            "rules": [
+              "702.193a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Agents of S.H.I.E.L.D.",
+            "score": 74,
+            "reason": "A common 2/4 for nothing.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 74,
+            "reason": "Two bodies for two mana before chapter III.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "News Helicopter",
+            "score": 72,
+            "reason": "Turn 3: two bodies beside the free Hero, all of them there for chapter III.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Invisible Woman, Sue Storm",
+            "score": 70,
+            "reason": "Chapter III puts counters on your other Heroes: a Wall.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Three Tree Mascot",
+            "score": 70,
+            "reason": "A Changeling card is a Hero creature card in your hand, too.",
+            "rules": [
+              "702.73a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Sunpearl Kirin",
+            "score": 84,
+            "reason": "Flash: in answer to chapter III it returns the Saga. All three chapters again.",
+            "rules": [
+              "113.7a",
+              "715.4"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Nurturing Pixie",
+            "score": 76,
+            "reason": "After chapter II it returns the Saga for {W}, and grows.",
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Stockpiling Celebrant",
+            "score": 72,
+            "reason": "The common version: the Saga back, and scry 2.",
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Luke Cage, Power Man",
+            "title": "One mana too much",
+            "reason": "Chapter II takes a Hero with mana value 3 or less. His is 4.",
+            "rules": [
+              "202.3"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-political-triumph": {
+      "name": "Political Triumph",
+      "oracleHash": "2b3026ed",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "One mana, and four creatures later a card and a +1/+1 counter on each creature, with a scry for each one on the way. Very good for {W} in a deck with tokens. But it pays once and is gone: no engine.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Political Triumph."
+          },
+          {
+            "step": "Turns 2 and 3",
+            "play": "Two bodies from one card: Resolute Reinforcements, then Dalkovan Packbeasts."
+          },
+          {
+            "step": "Turn 4",
+            "play": "The fourth body: a card, and a counter on each creature."
+          },
+          {
+            "step": "All at once",
+            "play": "Release the Dogs on turn 4: four Dogs, 2/2 each, and a card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Tokens count. The scry comes even if the enchantment has left in the meantime."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "No choice and no cost: the fourth counter ends it."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Four at once",
+          "explanation": "Four tokens from one card are four triggers. The fourth counter comes in the same turn, and all four tokens grow.",
+          "rules": [
+            "603.2c",
+            "122.7"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Past four is good enough",
+          "explanation": "If two counters come at once and it goes from three to five, the fourth counter was among them: it pays.",
+          "rules": [
+            "122.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The fifth creature gets a scry only",
+          "explanation": "With several triggers waiting, those after the fourth find no enchantment for their counter.",
+          "rules": [
+            "113.7a",
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "They destroy it too late",
+          "explanation": "If it is destroyed with the last trigger on the stack, you still draw and put the counters.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Count your creatures first",
+          "explanation": "The counters go to the creatures that are there as the trigger resolves. More bodies before the fourth counter are better.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Plan is an enchantment",
+          "explanation": "Plan is an enchantment type. Whatever returns or counts enchantments sees it.",
+          "rules": [
+            "205.3h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Vehicles are no creatures",
+          "explanation": "A Vehicle enters as an artifact. Crewed later, it doesn't enter again.",
+          "rules": [
+            "301.7",
+            "603.6a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Release the Dogs",
+            "score": 90,
+            "reason": "Four entries from one card: it pays in the same turn.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hare Apparent",
+            "score": 86,
+            "reason": "The third copy brings two Rabbits: three entries at once.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dalkovan Packbeasts",
+            "score": 84,
+            "reason": "One entry, and three more in each attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Okoye, Dora Milaje Leader",
+            "score": 84,
+            "reason": "Three entries from one card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 84,
+            "reason": "Two entries for two mana, in their turn as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Carrot Cake",
+            "score": 82,
+            "reason": "A Rabbit now, a Rabbit later, and it scries as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aerith Rescue Mission",
+            "score": 80,
+            "reason": "Three entries from one common.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Knight Luminary",
+            "score": 80,
+            "reason": "Two entries for {1}{W} with warp, and two more when you cast it again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 76,
+            "reason": "In the turn he became tapped, each entry is two plan counters.",
+            "rules": [
+              "614.16",
+              "122.7"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Honored Knight-Captain",
+            "score": 76,
+            "reason": "Two entries for two mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "News Helicopter",
+            "score": 76,
+            "reason": "Two entries for {3} in any deck.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Invisible Woman, Sue Storm",
+            "score": 72,
+            "reason": "Each Wall is one more entry. The payoff puts counters on her Heroes: one Wall more.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Hinterland Sanctifier",
+            "score": 76,
+            "reason": "The same creatures: 1 life for each.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Luxurious Locomotive",
+            "title": "No creature as it enters",
+            "reason": "A Vehicle enters as an artifact only: no scry and no counter.",
+            "rules": [
+              "301.7"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-quake-agent-of-shield": {
+      "name": "Quake, Agent of S.H.I.E.L.D.",
+      "oracleHash": "09ae0507",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each noncreature spell taps a creature or a land: their best blocker, their best attacker, or a land in their upkeep. With cheap instants she sets the pace of the game. She draws no cards herself and is easy to kill.",
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Quake."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Super Villain Lockup: her trigger taps the creature, the enchantment then exiles it."
+          },
+          {
+            "step": "In your turn",
+            "play": "A spell before combat taps the best blocker."
+          },
+          {
+            "step": "In their turn",
+            "play": "At the beginning of combat an instant taps the best attacker."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Any noncreature spell, removal as well as a trick. The spell keeps its own effect."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Tap first, exile second",
+          "explanation": "Super Villain Lockup looks for a tapped creature as it enters. By then her trigger has tapped one.",
+          "rules": [
+            "603.3b",
+            "603.3d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late for the spell's own target",
+          "explanation": "A spell that needs a tapped creature chooses it as you cast it. Her trigger comes after that. Cast another spell first.",
+          "rules": [
+            "601.2c",
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The discount, too",
+          "explanation": "Seized from Slumber costs {3} less only if its target is already tapped as you pay.",
+          "rules": [
+            "601.2f"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A land in their upkeep",
+          "explanation": "Tap a land in their upkeep with an instant, and they are one mana short in their main phase.",
+          "rules": [
+            "503.1a",
+            "117.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Before they attack",
+          "explanation": "Cast the instant at the beginning of their combat. Once a creature attacks, tapping it changes nothing.",
+          "rules": [
+            "507.2",
+            "506.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The trigger beats the spell",
+          "explanation": "It triggers on the cast, resolves first, and still happens if the spell is countered. A copy doesn't count.",
+          "rules": [
+            "601.2i",
+            "603.3b",
+            "707.10"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "loophole",
+          "title": "Your own creature as well",
+          "explanation": "\"Target creature\" may be yours. Brad Boimler wants to be tapped.",
+          "rules": [
+            "603.2e"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only for one turn",
+          "explanation": "The creature untaps in its next untap step. In your own turn that is a blocker less, and no more.",
+          "rules": [
+            "502.3"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Super Villain Lockup",
+            "score": 92,
+            "reason": "Any creature of theirs for {1}{W}: her trigger taps it in time.",
+            "rules": [
+              "603.3b",
+              "603.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spring-Loaded Sawblades // Bladewheel Chariot",
+            "score": 86,
+            "reason": "The same order: her trigger taps the creature, then 5 damage hit it.",
+            "rules": [
+              "603.3b",
+              "603.3d"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Solitary Sanctuary",
+            "score": 84,
+            "reason": "Each time she taps a creature of theirs, a +1/+1 counter for yours.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rapier Wit",
+            "score": 82,
+            "reason": "Two creatures tapped and a card. In your own turn one of them is stunned.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Eriette's Lullaby",
+            "score": 80,
+            "reason": "As the second spell: it destroys the creature that she has tapped.",
+            "rules": [
+              "601.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Plunge into Winter",
+            "score": 80,
+            "reason": "Two creatures tapped, scry 1, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Panther Pounce",
+            "score": 78,
+            "reason": "{W}: a tap, a flying attacker, and a Clue.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Seized from Slumber",
+            "score": 78,
+            "reason": "As the second spell: destroy any creature for {1}{W}.",
+            "rules": [
+              "601.2f"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Brad Boimler, Eager Ensign",
+            "score": 74,
+            "reason": "She taps him with any spell, and he works without an attack.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Lightshield Parry",
+            "score": 74,
+            "reason": "{W}: a tap and a trick. Late in the game cycle it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Captain America, Super-Soldier",
+            "score": 80,
+            "reason": "As long as his shield holds, nobody can target her.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Restoration Magic",
+            "score": 76,
+            "reason": "{W}: she survives, and something of theirs is tapped.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_bolt_3dmg"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Agent of Atlas",
+            "score": 80,
+            "reason": "The same spells: a blocker less, and +1/+1 for him.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kree Commandos",
+            "score": 78,
+            "reason": "The same spells, on a flier.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Vexing Drone",
+            "title": "It taps, but it is a creature spell",
+            "reason": "An artifact creature is a creature spell as well. Quake doesn't trigger.",
+            "rules": [
+              "205.2b"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-super-soldier-serum": {
+      "name": "Super-Soldier Serum",
+      "oracleHash": "1fd3a816",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "+2/+2, first strike and vigilance for two mana. And in every attack and every block all your Equipment moves to the wearer for nothing, however high the equip cost. But it is an Aura: one removal costs you two cards.",
+        "archetypeLanes": [
+          {
+            "laneId": "suitup_heroic",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Vibranium Energy Daggers, or Spider-Suit."
+          },
+          {
+            "step": "Turn 2",
+            "play": "A creature that is worth it: Adelbert Steiner."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Serum while they are tapped out, and attack: the Equipment jumps over."
+          },
+          {
+            "step": "In their turn",
+            "play": "With vigilance he can block, and the Equipment comes along again."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Vigilance matters: he attacks, and he is still there to block."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Any number of Equipment, also from other creatures of yours. Expensive equip costs no longer matter."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Blocks count, too",
+          "explanation": "The trigger works on attacks and on blocks. Equipment moves in their turn, when equip itself is impossible.",
+          "rules": [
+            "603.2",
+            "702.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Too late for attack triggers",
+          "explanation": "Equipment that arrives after the attack was declared missed it. Its \"whenever equipped creature attacks\" starts with the next attack.",
+          "rules": [
+            "508.3a",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It stays there",
+          "explanation": "After combat the Equipment stays attached. In the next attack only new or lost pieces have to move.",
+          "rules": [
+            "301.5",
+            "701.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Two copies of one creature",
+          "explanation": "The wearer is legendary. With Serum on two creatures of the same name one of them goes to the graveyard.",
+          "rules": [
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Removal in answer",
+          "explanation": "If the creature is gone as the Aura resolves, the Aura goes to the graveyard, too.",
+          "rules": [
+            "608.2b",
+            "303.4a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They kill the wearer in combat",
+          "explanation": "If he is gone as the trigger resolves, nothing moves. Each Equipment stays where it was.",
+          "rules": [
+            "608.2h",
+            "701.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "First strike and double strike",
+          "explanation": "With Fireshrieker he has both: he hits first, and once more.",
+          "rules": [
+            "702.4b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Fireshrieker",
+            "score": 86,
+            "reason": "Double strike before damage, for no equip mana.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Vibranium Energy Daggers",
+            "score": 86,
+            "reason": "One mana, +2/+2, indestructible. The equip cost of {3} is gone.",
+            "rules": [
+              "701.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Doc Ock's Tentacles",
+            "score": 84,
+            "reason": "One mana, +4/+4. The equip cost of {5} is gone.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spider-Suit",
+            "score": 84,
+            "reason": "One mana, +2/+2, and he is a Hero. The equip cost of {3} is gone.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dragoon's Lance",
+            "score": 82,
+            "reason": "A Hero token now. In each attack he takes the Lance and flies before they block.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Paladin's Arms",
+            "score": 80,
+            "reason": "A Hero token, then +2/+1 and ward {1} without the equip cost of {4}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Starforged Sword",
+            "score": 78,
+            "reason": "+3/+3 in each attack. No need to give them the Fish.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Auxiliary Boosters",
+            "score": 76,
+            "reason": "A Robot body, then +1/+2 and flying for the wearer in each attack.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Bofur, Reliable Guardian // Concerted Care",
+            "score": 80,
+            "reason": "{1}{W}: hexproof and indestructible for the wearer.",
+            "direction": "fixes_me",
+            "flaw": "aura_2for1_risk"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Shields Up!",
+            "score": 78,
+            "reason": "The common version, and it leaves a counter.",
+            "direction": "fixes_me",
+            "flaw": "aura_2for1_risk"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Captain America, Super-Soldier",
+            "score": 74,
+            "reason": "On any other Hero the Aura is safe from targeted removal.",
+            "rules": [
+              "702.11b"
+            ],
+            "direction": "fixes_me",
+            "flaw": "aura_2for1_risk"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Adelbert Steiner",
+            "score": 86,
+            "reason": "The best wearer: lifelink, and +1/+1 for each Equipment you control.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Danitha, Sword of Hope",
+            "score": 82,
+            "reason": "Serum on your own creature draws a card. So does an Equipment spell, once each turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Ultima Weapon",
+            "title": "It misses the first attack",
+            "reason": "It jumps over for nothing, but its trigger needs an attack that it saw. In the first attack it destroys nothing.",
+            "rules": [
+              "508.3a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-the-mind-stone": {
+      "name": "The Mind Stone",
+      "oracleHash": "c3d84d1d",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Turn 2: one more mana each turn. Harnessed for {5}{W}, it blinks a permanent in each of your end steps: its enters ability again, every turn, for no mana. Late, but indestructible and hard to remove.",
+        "archetypeLanes": [
+          {
+            "laneId": "self_bounce",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "The Stone. It is an artifact, so it taps for {W} at once."
+          },
+          {
+            "step": "Turns 3 to 5",
+            "play": "Permanents with an enters ability, one mana ahead."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Harness it. In this same end step the first blink."
+          },
+          {
+            "step": "After that",
+            "play": "A card, a counter or a removal in each turn, and an attacker that can block."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "Ramp from turn 2 to turn 5."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Once for the whole game. The Stone pays none of it itself: it has to tap."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "\"Another\" permanent, so never itself. Up to one: you may choose nothing."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Harness it only once",
+          "explanation": "Harnessed is a state of this object. It stays until the Stone leaves the battlefield.",
+          "rules": [
+            "701.64a",
+            "701.64b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The attacker comes back untapped",
+          "explanation": "A creature that attacked returns as a new object: untapped and ready to block.",
+          "rules": [
+            "400.7",
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Move your removal",
+          "explanation": "Blink Web Up: their first card comes back, and then Web Up exiles the best one on the table.",
+          "rules": [
+            "610.3",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Power-ups are new",
+          "explanation": "The creature entered this turn: its power-up is open again, for the reduced cost, with the mana you have left.",
+          "rules": [
+            "702.193a",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Never a token",
+          "explanation": "An exiled token doesn't come back. You would lose it.",
+          "rules": [
+            "111.7",
+            "111.8"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Counters and Auras are gone",
+          "explanation": "The permanent returns without its counters, and its Auras go to the graveyard.",
+          "rules": [
+            "122.2",
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Its end step has begun",
+          "explanation": "A permanent that returns now is too late for its own \"at the beginning of your end step\".",
+          "rules": [
+            "513.2",
+            "603.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The second Stone",
+          "explanation": "It is legendary, and a new copy is not harnessed. If you must choose, keep the old one.",
+          "rules": [
+            "704.5j",
+            "701.64b"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "flicker",
+            "src": 4,
+            "window": "end_step",
+            "repeat": "repeatable",
+            "speed": "trigger"
+          }
+        ]
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Inspiring Overseer",
+            "score": 88,
+            "reason": "A card and 1 life in each of your turns, and a flier that is ready to block.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Sword",
+            "score": 86,
+            "reason": "Each turn: destroy target permanent. The Stone also pays one of the seven mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Helpful Hunter",
+            "score": 84,
+            "reason": "A card in each turn for a two-mana common.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Novice Inspector",
+            "score": 82,
+            "reason": "A Clue in each turn for one mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Web Up",
+            "score": 82,
+            "reason": "Each turn you choose again which of their permanents is gone.",
+            "rules": [
+              "610.3"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Felidar Savior",
+            "score": 80,
+            "reason": "Two counters in each turn, and a lifelinker that can block.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Okoye, Dora Milaje Leader",
+            "score": 80,
+            "reason": "Two more Soldiers in each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Captain America, Super-Soldier",
+            "score": 78,
+            "reason": "A new shield counter in each turn.",
+            "rules": [
+              "400.7"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "News Helicopter",
+            "score": 78,
+            "reason": "One more body in each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Prophetic Prism",
+            "score": 76,
+            "reason": "A card in each turn, and nobody spends removal on it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Resolute Reinforcements",
+            "score": 76,
+            "reason": "One Soldier more in each turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Captain Marvel, Earth's Protector",
+            "score": 72,
+            "reason": "She blocks after she attacked, and {2} opens the power-up again.",
+            "rules": [
+              "702.193a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Pit Automaton",
+            "score": 78,
+            "reason": "{C}{C} for abilities only: a third of the harness cost, on turn 3.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "White Auracite",
+            "score": 74,
+            "reason": "Removal and one more mana. Later the Stone blinks it.",
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "The Sentry, Golden Guardian",
+            "title": "A new Void each time",
+            "reason": "Each return gives an opponent a fresh Void. If you had just removed the first one, they have it again.",
+            "rules": [
+              "603.6a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-the-sentry-golden-guardian": {
+      "name": "The Sentry, Golden Guardian",
+      "oracleHash": "116b7f14",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A 5/5 with flying, vigilance and indestructible for four mana. The opponent gets The Void, a 5/5 flier that has to attack. One cheap exile effect, and the deal is yours alone. A body and no engine: tier 1.",
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "The Sentry. The Void comes at the same time."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Seam Rip on The Void for {W}, and attack for 5."
+          },
+          {
+            "step": "Without an answer",
+            "play": "The Sentry attacks and still blocks The Void. Neither of them dies."
+          },
+          {
+            "step": "If you are the slower deck",
+            "play": "Don't cast it before you have the answer in your hand."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It attacks each turn and is still a blocker for The Void."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The Void has to attack in each of their turns. You know what is coming."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The Void has mana value 0",
+          "explanation": "A token without a mana cost has mana value 0. Removal for small things exiles the 5/5: Seam Rip for {W}.",
+          "rules": [
+            "202.3a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "\"Until\" means forever",
+          "explanation": "A token in exile ceases to exist. Even if they destroy your Web Up later, The Void stays away.",
+          "rules": [
+            "111.7",
+            "111.8"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Destroy doesn't work",
+          "explanation": "The Void is indestructible. You need exile, a bounce, -X/-X or a sacrifice.",
+          "rules": [
+            "702.12b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The Sentry holds the line",
+          "explanation": "With vigilance it attacks and can still block. Both are indestructible 5/5 fliers: a block costs nobody anything.",
+          "rules": [
+            "702.20b",
+            "702.12b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The Void is tapped in your turn",
+          "explanation": "It has no vigilance and must attack. After that it can't block your next attack.",
+          "rules": [
+            "508.1f",
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "It attacks only if it can",
+          "explanation": "Nobody has to pay a cost for its attack, and it may attack a planeswalker instead of you.",
+          "rules": [
+            "508.1d"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A blink brings a new Void",
+          "explanation": "The trigger works each time The Sentry enters. The token is legendary: they keep only one, but they have one again.",
+          "rules": [
+            "603.6a",
+            "704.5j"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Seam Rip",
+            "score": 94,
+            "reason": "{W}: The Void has mana value 0 and is gone for good.",
+            "rules": [
+              "202.3a",
+              "111.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Not on My Watch",
+            "score": 86,
+            "reason": "{1}{W}: it has to attack, so it is always a legal target in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Super Villain Lockup",
+            "score": 86,
+            "reason": "With flash in their combat: The Void is tapped, and now it is gone.",
+            "rules": [
+              "111.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Glass Casket",
+            "score": 84,
+            "reason": "{1}{W}: mana value 3 or less. The Void has 0.",
+            "rules": [
+              "202.3a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Murdock's Crusade",
+            "score": 82,
+            "reason": "{1}{W}: exile a creature with toughness 4 or greater.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Web Up",
+            "score": 80,
+            "reason": "A common that takes any permanent, or The Void for good.",
+            "rules": [
+              "111.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "70,000 Light-Years from Home",
+            "score": 74,
+            "reason": "{1}{W}: exile. At worst they find a basic land.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Avengers Assemble!",
+            "score": 74,
+            "reason": "The Sentry is a Hero, a 7/7 now. The Void is a Villain and stays a 5/5.",
+            "rules": [
+              "205.3m"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fireshrieker",
+            "score": 74,
+            "reason": "10 damage in the air in each turn, from a body that nothing destroys.",
+            "rules": [
+              "702.4b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Dusk Rose Reliquary",
+            "score": 72,
+            "reason": "{W} and a creature or an artifact of yours.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Doorkeeper Thrull",
+            "score": 86,
+            "reason": "Creatures that enter cause no triggers: The Sentry comes without The Void.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Eriette's Lullaby",
+            "title": "The Void is tapped, but indestructible",
+            "reason": "It is a legal target after its attack, but \"destroy\" does nothing to it. You gain 2 life.",
+            "rules": [
+              "702.12b"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
