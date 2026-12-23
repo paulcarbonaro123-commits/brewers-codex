@@ -500,7 +500,7 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     $("#pad-body").innerHTML = (pad.paper ? "<p>Your browser did not allow copying. Select the text and copy it yourself.</p><div style=\"padding:0 14px 12px\"><textarea class=\"paper\" readonly aria-label=\"Deck list\">" + esc(pad.paper) + "</textarea></div>" : "") +
       (!any ? "<p>Nothing is pinned yet. Press + next to any card and it lands here. A Giant-Killer deck holds up to 4 rare and 4 mythic copies in total; everything else is common or uncommon.</p>" :
       "<div class=\"reach\"><span><b>Deck colors</b></span>" + dots + "<span class=\"quiet\">" + (own.length === 1 && !pad.colors ? "With pins of one color, the best partner color may join. Click a color to choose it yourself." : "Click a color to add it before you complete the list.") + "</span></div><div class=\"deck\">" +
-      part("Your pins", pad.pins, true) + part("Partners of your pins", pad.fill.filter(f => f.part === "partner")) + part("Filled in by the deck engine", pad.fill.filter(f => f.part === "engine")) + part("Lands", pad.fill.filter(f => f.part === "land")) + "</div>");
+      part("Your pins", pad.pins, true) + part("Co-Pilots", pad.fill.filter(f => f.pilot)) + part(pad.fill.some(f => f.pilot) ? "Partners of the core" : "Partners of your pins", pad.fill.filter(f => f.part === "partner" && !f.pilot)) + part("Filled in by the deck engine", pad.fill.filter(f => f.part === "engine")) + part("Lands", pad.fill.filter(f => f.part === "land")) + "</div>");
   }
 
   // the deck engine, its pool and the full texts of the pins load on the first click
@@ -511,9 +511,11 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     const sets = Array.from(new Set(pad.pins.map(p => card(p.k).set))).map(s => new Promise(done => withSet(s, done, done)));
     Promise.all([withEngine()].concat(sets)).then(() => new Promise(r => setTimeout(r, 30))).then(() => {
       const pins = pad.pins.map(p => { const r = card(p.k), s = (window.CODEX_SETS || {})[r.set]; return { name: r.name, copies: p.n, record: s && s[r.key] || r }; });
-      const R = SHELL.complete({ engine: window, pool: window.CODEX_ENGINE_POOL, match: M, records: POOL, pins: pins, colors: pad.colors });
+      const ask = { engine: window, pool: window.CODEX_ENGINE_POOL, match: M, records: POOL, pins: pins, colors: pad.colors };   // build() also loads the set files of the Co-Pilots
+      return SHELL.build ? SHELL.build(ask, s => new Promise(done => withSet(s, done, done))) : SHELL.complete(ask);
+    }).then(R => {
       if (!R.ok) { pad.say = R.problem; return; }
-      pad.fill = R.list.filter(x => x.part !== "pin").map(x => ({ k: byName(x.name).key, n: x.copies, part: x.part, why: x.why || "" })); pad.up = true;
+      pad.fill = R.list.filter(x => x.part !== "pin").map(x => ({ k: byName(x.name).key, n: x.copies, part: x.part, pilot: x.copilot ? 1 : undefined, why: x.why || "" })); pad.up = true;
       pad.say = "Built a 60-card " + (R.colors.split("").map(x => COLOR[x]).join(", ").replace(/, ([^,]*)$/, " and $1") || "colorless") + " deck around " + front(R.lead).split(", ")[0] + "." + (R.plan ? " Main plan: " + R.plan.title + "." : "") + (R.plan2 ? " Second plan: " + R.plan2.title + "." : "") + " " + R.notes.join(" ");
     }).catch(e => { pad.say = /\.js$/.test(e.message) ? e.message + " did not load. Check that it sits in the project folder, then try again." : "The list could not be built: " + e.message; }).then(() => { pad.busy = false; savePad(); });
   }

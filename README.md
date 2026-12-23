@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3, spec v2.2.7-post-hobbit-cleanup.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3. The Sketchpad builds decks by spec v2.3-copilot-triad-builder, and the card data are those of spec v2.2.7-post-hobbit-cleanup.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -138,7 +138,7 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | A bottleneck with rescues | Click it and channel 2 shows only the cards that fix it |
 | Giant-Killer low-rarity mode | On from the start. Commons and uncommons fill the lists, the two best rares or mythics of each channel stand apart |
 | + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
-| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. Next to a colored card, an ability that costs another color adds that color, on a land and on any other pin. A hybrid symbol such as {B/R} is content with one of its two colors. Press the deck colors first if you want others. A partner whose ability costs a color that the deck does not have stays out. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
+| Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. First it looks for one or two Co-Pilots, see below. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. Next to a colored card, an ability that costs another color adds that color, on a land and on any other pin. A hybrid symbol such as {B/R} is content with one of its two colors. Press the deck colors first if you want others. A partner whose ability costs a color that the deck does not have stays out. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
 
 | Channel | Question it answers |
 | --- | --- |
@@ -146,6 +146,18 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | `bottleneck_rescue` | Who cures its printed weakness cheaply? And whose weakness does it cure? |
 | `loophole_key` | Which card turns one of its rules quirks into an advantage? |
 | `shared_fuel_squad` | Which second threat runs on the same engine? |
+
+### How the Sketchpad builds a deck
+
+1. **Your pins and their Co-Pilots.** With one pin the deck gets one or two Co-Pilots by itself: second engines of tier 2 or 3 that live on the same cheap cards as your pin. With several pins it is one at most, and none if you already pinned three engines. Commons and uncommons come first. A rare or mythic Co-Pilot joins only if none of them fits and your pins leave its copies free. Under every Co-Pilot stands why it is there. Do you want another one? Pin a card of your own, and complete again.
+2. **No mixed soup.** An engine that counts cards of one kind (each Halfling, each Mountain, six counters) only takes a Co-Pilot that counts the same kind. If there is none, it stays alone, and the page says so.
+3. **Every other card is judged by all its jobs for the whole core.** A second and a third job count 55% and 30%, and a little more on cards for one or two mana. Two sentences about the same ability are one job.
+4. **Time.** A helper that is on the table before the card it helps counts more than one for the same turn or later. A creature that has to attack or tap first needs one turn more (rule 302.6), unless it has haste or flash. An Adventure half, warp, plot or cycling can make a card early.
+5. **Costs that pay.** Does a card return a creature to your hand, sacrifice, discard, tap something or cost life? Then cards that like that count more: a creature with an enters ability, tokens, a card that works from the graveyard.
+6. **Blockers and removal.** How often an attacker gets through is worked out from the sizes of all Standard creatures by mana value. Attackers that are stopped count less, and cards that work against a full board count more. Fragile creatures for three to five mana get more shields, and cores without creatures get more removal.
+7. **Curve and last check.** The list wants enough plays for one or two mana, about seven cards for three and five for four or more. At the end it swaps single cards as long as the whole list gets better.
+
+All of this reads the signals of the Codex, costs, colors, types and sizes. No card and no creature type has a rule of its own, and no prices, popularity or tournament results are used.
 
 Some abilities wait for something special. It can be a kind of card ("Whenever another Shrine you control enters"), a size ("creatures you control with power 4 or greater") or something you have to do ("Whenever you commit a crime", "Whenever you expend 4"). Such an ability counts as an engine only when one of the two cards takes care of that, or when the card on the page is built around the same thing. Otherwise only the part that always works is scored, the card moves far down the list, and the sentence says what is missing: "That only works when you commit a crime, and neither card targets an opponent or something of theirs."
 
@@ -171,8 +183,8 @@ Your notes survive. If a card you wrote about got a new text or left Standard, t
 | `curate_codex.js` | Scan, merge and status, for adding hand-written sheets |
 | `build_codex_signals.js` | Compiles the cards and adds your notes |
 | `codex_match.js` | The four channels and the near-miss traps. The page and the build use the same file |
-| `codex_shell.js` | Completes a sketchpad to 60 cards and writes the list for MTG Arena |
-| `event_ledger_v06_2.js` | The frozen v0.6.2 engine, unchanged. It prices cards and picks for the 60-card list |
+| `codex_shell.js` | Completes a sketchpad to 60 cards, with Co-Pilots, and writes the list for MTG Arena |
+| `event_ledger_v06_2.js` | The frozen v0.6.2 engine, unchanged. It prices the cards, names the plan and deals the lands for the 60-card list |
 | `codex_schema.json` | The exact shape of the set files and the notes |
 | `data/curated/*.json` | Hand-written notes. `curate_codex.js merge` adds to them. Your set files win over `seed_overrides.json` |
 | `data/source/*.csv` | Your Standard_Cards and Card_Abilities tabs, without the price, popularity and Owned columns |

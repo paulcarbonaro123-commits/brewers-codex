@@ -9,6 +9,7 @@
  * so the command line and codex.html can never disagree about a partner.
  *
  *   CodexMatch.findCardPartners(card, pool, opts)   partners and near-miss traps for one card
+ *   CodexMatch.findLinks(card, pool, opts)          every single link and near miss between one card and a pool (the Sketchpad builds with these)
  *   CodexMatch.unpack(CODEX_MANIFEST)               data/codex_manifest.js -> 5,460 slim records
  *   CodexMatch.pack(codex)                          the other way round, used by the build
  *   CodexMatch.leansOn(card, pins)                  the special kind of card it lives on although no pin brings it, or null (the Sketchpad asks this)
@@ -1133,6 +1134,14 @@ function extraColors(base, x, r) {
 //          `matched` then counts what the mode lists (commons and uncommons in Low-Rarity mode) and `above` the rares and mythics.
 //   flaw   lists only cures for that one bottleneck flag.  Result.cures counts the cures per flag.
 const NEAR_TITLES = { once_a_turn_stays: "Once each turn stays once", combat_mana_sorcery_sink: "The mana is gone by then", attack_mana_too_late: "The mana comes too late", own_discount: "Its own discount gets in the way", kicker_is_not_a_mode: "Kicker is not a mode", token_artifacts: "Tokens don't count here", token_bodies: "Tokens don't count here", changeling_is_borg: "A changeling is a Borg too", borg_vs_federation: "Federation ignores the Borg", mana_spent: "Not enough mana spent", ability_mana_not_for_triggers: "That mana is for abilities only", needs_a_cast: "It has to be cast", silenced: "It silences that trigger", token_swapped_away: "The Jace token would be lost", token_mana_value: "Tokens have mana value 0", other_cards_come_back: "It brings back other cards", comes_back_bare: "It comes back without its abilities" };
+// For the Sketchpad: all links between one card and a pool, one entry per card of the pool: { name, jobs, snags }. A job is one link: ch, dir, s (0 to 1), want (what is
+// asked for), by (the ability that answers it) and say() (the sentence of the page). A snag is a near miss. findCardPartners() keeps only the best link per channel
+function linksOf(A, log, traps) {
+  const all = new Map(), of = B => { let e = all.get(B.name); if (!e) all.set(B.name, e = { name: B.name, jobs: [], snags: [] }); return e; };
+  log.forEach(l => { const from = l.dir === "feeds_me" || l.dir === "fixes_me" ? l.bx : l.dir === "i_feed_it" || l.dir === "i_fix_it" ? look(A) : null; of(l.B).jobs.push({ ch: l.ch, dir: l.dir, s: l.s, want: l.want, by: l.by, id: l.h.id, flaw: l.h.flaw, idle: l.idle, say: () => told(l.h, l.bx) + oneTarget(l.h.by, from) }); });
+  traps.forEach(t => of(t.B).snags.push({ id: t.id, mine: t.mine !== false, tempt: t.tempt, title: t.title, why: t.why })); return all;
+}
+function findLinks(card, pool, opts) { return findCardPartners(card, pool, Object.assign({}, opts, { links: true, views: true })); }
 function findCardPartners(card, pool, opts) {
   opts = opts || {};
   const A = card, ax = look(A), limit = opts.limit || 8, perId = opts.perHandshake || 4, base = opts.colors ? String(opts.colors).split("") : needColors(ax), five = (A.identity || "").length === 5, split = !!opts.views;
@@ -1142,13 +1151,15 @@ function findCardPartners(card, pool, opts) {
   const inScope = (B, bx) => !(opts.sets && opts.sets.indexOf(B.set) < 0) && !(opts.maxMv && bx.mv > opts.maxMv) && !(opts.colors && extraColors(base, bx, B));
   // The helpers read the card in hand (B, bx and so on) from these variables, so they are made once and not once per card of the pool.
   let B, bx, whole, colorF, q, mine, theirs, lk; const tint = {}, FIVE = [1, 0.95, 0.88, 0.78], OFF = [1, 0.8, 0.5, 0.3], needsMine = A.signals.wants, never = warned.length > 0;
+  const log = opts.links ? [] : null;   // opts.links: every single link of a pair is written down, for the Sketchpad
+  const jot = (ch, h, dir, raw, want, idle) => { log.push({ B: B, bx: bx, ch: ch, dir: dir, h: h, s: 1 - Math.exp(-1.9 * Math.max(0.01, raw * q)), want: want, by: h.by, idle: !!idle }); };
   const known = new Map(), brings = g => { let a = known.get(g); if (a === undefined) { const k = groupKey(g); a = known.get(k); if (a === undefined) known.set(k, a = bringsFor(g, A, ax)); known.set(g, a); } return a; };   // the special cards the deck around A has anyway. Many partners ask for the same kind
   const row = (h, dir, raw) => { const one = oneTarget(h.by, dir === "feeds_me" || dir === "fixes_me" ? bx : dir === "i_feed_it" || dir === "i_fix_it" ? ax : null); return { B: B, name: B.name, rarity: B.rarity, mv: B.mv, typeLine: B.typeLine, handshake: h.id, direction: dir, score: Math.round(100 * (1 - Math.exp(-1.9 * Math.max(0.01, raw * q)))), raw: raw * q, h: h, bx: bx, one: one, rules: one ? (h.rules || []).filter(r => r !== "608.2b").concat("608.2b") : h.rules, flaw: undefined }; };
   // thousands of rows compete, a few dozen are shown: only those get their address and their final shape
   const finish = r => { const o = { key: r.B.key, name: r.name, set: r.B.set, rarity: r.rarity, cost: r.B.cost, mv: r.mv, typeLine: r.typeLine, handshake: r.handshake, direction: r.direction, score: r.score, reason: told(r.h, r.bx) + r.one, rules: r.rules && r.rules.length ? r.rules : undefined }; if (r.flaw !== undefined) o.flaw = r.flaw; return o; };
-  const near = (n, w) => traps.push({ B: B, id: n.near, tempt: 0.8 * (n.pull || 1) * (0.6 + 0.4 * colorF) * (w || 1), title: NEAR_TITLES[n.near] || "Almost, but not quite", why: n.why, rules: n.rules });
+  const near = (n, w) => traps.push({ B: B, mine: w === 1, id: n.near, tempt: 0.8 * (n.pull || 1) * (0.6 + 0.4 * colorF) * (w || 1), title: NEAR_TITLES[n.near] || "Almost, but not quite", why: n.why, rules: n.rules });
   // what works is judged without what merely waits. An ability that waits gets a line only where it carries that line by itself
-  const feed = (w, W, O, wx, ox, dir, t, waits) => { const f = FEED[w.kind]; if (!f) return; let r = f(w, W, O, wx, ox.firm || ox, dir); if (ox.firm) { const late = f(w, W, O, wx, ox, dir); if (late && late.by && late.by.idle && (!r || r.near || IDLE * late.s > r.s)) r = late; } if (!r) return; if (r.near) { if (dir === "feeds_me") near(r, 1); else near(r, 0.7); return; } let raw; if (waits) r.waits = waits; else if (dir === "i_feed_it" && w.gate && !ownFuel(w) && (w.gate.act ? !TO_TAP[w.gate.act] : isSize(w.gate) || w.gate.n > 1 && !(w.kind === "sac_fodder" && w.gate.on === "sacrifice"))) r.met = w.gate; raw = (waits || r.by && r.by.idle ? IDLE : dir === "i_feed_it" ? theirCall(r) : 1) * r.s * (0.55 + 0.15 * Math.min(3, w.weight || 1)) * (dir === "feeds_me" ? 1 : (w.unlocks && w.weight < 3 ? 0.66 : 0.94) * (w.zone === "hand" && r.id === "ability_mana" ? 1 : PRICE[Math.min(9, bx.acc)])); r.id = r.id || w.kind; if ((r.id === "ability_mana" && !waits || r.id === "life_gain") && raw < LEGAL) raw = LEGAL; const idle = !!(waits || r.by && r.by.idle), extra = !t.best || raw > t.best.raw || raw === t.best.raw && t.best.r.met && !r.met ? t.best : { raw: raw, idle: idle }; if (extra === t.best) t.best = { raw: raw, r: r, dir: dir, idle: idle }; if (extra && !extra.idle) t.second = Math.max(t.second, extra.raw); };   // a second reason adds a little, but not one that merely waits
+  const feed = (w, W, O, wx, ox, dir, t, waits) => { const f = FEED[w.kind]; if (!f) return; let r = f(w, W, O, wx, ox.firm || ox, dir); if (ox.firm) { const late = f(w, W, O, wx, ox, dir); if (late && late.by && late.by.idle && (!r || r.near || IDLE * late.s > r.s)) r = late; } if (!r) return; if (r.near) { if (dir === "feeds_me") near(r, 1); else near(r, 0.7); return; } let raw; if (waits) r.waits = waits; else if (dir === "i_feed_it" && w.gate && !ownFuel(w) && (w.gate.act ? !TO_TAP[w.gate.act] : isSize(w.gate) || w.gate.n > 1 && !(w.kind === "sac_fodder" && w.gate.on === "sacrifice"))) r.met = w.gate; raw = (waits || r.by && r.by.idle ? IDLE : dir === "i_feed_it" ? theirCall(r) : 1) * r.s * (0.55 + 0.15 * Math.min(3, w.weight || 1)) * (dir === "feeds_me" ? 1 : (w.unlocks && w.weight < 3 ? 0.66 : 0.94) * (w.zone === "hand" && r.id === "ability_mana" ? 1 : PRICE[Math.min(9, bx.acc)])); r.id = r.id || w.kind; if ((r.id === "ability_mana" && !waits || r.id === "life_gain") && raw < LEGAL) raw = LEGAL; const idle = !!(waits || r.by && r.by.idle); if (log && raw > 0.2) jot("fuel_timing", r, dir, raw, w, idle); const extra = !t.best || raw > t.best.raw || raw === t.best.raw && t.best.r.met && !r.met ? t.best : { raw: raw, idle: idle }; if (extra === t.best) t.best = { raw: raw, r: r, dir: dir, idle: idle }; if (extra && !extra.idle) t.second = Math.max(t.second, extra.raw); };   // a second reason adds a little, but not one that merely waits
   const theirCall = r => r.by && r.by.gate && r.by.gate.theirs && !bringsFor(r.by.gate, B, bx) ? 0.6 : 1;   // an opponent decides when it happens
   const rescue = list => { list.sort((a, b) => b.s - a.s); if (list.length && list[0].s > 0.22) { const r = row(list[0], list[0].dir, list[0].s); r.flaw = list[0].flaw; found.bottleneck_rescue.push(r); } };
   const key = (L, r, dir) => { if (r && (!lk || r.s > lk.r.s)) lk = { r: { s: r.s, why: r.why, by: r.by, id: L.id, rules: r.rules || L.rules }, dir: dir }; };
@@ -1173,21 +1184,23 @@ function findCardPartners(card, pool, opts) {
       if (w.gate && !ownFuel(w) && !runs(w.gate, brings, B, bx, bodies(bx))) { const g = missing(w.gate, brings, B, bx, bodies(bx)); if (!idles(g)) continue; waits = g; }
       feed(w, B, A, bx, ax, "i_feed_it", theirs, waits);
     }
-    if (mine.best && mine.best.raw > 0.2) found.fuel_timing.push(row(mine.best.r, mine.best.dir, mine.best.raw + 0.12 * mine.second)); if (split && theirs.best && theirs.best.raw > 0.2) found.fuel_timing.push(row(theirs.best.r, theirs.best.dir, theirs.best.raw + 0.12 * theirs.second));
+    if (!log) { if (mine.best && mine.best.raw > 0.2) found.fuel_timing.push(row(mine.best.r, mine.best.dir, mine.best.raw + 0.12 * mine.second)); if (split && theirs.best && theirs.best.raw > 0.2) found.fuel_timing.push(row(theirs.best.r, theirs.best.dir, theirs.best.raw + 0.12 * theirs.second)); }
     // channel 2, both directions
     const cure = rescuesFrom(A, B, ax, bx), help = rescuesFrom(B, A, bx, a2); for (let k = 0; k < cure.length; k++) cure[k].dir = "fixes_me"; for (let k = 0; k < help.length; k++) { help[k].dir = "i_fix_it"; help[k].s *= 0.8 * PRICE[Math.min(9, bx.acc)] * theirCall(help[k]); }
-    if (split) cure.forEach(r => { if (r.s > 0.22) { (cures[r.flaw] = cures[r.flaw] || {})[B.name] = R_RANK[B.rarity] <= 1; } });
-    if (split) { if (cure.length) rescue(opts.flaw ? cure.filter(r => r.flaw === opts.flaw) : cure); if (help.length) rescue(help); } else if (cure.length || help.length) rescue(cure.concat(help));
+    if (split && !log) cure.forEach(r => { if (r.s > 0.22) { (cures[r.flaw] = cures[r.flaw] || {})[B.name] = R_RANK[B.rarity] <= 1; } });
+    if (log) cure.concat(help).forEach(r => { if (r.s > 0.22) jot("bottleneck_rescue", r, r.dir, r.s, null, false); });
+    if (log) { /* written down above */ } else if (split) { if (cure.length) rescue(opts.flaw ? cure.filter(r => r.flaw === opts.flaw) : cure); if (help.length) rescue(help); } else if (cure.length || help.length) rescue(cure.concat(help));
     // channel 3, both directions
     lk = null; for (let k = 0; k < holes.length; k++) { const h = holes[k]; if (h.x && h.r.Y(bx, B)) key(h.r, h.r.test(A, B, ax, bx), "key_to_me"); if (h.y && h.r.X(bx, B)) key(h.r, h.r.test(B, A, bx, ax), "i_am_the_key"); }
-    if (lk && lk.r.s > 0.2) found.loophole_key.push(row(lk.r, lk.dir, lk.r.s));
+    if (lk && lk.r.s > 0.2) { found.loophole_key.push(row(lk.r, lk.dir, lk.r.s)); if (log) jot("loophole_key", lk.r, lk.dir, lk.r.s, null, false); }
     // channel 4
-    const sq = !squad || clashes.some(h => h.x && h.r.Y(bx, B) && h.r.test(A, B, ax, bx) || h.y && h.r.X(bx, B) && h.r.test(B, A, bx, ax)) ? null : squadLink(A, B, ax, bx); if (sq && sq.s > 0.2) found.shared_fuel_squad.push(row(sq, "co_pilot", sq.s));
+    const sq = !squad || clashes.some(h => h.x && h.r.Y(bx, B) && h.r.test(A, B, ax, bx) || h.y && h.r.X(bx, B) && h.r.test(B, A, bx, ax)) ? null : squadLink(A, B, ax, bx); if (sq && sq.s > 0.2) { found.shared_fuel_squad.push(row(sq, "co_pilot", sq.s)); if (log) jot("shared_fuel_squad", sq, "co_pilot", sq.s, null, false); }
     }
     // traps
     for (let k = 0; k < snares.length; k++) { const h = snares[k], T = h.r, r = h.x && T.Y(bx, B) && T.test(A, B, ax, bx) || h.y && T.X(bx, B) && T.test(B, A, bx, ax); if (r) traps.push({ B: B, id: T.id, tempt: T.tempt * (r.boost || 1) * (0.6 + 0.4 * colorF) * (1 + 0.05 * Math.max(-2, Math.min(2, bx.solo))) * (bx.mv <= 4 ? 1 : 0.85), title: r.title, why: r.why, rules: r.rules || T.rules }); }
   };
   for (let i = 0; i < pool.length; i++) { B = pool[i]; meet(); }
+  if (log) return linksOf(A, log, traps);
   const low = r => R_RANK[r.rarity] <= 1, out = { card: A.key, name: A.name, mode: { giantKillerRarity: !!opts.giantKillerRarity, colors: opts.colors || undefined }, channels: {}, traps: [] };
   // A shelf shows different ideas before it repeats one: take the best of each handshake in turn, then fill up by strength.
   let held = { haste_free: 0, haste_paid: 0 };                      // haste cards that stand on the shelf by hand count for the limit, too
@@ -1336,7 +1349,7 @@ function findKey(records, key) {
 }
 
 // SPEC names the data: the build writes it into data/codex_manifest.js. VERSION names the program. They differ only after a version that changed no data
-const API = { SPEC: "v2.2.7-post-hobbit-cleanup", VERSION: "v2.2.7-post-hobbit-cleanup", CHANNELS: CHANNELS, findCardPartners: findCardPartners, pack: pack, unpack: unpack, findKey: findKey, leansOn: leansOn, isKind: (g, r) => { const x = look(r); return g.act ? deedBy(g, r, x) > 0 : g.totalPower || g.totalToughness ? heaps(g, r, x) : isOne(g, r, x) || !!makesSome(g, tokensOf(x, () => true)) || isSize(g) && lifts(g, x); }, isBroad: isBroad, UNREAD: UNREAD,
+const API = { SPEC: "v2.2.7-post-hobbit-cleanup", VERSION: "v2.3-copilot-triad-builder", CHANNELS: CHANNELS, findCardPartners: findCardPartners, pack: pack, unpack: unpack, findKey: findKey, findLinks: findLinks, slips: r => slips(look(r)), leansOn: leansOn, isKind: (g, r) => { const x = look(r); return g.act ? deedBy(g, r, x) > 0 : g.totalPower || g.totalToughness ? heaps(g, r, x) : isOne(g, r, x) || !!makesSome(g, tokensOf(x, () => true)) || isSize(g) && lifts(g, x); }, isBroad: isBroad, UNREAD: UNREAD,
   util: { putsBack: putsBack, bringsBack: bringsBack, specialGroup: specialGroup, oneOf: oneOf, copyLimit: copyLimit, NO_CREATURE_TYPE: NO_CREATURE_TYPE, COLORS: COLORS, KEYWORD_COUNTERS: KEYWORD_COUNTERS, pipOptions: pipOptions, slug: slug, cap: cap, uniq: uniq } };
 if (typeof module !== "undefined" && module.exports) module.exports = API;
 root.CodexMatch = API;
