@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3. The Sketchpad builds decks by spec v2.3-copilot-triad-builder, and the card data are those of spec v2.2.7-post-hobbit-cleanup.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3. The shelves and the Sketchpad follow spec v2.3.1-mana-flow-efficiency. The card data are those of spec v2.2.7-post-hobbit-cleanup. One field is new in them: `act`, the mana that one use of an ability costs, where no other field says it.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -147,15 +147,21 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | `loophole_key` | Which card turns one of its rules quirks into an advantage? |
 | `shared_fuel_squad` | Which second threat runs on the same engine? |
 
+### Giant-Killer or all rarities
+
+The first line of the open Sketchpad has a switch. **Giant-Killer** is how it starts: commons and uncommons, and at most 4 rare and 4 mythic copies. With **All rarities** any card may join, and the two limits are gone. The Sketchpad remembers your choice. If a list is there already, the switch builds it anew at once.
+
 ### How the Sketchpad builds a deck
 
 1. **Your pins and their Co-Pilots.** With one pin the deck gets one or two Co-Pilots by itself: second engines of tier 2 or 3 that live on the same cheap cards as your pin. With several pins it is one at most, and none if you already pinned three engines. Commons and uncommons come first. A rare or mythic Co-Pilot joins only if none of them fits and your pins leave its copies free. Under every Co-Pilot stands why it is there. Do you want another one? Pin a card of your own, and complete again.
 2. **No mixed soup.** An engine that counts cards of one kind (each Halfling, each Mountain, six counters) only takes a Co-Pilot that counts the same kind. If there is none, it stays alone, and the page says so.
 3. **Every other card is judged by all its jobs for the whole core.** A second and a third job count 55% and 30%, and a little more on cards for one or two mana. Two sentences about the same ability are one job.
-4. **Time.** A helper that is on the table before the card it helps counts more than one for the same turn or later. A creature that has to attack or tap first needs one turn more (rule 302.6), unless it has haste or flash. An Adventure half, warp, plot or cycling can make a card early.
+4. **Time and mana.** A helper that is ready before the card it helps counts more than one for the same turn or later. Ready means that you can pay for the card and for the ability that makes the link: a two-mana card whose ability costs {4}{W} is ready on turn 5. Ninjutsu, sneak and web-slinging count with the mana they cost, from turn 2 on, and so do warp and impending. A Co-Pilot with flash does not fight with your pin for the same turn. A creature that has to attack or tap first needs one turn more (rule 302.6), unless it has haste or flash. An Adventure half, warp, plot or cycling can make a card early.
 5. **Costs that pay.** Does a card return a creature to your hand, sacrifice, discard, tap something or cost life? Then cards that like that count more: a creature with an enters ability, tokens, a card that works from the graveyard.
 6. **Blockers and removal.** How often an attacker gets through is worked out from the sizes of all Standard creatures by mana value. Attackers that are stopped count less, and cards that work against a full board count more. Fragile creatures for three to five mana get more shields, and cores without creatures get more removal.
-7. **Curve and last check.** The list wants enough plays for one or two mana, about seven cards for three and five for four or more. At the end it swaps single cards as long as the whole list gets better.
+7. **What an ability costs, and what stays.** A link through an ability that costs mana each time counts less than a free one. From four mana on it also has to beat the engine's own fuel: if a land drop or a cheap spell does the same for less, it falls behind that. Counters, tokens and cards stay, power until end of turn does not, so an engine that only grows for a turn counts less. One for a single mana that keeps what it gets counts a little more.
+8. **Enough of the same.** Once two or three cards of the core live on one trigger, the list wants cards that bring that trigger, protect the core or do another job. One more card that only lives on the trigger counts less. A core that is paid for lands also gets up to eight lands that fetch another land, in place of basic lands.
+9. **Curve and last check.** The first six removal cards come before everything that is merely good. The list wants enough plays for one or two mana, about seven cards for three and five for four or more. At the end it swaps single cards as long as the whole list gets better.
 
 All of this reads the signals of the Codex, costs, colors, types and sizes. No card and no creature type has a rule of its own, and no prices, popularity or tournament results are used.
 

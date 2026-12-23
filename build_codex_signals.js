@@ -2432,6 +2432,7 @@ function compileCodex(cardValues, abilityValues, opt) {
     rec.bottlenecks = it.B; rec.techAndTraps = it.tech; rec.signals = it.S;
     return rec;
   });
+  records.forEach(useCosts);
   const tRecords = now();
   // ----- the curated layer goes on last, matched by key, alias or exact name -----
   const index = new Map(); records.forEach(r => { index.set(r.key, r); (r.aliases || []).forEach(a => index.set(a, r)); index.set("name:" + r.name, r); });
@@ -2443,10 +2444,17 @@ function compileCodex(cardValues, abilityValues, opt) {
     if (!generated.has(rec.key)) generated.set(rec.key, finalizeSeats(clone(rec)));
     mergeCurated(rec, x.ov); merge.applied++; if (merge.cards.indexOf(rec.key) < 0) merge.cards.push(rec.key);
   });
-  records.forEach(finalizeSeats);
+  records.forEach(finalizeSeats); records.forEach(useCosts);          // a line added by hand gets the price of its ability as well
   const tEnd = now();
   return { spec: SPEC, records: records, generated: generated, byKey: index, pool: R.pool, stats: R.stats, merge: merge, tribes: tribes,
     timing: { readMs: tRead - t0, engineMs: tEngine - tRead, factsMs: tFacts - tEngine, signalsMs: tRecords - tFacts, mergeMs: tEnd - tRecords, totalMs: tEnd - t0 } };
+}
+// v2.3.1: what one use of an ability costs. Many offers and wants already say it (mana, amount). Where they don't, act is the mana left of the colon in the line they
+// come from: "{4}{W}: Until end of turn, ..." has act 5. {X} alone has no number, and an ability that is paid from the graveyard already carries its price in again
+function useCosts(rec) {
+  const S = rec.signals, line = {}; rec.clauses.forEach(c => { const k = c.costLeftOfColon; if (c.kind === "activated" && k && k.mana && k.mv > 0) line[c.abIndex + (c.face === "back" ? "b" : "")] = k.mv; });
+  const put = s => { if (s.act !== undefined || s.mana !== undefined || s.amount !== undefined && s.kind === "mana_sink" || s.again !== undefined || s.src === undefined) return; const n = line[s.src + (s.face === "back" ? "b" : "")]; if (n) s.act = n; };
+  S.offers.forEach(put); S.wants.forEach(put);
 }
 // The two parser residues of v0.6.2 (Milestone 8 sign-off, question a), repaired on the compiled ability before the engine prices it.
 //   "target opponent creates ..."                      the tokens are theirs: a gift, never your token maker

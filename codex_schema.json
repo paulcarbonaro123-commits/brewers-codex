@@ -2902,6 +2902,10 @@
        "arrives": {
         "type": "string",
         "description": "On land_card: when the cards reach your hand, for a Saga that hands them out chapter by chapter (rule 607.2a)."
+       },
+       "act": {
+        "type": "integer",
+        "description": "What one use costs, when no other field says it: the mana left of the colon in the ability this comes from. {4}{W}: ... has act 5."
        }
       },
       "required": [
@@ -3303,6 +3307,10 @@
          "type": "string"
         },
         "description": "On spell_to_recast: the kinds of card it casts from your graveyard. An Adventure half that is an instant or a sorcery counts (rule 601.3e)."
+       },
+       "act": {
+        "type": "integer",
+        "description": "What one use costs, when no other field says it: the mana left of the colon in the ability this comes from. {4}{W}: ... has act 5."
        }
       },
       "required": [

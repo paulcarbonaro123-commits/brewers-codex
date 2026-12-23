@@ -1,4 +1,4 @@
-/* Brewer's Codex: fills a sketchpad up to a legal 60-card list.                                                          spec v2.3-copilot-triad-builder
+/* Brewer's Codex: fills a sketchpad up to a legal 60-card list.                                                          spec v2.3.1-mana-flow-efficiency
  *
  *   CodexShell.complete({ engine, pool, match, records, pins: [{ name, copies, record }], colors: "WU", rarity: "all", full: r => full record })
  *   CodexShell.build(the same, set => promise)      the page uses this one: it loads the set files of the Co-Pilots first
@@ -14,6 +14,8 @@
  *    counts cards of one kind only takes a Co-Pilot that counts the same kind.
  * 3. Stage 2 judges every other card by all the jobs it does for the whole core (codex_match.js, findLinks). Counted are: when it is ready (the mana curve and
  *    rule 302.6), whether blockers stop it, costs that it turns into income, removal, shields for the core and the curve. Then it swaps cards as long as the list gets better.
+ *    v2.3.1: a link is ready when you can pay for it, so an ability for {4}{W} on a two-mana card counts from turn 5. Ninjutsu, sneak, web-slinging, warp and
+ *    impending count with the mana they cost. Growth that stays beats growth that ends with the turn. A core with two cards that live on one trigger wants the trigger, not a fourth such card.
  * 4. The frozen deck engine (event_ledger_v06_2.js, used exactly as it is) prices the cards, names the plan and deals the lands with allocateLands().
  *
  * Always true for the result: 60 cards, at most 4 copies of a card, and in a Giant-Killer list at most 4 rare and 4 mythic copies (lands included). There, every card
@@ -143,7 +145,9 @@
   // The core is your pins and, by themselves, one or two Co-Pilots. Every other card is judged by the jobs it does for the whole core. All of it is
   // arithmetic on the signals of the Codex and the sizes, costs and types of the pool: no card and no tribe is named here.
   const GAMMA = 0.55, GLUE = 1.25;                                 // a second and a third job count 55% and 30%, and 25% more than that on a card for one or two mana
+  const FLOOR = 0.9;                                               // how much more the first six copies of removal count
   const HAND = 1.6;                                                // a partner that the hand-written sheet of a core card names counts this much more than a computed link
+  const CROWD = 0.4;                                               // what each copy of one more card loses that only lives on a trigger which two cards of the core live on already
   const TOP_K = 22, GLUE_CARDS = 16;                               // Co-Pilot candidates that are compared pair by pair, and the cheap helpers that say who shares fuel with whom
   const PILOT_BAR = 0.58, THIRD_BAR = 0.7, PILOT_VOICE = 0.7;                         // what a first and a second Co-Pilot must be worth
   const CHEAT = { cheat_into_play: 1, free_cast: 1 }, CHEATED = { big_target: 1, graveyard_fuel: 1, free_spells: 1 }, COMBAT = { attackers: 1, connect: 1, small_attackers: 1 }, MASS_WANTS = { subtype_bodies: 1, creature_bodies: 1, artifact_bodies: 1, legendary_bodies: 1, land_names: 1, land_count: 1, creature_types: 1 };
@@ -169,14 +173,19 @@
   // ---- when does it work? ---------------------------------------------------------------------------------------------------------------------
   // the first turn on which a card does something: an Adventure or Omen half, warp, plot, impending or cycling can be cheaper than the card
   function firstTurn(r) {
-    let n = r.facts && r.facts.how === "cast" && r.facts.acc < r.mv && r.facts.acc > 0 ? r.facts.acc : r.mv;
-    r.signals.offers.forEach(x => { if (x.kind === "noncreature_spell" && x.face && x.mv > 0) n = Math.min(n, x.mv); if (x.kind === "cast_elsewhere" && /^(?:warp|plot|foretell)$/.test(x.how) && x.mana > 0) n = Math.min(n, x.mana); if (x.kind === "impending" && x.mana) n = Math.min(n, x.mana); });
+    let n = r.facts && r.facts.how === "cast" && r.facts.acc < r.mv && r.facts.acc > 0 ? r.facts.acc : r.mv; if (r.facts && r.facts.warp) n = Math.min(n, r.facts.warp);   // the first time from your hand. What stands with the offer is the price of the second cast, from exile
+    r.signals.offers.forEach(x => { if (x.kind === "noncreature_spell" && x.face && x.mv > 0) n = Math.min(n, x.mv); if (x.kind === "cast_elsewhere" && /^(?:plot|foretell)$/.test(x.how) && x.mana > 0) n = Math.min(n, x.mana); if (x.kind === "impending" && x.mana) n = Math.min(n, x.mana); });
     r.signals.wants.forEach(x => { if (x.kind === "mana_sink" && x.zone === "hand" && /cycling/.test(x.called || "") && x.amount > 0) n = Math.min(n, x.amount); }); return Math.max(1, n);
   }
+  // ninjutsu, sneak and web-slinging put a card into play for less, from turn 2 on, once an attacker or a tapped creature can go back to your hand
+  // warp and impending are cheaper ways in as well
+  function entry(r) { const cheap = r.signals.offers.filter(x => x.kind === "impending" && x.mana > 0).reduce((n, x) => Math.min(n, x.mana), r.facts && r.facts.warp || r.mv), w = r.signals.wants.find(x => x.zone === "hand" && x.window === "instant_or_combat" && x.amount > 0 && acts(r, "pick_up") || x.kind === "creature_to_pick_up" && x.mana > 0 && /cheaper cost/.test(x.effect || "")), n = w ? w.amount || w.mana : 0; return w ? Math.min(cheap, Math.max(2, n)) : cheap; }
+  // what the linking ability costs for one use. With it, a link is ready on the turn when you can pay for both the card and the ability
+  const useMana = g => !g ? 0 : (typeof g.mana === "number" ? g.mana : 0) || g.act || 0, readyFrom = (r, l) => Math.max(firstTurn(r), useMana(l.by));
   const quickBody = r => has(r, "haste") || has(r, "flash"), needsAttack = l => l.id === "easy_hit" || !!l.by && l.by.window === "combat" || !!l.want && !!COMBAT[l.want.kind], tapsItself = l => !!l.by && !!(l.by.taps || l.by.sick);
   // A sets something up for B (rule 302.6: a creature that has to attack or tap itself waits a turn, unless it has haste or flash)
   function soon(A, B, l) {
-    const slow = body(A) && !quickBody(A) && (needsAttack(l) || tapsItself(l)) ? 1 : 0, d = firstTurn(A) + slow - B.mv, w = l.want || {};
+    const slow = body(A) && !quickBody(A) && (needsAttack(l) || tapsItself(l)) ? 1 : 0, d = Math.min(readyFrom(A, l), Math.max(entry(A), useMana(l.by))) + slow - entry(B), w = l.want || {};
     if (d < 0) return d === -1 ? 1.15 : 1.12;
     if (B.mv <= 2 && !w.once && !w.unlocks && w.weight >= 2) return 1;                       // a cheap card that grows or triggers off whatever comes later
     if (CHEATED[w.kind] && B.signals.offers.some(x => CHEAT[x.kind] || x.kind === "recursion" && x.to === "battlefield") || w.kind === "graveyard_fuel" || w.kind === "big_target") return 1;
@@ -187,9 +196,7 @@
   // ---- a cost of one card that is income for the other -----------------------------------------------------------------------------------------
   // an ability used from the hand in combat that returns a permanent (ninjutsu and its kin) also needs a cheap attacker that nobody blocks
   const slipsIn = r => acts(r, "pick_up") && wants(r, "mana_sink").some(w => w.zone === "hand" && w.window === "instant_or_combat") && !isLand(r);
-  // the same body also hits for a card that is paid whenever any creature of yours connects
-  const teamHits = r => wants(r, "connect").some(w => w.group && !w.self && !w.group.sub);
-  function getsThrough(r, R, field) { if (r.mv > 2 || !r.pt || !(r.pt[0] > 0) || has(r, "defender") || !body(r) || !slipsIn(R) && !teamHits(R)) return 0; const go = passes(field, r, 3); return go > 0.55 ? (r.mv <= 1 ? 0.66 : 0.54) * go : 0; }
+  function getsThrough(r, R, field) { if (r.mv > 2 || !r.pt || !(r.pt[0] > 0) || has(r, "defender") || !body(r) || !slipsIn(R)) return 0; const go = passes(field, r, 3); return go > 0.55 ? (r.mv <= 1 ? 0.66 : 0.54) * go : 0; }
   const COSTS = {
     pickup: r => !isLand(r) && (wants(r, "creature_to_pick_up").length || offers(r, "pick_up").length || acts(r, "pick_up")),
     sacrifice: r => wants(r, "sac_fodder").length || offers(r, "sac_outlet").some(x => !(x.what && x.what.types && x.what.types.every(t => t === "land"))),
@@ -274,9 +281,10 @@
     const fits = v => Math.min(1, v / 0.55), overlap = name => sum(glue.map((g, i) => ({ v: g.u * g.u * fits(shares[name][i]) })), q => q.v) / total;   // how much of the best glue feeds that engine as well. Glue with several jobs for your pins counts more
     const kin = r => { const mine = counted(r); return Object.keys(mine).some(k => counts[k]) || Object.keys(counts).length > 0 && jobs[r.name].some(j => j.dir === "feeds_me" && steepWant(j.want)); };
     const rate = c => {
-      const r = c.r, J = jobs[r.name] || allJobs(r, seeds, x.linkOf, x.field), direct = Math.min(1.4, packed(J, 3)), both = overlap(r.name), dear = 0.05 * Math.max(0, r.mv - 3), same = Math.min.apply(null, seeds.map(H => Math.abs(H.record.mv - r.mv))), clash = same === 0 ? (has(r, "flash") ? 0.05 : 0.16) : 0;
+      const r = c.r, J = jobs[r.name] || allJobs(r, seeds, x.linkOf, x.field), direct = Math.min(1.4, packed(J, 3)), both = overlap(r.name), dear = 0.05 * Math.max(0, r.mv - 3), same = seeds.some(H => entry(H.record) === entry(r) && !has(H.record, "flash")), clash = same && !has(r, "flash") ? 0.16 : 0;   // a card with flash comes down on their turn, so it takes no turn away from your pin
+      const squad = J.find(j => j.dir === "co_pilot"), stays = x.match.util.lasts ? x.match.util.lasts(r, squad ? squad.id : "") : 1, grows = stays > 1 ? 0.8 * (stays - 1) : 0.45 * (stays - 1);   // a one-mana engine that keeps what it gets has a turn's lead. Power until end of turn is gone tomorrow
       const top = sum(seeds.filter(H => H.record.mv >= 5), () => 1) && r.mv >= 5 ? 0.25 : r.mv >= 6 ? 0.2 : 0, thin = steep * (1 - both) * (kin(r) ? 0 : 0.5), sameKind = narrow && kin(r) ? 0.25 : 0;
-      return { c: c, jobs: J, share: both, direct: direct, v: (loose ? 0.95 * direct : 0.35 * direct + 0.7 * both) + sameKind + 0.05 * Math.max(-2, Math.min(2, c.q)) + (gain(r) ? 0.1 : 0) - clash - top - thin - dear, ok: !narrow || kin(r) };
+      return { c: c, jobs: J, share: both, direct: direct, v: (loose ? 0.95 * direct : 0.35 * direct + 0.7 * both) + sameKind + 0.05 * Math.max(-2, Math.min(2, c.q)) + (gain(r) ? 0.1 : 0) + grows - clash - top - thin - dear, ok: !narrow || kin(r) };
     };
     const order = (a, b) => b.v - a.v || (a.c.r.name < b.c.r.name ? -1 : 1), bar = PILOT_BAR + 0.08 * steep + (one || x.only ? 0 : 0.1), allowed = c => !x.bars(c.r);
     const choose = list => {
@@ -286,7 +294,7 @@
         const names = top.map(q => q.c.r), web = top.map(q => x.match.findLinks(q.c.r, names, { colors: x.dye }));
         for (let i = 0; i < top.length; i++) for (let j = i + 1; j < top.length; j++) {
           const a = top[i], b = top[j]; if (a.v < bar || b.v < bar * 0.8) continue; const e = web[i].get(b.c.r.name), link = e ? Math.max.apply(null, [0].concat(e.jobs.map(l => l.s))) : 0, snag = e && e.snags.length ? 0.3 : 0;
-          const A = shares[a.c.r.name], B = shares[b.c.r.name], common = sum(glue.map((g, k) => ({ v: g.u * g.u * Math.min(fits(A[k]), fits(B[k])) })), q => q.v) / total, third = 0.55 * b.v + 0.3 * link + 0.4 * common - (a.c.r.mv === b.c.r.mv ? 0.12 : 0) - snag; if (third < THIRD_BAR * 0.8) continue;
+          const A = shares[a.c.r.name], B = shares[b.c.r.name], common = sum(glue.map((g, k) => ({ v: g.u * g.u * Math.min(fits(A[k]), fits(B[k])) })), q => q.v) / total, third = 0.55 * b.v + 0.3 * link + 0.4 * common - (entry(a.c.r) === entry(b.c.r) && !has(a.c.r, "flash") && !has(b.c.r, "flash") ? 0.12 : 0) - snag; if (third < THIRD_BAR * 0.8) continue;
           const v = a.v + 0.6 * third; if (v > best.v + 1e-9 && third >= THIRD_BAR * 0.8 && a.v >= best.set[0].v - 0.25) best = { v: v, set: [a, b] };
         }
       }
@@ -307,7 +315,7 @@
     const items = x.items, id = {}, caps = []; items.forEach(it => { it.ids = it.pay.map(p => { if (id[p.key] === undefined) { id[p.key] = caps.length; caps.push(cap(p.key)); } return id[p.key]; }); });
     const fresh = () => ({ v: 0, sums: new Float64Array(caps.length), n: [x.start.answers, x.start.early, x.start.dear, x.start.top, x.start.three, x.start.bodies], swift: 0 });
     // removal first, then a curve: enough plays for one or two mana, but also about seven for three and five for four or more, because 23 lands want to be used
-    const shape = n => 0.45 * Math.min(n[0], 6) + 0.62 * Math.min(n[0], x.answers) + 0.12 * Math.max(0, Math.min(n[0], x.answers + 6) - x.answers) + 0.16 * Math.min(n[1], x.early) + 0.12 * Math.min(n[5], x.bodies) + 0.22 * Math.min(n[4], 7) + 0.3 * Math.min(n[2], 5) - 0.3 * Math.max(0, n[2] - 9) - 0.35 * Math.max(0, n[3] - 5) - 0.1 * Math.max(0, n[4] - 12);
+    const shape = n => FLOOR * Math.min(n[0], 6) + 0.62 * Math.min(n[0], x.answers) + 0.12 * Math.max(0, Math.min(n[0], x.answers + 6) - x.answers) + 0.16 * Math.min(n[1], x.early) + 0.12 * Math.min(n[5], x.bodies) + 0.22 * Math.min(n[4], 7) + 0.3 * Math.min(n[2], 5) - 0.3 * Math.max(0, n[2] - 9) - 0.35 * Math.max(0, n[3] - 5) - 0.1 * Math.max(0, n[4] - 12);
     const count = (n, it, k) => [n[0] + k * it.answer, n[1] + (it.early ? k : 0), n[2] + (it.mv >= 4 ? k : 0), n[3] + (it.mv >= 5 ? k : 0), n[4] + (it.mv === 3 ? k : 0), n[5] + (it.body ? k : 0)];
     const alone = (it, n) => n * it.base - (n < 3 && !it.legend ? 0.25 : 0) + (it.hand && (n > 1 || it.legend) ? 0.9 : 0);
     // what the list gains by k copies of this card (k < 0: loses without them)
@@ -497,10 +505,13 @@
     const bodies0 = n0(x => x.card.types.indexOf("creature") >= 0), answer = c => !!c.score && c.score.role === "interaction", price = c => Math.min(c.score.q, 3) + (c.mv <= 2 ? 1 : c.mv >= 4 ? -0.5 : 0) - 0.3 * Math.max(0, Math.max.apply(null, WUBRG.split("").map(x => c.pips[x])) - 1);
     const chosen = {}, spoken = {}; D.deck.forEach((d, i) => { chosen[d.card.name] = 0.1; spoken[d.card.name] = d; (d.runnerUps || []).forEach(u => { if (!chosen[u.card.name]) chosen[u.card.name] = 0.04; }); });
     const capOf = {}; wide.forEach(H => H.record.signals.wants.forEach(w => { if (w.counts || w.kind === "counter_threshold" || MASS_WANTS[w.kind]) capOf[H.name + "|for." + w.kind + (w.sub ? "." + w.sub[0] : "")] = 14 + 16 * H.need; else if (w.weight >= 3) capOf[H.name + "|for." + w.kind] = 14; }));
+    // Two or three cards of the core that live on one trigger are enough. From then on a card has to bring that trigger, guard the core or do another job for it
+    const eaters = {}; wide.forEach(H => { if (H.tier >= 2) ((H.record.signals.squad || {}).engines || []).forEach(e => { if (e.weight >= 2 && o.match.util.wantsOf && o.match.util.wantsOf(e.id).length) eaters[e.id] = (eaters[e.id] || 0) + 1; }); }); Object.keys(eaters).forEach(id => { capOf["squad|" + id] = eaters[id] >= 2 ? 2 : 5; });
+    const crowds = jobs => { const j = jobs.find(q => q.dir === "co_pilot" && eaters[q.id] >= 2); if (!j) return 0; const fuel = o.match.util.wantsOf(j.id); return jobs.some(q => q.dir === "feeds_me" && q.want && fuel.indexOf(q.want.kind) >= 0 && q.v > 0.2 || q.dir === "fixes_me" && q.v > 0.2 || q.hand) ? 0 : CROWD * (eaters[j.id] >= 3 ? 1.3 : 1); };
     const items = plain.filter(q => !joined[q.r.name] || !pilots.some(p => p.name === q.r.name)).map(q => {
       const c = q.c, r = q.r; const jobs = allJobs(r, wide, linkOf, field), x = /\{X\}/.test(r.cost), a = answer(c) && !x && !narrow(r) && !(c.score.sweepOwn > 0 && bodies0 >= 4), early = firstTurn(r) <= 2, go = body(r) && (r.bottlenecks.all || []).some(f => f.flag === "combat_damage_player_gate" || f.flag === "chump_blocked_no_evasion") ? passes(field, r, Math.max(3, Math.min(5, c.mv + 1))) : 1;
       const dilutes = steep >= 0.7 && !jobs.some(j => /\|(?:for|hand)\./.test(j.key)) && !a ? 0.12 * steep : 0, half = c === q.c0 ? 0 : 0.03;
-      return { name: r.name, c: c, r: r, mv: c.mv, copies: pickCopies(c), legend: c.legendary, base: (jobs.some(j => j.hand) ? Math.max(0, 0.13 * Math.min(2.2, q.q)) : 0.13 * Math.max(-2, Math.min(2.2, q.q))) - (a ? 0.08 * Math.max(0, q.q) : 0) - 0.25 * (1 - go) - ((r.bottlenecks.all || []).some(f => f.flag === "combat_restriction") ? 0.15 : 0) + (chosen[r.name] || 0) - dilutes - half - 0.02 * c.mv, answer: a ? Math.max(0.3, Math.min(1, 0.45 + 0.17 * price(c))) : 0, early: early, body: body(r), leans: null, hand: jobs.some(j => j.hand && pinned[j.core.name]), swift: jobs.some(j => /\|fix\.haste$/.test(j.key) || j.link && /^haste_/.test(j.link.id)), pay: jobs.map((j, i) => ({ key: j.key, v: j.v * Math.pow(GAMMA, i) * (i && c.mv <= 2 ? GLUE : 1) })), jobs: jobs, sum: packed(jobs, c.mv) };
+      return { name: r.name, c: c, r: r, mv: c.mv, copies: pickCopies(c), legend: c.legendary, base: (jobs.some(j => j.hand) ? Math.max(0, 0.13 * Math.min(2.2, q.q)) : 0.13 * Math.max(-2, Math.min(2.2, q.q))) - (a ? 0.08 * Math.max(0, q.q) : 0) - 0.25 * (1 - go) - ((r.bottlenecks.all || []).some(f => f.flag === "combat_restriction") ? 0.15 : 0) + (chosen[r.name] || 0) - dilutes - half - crowds(jobs) - 0.02 * c.mv, answer: a ? Math.max(0.3, Math.min(1, 0.45 + 0.17 * price(c))) : 0, early: early, body: body(r), leans: null, hand: jobs.some(j => j.hand && pinned[j.core.name]), swift: jobs.some(j => /\|fix\.haste$/.test(j.key) || j.link && /^haste_/.test(j.link.id)), pay: jobs.map((j, i) => ({ key: j.key, v: j.v * Math.pow(GAMMA, i) * (i && c.mv <= 2 ? GLUE : 1) })), jobs: jobs, sum: packed(jobs, c.mv) };
     }).filter(it => !(/\{X\}/.test(it.r.cost) && it.sum < 0.5) && !(wide.length && (bars(it.r) || pilots.some(p => { const H = wide.find(h => h.name === p.name); return clash(it.r, H); }))) && !(it.c.legendary && it.c.mv > 5 && it.sum < 0.5));
     const top = (f, v, n) => items.filter(f).sort((a, b) => v(b) - v(a) || (a.name < b.name ? -1 : 1)).slice(0, n), few = {}; [top(it => it.sum > 0.2, it => it.sum + it.base, 110), top(it => it.answer, it => it.answer + it.base + 0.5 * it.sum, 24), top(it => true, it => it.base, 36), items.filter(it => chosen[it.name])].forEach(l => l.forEach(it => { if (few[it.name] === undefined) { it.leans = waits(it.name); few[it.name] = deal.never(it.name) ? null : it; } }));
     const kindCache = new Map(), F = fillDeck({
@@ -522,7 +533,11 @@
     if (left > 0) notes.push("The engine ran out of good cards in these colors, so " + plural(left, "extra land") + " fill the deck. Add a color to get better cards.");
     // the lands are dealt by the mana symbols in the list. Without a colored cost on your pins, the colors of their abilities count as well, and so do those of a pinned land, of the abilities of any other pin and of an Adventure or Omen half
     const mana = rows.concat((open ? pins.map(p => [p, tint(p)]) : pins.map(p => [p, dye(p, colors.join(""))]).filter(x => isLand(x[0].card) || x[1].pays)).map(x => ({ card: { pips: WUBRG.split("").reduce((a, c) => { a[c] = colors.indexOf(c) >= 0 && x[1].pays.indexOf(c) >= 0 ? 1 : 0; return a; }, {}) }, copies: x[0].copies })));
+    // a core that is paid for each land gets up to eight lands that fetch another one, in the place of basic lands. They are common or uncommon, and no color loses its last four basics
+    const fetches = wide.filter(H => H.tier >= 2 && H.record.signals.wants.some(w => w.kind === "land_enters" && w.weight >= 3 && !w.once)).slice(0, 1).map(H => { const L = o.match.findLinks(H.record, sub.filter(c => isLand(c) && !c.basic && low(c) && c.standard !== false && !pinned[c.name] && recOf[c.name]).map(c => recOf[c.name]), { colors: dyeing || undefined }), out = []; L.forEach((e, name) => { const j = e.jobs.find(l => l.dir === "feeds_me" && l.want.kind === "land_enters" && l.s >= 0.75 && !useMana(l.by) && !l.idle); if (j) out.push({ name: name, s: j.s, why: j.say() }); }); return out.sort((a, b) => b.s - a.s || (a.name < b.name ? -1 : 1)); })[0] || [];
     if (spare > 0) o.engine.allocateLands(mana, sub.filter(c => !pinned[c.name]), spare, all ? "balanced" : "giant_killer").lands.forEach(l => lands.push({ name: l.basic || l.card.name, copies: l.copies, basic: !!l.basic, rarity: l.card ? l.card.rarity : "common", why: short(l.why) }));
+    // in a deck of two colors four of them, and they take the place of other lands that may enter tapped: no more than eight such lands in all
+    const taps = () => sum(lands.filter(l => !l.basic), l => l.copies); let sent = 0; fetches.filter(f => !lands.some(l => l.name === f.name)).slice(0, 2).forEach(f => { let n = 0; for (; n < 4; n++) { const full8 = taps() + n >= 8, from = full8 ? sent + n < 4 ? lands.filter(l => !l.basic && !l.fetch).sort((a, b) => (a.rarity === "rare" ? 1 : 0) - (b.rarity === "rare" ? 1 : 0) || a.copies - b.copies || (a.name < b.name ? 1 : -1))[0] : null : lands.filter(l => l.basic && l.copies > 4).sort((a, b) => b.copies - a.copies || (a.name < b.name ? -1 : 1))[0]; if (!from) break; from.copies--; if (!from.copies) lands.splice(lands.indexOf(from), 1); } sent += n; if (n) lands.unshift({ name: f.name, copies: n, basic: false, fetch: true, rarity: lib.byName[f.name].rarity, why: short(f.why) }); });
 
     const row = (x, part, more) => Object.assign({ name: x.card.name, copies: x.copies, rarity: x.card.rarity, mv: x.card.mv, part: part }, more);
     const cards = spells.map(p => row(p, "pin")).concat(pilots.map(p => row(p, "partner", { why: pilotWhy(p, core), copilot: true })), helpers.map(p => row(p, "partner", { why: p.why })), fill.map(f => row(f, "engine", { why: f.why })), landPins.map(p => row(p, "pin", { land: true })),
@@ -545,6 +560,6 @@
   const arenaName = (name, backType) => name.indexOf(" // ") < 0 || /Room|Split/.test(backType || "") ? name : name.split(" // ")[0];
   const arenaText = rows => "Deck\n" + rows.filter(r => r.copies > 0).map(r => r.copies + " " + arenaName(r.name, r.backType)).join("\n") + "\n";
 
-  const API = { VERSION: "v2.3-copilot-triad-builder", math: { firstTurn: firstTurn, soon: soon, passes: passes, fieldOf: fieldOf, parasitism: parasitism, inversions: inversions, jobsOf: jobsOf, packed: packed, GAMMA: GAMMA }, complete: complete, build: build, prepare: prepare, arenaText: arenaText, arenaName: arenaName, SIZE: SIZE, LANDS: LANDS, CAP: CAP };
+  const API = { VERSION: "v2.3.1-mana-flow-efficiency", math: { entry: entry, readyFrom: readyFrom, firstTurn: firstTurn, soon: soon, passes: passes, fieldOf: fieldOf, parasitism: parasitism, inversions: inversions, jobsOf: jobsOf, packed: packed, GAMMA: GAMMA }, complete: complete, build: build, prepare: prepare, arenaText: arenaText, arenaName: arenaName, SIZE: SIZE, LANDS: LANDS, CAP: CAP };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.CodexShell = API;
 })(typeof globalThis !== "undefined" ? globalThis : this);
