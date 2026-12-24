@@ -1,6 +1,6 @@
 # Brewer's Codex
 
-Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3. The shelves and the Sketchpad follow spec v2.3.1-mana-flow-efficiency. The card data are those of spec v2.2.7-post-hobbit-cleanup. One field is new in them: `act`, the mana that one use of an ability costs, where no other field says it.
+Every Standard card as a one-page reference sheet, and the cards that reach out to it. Phase 3. Shelves, Sketchpad and card data follow spec v2.4-payout-per-mana-clock. New in the data: how an offer grows (`scale`, `target`, `persist`, `delivery`), what makes spells cheaper (`costReduce`), and lands from the graveyard, extra land drops and earthbend as fuels of their own.
 Plain JavaScript, no packages to install, no cost. The only outside data is the printed card text and card facts from your own sheet. Card pictures come from Scryfall when you are online.
 
 On your own computer, double-click `codex.html` and keep the other files next to it. To use it anywhere, and to open cards from your Google Sheet, put it online:
@@ -10,9 +10,9 @@ On your own computer, double-click `codex.html` and keep the other files next to
 You need a free GitHub account. On a free account, GitHub Pages only works with a public repository. That is fine here: prices, popularity ranks and your Owned column are not in these files.
 
 1. **Create the repository.** On github.com press **+**, then **New repository**. Name it `brewers-codex`, choose **Public**, leave the rest as it is, press **Create repository**.
-2. **Upload the files in two drags.** GitHub takes up to 100 files at a time, and this folder has a few more.
-   - On the new page click **uploading an existing file**. Drag the folder `data` into the window, wait until the list is complete, press **Commit changes**.
-   - Press **Add file**, then **Upload files**. Drag everything else from this folder into the window, press **Commit changes**.
+2. **Upload the files in two drags.** GitHub takes up to 100 files at a time, and the folder `data` alone has a few more. So put its folder `sets` on your desktop for a moment.
+   - On the new page click **uploading an existing file**. Drag everything from this folder into the window, `data` without `sets` included. Wait until the list is complete, press **Commit changes**.
+   - On GitHub open the folder `data`. Press **Add file**, then **Upload files**, drag the folder `sets` in and press **Commit changes**. Then put `sets` back into `data` on your computer.
 3. **Switch the page on.** Open **Settings**, then **Pages** on the left. Under **Build and deployment** keep **Deploy from a branch**, choose the branch **main** and the folder **/ (root)**, press **Save**.
 4. **Open it.** A minute or two later your Codex is at `https://<github-user>.github.io/brewers-codex/codex.html`, with your GitHub name in place of `<github-user>`.
 5. **Link your Google Sheet.** Press **Sheet Link** at the top of the online page, then **Copy Standard_Cards!S1 formula**. In the tab `Standard_Cards`, right-click the letter **R** above the last column, choose **Insert 1 column right**, click the new cell **S1** and paste. Every row now has a link to its page. More about it: `sheets/google_sheets_setup.md`.
@@ -101,7 +101,12 @@ Reality Fracture counts its colors twice: the main set is #001 to #194, the echo
 
 **5. Look.** `node curate_codex.js status TRK` shows a map of the set and what is still open. Reload `codex.html` to read the new sheets.
 
-**6. Put it online.** On GitHub press **Add file**, **Upload files**, drag the folder `data` in again and commit. GitHub keeps only what changed. If you still see the old sheets, press Ctrl + F5 (Mac: Cmd + Shift + R). The browser may keep old files for ten minutes.
+**6. Put it online, in two drags.** GitHub takes up to 100 files at a time, so the folder `data` goes up in two parts. On GitHub open the folder `data` first.
+
+- Drag 1: press **Add file**, **Upload files**, drag the folder `sets` in and commit.
+- Drag 2: open `data` once more, press **Add file**, **Upload files**, drag in everything else that lies in `data` on your computer (`curated`, `source` and the single files) and commit.
+
+GitHub keeps only what changed. If you still see the old sheets, press Ctrl + F5 (Mac: Cmd + Shift + R). The browser may keep old files for ten minutes.
 
 Other sets work the same way: `node curate_codex.js scan BLB`. A single card: `node curate_codex.js scan TRK Scotty`. All sets at a glance: `node curate_codex.js status`.
 
@@ -116,7 +121,7 @@ Other sets work the same way: `node curate_codex.js scan BLB`. A single card: `n
 | `bottlenecks` | `survivalRisks`, `combatBlockers`, `tempoLag`, `resourceTaxes` and `extraHazards`, each with `flag`, `severity` 1 to 3 and `note` |
 | `partners.pin` | `channel` and `direction`: fuel_timing (feeds_me, i_feed_it), bottleneck_rescue (fixes_me, i_fix_it), loophole_key (key_to_me, i_am_the_key) or shared_fuel_squad (co_pilot). `score` goes from 1 to 99. `flaw` names the bottleneck that a rescue fixes |
 | `partners.avoid` | Near-miss traps: they look right and are not |
-| `signals` | What the matcher reads on the card. `gate` on an offer names what that ability waits for: a special kind of card, a size such as power 4 or greater, or a deed such as committing a crime. `acts` lists the deeds that the card does itself, 1 once and 2 again and again. Change signals only when the automatic reading is wrong |
+| `signals` | What the matcher reads on the card. `scale` on an offer says how it grows: `double`, `per_board` or `flat`. `costReduce` lists what makes this card or your other cards cheaper. Both are worked out from the text, also for lines that you add by hand. `gate` on an offer names what that ability waits for: a special kind of card, a size such as power 4 or greater, or a deed such as committing a crime. `acts` lists the deeds that the card does itself, 1 once and 2 again and again. Change signals only when the automatic reading is wrong |
 
 - Write only what you want to change. Everything else stays automatic.
 - A patch adds and changes. It never drops a note that it does not name.
@@ -140,6 +145,9 @@ Every card has an address: `codex.html#TRK-005`, or `codex.html#TLA-mai-jaded-ed
 | + | Pins a card to the sketchpad at the bottom. It stays there when you close the page |
 | Complete 60-card Giant-Killer shell | Fills the list around your pins, with at most 4 rares and 4 mythics. First it looks for one or two Co-Pilots, see below. If your pins have no colored mana cost (artifacts, Spacecraft, lands), the list gets the two colors with the best partners for them, and always the color that a pin needs for its ability. Next to a colored card, an ability that costs another color adds that color, on a land and on any other pin. A hybrid symbol such as {B/R} is content with one of its two colors. Press the deck colors first if you want others. A partner whose ability costs a color that the deck does not have stays out. A card that lives on something your pins do not bring stays out: a Shrine payoff, for example, or one that waits for exhaust abilities. If it waits for something common, such as life gain or a creature with power 4, it may join when at least six cards in the list take care of that |
 
+| How this deck wins | Two sentences above the finished list: what does the damage, what feeds it, around which turn it is over, and what protects the plan. If you change the list by hand, the page tells you that the text is older than the list |
+| Flex bench | Five or six cards below the list that just missed it, each with one line about the direction it takes the deck in. **Swap in** puts one into the list, in the place of the card named in its line. **Swap back** takes it out again. **+** pins it for the next build |
+
 | Channel | Question it answers |
 | --- | --- |
 | `fuel_timing` | Who feeds this card, in a window where it can use the fuel? And whom does it feed? |
@@ -162,6 +170,12 @@ The first line of the open Sketchpad has a switch. **Giant-Killer** is how it st
 7. **What an ability costs, and what stays.** A link through an ability that costs mana each time counts less than a free one. From four mana on it also has to beat the engine's own fuel: if a land drop or a cheap spell does the same for less, it falls behind that. Counters, tokens and cards stay, power until end of turn does not, so an engine that only grows for a turn counts less. One for a single mana that keeps what it gets counts a little more.
 8. **Enough of the same.** Once two or three cards of the core live on one trigger, the list wants cards that bring that trigger, protect the core or do another job. One more card that only lives on the trigger counts less. A core that is paid for lands also gets up to eight lands that fetch another land, in place of basic lands.
 9. **Curve and last check.** The first six removal cards come before everything that is merely good. The list wants enough plays for one or two mana, about seven cards for three and five for four or more. At the end it swaps single cards as long as the whole list gets better.
+10. **The clock.** Every list is also played on paper from turn 1 to turn 6, with averages and without dice: seven cards and one draw a turn, a land when there is one, the mana spent on what you hold. Against it stand the blockers that Standard has on those turns, a removal spell now and then, and a sweeper once in a while. Whoever crews a Vehicle does not attack, a Spacecraft fills up over the turns, and the later chapters of a Saga come later. The clock says how much damage is through on each turn, and it also sees a deck that mills the other library. It counts next to the points above, for the Co-Pilots, for the list and for the last swaps.
+11. **What a card really costs.** Affinity, "costs {1} less for each", convoke, symbols such as {2/R} and cards that make others cheaper are worked out for this very deck. An eight-mana card with affinity for Forests is a four-mana card in a deck of Forests, and it is judged like one.
+12. **What a trigger pays.** Doubling is not the same as +1/+1. Power that doubles turns 4 into 8 and 16, so it counts in full even when it ends with the turn, but only if the damage gets past a chump blocker: with trample, flying, menace or an unblockable attack. A bonus for the whole team counts with the number of bodies that the deck has by then, and a bonus for one creature type only with those of that type.
+13. **Fuel that lasts.** An extra land drop needs a land in your hand, and your hand runs out of lands around turn 4. So such cards count less, unless they also draw cards or play lands from the graveyard. A land that sacrifices itself for another one and comes back from the graveyard is two lands each turn for no card.
+14. **What a removal spell would take.** If one or two big creatures do most of the damage, protection for one or two mana counts more. If the damage is spread over many small ones, it counts less. A card that makes bodies off the same fuel as your one big threat counts as a second plan. An engine that is not a creature counts as protected, because most removal does not hit it.
+15. **Your pin comes first.** Three quarters of the free seats go to cards that work with your pin, as far as there are enough of them. Co-Pilots may add to that, and they may not push it out.
 
 All of this reads the signals of the Codex, costs, colors, types and sizes. No card and no creature type has a rule of its own, and no prices, popularity or tournament results are used.
 
@@ -173,7 +187,7 @@ A creature that is paid when it attacks, or that has a {T} ability, has to wait 
 
 1. In the Google Sheet, download the Standard_Cards tab and the Card_Abilities tab as CSV.
 2. Run `node build_codex_signals.js --cards path/to/Standard_Cards.csv --abilities path/to/Card_Abilities.csv`.
-3. Upload the folder `data` again, as in step 6 above. If it has more than 100 files by then, open the folder `data` on GitHub first and drag in `sets` alone, then `source`, `curated` and the single files.
+3. Upload the folder `data` again in the same two drags, as in step 6 above: first `sets`, then `curated`, `source` and the single files.
 
 This copies both tabs into `data/source` and rebuilds everything. The columns USD, Popularity Rank and Owned are left out of the copy: the Codex never uses them, and your collection should not end up in a public repository. Later rebuilds need only `node build_codex_signals.js`.
 
@@ -200,7 +214,7 @@ Your notes survive. If a card you wrote about got a new text or left Standard, t
 | `data/engine_pool.js` | Generated. The card pool for the engine. It loads only when you complete a list |
 | `data/collector_numbers.json` | Collector numbers, because the sheet has no column for them |
 | `data/rules_index.json` | Every rule number of the Comprehensive Rules of November 6, 2026, to check citations. Numbers only, no text |
-| `tests/` | The three audits. `sheets_links.json` holds what a real Google Sheet made of the formulas, `haste_tables.json` a hand reading of every attack trigger and every haste card |
+| `tests/` | The three audits. `sheets_links.json` holds what a real Google Sheet made of the formulas, `haste_tables.json` a hand reading of every attack trigger and every haste card, `v24_changes.json` what v2.4 changed in the older files |
 
 ## Look something up without the page
 
@@ -226,7 +240,7 @@ In a page of your own, two script tags are enough, and they also work from your 
 
 ## Check everything
 
-`node tests/audit_c3.js` runs all three audits in 20 to 25 minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about seven minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
+`node tests/audit_c3.js` runs all three audits in 25 to 40 minutes and writes `milestone_c3_results.txt`. After adding sheets, `node tests/audit_c3.js --quick` is enough: about seven minutes, and nothing is written. Both need Node 22 or newer and Chrome. If Chrome is in an unusual place, put its path in front: `CHROME=/path/to/chrome node tests/audit_c3.js`.
 
 ## Good to know
 

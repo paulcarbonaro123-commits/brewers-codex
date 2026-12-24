@@ -1031,7 +1031,9 @@
            "sets_size",
            "doubles_wearer_triggers",
            "mills_them",
-           "strips_a_name"
+           "strips_a_name",
+           "graveyard_land_play",
+           "earthbend"
           ]
          },
          "src": {
@@ -1334,7 +1336,8 @@
            "small_attackers",
            "opponent_life_loss",
            "creature_died",
-           "graveyard_abilities"
+           "graveyard_abilities",
+           "land_loop"
           ]
          },
          "src": {
@@ -2478,7 +2481,9 @@
          "sets_size",
          "doubles_wearer_triggers",
          "mills_them",
-         "strips_a_name"
+         "strips_a_name",
+         "graveyard_land_play",
+         "earthbend"
         ]
        },
        "src": {
@@ -2686,9 +2691,10 @@
         "enum": [
          "battlefield",
          "hand",
-         "cast"
+         "cast",
+         "battlefield_tapped"
         ],
-        "description": "Where a creature goes that brings itself back from the graveyard. cast: you cast it from there."
+        "description": "Where a creature goes that brings itself back from the graveyard. cast: you cast it from there. battlefield_tapped: an earthbent land comes back when it dies or is exiled."
        },
        "again": {
         "type": "number",
@@ -2906,6 +2912,85 @@
        "act": {
         "type": "integer",
         "description": "What one use costs, when no other field says it: the mana left of the colon in the ability this comes from. {4}{W}: ... has act 5."
+       },
+       "scale": {
+        "enum": [
+         "double",
+         "per_board",
+         "flat"
+        ],
+        "description": "How the number grows. double: it doubles, so growth is exponential. per_board: it counts creatures, lands, artifacts or the like. flat: the printed number."
+       },
+       "target": {
+        "enum": [
+         "self",
+         "any_creature",
+         "team"
+        ],
+        "description": "Who gets bigger: the card itself, one creature that you choose, or all of yours."
+       },
+       "persist": {
+        "type": "boolean",
+        "description": "true: it stays, like counters, tokens and standing bonuses. false: it is gone at end of turn."
+       },
+       "delivery": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "trample",
+          "flying",
+          "menace",
+          "unblockable",
+          "direct"
+         ]
+        },
+        "description": "How the damage gets there. direct needs no combat."
+       },
+       "startsAt": {
+        "type": "integer",
+        "description": "It pays nothing before this many counters are on the card."
+       },
+       "startsCounter": {
+        "type": "string",
+        "description": "The kind of counter that startsAt counts."
+       },
+       "landFrom": {
+        "enum": [
+         "hand"
+        ],
+        "description": "The land has to come from your hand, so it stops when your hand has no more lands."
+       },
+       "fuel": {
+        "enum": [
+         "extra_land_drop",
+         "graveyard_land_play",
+         "earthbend",
+         "fetch_land"
+        ],
+        "description": "The piece of a landfall engine that this is."
+       },
+       "thisTurn": {
+        "type": "boolean",
+        "description": "Only on the turn of the spell or ability."
+       },
+       "plus": {
+        "type": [
+         "integer",
+         "string"
+        ],
+        "description": "It adds instead of multiplying: that many plus one, or that much damage plus 1."
+       },
+       "copiesItself": {
+        "type": "boolean",
+        "description": "The token is a copy of this card, and it makes copies as well, so their number doubles."
+       },
+       "noncombat": {
+        "type": "boolean",
+        "description": "Only damage outside of combat."
+       },
+       "lands": {
+        "type": "integer",
+        "description": "How many lands an earthbend card animates."
        }
       },
       "required": [
@@ -2979,7 +3064,8 @@
          "small_attackers",
          "opponent_life_loss",
          "creature_died",
-         "graveyard_abilities"
+         "graveyard_abilities",
+         "land_loop"
         ]
        },
        "src": {
@@ -3467,6 +3553,164 @@
       "type": "string"
      },
      "description": "The two names a Siege chooses between as it enters. An offer or a want that belongs to one of them says so in anchor, and only one of the two is ever on."
+    },
+    "costReduce": {
+     "type": "array",
+     "minItems": 1,
+     "description": "What makes spells cheaper. The mana value stays the printed one in every case (rule 202.3).",
+     "items": {
+      "type": "object",
+      "required": [
+       "who",
+       "how"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "who": {
+        "enum": [
+         "self",
+         "others"
+        ],
+        "description": "self: the price of this very card. others: what your other spells save while this card is in play."
+       },
+       "how": {
+        "enum": [
+         "affinity",
+         "each",
+         "if",
+         "convoke",
+         "improvise",
+         "delve",
+         "reducer"
+        ]
+       },
+       "n": {
+        "type": [
+         "integer",
+         "string"
+        ],
+        "description": "The mana saved, for each thing that it counts or in one piece."
+       },
+       "per": {
+        "type": "object",
+        "description": "What the discount counts.",
+        "required": [
+         "on",
+         "each"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "on": {
+          "enum": [
+           "control",
+           "graveyard",
+           "attacks",
+           "colors",
+           "land_names",
+           "sacrifice",
+           "total_power",
+           "greatest_power",
+           "total_toughness",
+           "greatest_toughness",
+           "greatest_mana_value",
+           "speed"
+          ]
+         },
+         "sub": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "types": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "kw": {
+          "type": "string"
+         },
+         "powerMin": {
+          "type": "integer"
+         },
+         "each": {
+          "type": "string"
+         }
+        }
+       },
+       "least": {
+        "type": "integer",
+        "description": "The mana that is left when the discount is as big as it gets. Colored symbols are never saved, except by convoke."
+       },
+       "when": {
+        "type": "string"
+       },
+       "what": {
+        "type": "string"
+       },
+       "src": {
+        "type": "integer"
+       },
+       "face": {
+        "const": "back"
+       },
+       "filter": {
+        "type": "object"
+       },
+       "sub": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "types": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "notTypes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "colors": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "legendary": {
+        "type": "boolean"
+       },
+       "chosen": {
+        "type": "boolean"
+       },
+       "nth": {
+        "type": "integer"
+       },
+       "mvMin": {
+        "type": "integer"
+       },
+       "zone": {
+        "type": "string"
+       },
+       "offTurn": {
+        "type": "boolean"
+       },
+       "faceDown": {
+        "type": "boolean"
+       },
+       "thisTurn": {
+        "type": "boolean"
+       },
+       "gate": {
+        "$ref": "#/$defs/gate"
+       }
+      }
+     }
     }
    },
    "required": [
@@ -3576,6 +3820,7 @@
     "act": {
      "enum": [
       "max_speed",
+      "five_colors",
       "exhaust",
       "explore",
       "crime",

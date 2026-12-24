@@ -309,6 +309,7 @@ function plainWords(w) {
 // how much of it. signals.acts says which of these a card does itself, and codex_match.js compares the two.
 const SO_MANY = "(two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|twenty|\\d+) or more ";
 const DEEDS = [
+  ["five_colors", /\bfive colors among permanents you control\b/],
   ["creature_died", /\b(?:an?(?:other)?|a non-[a-z]+|(two|three|four|five) or more) creatures? died (?:under your control )?this turn\b/], ["no_spell", /\byou (?:didn't cast a spell|haven't cast a spell(?: from your hand)?) this turn\b/],
   ["colorless_spell", /\bcasts? (?:a|another) colorless (?:[a-z]+ )*spell\b/], ["multicolored_spell", /\bcasts? (?:a|another) multicolored (?:[a-z]+ )*spell\b/], ["x_spell", /\bcasts? (?:a|another) (?:[a-z]+ )*spell with \{x\} in its mana cost\b/],   // what the spell has to be, where nothing has to happen
   ["exhaust", /\bexhaust abilit/], ["explore", /\bexplores?\b/], ["crime", /\bcommit(?:ted)? a crime\b/], ["expend", /\bexpend (\d+)/], ["warp", /\bspell was warped\b/], ["saddle", /\b(?:while|becomes) saddled\b/],
@@ -725,14 +726,16 @@ function readEffects(text, cl, out, granted) {
     if (/lose unspent mana|don't lose unspent/.test(t)) add("mana_keep", {});
     if (/triggers? an additional time/.test(t)) add("trigger_mult", { what: t.slice(0, t.search(/triggers? an additional time/)).slice(-140) });
     if (/produces? (twice|three times)|adds? (twice|an additional)/.test(t) && /mana/.test(t)) add("mana_mult", {});
-    if (/double the number of [^.]*counters?/.test(t)) add("double_counters", { on: scopeOf((/counters? on ([^.]*)/.exec(t) || ["", "~"])[1]) });
-    if (/doubles? (its|~'s|target [a-z ]*'s|the|each [a-z ]*'s) (base )?power/.test(t) || /double [^.]*power/.test(t)) add("double_power", { on: scopeOf((/double ([^.]*?)(?:'s)? power/.exec(t) || ["", "~"])[1]) });
+    if (/double the number of [^.]*counters?/.test(t)) add("double_counters", { on: /\bdouble the number of [^.]*?counters? on (?:it|them)\b/.test(t) && (cl._trig && !cl._trig.self || /^that creature\b/i.test(cl.conditionIf || "") || /\btarget creature\b/.test(t)) ? "that" : scopeOf((/counters? on ([^.]*)/.exec(t) || ["", "~"])[1]) });   // v2.4: "Whenever a creature you control attacks, double the counters on it": that creature, not this card
+    if (/doubles? (its|~'s|target [a-z ]*'s|the|each [a-z ]*'s) (base )?power/.test(t) || /double [^.]*power/.test(t)) { const of1 = /\bdouble the power(?: and toughness)? of ([^.;]*?)(?: until\b|[.;]|$)/.exec(t); add("double_power", { on: scopeOf(of1 ? of1[1] : (/double ([^.]*?)(?:'s)? power/.exec(t) || ["", "~"])[1]) }); }   // v2.4: "of target creature you control", "of each creature you control"
   }
   if (has("win the game") && !/can't win/.test(t)) add("win", {});
   if (has("lose the game") && /you lose the game/.test(t) && !/don't lose/.test(t)) add("lose_game", {});
   if (has("extra turn")) add("extra_turn", {});
   if (has("additional combat phase") || has("extra combat")) add("extra_combat", {});
   if (has("additional land")) add("extra_land", {});
+  // v2.4. "Earthbend N": target land you control becomes a 0/0 creature with haste that's still a land, with N +1/+1 counters on it. When it dies or is exiled, it comes back tapped (rule 701.65)
+  if (has("earthbend") && !/^whenever [^,]*earthbend/.test(t)) { const l = t.replace(/\([^()]*\)/g, "").match(/\bearthbend (?:\d+|x)\b/g); if (l) { const n = l.map(q => num(q.slice(10))); add("earthbend", { n: n.some(q => q === "X") ? "X" : Math.max.apply(null, n), lands: l.length, amountIs: (/\bearthbend x, where x is ([^.]*)/.exec(t) || [])[1] }); } }
 
   // ----- cards -----
   if (has("draw")) {
@@ -758,7 +761,9 @@ function readEffects(text, cl, out, granted) {
     m = /search your library (?:and\/or [a-z ]+ )?for ([^.]*?)(?:,| and put| and reveal|\.|$)/.exec(t);
     const what = m ? m[1] : "", field = /onto the battlefield/.test(t), land = /\b(land|plains|island|swamp|mountain|forest|planet|town|cave|desert|gate)\b/.test(what) && !/nonland|creature|permanent card/.test(what);
     const n = /any number of/.test(what) ? "any" : (m = new RegExp("^(?:up to )?" + N + " ").exec(what)) ? num(m[1]) : 1;
-    if (land) add(field ? "ramp" : "land_to_hand", { n: n === "any" ? 3 : n });
+    // v2.4. "Put one of them onto the battlefield tapped and the other into your hand": one land enters. "An opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest onto the battlefield": two of four
+    const shared = land && field && /\bput one (?:of (?:them|those cards) )?onto the battlefield\b[^.]*\bthe other into your hand\b/.test(t), lost = land && field && (/\ban opponent chooses (one|two|three) of those cards\. put the chosen cards into your graveyard and the rest onto the battlefield\b/.exec(t) || [])[1];
+    if (land) add(field ? "ramp" : "land_to_hand", { n: n === "any" ? 3 : shared ? 1 : lost && typeof n === "number" ? n - num(lost) : n });
     else add(field ? "cheat" : "tutor", { n: n, what: what, filter: readFilter(what), self: /named ~|with the same name/.test(what), from: "library" });
   }
 
@@ -853,7 +858,7 @@ function readEffects(text, cl, out, granted) {
   if (has("get +") || has("gets +") || has("get -") || has("gets -")) {
     RE.pump.lastIndex = 0;
     while ((m = RE.pump.exec(t))) {
-      const neg = m[2][0] === "-" || m[3][0] === "-" && m[2] !== "+x" && !/^\+[1-9]/.test(m[2]), x = v => v.slice(1) === "x" ? "X" : +v.slice(1), its = theirOwn(cl, scopeOf(m[1]), m[1]), to = its ? "that" : scopeOf(m[1]);
+      const neg = m[2][0] === "-" || m[3][0] === "-" && m[2] !== "+x" && !/^\+[1-9]/.test(m[2]), x = v => v.slice(1) === "x" ? "X" : +v.slice(1), its = theirOwn(cl, scopeOf(m[1]), m[1]), to = its ? "that" : /^\s*if you control [^,]*, it\s*$/.test(m[1]) && /\btarget creature\b/.test(t.slice(0, m.index)) ? "target_any" : scopeOf(m[1]);   // v2.4: "if you control three or more creatures, it gets": the target
       add(neg ? "shrink" : "pump", { alone: its && its.alone, p: x(m[2]), t: x(m[3]), to: to, eot: /until end of turn|this turn/.test(m[4]) || /until end of turn/.test(m[1]), scaling: /for each|where x|equal to/.test(m[4]) || m[2].slice(1) === "x", filter: to === "team" ? readFilter(lastPart(m[1])) : /^target/.test(to) ? targetFilter(m[1]) : undefined, phrase: (m[1] + " " + m[4]).trim() });
     }
   }
@@ -954,7 +959,7 @@ function readEffects(text, cl, out, granted) {
   if (has("as a copy of") && /enters? as a copy of/.test(t)) add("enter_copy", {});
   if (has("onto the battlefield") && /onto the battlefield/.test(t) && !has("search your library") && !/from (your|a) graveyard|from all graveyards|assimilate|search their library/.test(t)) {
     const land = /\bland cards?\b/.test(t) && !/nonland|permanent|creature cards?/.test(t);
-    if (!/return/.test(t.split("onto the battlefield")[0].split(".").pop())) add(land || (cl._trig && /land cards/.test(cl._trig.w)) ? "ramp" : "cheat", { n: /all|any number|two/.test(t) ? 2 : 1, from: /from your hand/.test(t) ? "hand" : /\bfrom (?:that player's|an opponent's|target opponent's|their) graveyards? onto the battlefield\b|\bcards in your opponents' graveyards\b/.test(t) ? "opponent_graveyard" : "library", what: t });
+    if (!/return/.test(t.split("onto the battlefield")[0].split(".").pop())) add(land || (cl._trig && /land cards/.test(cl._trig.w)) ? "ramp" : "cheat", { n: /\bput up to one land card [^.]*onto the battlefield\b/.test(t) ? 1 : /all|any number|two/.test(t) ? 2 : 1, from: /from your hand/.test(t) ? "hand" : /\bfrom (?:that player's|an opponent's|target opponent's|their) graveyards? onto the battlefield\b|\bcards in your opponents' graveyards\b/.test(t) ? "opponent_graveyard" : "library", what: t });
   }
   if (has("without paying") && /without paying (its|their|that card's|the) mana costs?/.test(t)) add("free_cast", { many: /any number of spells|the copies|cast spells|up to three/.test(t), once: /the exiled card/.test(t) });
   if (has("top ") && /(you may|may) (play|cast) [^.]*from the top of your library|top card of your library has plot/.test(t)) add("top_cast", {});
@@ -1090,6 +1095,7 @@ function strongEffect(F, e) {
     case "life": return amount(e.n, 3) >= 3 && isRep(e);
     case "empower": return amount(e.n, 3) >= 2 || isRep(e);
     case "untap": return e.to !== "self";
+    case "earthbend": return e.n === "X" || amount(e.n) >= 2 || isRep(e);
     case "recruit": return true; case "base_pt": return e.to !== "self";
     case "combat_mana": case "copy_token": case "sweep": case "shrink": case "bounce": case "edict": case "opp_discard": case "reanimate": case "regrow": case "dig": case "impulse": case "tutor": case "ramp": case "extra_land":
     case "cheat": case "free_cast": case "steal": case "copy_spell": case "copy_ability": case "tap_down": case "blink": case "double_power": case "double_counters": case "proliferate": case "gy_cast": case "gy_grant": case "counterspell": case "bounce_own":
@@ -1101,7 +1107,7 @@ const EFFECT_WORDS = { draw: "draws cards", token: "makes creatures", token_art:
   combat_mana: "makes mana in combat", copy_token: "copies permanents", sweep: "clears the board", shrink: "shrinks creatures", bounce: "bounces permanents", edict: "forces sacrifices", opp_discard: "empties their hand", reanimate: "brings cards back", regrow: "returns cards to hand",
   dig: "finds cards", impulse: "exiles cards to play", tutor: "finds cards", ramp: "adds lands", extra_land: "adds land drops", cheat: "puts cards straight into play", free_cast: "casts spells for free", steal: "takes permanents", copy_spell: "copies spells", copy_ability: "copies abilities",
   tap_down: "taps them down", blink: "flickers permanents", double_power: "doubles power", double_counters: "doubles counters", proliferate: "adds counters", gy_cast: "casts from the graveyard", gy_grant: "casts spells again from the graveyard", animate: "becomes a creature", untap: "untaps permanents", life: "gains life", copy_exhaust: "copies exhaust abilities",
-  reset_exhaust: "reuses exhaust abilities", bounce_own: "picks up your own permanents", become_copy: "becomes a copy", extra_combat: "adds combats", counterspell: "counters spells", copy_from_gy: "copies a card in your graveyard", shed_minus: "sheds its drawback counters", top_cast: "plays cards off the top of your library", empower: "empowers Jace", prepare: "prepares creatures", recruit: "recruits", base_pt: "makes a small creature big", attach: "attaches Equipment", attack_tax: "makes their attacks cost mana", free_equip: "equips for nothing", lock: "shuts a creature down" };
+  reset_exhaust: "reuses exhaust abilities", bounce_own: "picks up your own permanents", become_copy: "becomes a copy", extra_combat: "adds combats", counterspell: "counters spells", copy_from_gy: "copies a card in your graveyard", shed_minus: "sheds its drawback counters", top_cast: "plays cards off the top of your library", empower: "empowers Jace", earthbend: "turns a land into a creature", prepare: "prepares creatures", recruit: "recruits", base_pt: "makes a small creature big", attach: "attaches Equipment", attack_tax: "makes their attacks cost mana", free_equip: "equips for nothing", lock: "shuts a creature down" };
 
 // text that leaves a card flat: keywords, a tapped land, plain mana, cycling, an alternative way to cast the same body
 const FLAT_TEXT = /^(~ enters tapped[^.]*\.?|~ can't block\.?|[a-z ]*cycling .*|disguise .*|as ~ enters, (you may pay \d life|choose a color)[^]*|if you don't, it enters tapped\.?|this spell can't be countered\.?|choose one \u2014|start your engines!|devoid|unearth .*)$/;
@@ -1804,8 +1810,11 @@ function signalsOf(c, F, tier, B, front) {
       case "free_cast": offer("free_cast", { many: e.many, repeat: r }, cl); break;
       case "life": if (MORE_LIFE.test(cl._t + " " + cl._cond)) break; offer("life_gain", { n: e.n, repeat: r, window: w, conditional: e.cond }, cl); break;
       case "draw": if (netCards(F, cl) > 0) offer("draw", { n: e.n, amountIs: e.perMana ? "the mana spent on that spell" : undefined, whose: e.whose, repeat: r, window: w, certainty: ch, theirs: cl._trig && /^(?:an|each) opponent (?:casts|draws|searches|activates|plays)|ability an opponent controls$|each opponent's|during an opponent's turn/.test(cl._trig.w) || undefined }, cl); break;
-      case "ramp": { const gone = /\bsacrifice (a|an|one|two|three) (?:[a-z]+ )?lands?\b/.exec(cl._t); offer("land_enters", { n: e.n, forLands: gone ? num(gone[1]) : undefined, repeat: r, window: w, name: e.landName }, cl); } break;
-      case "extra_land": offer("land_enters", { n: 1, repeat: "once_per_turn", extraDrop: true }, cl); break;
+      // v2.4. landFrom "hand": it needs a land that you hold, like an extra land drop. fuel names the piece of a landfall engine that this is
+      case "ramp": { const gone = /\bsacrifice (a|an|one|two|three) (?:[a-z]+ )?lands?\b/.exec(cl._t), hand = /\bland cards? from (?:your hand|among cards in your hand)\b/.test(cl._t) && !/search your library/.test(cl._t); offer("land_enters", { n: e.n, forLands: gone ? num(gone[1]) : undefined, repeat: r, window: w, name: e.landName, landFrom: hand ? "hand" : undefined, fuel: F.land && cl._cost && cl._cost.sacSelf ? "fetch_land" : undefined }, cl); } break;
+      case "extra_land": { const now = / an additional land this turn\b/.test(cl._t); offer("land_enters", { n: 1, repeat: now ? r === "static" ? "one_shot" : r : "once_per_turn", extraDrop: true, landFrom: "hand", fuel: "extra_land_drop", thisTurn: now || undefined }, cl); } break;   // "this turn": once, and not every turn
+      // the land attacks at once, and it is a body that no removal spell gets rid of: it comes back tapped, and that is one more land that enters
+      case "earthbend": offer("earthbend", { n: e.n, lands: e.lands > 1 ? e.lands : undefined, power: e.n, toughness: e.n, kw: ["haste"], returns: "battlefield_tapped", amountIs: e.amountIs, repeat: r, window: w, mana: mana || undefined, fuel: "earthbend" }, cl); break;
       case "land_to_hand": offer("land_card", { n: e.n, repeat: r }, cl); break;
       case "remove": offer("removal", { mode: e.mode, what: e.what, filter: e.filter, ownOk: e.canHitOwn, gives: e.gives, speed: fast, repeat: r, temporary: e.until, mana: mana || undefined, taps: taps, sick: sick, zone: zone }, cl); break;
       case "bounce": offer("removal", { mode: "bounce", what: e.what, filter: e.filter, ownOk: e.canHitOwn, speed: fast, repeat: r, mana: paid && mana || undefined, taps: taps, sick: sick, zone: zone }, cl); break;
@@ -1870,7 +1879,11 @@ function signalsOf(c, F, tier, B, front) {
     const only = cl._prep.again && cl._prep.again._cond, o = offers[from]; if (o.gate || !cl._prep.again) return;
     if (only && !/isn't prepared$/.test(only)) o.when = plainWords(only); else o.pace = paceOf(cl._prep.again); }); }   // when: a condition that no partner is asked about, "if you control eight or more lands"
   const elsewhereBy = (list, zone, how) => list.forEach(e => { const from = offers.length; const only = how === "from_graveyard" && /\bcast ((?:[a-z]+ )?spells? with [^.]*?) from your graveyard/.exec(e.cl._t), f = only && readFilter(only[1]); elsewhere(zone, how, e.cl, { repeat: e.cl.repeat, mana: actMana(e.cl) || undefined, filter: f && (f.ptMax !== undefined || f.powerMax !== undefined || f.mvMax !== undefined) ? f : undefined }); tie(offers, from, e.cl, e); });
-  elsewhereBy(F.all("impulse", e => !e.gift), "exile", "impulse"); elsewhereBy(F.all("free_cast", e => e.discover), "exile", "discover"); elsewhereBy(F.all("gy_cast", e => !e.gift), "graveyard", "from_graveyard");
+  elsewhereBy(F.all("impulse", e => !e.gift), "exile", "impulse"); elsewhereBy(F.all("free_cast", e => e.discover), "exile", "discover");
+  // v2.4. "You may play lands from your graveyard": lands are played and never cast (rule 305.1), so that line casts nothing. It has an offer of its own
+  const landsBack = e => /\bplay (?:an? )?(?:[a-z]+ )?lands?(?: cards?)?\b(?=[^.]*\bfrom your graveyard\b)/.test(e.cl._t), onlyLands = e => landsBack(e) && !/\bcast\b/.test(e.cl._t);
+  F.all("gy_cast", e => !e.gift && landsBack(e)).forEach(e => { const from = offers.length; offer("graveyard_land_play", { repeat: e.cl.repeat === "one_shot" ? "one_shot" : "static", fuel: "graveyard_land_play" }, e.cl); tie(offers, from, e.cl, e); });
+  elsewhereBy(F.all("gy_cast", e => !e.gift && !onlyLands(e)), "graveyard", "from_graveyard");
   F.cl.forEach(cl => { const m = /\byou may cast an? ((?:artifact|instant|sorcery|enchantment|creature|legendary|,| |or|and)+?) (?:spell|card) from your graveyard(?! with)/.exec(cl._t); if (!m || /legendary/.test(m[1])) return; want("spell_to_recast", { how: "from_graveyard", types: ["artifact", "instant", "sorcery", "enchantment", "creature"].filter(t => m[1].indexOf(t) >= 0), repeat: cl.repeat, effect: "casts it again from your graveyard", weight: 2 }, cl); });
   F.all("gy_grant").forEach(e => { const from = offers.length; offer("cast_elsewhere", { zone: "graveyard", how: e.how, what: { types: ["instant", "sorcery"] }, free: e.free, repeat: e.cl.repeat, mana: actMana(e.cl) || undefined }, e.cl); tie(offers, from, e.cl, e); want("spell_to_recast", { how: e.how, effect: "casts it again from your graveyard", weight: 3, free: e.free }, e.cl); }); elsewhereBy(F.all("top_cast", e => !e.gift), "library", "from_library"); elsewhereBy(F.all("blink", e => e.airbend), "exile", "airbend");
   if (F.any("linked_hand")) { const e = F.all("linked_hand")[0], n = (e.cl._when.match(/\b[ivx]+\b/g) || []).length; offers.forEach(o => { if (o.kind === "land_card" && !o.arrives) o.arrives = "one with " + (n > 1 ? "each of the next " + n + " chapters" : "a later chapter"); }); }
@@ -1883,6 +1896,10 @@ function signalsOf(c, F, tier, B, front) {
   });
   F.all("copy_spell").forEach(e => { offer("copies_spells", { repeat: e.cl.repeat }, e.cl); tie(offers, offers.length - 1, e.cl, e); });
   F.all("tap_down").forEach(e => { offer("tempo", { stun: e.stun, repeat: e.cl.repeat }, e.cl); tie(offers, offers.length - 1, e.cl, e); });
+
+  // v2.4. The modes of a Siege ("Jeskai — Whenever one or more creatures you control deal combat damage to a player, draw a card.") are triggers like any other: they happen when they say, and not always
+  const sieges = F.cl.map(cl => { const m = cl.kind === "mode" && /^[a-z]+ \u2014 (?:when|whenever|at) ([^,]*), /.exec(cl._t); return m && F.cl.some(h => h.abIndex === cl.modeOf && /^as (?:~|this [a-z]+) enters, choose [a-z]+ or [a-z]+\.?$/.test(h._t)) ? { cl: cl, tr: readTrigger(m[1]) } : null; }).filter(Boolean);
+  sieges.forEach(q => offers.forEach(o => { if (o.src !== q.cl.abIndex || o.face || o.repeat !== "static" || o.window !== "always") return; const f = q.tr.fams[0]; o.repeat = q.tr.oneShot ? "one_shot" : /^(?:upkeep|end_step|combat_begin|main|draw)$/.test(f) || /\bonly once each turn\b/.test(q.cl._t) ? "once_per_turn" : "repeatable"; o.window = WINDOW_OF_FAM[f] || "instant_any"; }));
 
   // ---------------- wants ----------------
   const payoff = cl => { const l = F.fx.filter(x => x.cl === cl || (x.cl.modeOf === cl.abIndex && x.cl.kind === "mode") || cl._prepares && x.cl._prep).filter(x => !x.gift && strongEffect(F, x)), e = l.find(x => !dear(x)) || l[0]; return e ? EFFECT_WORDS[e.k] : null; };
@@ -2058,6 +2075,14 @@ function signalsOf(c, F, tier, B, front) {
     const reach = outlets ? undefined : alike(does.map(o => AT[o.kind] && /^(?:team|target|that)/.test(o[AT[o.kind]] || "") ? MATCH.util.specialGroup(o.filter, o[AT[o.kind]] === "team") : null)); if (reach) w.reach = reach;
     const byTrigger = cl._trig && triggerGate(cl._trig.w), whole = costGate(cl._cost, cl._costSays) || conditionGate(cl._cond) || /^(?:if|when|you may|each|planeswalkers you control|creature tokens you control|artifact creatures you control) /.test(cl._t), gate = whole && alike(does.map(o => o.gate && (byTrigger ? (o.gate.also || [])[0] : o.gate))); if (gate) w.gate = gate;
   });
+
+  // v2.4. A Siege that pays when your creatures connect asks for creatures that connect
+  sieges.forEach(q => { if (q.tr.fams.indexOf("damage_player") < 0 || q.tr.self) return; const e = F.fx.find(x => x.cl === q.cl && !x.gift && strongEffect(F, x)); if (e) want("connect", { effect: EFFECT_WORDS[e.k], weight: 3, group: { types: ["creature"] } }, q.cl); });
+  // v2.4. A closed circuit: lands from the graveyard are land drops that cost no card. Lands that sacrifice themselves and cards that mill keep it going. If the card mills whenever a land enters, it looks for its own next land
+  if (offers.some(o => o.kind === "graveyard_land_play")) {
+    const at = F.fx.find(e => e.k === "gy_cast" && !e.gift && landsBack(e)); want("land_loop", { effect: "plays lands from your graveyard", weight: 3 }, at.cl);
+    F.cl.forEach(cl => { if (cl._trig && cl._trig.fams.indexOf("landfall") >= 0 && !wants.some(w => w.kind === "land_enters") && F.fx.some(e => e.cl === cl && (e.k === "mill" || e.k === "surveil"))) want("land_enters", { effect: "mills toward the next land", weight: 2 }, cl); });
+  }
 
   // "Whenever a creature you control with a counter on it dies": somebody has to put that counter there first
   wants.forEach(w => { if (w.gate || !(w.withCounter || (w.group || {}).withCounter)) return; const cl = F.cl.find(x => x.abIndex === w.src && (x.face || "") === (w.face || "")) || {}; w.gate = hasCounter(PLUS_ONE.test((cl._trig || {}).w || ""), cl._gives, "that creature"); });
@@ -2432,7 +2457,7 @@ function compileCodex(cardValues, abilityValues, opt) {
     rec.bottlenecks = it.B; rec.techAndTraps = it.tech; rec.signals = it.S;
     return rec;
   });
-  records.forEach(useCosts);
+  records.forEach(useCosts); records.forEach(physicsOf);
   const tRecords = now();
   // ----- the curated layer goes on last, matched by key, alias or exact name -----
   const index = new Map(); records.forEach(r => { index.set(r.key, r); (r.aliases || []).forEach(a => index.set(a, r)); index.set("name:" + r.name, r); });
@@ -2444,7 +2469,7 @@ function compileCodex(cardValues, abilityValues, opt) {
     if (!generated.has(rec.key)) generated.set(rec.key, finalizeSeats(clone(rec)));
     mergeCurated(rec, x.ov); merge.applied++; if (merge.cards.indexOf(rec.key) < 0) merge.cards.push(rec.key);
   });
-  records.forEach(finalizeSeats); records.forEach(useCosts);          // a line added by hand gets the price of its ability as well
+  records.forEach(finalizeSeats); records.forEach(r => { if (r.curated) { useCosts(r); physicsOf(r); } });          // a line added by hand gets the price of its ability and its physics as well
   const tEnd = now();
   return { spec: SPEC, records: records, generated: generated, byKey: index, pool: R.pool, stats: R.stats, merge: merge, tribes: tribes,
     timing: { readMs: tRead - t0, engineMs: tEngine - tRead, factsMs: tFacts - tEngine, signalsMs: tRecords - tFacts, mergeMs: tEnd - tRecords, totalMs: tEnd - t0 } };
@@ -2455,6 +2480,59 @@ function useCosts(rec) {
   const S = rec.signals, line = {}; rec.clauses.forEach(c => { const k = c.costLeftOfColon; if (c.kind === "activated" && k && k.mana && k.mv > 0) line[c.abIndex + (c.face === "back" ? "b" : "")] = k.mv; });
   const put = s => { if (s.act !== undefined || s.mana !== undefined || s.amount !== undefined && s.kind === "mana_sink" || s.again !== undefined || s.src === undefined) return; const n = line[s.src + (s.face === "back" ? "b" : "")]; if (n) s.act = n; };
   S.offers.forEach(put); S.wants.forEach(put);
+}
+/* ---- v2.4: quantitative physics ---------------------------------------------------------------------------------------------------------------------
+ * Every offer that makes something bigger says how. scale: "double" (the number doubles, so it grows by powers of two), "per_board" (it counts creatures, lands,
+ * artifacts ...) or "flat" (the printed number). target: self, any_creature (you choose one) or team. persist: true for counters, tokens and standing bonuses, false for
+ * power that is gone at end of turn. delivery: how the damage arrives, so trample, flying, menace, unblockable, or direct when no combat is needed.
+ * signals.costReduce lists what a card pays less for: who "self" is its own price, who "others" is what your other cards save while it is in play.
+ * It reads the finished record, so a line of the hand-written layer gets the same fields. */
+const DELIVERS = ["trample", "flying", "menace", "unblockable"], aimOf = x => x === "self" ? "self" : x === "team" ? "team" : x ? "any_creature" : undefined, COUNTED = /\b(?:number|total|amount) of\b|\bfor each\b|\bgreatest\b|\btotal\b/;
+function physicsOf(rec) {
+  const S = rec.signals, at = o => o.src + (o.face || ""), own = DELIVERS.filter(k => (rec.kw || []).indexOf(k) >= 0), kwOf = o => S.offers.filter(g => g.kind === "grant" && o.src !== undefined && at(g) === at(o) && DELIVERS.indexOf(g.kw) >= 0 && aimOf(g.to) === aimOf(o.to || o.on)).map(g => g.kw);
+  const lines = {}; rec.clauses.forEach(c => { lines[c.abIndex + (c.face || "")] = [c.triggerWhen, c.conditionIf, c.effectRightOfColon].filter(Boolean).join(" "); }); const said = o => o.src === undefined ? rec.oracle : lines[at(o)] || "";
+  const slippery = S.offers.some(g => g.kind === "grant" && g.to === "self" && g.kw === "unblockable" && !g.gate && !g.mana && !g.act) ? ["unblockable"] : [];
+  const put = (o, scale, target, persist, delivery) => { o.scale = scale; if (target) o.target = target; o.persist = persist; if (delivery && delivery.length) o.delivery = uniq(delivery); };
+  S.offers.forEach(o => {
+    const to = aimOf(o.to || o.on), way = () => to === "self" ? own.concat(slippery, kwOf(o)) : kwOf(o), many = o.scaling || o.n === "X" && COUNTED.test(o.amountIs || "") ? "per_board" : "flat";
+    if (o.kind === "pump") put(o, o.p === "double" || o.t === "double" ? "double" : o.scaling || o.p === "X" ? "per_board" : "flat", to, !o.untilEndOfTurn, way());
+    else if (o.kind === "counters" && (o.counter === "+1/+1" || o.counter === "any")) put(o, many, to, true, way());
+    else if (o.kind === "counter_doubler") put(o, "double", to || "any_creature", true, way());
+    else if (o.kind === "counter_multiplier") put(o, o.times > 1 ? "double" : "flat", "team", o.timing === "always");
+    else if (o.kind === "token_multiplier") put(o, o.times > 1 ? "double" : "flat", "team", true);
+    else if (o.kind === "damage_multiplier") {                       // "deals double that damage" doubles, "that much damage plus 1" adds one
+      const t = said(o), add = /\bthat much damage plus (\d+|x|an amount)/i.exec(t); put(o, add ? "flat" : "double", /\b(?:equipped|enchanted) creature would deal\b/.test(rec.oracle) ? "any_creature" : "team", true); if (add) o.plus = /^\d/.test(add[1]) ? +add[1] : "X"; if (/\bnoncombat damage\b/i.test(t)) o.noncombat = true;
+    }
+    // "create a token that's a copy of this creature": the copies copy themselves as well, so their number doubles
+    else if (o.kind === "token_copy") { const t = said(o), again = !!ENGINE_REPEAT[o.repeat] && !o.shortLived && ["this creature", rec.name.split(" // ")[0].split(",")[0]].some(x => t.indexOf("copy of " + x) >= 0); put(o, again ? "double" : "flat", undefined, !o.shortLived); if (again) o.copiesItself = true; }
+    else if (o.kind === "extra_combat") put(o, "double", "team", false);
+    else if (o.kind === "grant" && o.kw === "double strike") put(o, "double", to, !o.untilEndOfTurn, way());
+    else if (o.kind === "tokens" && (o.types || []).indexOf("creature") >= 0) put(o, o.perEach || o.n === "X" && !/\bx\b/i.test(rec.cost || "") ? "per_board" : "flat", undefined, !o.shortLived, (o.kw || []).filter(k => DELIVERS.indexOf(k) >= 0));
+    else if (o.kind === "face_damage") put(o, o.n === "X" ? "per_board" : "flat", undefined, true, ["direct"]);
+    // "When you do, if it has four or more quest counters on it, ...": the payoff of this line waits until the count is reached
+    const wait = o.src === undefined ? null : S.wants.find(w => w.kind === "counter_threshold" && at(w) === at(o) && w.n > 1); if (wait && o.counter !== wait.counter) { o.startsAt = wait.n; o.startsCounter = wait.counter; }
+  });
+  const cuts = costCuts(rec); if (cuts.length) S.costReduce = cuts; else delete S.costReduce;
+}
+// what a discount counts: "Forest you control", "instant and sorcery card in your graveyard", "creature that attacked this turn"
+function countedBy(phrase) {
+  const p = phrase.toLowerCase().replace(/\u2019/g, "'").trim(), f = readFilter(p + " "), g = { on: /\bgraveyard\b/.test(p) ? "graveyard" : /\battack(?:ing|ed)\b/.test(p) ? "attacks" : /\bcolors?\b/.test(p) ? "colors" : /\bdifferently named lands?\b/.test(p) ? "land_names" : /\bsacrificed\b/.test(p) ? "sacrifice" : /\btotal power\b/.test(p) ? "total_power" : /\bgreatest power\b|'s power\b/.test(p) ? "greatest_power" : /\btotal toughness\b/.test(p) ? "total_toughness" : /\bgreatest toughness\b/.test(p) ? "greatest_toughness" : /\bgreatest mana value\b/.test(p) ? "greatest_mana_value" : /\byour speed\b/.test(p) ? "speed" : "control" };
+  ["sub", "types", "kw", "powerMin"].forEach(k => { if (f[k] !== undefined) g[k] = f[k]; }); g.each = phrase.trim(); return g;
+}
+function costCuts(rec) {
+  const out = [], t = rec.oracle.replace(/\([^()]*\)/g, ""), floor = pipOptions(rec.cost).length, least = n => Math.max(floor, rec.mv - n); let m;
+  if ((m = /(?:^|\n)Affinity for ([^\n]+)/.exec(t))) out.push({ who: "self", how: "affinity", n: 1, per: countedBy(m[1]), least: floor });
+  if ((m = /\bThis spell costs \{(\d+)\} less to cast for each ([^.\n]+)/.exec(t))) out.push({ who: "self", how: "each", n: +m[1], per: countedBy(m[2]), least: floor });
+  else if ((m = /\bThis spell costs \{X\} less to cast, where X is ([^.\n]+)/.exec(t))) out.push({ who: "self", how: "each", n: 1, per: countedBy(m[1]), least: floor });
+  else if ((m = /\bThis spell costs \{(\d+)\} less to cast (if|as long as|during) ([^.\n]+)/.exec(t))) out.push({ who: "self", how: "if", n: +m[1], when: m[2] + " " + m[3].trim(), least: least(+m[1]) });
+  if ((m = /(?:^|\n)(Convoke|Improvise|Delve)\b/.exec(t))) out.push({ who: "self", how: m[1].toLowerCase(), n: 1, per: m[1] === "Convoke" ? { on: "control", types: ["creature"], each: "untapped creature you control" } : m[1] === "Improvise" ? { on: "control", types: ["artifact"], each: "untapped artifact you control" } : { on: "graveyard", each: "card in your graveyard" }, least: m[1] === "Convoke" ? 0 : floor });
+  if ((m = /(?:^|\n)((?:[A-Z][a-z]+ and [a-z]+ )?[Ss]pells) you cast have affinity for ([a-z ]+)/.exec(t))) out.push({ who: "others", how: "affinity", n: 1, per: countedBy(m[2]), filter: readFilter(m[1].toLowerCase() + " "), what: m[1].toLowerCase() + " you cast" });
+  rec.signals.offers.forEach(o => {
+    if (o.kind !== "cost_reducer" || o.abilities || !/\bspells?\b/.test(o.what || "")) return; const w = o.what, hues = Object.keys(COLOR_WORDS).filter(c => new RegExp("\\b" + c + "\\b").test(w)), f = o.filter || {}, c = { who: "others", how: "reducer", n: o.n, what: w, src: o.src };
+    ["sub", "types"].forEach(k => { if (f[k]) c[k] = f[k]; }); if (hues.length) c.colors = hues.map(h => COLOR_WORDS[h]); if (/\bnoncreature\b/.test(w)) { c.notTypes = ["creature"]; delete c.types; } if (/\blegendary\b/.test(w)) c.legendary = true; if (/\bof the chosen type\b/.test(w)) c.chosen = true;
+    if (/\bfirst\b/.test(w)) c.nth = 1; else if (/\bsecond\b/.test(w)) c.nth = 2; if (/\bmana value (\d+) or greater/.test(w)) c.mvMin = +/\bmana value (\d+) or greater/.exec(w)[1]; if (/\bfrom your graveyard\b/.test(w)) c.zone = "graveyard"; if (/\bother than yours\b/.test(rec.oracle)) c.offTurn = true; if (/\bface-down\b/.test(w)) c.faceDown = true; if (o.gate) c.gate = o.gate; if (o.face) c.face = o.face; if (/\bthis turn\b/.test(w)) c.thisTurn = true; const per = /\bspells you cast cost \{\d+\} less to cast for each ([^.\n]+)/.exec(t); if (per) c.per = countedBy(per[1]); out.push(c);
+  });
+  return out;
 }
 // The two parser residues of v0.6.2 (Milestone 8 sign-off, question a), repaired on the compiled ability before the engine prices it.
 //   "target opponent creates ..."                      the tokens are theirs: a gift, never your token maker

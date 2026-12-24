@@ -146,6 +146,8 @@ details.sheet > summary { cursor: pointer; list-style: none; } details.sheet > s
 body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { display: none; } .pad.up .body { display: block; max-height: min(58vh, 560px); overflow: auto; overscroll-behavior: contain; background: #fff; border-top: 1px solid var(--line); } .pad .body > p { padding: 12px 14px; max-width: 78ch; }
 .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); } .deck section { border-right: 1px solid var(--line); min-width: 0; } .deck section:last-child { border-right: 0; } .slot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); align-items: center; } .slot:nth-child(even) { background: var(--zebra); } .slot .n { font: 700 13px/1 var(--hd); min-width: 18px; text-align: right; } .slot small { grid-column: 2 / 4; font-size: 12px; color: var(--ink); } .slot .who { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; }
 .count { display: inline-flex; align-items: center; } .count button { width: 24px; height: 24px; border: 1px solid var(--bar); background: #fff; color: var(--bar); font: 700 14px/1 var(--hd); padding: 0; } .count button:disabled { opacity: .35; cursor: default; } .count output { min-width: 24px; text-align: center; font: 700 13px/1 var(--hd); }
+.plan { border-bottom: 1px solid var(--line); background: var(--zebra); } .plan p { padding: 8px 14px 10px; max-width: 104ch; font-size: 14px; line-height: 1.5; } .plan p + p { padding-top: 0; font-size: 12px; }
+.bench { border-top: 1px solid var(--line); } .bench > p { padding: 7px 14px; background: var(--sum); color: var(--ink); } .bench ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); } .spare { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px 8px; padding: 6px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); align-items: center; align-content: start; } .spare .n { font: 700 13px/1 var(--hd); min-width: 18px; text-align: right; } .spare .who { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; } .spare small { grid-column: 2 / 4; font-size: 12px; color: var(--ink); } .bench .do { display: inline-flex; gap: 5px; align-items: center; } .bench .do .btn { padding: 6px 8px; } .btn:disabled { opacity: .5; cursor: default; }
 .paper { width: 100%; min-height: 150px; border: 1px solid var(--line); font: 13px/1.5 var(--tx); padding: 8px; }
 
 /* ------------------------------------------------------------------ narrower sheets */
@@ -459,8 +461,8 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
 
   /* ================================================================ sketchpad */
   const PAD = "codex.sketchpad.v1", LIST = "codex.setlist.v1", keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window: the pad then lasts as long as the page */ } }, recall = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
-  const pad = { pins: [], fill: [], colors: "", up: false, say: "", plan: "", undo: null, busy: false, paper: "", all: false };   // all: every rarity may join, not only what a Giant-Killer deck holds
-  { const old = recall(PAD); if (old && Array.isArray(old.pins)) { const ok = x => x && card(x.k) && x.n > 0; pad.pins = old.pins.filter(ok); pad.fill = (old.fill || []).filter(ok); pad.colors = old.colors || ""; pad.plan = old.plan || ""; pad.up = !!old.up; pad.all = !!old.all; } }
+  const pad = { pins: [], fill: [], colors: "", up: false, say: "", plan: "", undo: null, busy: false, paper: "", all: false, win: "", first: "", bench: [], old: false, mixed: false };   // all: every rarity may join, not only what a Giant-Killer deck holds
+  { const old = recall(PAD); if (old && Array.isArray(old.pins)) { const ok = x => x && card(x.k) && x.n > 0; pad.pins = old.pins.filter(ok); pad.fill = (old.fill || []).filter(ok); pad.colors = old.colors || ""; pad.plan = old.plan || ""; pad.up = !!old.up; pad.all = !!old.all; pad.win = old.win || ""; pad.first = old.first || ""; pad.bench = (old.bench || []).filter(x => ok(x) && card(x.out) && card(x.seat)); pad.old = !!old.old; pad.mixed = !!old.mixed; } }
   const LIMIT = SHELL.CAP, held = k => pad.pins.find(p => p.k === k), isLand = r => r.types.indexOf("land") >= 0, basic = r => /^Basic/.test(r.typeLine);
   function tally() {
     const t = { low: 0, rare: 0, mythic: 0, total: 0, lands: 0, curve: [0, 0, 0, 0, 0, 0, 0] };
@@ -473,7 +475,7 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     return big ? "<button type=\"button\" class=\"btn\" data-pin=\"" + esc(p.key) + "\" aria-pressed=\"" + !!h + "\">" + (h ? "In the sketchpad: " + h.n : "+ Sketchpad") + "</button>" : "<button type=\"button\" class=\"pin\" data-pin=\"" + esc(p.key) + "\" aria-pressed=\"" + !!h + "\" aria-label=\"" + (h ? "Take " + n + " off the sketchpad" : "Pin " + n + " to the sketchpad") + "\" title=\"" + (h ? "In the sketchpad. Click to take it off." : "Pin to the sketchpad") + "\">" + (h ? h.n : "+") + "</button>";
   }
   function pin(key) {
-    const r = card(key), h = held(key); pad.undo = null; pad.paper = "";
+    const r = card(key), h = held(key); pad.undo = null; pad.paper = ""; pad.old = true;
     if (h) { pad.pins.splice(pad.pins.indexOf(h), 1); pad.say = front(r.name) + " is off the sketchpad."; }
     else {
       const was = pad.fill.findIndex(f => f.k === key), kept = was >= 0 ? pad.fill.splice(was, 1)[0].n : 0, free = room(r);
@@ -482,9 +484,23 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     }
     savePad();
   }
-  function setCopies(key, by) { const h = held(key), r = card(key); if (!h) return; if (by > 0 && room(r) <= 0) return; h.n += by; pad.undo = null; pad.paper = ""; if (h.n <= 0) pad.pins.splice(pad.pins.indexOf(h), 1); pad.say = ""; savePad(); }
-  function savePad() { keep(PAD, { pins: pad.pins, fill: pad.fill, colors: pad.colors, plan: pad.plan, up: pad.up, all: pad.all }); paintPad(); $$("[data-pin]").forEach(b => { const k = b.getAttribute("data-pin"), r = card(k), big = b.classList.contains("btn"), t = document.createElement("template"); t.innerHTML = pinButton({ key: k, name: r.name }, big); if (b.outerHTML !== t.innerHTML) { const f = document.activeElement === b; b.replaceWith(t.content); if (f) { const n = $$("[data-pin=\"" + k + "\"]").find(x => x.classList.contains("btn") === big); if (n) n.focus(); } } }); }
+  function setCopies(key, by) { const h = held(key), r = card(key); if (!h) return; if (by > 0 && room(r) <= 0) return; h.n += by; pad.undo = null; pad.paper = ""; pad.old = true; if (h.n <= 0) pad.pins.splice(pad.pins.indexOf(h), 1); pad.say = ""; savePad(); }
+  function savePad() { keep(PAD, { pins: pad.pins, fill: pad.fill, colors: pad.colors, plan: pad.plan, up: pad.up, all: pad.all, win: pad.win, first: pad.first, bench: pad.bench, old: pad.old, mixed: pad.mixed }); paintPad(); $$("[data-pin]").forEach(b => { const k = b.getAttribute("data-pin"), r = card(k), big = b.classList.contains("btn"), t = document.createElement("template"); t.innerHTML = pinButton({ key: k, name: r.name }, big); if (b.outerHTML !== t.innerHTML) { const f = document.activeElement === b; b.replaceWith(t.content); if (f) { const n = $$("[data-pin=\"" + k + "\"]").find(x => x.classList.contains("btn") === big); if (n) n.focus(); } } }); }
 
+  // v2.4: one card of the bench goes into the list, and the row that it replaces takes its place on the bench, so a second click takes it back. A seat is a row of the finished list. The text of
+  // the plan belongs to that one swap: if another seat was changed as well, the page says that the text is older than the list
+  const inFill = k => pad.fill.some(f => f.k === k);
+  function swap(key) {
+    const b = pad.bench.find(x => x.k === key), i = b ? pad.fill.findIndex(f => f.k === b.out) : -1; if (i < 0) return; const f = pad.fill[i], first = b.out === b.seat;
+    pad.fill[i] = { k: key, n: f.n, part: f.part, pilot: f.pilot, why: b.why, was: { angle: b.angle, win: b.win } };
+    const row = { k: b.out, n: f.n, out: key, seat: b.seat, angle: first ? "First pick" : f.was.angle, why: f.why, win: first ? pad.first : f.was.win }; pad.bench = pad.bench.map(x => x === b ? row : x.seat === b.seat ? Object.assign({}, x, { out: key }) : x);
+    pad.win = b.win || pad.win; pad.mixed = pad.bench.some(x => x.seat !== b.seat && !inFill(x.seat)); pad.undo = null; pad.paper = ""; pad.say = "Swapped in " + f.n + " " + front(card(key).name) + " for " + f.n + " " + front(card(b.out).name) + "."; savePad(); const again = $("[data-swap=\"" + b.out + "\"]"); if (again) again.focus();
+  }
+  const planBox = () => pad.win && pad.fill.length ? "<section class=\"plan\" aria-labelledby=\"h-plan\"><h3 class=\"col\" id=\"h-plan\">How this deck wins</h3><p>" + mana(pad.win) + "</p>" + (pad.old || pad.mixed ? "<p class=\"quiet\">You changed the list after this was written. Complete again to renew it.</p>" : "") + "</section>" : "";
+  function benchBox() {
+    const l = pad.fill.length ? pad.bench.filter(b => !held(b.k) && !inFill(b.k)) : []; if (!l.length) return "";
+    return "<section class=\"bench\" aria-labelledby=\"h-bench\"><h3 class=\"col\" id=\"h-bench\">Flex bench: " + many(l.length, "close contender") + "</h3><p>These just missed the list, and each one takes the deck in its own direction. Swap in puts it into the list right away, and + pins it for the next build.</p><ul>" + l.map(b => { const r = card(b.k), o = front(card(b.out).name), there = inFill(b.out), back = b.k === b.seat, n = esc(front(r.name)); return "<li class=\"spare\"><span class=\"n\">" + b.n + "</span><span class=\"who\">" + link(r.key, r.name) + costOf(r.cost) + rar(r.rarity) + "<span class=\"tag\">" + esc(b.angle) + "</span></span><span class=\"do\"><button type=\"button\" class=\"btn\" data-swap=\"" + r.key + "\" aria-label=\"" + (back ? "Swap " + n + " back in" : "Swap in " + n) + " for " + esc(o) + "\"" + (there ? "" : " disabled") + ">" + (back ? "Swap back" : "Swap in") + "</button>" + pinButton(r) + "</span><small>" + (b.why ? mana(b.why) + " " : "") + (there ? "Goes in for " + b.n + " " + esc(o) + "." : esc(o) + " is no longer in the list, so there is nothing to swap.") + "</small></li>"; }).join("") + "</ul></section>";
+  }
   const pinColors = () => WUBRG.split("").filter(x => pad.pins.some(p => !isLand(card(p.k)) && card(p.k).colors.indexOf(x) >= 0)).join("");
   const both = (long, brief) => "<span class=\"ln\">" + long + "</span><span class=\"sh\" aria-label=\"" + long + "\">" + brief + "</span>";   // a phone shows the short one
   function meter(label, n, max) { return pad.all ? "<span class=\"meter\">" + label + " <b>" + n + "</b></span>" : "<span class=\"meter" + (n > max ? " over" : n === max ? " full" : "") + "\">" + label + " <b>" + n + " / " + max + "</b><span class=\"cells\" aria-hidden=\"true\">" + Array.from({ length: max }, (x, i) => "<i" + (i < n ? " class=\"on\"" : "") + "></i>").join("") + "</span></span>"; }
@@ -500,8 +516,8 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     const mode = "<span class=\"seg\" role=\"group\" aria-label=\"Rarities in the finished deck\">" + [["gk", "Giant-Killer"], ["all", "All rarities"]].map(x => "<button type=\"button\" data-rarity=\"" + x[0] + "\" aria-pressed=\"" + (pad.all === (x[0] === "all")) + "\"" + (pad.busy ? " disabled" : "") + ">" + x[1] + "</button>").join("") + "</span>", modeNote = "<span class=\"quiet\">" + (pad.all ? "Any card may join, rares and mythics included." : "Commons and uncommons, with up to 4 rare and 4 mythic copies.") + "</span>";
     $("#pad-body").innerHTML = (pad.paper ? "<p>Your browser did not allow copying. Select the text and copy it yourself.</p><div style=\"padding:0 14px 12px\"><textarea class=\"paper\" readonly aria-label=\"Deck list\">" + esc(pad.paper) + "</textarea></div>" : "") +
       (!any ? "<p>Nothing is pinned yet. Press + next to any card and it lands here. A Giant-Killer deck holds up to 4 rare and 4 mythic copies in total; everything else is common or uncommon.</p>" :
-      "<div class=\"reach\"><span><b>Rarities</b></span>" + mode + modeNote + "</div><div class=\"reach\"><span><b>Deck colors</b></span>" + dots + "<span class=\"quiet\">" + (own.length === 1 && !pad.colors ? "With pins of one color, the best partner color may join. Click a color to choose it yourself." : "Click a color to add it before you complete the list.") + "</span></div><div class=\"deck\">" +
-      part("Your pins", pad.pins, true) + part("Co-Pilots", pad.fill.filter(f => f.pilot)) + part(pad.fill.some(f => f.pilot) ? "Partners of the core" : "Partners of your pins", pad.fill.filter(f => f.part === "partner" && !f.pilot)) + part("Filled in by the deck engine", pad.fill.filter(f => f.part === "engine")) + part("Lands", pad.fill.filter(f => f.part === "land")) + "</div>");
+      planBox() + "<div class=\"reach\"><span><b>Rarities</b></span>" + mode + modeNote + "</div><div class=\"reach\"><span><b>Deck colors</b></span>" + dots + "<span class=\"quiet\">" + (own.length === 1 && !pad.colors ? "With pins of one color, the best partner color may join. Click a color to choose it yourself." : "Click a color to add it before you complete the list.") + "</span></div><div class=\"deck\">" +
+      part("Your pins", pad.pins, true) + part("Co-Pilots", pad.fill.filter(f => f.pilot)) + part(pad.fill.some(f => f.pilot) ? "Partners of the core" : "Partners of your pins", pad.fill.filter(f => f.part === "partner" && !f.pilot)) + part("Filled in by the deck engine", pad.fill.filter(f => f.part === "engine")) + part("Lands", pad.fill.filter(f => f.part === "land")) + "</div>" + benchBox());
   }
 
   // the deck engine, its pool and the full texts of the pins load on the first click
@@ -516,7 +532,7 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
       return SHELL.build ? SHELL.build(ask, s => new Promise(done => withSet(s, done, done))) : SHELL.complete(ask);
     }).then(R => {
       if (!R.ok) { pad.say = R.problem; return; }
-      pad.fill = R.list.filter(x => x.part !== "pin").map(x => ({ k: byName(x.name).key, n: x.copies, part: x.part, pilot: x.copilot ? 1 : undefined, why: x.why || "" })); pad.up = true;
+      pad.fill = R.list.filter(x => x.part !== "pin").map(x => ({ k: byName(x.name).key, n: x.copies, part: x.part, pilot: x.copilot ? 1 : undefined, why: x.why || "" })); pad.up = true; pad.win = pad.first = R.win || ""; pad.bench = (R.bench || []).map(b => ({ k: byName(b.name).key, n: b.copies, out: byName(b.out).key, seat: byName(b.out).key, angle: b.angle, why: b.why, win: b.win })); pad.old = pad.mixed = false;
       pad.say = "Built a 60-card " + (R.colors.split("").map(x => COLOR[x]).join(", ").replace(/, ([^,]*)$/, " and $1") || "colorless") + " deck around " + front(R.lead).split(", ")[0] + "." + (R.plan ? " Main plan: " + R.plan.title + "." : "") + (R.plan2 ? " Second plan: " + R.plan2.title + "." : "") + " " + R.notes.join(" ");
     }).catch(e => { pad.say = /\.js$/.test(e.message) ? e.message + " did not load. Check that it sits in the project folder, then try again." : "The list could not be built: " + e.message; }).then(() => { pad.busy = false; savePad(); if (typeof back === "string" && $(back)) $(back).focus(); });
   }
@@ -628,7 +644,7 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     flip: b => { const back = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(back)); b.textContent = back ? "Show the front" : "Show the back"; $("#frame").innerHTML = drawn(state.full, back); picture(state.full, back); },
     link: openLink, "link-close": () => { const d = $("#link"); if (d.close) d.close(); else d.removeAttribute("open"); }, "copy-cards": () => copyFormula("cards"), "copy-seed": () => copyFormula("seed"),
     pad: () => { pad.up = !pad.up; if (!pad.up) pad.paper = ""; savePad(); $("[data-do=pad]").focus(); }, complete: complete, copy: copyList,
-    clear: () => { pad.undo = { pins: pad.pins, fill: pad.fill, plan: pad.plan, colors: pad.colors }; pad.pins = []; pad.fill = []; pad.colors = ""; pad.paper = ""; pad.say = "The sketchpad is empty."; savePad(); $("[data-do=undo]").focus(); },
+    clear: () => { pad.undo = { pins: pad.pins, fill: pad.fill, plan: pad.plan, colors: pad.colors, win: pad.win, first: pad.first, bench: pad.bench, old: pad.old, mixed: pad.mixed }; pad.pins = []; pad.fill = []; pad.win = ""; pad.bench = []; pad.colors = ""; pad.paper = ""; pad.say = "The sketchpad is empty."; savePad(); $("[data-do=undo]").focus(); },
     undo: () => { Object.assign(pad, pad.undo, { undo: null, say: "Everything is back." }); savePad(); $("[data-do=pad]").focus(); }
   };
   document.addEventListener("click", e => {
@@ -637,6 +653,7 @@ body.roomy { padding-bottom: calc(min(58vh, 560px) + 100px); } .pad .body { disp
     const b = e.target.closest("button"); if (!b) return; const at = n => b.getAttribute("data-" + n); let v;
     if ((v = at("do"))) DO[v](b);
     else if ((v = at("pin")) || (v = at("drop"))) pin(v);
+    else if ((v = at("swap"))) swap(v);
     else if ((v = at("plus"))) { setCopies(v, 1); refocus("plus", v); } else if ((v = at("less"))) { setCopies(v, -1); refocus("less", v); }
     else if ((v = at("scope"))) { state.scope = v; state.more = {}; shelves(); $("[data-scope=" + v + "]").focus(); } else if ((v = at("splash"))) { state.scope = "splash"; state.splash = v; state.more = {}; shelves(); $("[data-splash=" + v + "]").focus(); }
     else if ((v = at("tab"))) { const p = v.split(":"); state.tab[p[0]] = p[1]; delete state.more[p[0]]; paintChannel(p[0]); $("[data-tab=\"" + v + "\"]").focus(); }
