@@ -884,6 +884,279 @@
         ]
       }
     },
+    "MSH-bruce-banner": {
+      "name": "Bruce Banner // The Incredible Hulk",
+      "oracleHash": "761bb7f7",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "One mana. Four mana a turn draw 2 cards, six draw 3. For {2}{R}{R}{G}{G} an 8/8 with reach and trample whose attack doesn't end: each time he is dealt damage while attacking there is one more combat.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "seat": "hero"
+          },
+          {
+            "laneId": "venom_fight",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Bruce Banner, or better Llanowar Elves and Bruce a turn later with a trick open."
+          },
+          {
+            "step": "From four mana on",
+            "play": "{X}{X} each turn: two cards for four mana."
+          },
+          {
+            "step": "Turn 5 or 6",
+            "play": "Don't use his draw. Six mana: transform him, and attack for 8 at once."
+          },
+          {
+            "step": "From then on",
+            "play": "Attack, then Shock the Hulk: he untaps, and a second combat follows."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "X costs double. An odd mana is wasted."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Unread by the program. Six mana, only in your main phase."
+        },
+        {
+          "abIndex": 4,
+          "face": "back",
+          "strategicRole": "He blocks fliers, too."
+        },
+        {
+          "abIndex": 5,
+          "face": "back",
+          "strategicRole": "Your own damage counts as well. The best turn is one that you start yourself."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The Hulk attacks at once",
+          "explanation": "Transforming makes no new object. If Bruce was yours when the turn began, the Hulk may attack.",
+          "rules": [
+            "701.27c",
+            "712.15",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Draw or transform, not both",
+          "explanation": "The draw taps him, and a tapped Bruce becomes a tapped Hulk. He can't attack that turn.",
+          "rules": [
+            "701.27c",
+            "508.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Burn your own Hulk",
+          "explanation": "Shock him after attackers are declared. He untaps, stays in combat, and there is one more combat after this one.",
+          "rules": [
+            "506.4b",
+            "500.8"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Blocking makes it worse",
+          "explanation": "All damage that is dealt at the same time is one trigger. Still, each combat in which they hurt him brings another combat.",
+          "rules": [
+            "510.2",
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Dead, but the combat comes",
+          "explanation": "If the damage kills him while he attacks, the extra combat still takes place. Only the counter is lost.",
+          "rules": [
+            "113.7a",
+            "500.8"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Killed in answer",
+          "explanation": "In answer to the draw: you still draw X cards. In answer to the transformation: nothing happens, he can't transform elsewhere.",
+          "rules": [
+            "113.7a",
+            "701.27a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only the Hulk untaps",
+          "explanation": "Your other attackers stay tapped for the second combat. Vigilance, or creatures that stayed at home, can join.",
+          "rules": [
+            "500.8",
+            "508.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana value 1 forever",
+          "explanation": "The back face has the mana value of the front. Cheap removal with a limit hits the 8/8.",
+          "rules": [
+            "202.3b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Avengers Tower",
+            "score": 88,
+            "reason": "Bruce is a Hero: any color for both of his abilities.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Llanowar Elves",
+            "score": 86,
+            "reason": "Two cards on turn 3, the Hulk on turn 5: each a turn sooner.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pit Automaton",
+            "score": 82,
+            "reason": "{C}{C} for abilities: one more card in each turn, or a third of the transformation.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Great Forest Druid",
+            "score": 80,
+            "reason": "Any color. It covers the double red or the double green of the transformation.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kid Loki",
+            "score": 76,
+            "reason": "He sees your second card in each of Bruce's turns.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Erudite Wizard",
+            "score": 72,
+            "reason": "Bruce draws in your turn: a +1/+1 counter each time.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Magic Damper",
+            "score": 84,
+            "reason": "{U}: it answers removal. In your main phase it untaps him for a second draw.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 80,
+            "reason": "{U}: hexproof, and 3 more toughness against burn.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 80,
+            "reason": "Haste: he draws on the turn you cast him. Ward {1} comes with it.",
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Shock",
+            "score": 88,
+            "reason": "{R} after attackers: 2 damage on the Hulk, he untaps and fights again as a 9/9.",
+            "rules": [
+              "500.8"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Burst Lightning",
+            "score": 86,
+            "reason": "The same for {R}. Early in the game it is removal.",
+            "rules": [
+              "500.8"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Fire Magic",
+            "score": 80,
+            "reason": "{R}, an instant: 1 damage to each creature. Small blockers die, the Hulk attacks again.",
+            "rules": [
+              "500.8"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "The Black Arrow",
+            "score": 78,
+            "reason": "Flash: 1 damage to the attacking Hulk. Later +1/+1 for {1}.",
+            "rules": [
+              "500.8"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Doc Samson, Super Psychiatrist",
+            "score": 80,
+            "reason": "Three mana of one color for Bruce, and two counters for the Hulk each time.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Splash Portal",
+            "title": "He comes back as Bruce",
+            "reason": "A blinked double-faced card enters with its front up. Six mana are lost.",
+            "rules": [
+              "712.11",
+              "400.7"
+            ]
+          },
+          {
+            "name": "Pyroclasm",
+            "title": "Damage at the wrong time",
+            "reason": "A sorcery hits the Hulk outside of combat: one counter, no untap and no second combat.",
+            "rules": [
+              "307.1",
+              "500.8"
+            ]
+          }
+        ]
+      }
+    },
     "MSH-captain-america-super-soldier": {
       "name": "Captain America, Super-Soldier",
       "oracleHash": "0929e3c3",
@@ -1610,6 +1883,258 @@
         ]
       }
     },
+    "MSH-echo-perceptive-prodigy": {
+      "name": "Echo, Perceptive Prodigy",
+      "oracleHash": "ce592c5c",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "{1} and a tap: once each turn an ability of one of your creatures happens twice. Good with every enters ability, best with a power-up, because the copy doesn't count as an activation. Alone she is a 1/4.",
+        "archetypeLanes": [
+          {
+            "laneId": "exhaust_engines",
+            "seat": "amplifier"
+          },
+          {
+            "laneId": "self_bounce",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Echo. She blocks well and needs a turn before she can tap."
+          },
+          {
+            "step": "Turn 4",
+            "play": "A creature with an enters ability for three mana, {1} for Echo: the ability twice."
+          },
+          {
+            "step": "Turn 5 and later",
+            "play": "One copy in each turn, in their turn as well with a flash creature."
+          },
+          {
+            "step": "Late",
+            "play": "A power-up and Echo: two extra turns with Kang the Conqueror."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "She attacks and can still tap."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "In answer to the ability, while it is still on the stack."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "A power-up twice",
+          "explanation": "The copy is put onto the stack, nobody activated it. \"Only once\" doesn't touch it, and its cost is not paid again.",
+          "rules": [
+            "707.10",
+            "702.193a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The copy comes first",
+          "explanation": "It goes on top of the stack and resolves before the original. X, modes and other choices are the same.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Two targets for one ability",
+          "explanation": "You may choose a new target for the copy. If you don't, both have the same one, and the second may do nothing.",
+          "rules": [
+            "707.10c",
+            "115.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only creature sources",
+          "explanation": "The ability must come from a creature. The enters trigger of an Equipment or an enchantment can't be copied.",
+          "rules": [
+            "113.7a",
+            "115.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Mana abilities don't use the stack",
+          "explanation": "A creature that taps for mana gives you nothing to copy.",
+          "rules": [
+            "605.3b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "One turn of waiting",
+          "explanation": "Her ability has the {T} symbol. She needs haste or a turn.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The creature may be gone",
+          "explanation": "If they kill the source, its ability is still on the stack. You can still copy it.",
+          "rules": [
+            "113.7a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Bold Biochemist",
+            "score": 84,
+            "reason": "Its power-up draws four cards instead of two.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Leader, Super-Genius",
+            "score": 84,
+            "reason": "Two creatures connive in each of your combats: four cards drawn, two discarded.",
+            "rules": [
+              "707.10c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spider-Byte, Web Warden",
+            "score": 84,
+            "reason": "Two of their permanents back to hand for four mana.",
+            "rules": [
+              "707.10c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Floodpits Drowner",
+            "score": 82,
+            "reason": "With flash in their turn: two creatures tapped and stunned.",
+            "rules": [
+              "707.10c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Shipwreck Dowser",
+            "score": 80,
+            "reason": "Two instants or sorceries back to your hand.",
+            "rules": [
+              "707.10c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aerial Doombot",
+            "score": 78,
+            "reason": "A power-up for six counters on a flier.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Ultron Drone",
+            "score": 78,
+            "reason": "Four counters and two Robots from one power-up.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mechan Navigator",
+            "score": 76,
+            "reason": "Each time it becomes tapped you look two cards deeper.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Interstellar Effigy",
+            "score": 74,
+            "reason": "Two creatures back to their hands, and a 4/3.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Magic Damper",
+            "score": 80,
+            "reason": "{U}: hexproof, and she is untapped for a second copy.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 74,
+            "reason": "Haste and ward {1}: a copy on her first turn.",
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Kang the Conqueror",
+            "score": 90,
+            "reason": "The copy of his power-up is a second extra turn for {1}.",
+            "rules": [
+              "707.10",
+              "500.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Nanoform Sentinel",
+            "score": 82,
+            "reason": "Its trigger untaps her: a second copy in the same turn.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Forensic Researcher",
+            "score": 80,
+            "reason": "{T}: untap Echo. Two copies in each turn.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Type-2 Phaser",
+            "title": "Not a creature's ability",
+            "reason": "The stun on arrival belongs to the Equipment. Echo copies only what comes from a creature.",
+            "rules": [
+              "113.7a"
+            ]
+          }
+        ]
+      }
+    },
     "MSH-invisible-woman-sue-storm": {
       "name": "Invisible Woman, Sue Storm",
       "oracleHash": "c263d61d",
@@ -1831,6 +2356,514 @@
             "rules": [
               "603.2c",
               "614.16"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-iron-lad-diverging-destiny": {
+      "name": "Iron Lad, Diverging Destiny",
+      "oracleHash": "eef2439e",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A flier for three that draws a card each turn when an artifact is on top, for no mana. With 24 artifacts that is two turns in five; with surveil and scry it is most of them. A 2/2 that dies easily.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Iron Lad. You see the top card from now on."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Attack, then tap him if an artifact is on top. Vigilance allows both."
+          },
+          {
+            "step": "If a land is on top",
+            "play": "Surveil it away first, or draw it with a cheap spell."
+          },
+          {
+            "step": "In their turn",
+            "play": "Untapped he blocks a flier, and before your turn he taps for a card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "He attacks, and he is still untapped for his ability."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Unread by the program. You always know whether the tap is worth it."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "Free, at instant speed. If it's no artifact, the card stays where it is."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Attack and tap",
+          "explanation": "Vigilance keeps him untapped. Tapping him later doesn't take him out of combat.",
+          "rules": [
+            "702.20b",
+            "506.4b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "You always know",
+          "explanation": "Look first, then tap. If the card is no artifact, use surveil or a draw spell, and look again.",
+          "rules": [
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "The draw step comes first",
+          "explanation": "The top card in their turn is your next draw. Take an artifact with him before that, then you draw the card below it.",
+          "rules": [
+            "504.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second card each turn",
+          "explanation": "In your turn your draw step is the first card, his card the second. Payoffs for the second card see it.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They see it, too",
+          "explanation": "The ability reveals the card, artifact or not. Don't show them a trick for nothing.",
+          "rules": [
+            "701.20a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Artifact lands and creatures",
+          "explanation": "\"Artifact card\" means every card with that type: Scene of the Crime and all your Robots.",
+          "rules": [
+            "205.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He is an artifact himself",
+          "explanation": "Shuri makes him cheaper and he can pay for improvise. But artifact removal hits him as well.",
+          "rules": [
+            "702.126a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "A.I.M. Synthoids",
+            "score": 84,
+            "reason": "An artifact that surveils 2: a better top card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Federation Probe",
+            "score": 82,
+            "reason": "One mana, an artifact, and surveil 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Data, New Life",
+            "score": 80,
+            "reason": "One counter for each card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nanoform Sentinel",
+            "score": 80,
+            "reason": "An artifact whose trigger untaps him: two cards deep in one turn.",
+            "rules": [
+              "701.26b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tricorder",
+            "score": 80,
+            "reason": "Surveil 1 in each attack, and +1/+1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Harmonized Trio // Brainstorm",
+            "score": 78,
+            "reason": "Brainstorm puts two artifacts on top for the next two turns.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kid Loki",
+            "score": 78,
+            "reason": "His card is your second one in the turn.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sterling Hound",
+            "score": 78,
+            "reason": "An artifact with surveil 2, and a 3/2 body.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Cybernetic Specialist",
+            "score": 74,
+            "reason": "One more artifact with surveil 1.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Conduit Pylons",
+            "score": 72,
+            "reason": "A land that surveils.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Magic Damper",
+            "score": 80,
+            "reason": "{U}: hexproof, and he untaps for a second look.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 78,
+            "reason": "{U}: he survives removal.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Shuri, Wakandan Inventor",
+            "score": 82,
+            "reason": "The same deck full of artifacts, each {1} cheaper.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ironheart, Clever Champion",
+            "score": 78,
+            "reason": "The same artifacts pay for her spells.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Fountainport Bell",
+            "title": "It puts a land on top",
+            "reason": "You find a basic land and put it on top of your library. His ability then draws nothing.",
+            "rules": [
+              "701.20a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-ironheart-clever-champion": {
+      "name": "Ironheart, Clever Champion",
+      "oracleHash": "1388c30e",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "She costs {U} with four artifacts. After that each untapped artifact pays {1} for each noncreature spell: seven-mana cards for two or three lands. She keeps working every turn and needs no mana for it.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          },
+          {
+            "laneId": "spellslinger",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Cheap artifacts, the best ones leave a second artifact behind."
+          },
+          {
+            "step": "Turn 3 or 4",
+            "play": "Ironheart: tap three or four artifacts."
+          },
+          {
+            "step": "The turn after",
+            "play": "The first expensive spell: Pinnacle Kill-Ship for two lands and five artifacts."
+          },
+          {
+            "step": "In their turn",
+            "play": "Artifacts untap only in your own untap step. Leave some untapped for an instant."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Unread by the program as a discount. With two artifacts she costs three mana."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "A clock while the spells do the rest."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "All noncreature spells, colorless and blue. Only the generic part."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "The whole deck counts on her, and any removal stops her."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Fresh artifacts pay, too",
+          "explanation": "Improvise has no {T} symbol. An artifact creature that came this turn may be tapped for it.",
+          "rules": [
+            "702.126a",
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only the generic part",
+          "explanation": "Colored mana must come from your lands. {5}{U}{U} still needs {U}{U}.",
+          "rules": [
+            "702.126a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "First the Clue pays, then it draws",
+          "explanation": "Tap a Clue for improvise, and later pay {2} and sacrifice it. Its ability has no {T}.",
+          "rules": [
+            "111.10f",
+            "702.126a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A Treasure pays only once",
+          "explanation": "Its mana ability needs {T}. Tapped for improvise it makes no mana this turn.",
+          "rules": [
+            "111.10a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It isn't mana spent",
+          "explanation": "A card that asks for \"at least four mana was spent\" doesn't see the artifacts.",
+          "rules": [
+            "702.126a",
+            "601.2h"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The mana value stays",
+          "explanation": "A Kill-Ship for two lands still has mana value 7. X is chosen before you tap the artifacts.",
+          "rules": [
+            "202.3",
+            "601.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No abilities",
+          "explanation": "Power-ups, equip costs and transformations are abilities. Improvise pays only for spells.",
+          "rules": [
+            "702.126a",
+            "602.1"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Tapped Equipment works",
+          "explanation": "A tapped Equipment still gives its bonus. All your Equipment may pay each turn.",
+          "rules": [
+            "301.5"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "artifact_bodies",
+            "src": 3,
+            "weight": 3,
+            "effect": "pays for spells",
+            "counts": true
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "artifacts_entering",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Pinnacle Kill-Ship",
+            "score": 90,
+            "reason": "{7}, all of it generic. 10 damage to a creature, almost for nothing.",
+            "rules": [
+              "702.126a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Sword",
+            "score": 88,
+            "reason": "{7}, all of it generic: destroy target permanent.",
+            "rules": [
+              "702.126a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Runaway Boulder",
+            "score": 84,
+            "reason": "{6} with flash: 6 damage in their turn, paid by untapped artifacts.",
+            "rules": [
+              "702.126a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deduce",
+            "score": 82,
+            "reason": "A card, and a Clue that pays {1} for each later spell and then draws.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Collector's Vault",
+            "score": 80,
+            "reason": "One more artifact each turn. Use the Vault, then tap the Treasure for improvise.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mind Spiral",
+            "score": 80,
+            "reason": "Three cards for {U} and four artifacts.",
+            "rules": [
+              "702.126a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spyglass Siren",
+            "score": 80,
+            "reason": "A flier and a Map for {U}: the Map pays.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unexpected Assistance",
+            "score": 80,
+            "reason": "Creatures pay with convoke, artifacts with improvise: three cards for no land.",
+            "rules": [
+              "702.126a",
+              "702.51a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "A.I.M. Synthoids",
+            "score": 78,
+            "reason": "A two-mana artifact that also blocks.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Atlantis Attacks",
+            "score": 78,
+            "reason": "A 6/5 for {U}{U} and five artifacts, and with teamwork two of their permanents back to hand.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aerial Doombot",
+            "score": 74,
+            "reason": "One mana for an artifact that flies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 78,
+            "reason": "{U}: she survives the removal spell. Hers is the engine of the deck.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Shuri, Wakandan Inventor",
+            "score": 86,
+            "reason": "{1} less for each artifact, then improvise for the rest.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Donatello, Way with Machines",
+            "score": 80,
+            "reason": "Each artifact that enters is a counter on a second flier.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Sahagin",
+            "title": "It asks for mana that was spent",
+            "reason": "Four mana must be spent on the spell. An artifact tapped for improvise is no mana.",
+            "rules": [
+              "702.126a"
             ]
           }
         ]
@@ -2080,6 +3113,1423 @@
             "reason": "Only your creature deals damage here, and it isn't dealt any. She-Hulk's trigger needs a fight.",
             "rules": [
               "701.14a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-justice-vance-astrovik": {
+      "name": "Justice, Vance Astrovik",
+      "oracleHash": "b9835bac",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 2/2 flier for three that returns any nonland card. Then each of your own permanents that goes back to your hand is a +1/+1 counter for good. Cheap ways to return them make a fast clock. Dies to a small burn spell.",
+        "turnPlan": [
+          {
+            "step": "Turns 1 and 2",
+            "play": "Permanents that are worth a second cast: Spyglass Siren, Futurist Forge."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Justice. Return their best early card, or your own Forge for a counter at once."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Boomerang Basics on your Siren: a counter, a card, and the Siren again."
+          },
+          {
+            "step": "Later",
+            "play": "Trusty Boomerang: each turn a creature tapped and a counter."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "\"Up to one\": you may choose nothing. Your own card counts as well."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "No limit for each turn. Tokens count here, too."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "His own arrival feeds him",
+          "explanation": "Return a permanent of yours with his enters ability. He is there to see it: a 3/3 on turn 3.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A counter for each permanent",
+          "explanation": "Two of your permanents returned by one spell are two triggers.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "As a cost it counts, too",
+          "explanation": "Permanents that you return to pay for a spell set him off, even if the spell is countered.",
+          "rules": [
+            "601.2h",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A token counts",
+          "explanation": "A token that is returned leaves for your hand and then ceases to exist. The trigger has seen it.",
+          "rules": [
+            "111.7",
+            "603.10a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not lands, and not himself",
+          "explanation": "The permanent must be nonland and another one. If he goes to your hand, all his counters are gone.",
+          "rules": [
+            "400.7",
+            "122.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Blink is no bounce",
+          "explanation": "A permanent that is exiled and comes back was never in your hand.",
+          "rules": [
+            "400.7"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "His first ability ignores tokens",
+          "explanation": "It needs a nontoken target. He can't return their token to nowhere.",
+          "rules": [
+            "115.2",
+            "111.7"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Boomerang Basics",
+            "score": 92,
+            "reason": "{U}: a counter, a card, and an enters ability again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Trusty Boomerang",
+            "score": 86,
+            "reason": "{1}: tap a creature, and the Boomerang returns: a counter. Then {1} and {1} for the next turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fear of Isolation",
+            "score": 84,
+            "reason": "Its cost returns a permanent: a counter, and a second flier.",
+            "rules": [
+              "601.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wingspan Stride",
+            "score": 84,
+            "reason": "{2}{U}: the Aura returns, a counter. On Justice himself it is one more power until then.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Open Communications",
+            "score": 82,
+            "reason": "Beamed up it returns a creature as a cost: a counter and a card.",
+            "rules": [
+              "601.2h"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Futurist Forge",
+            "score": 80,
+            "reason": "A card each time it comes back.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Get Out",
+            "score": 80,
+            "reason": "{U}{U}: two of your creatures back, two counters, and a sweeper hits nothing.",
+            "rules": [
+              "603.2c"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spyglass Siren",
+            "score": 80,
+            "reason": "One mana, and a Map each time she comes back.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spider-Byte, Web Warden",
+            "score": 78,
+            "reason": "She returns a permanent of yours or theirs, and Justice can return her.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Waterwind Scout",
+            "score": 74,
+            "reason": "A second flier that brings a Map each time.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 80,
+            "reason": "{U}: hexproof, and he survives a Shock.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_shock_2dmg"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Magic Damper",
+            "score": 78,
+            "reason": "{U}: hexproof, +1/+1, and he is untapped as a blocker.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Wiccan, Rising Magician",
+            "score": 72,
+            "reason": "The same cards with an enters ability. He uses them with every noncreature spell.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Arid Archway",
+            "title": "It returns a land",
+            "reason": "Justice counts only nonland permanents.",
+            "rules": [
+              "603.2"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-kang-the-conqueror": {
+      "name": "Kang the Conqueror",
+      "oracleHash": "034e2514",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 4/5 flier for four. With eight mana in one turn you also get an extra turn, and he attacks in it for 5. The power-up works once, but a blink opens it again for {3}{U}. Without a blink he is a strong one-shot.",
+        "archetypeLanes": [
+          {
+            "laneId": "combat_mana",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "self_bounce",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 4",
+            "play": "If you need a body now, a 4/5 flier. His power-up then costs all eight mana."
+          },
+          {
+            "step": "Turn 8, the big turn",
+            "play": "Kang and {3}{U}: an extra turn. He attacks in it as a 5/6."
+          },
+          {
+            "step": "With a blink",
+            "play": "Splash Portal and {3}{U}: a new Kang and a new extra turn for five mana."
+          },
+          {
+            "step": "In the extra turn",
+            "play": "Lands, spells, an attack. No power-ups."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Alone he ends the game in five attacks."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "In the turn he enters it costs {3}{U}."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "{3}{U} instead of {5}{U}{U}{U}",
+          "explanation": "In the turn he enters the power-up costs his mana cost less: {U}{U} and {2}.",
+          "rules": [
+            "702.193a",
+            "702.193b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Once for each object",
+          "explanation": "The power-up works once for this Kang, even if the ability is countered.",
+          "rules": [
+            "702.193a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A blink opens it again",
+          "explanation": "He comes back as a new object that entered this turn: {3}{U} once more. His counter is gone.",
+          "rules": [
+            "400.7",
+            "702.193a"
+          ],
+          "replaces": "once_ever_new_object"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No loop in the extra turn",
+          "explanation": "In a turn that he made nobody can activate a power-up. The next one has to wait for a normal turn.",
+          "rules": [
+            "602.5"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In their turn: two in a row",
+          "explanation": "Activate it in their end step. Your extra turn comes after theirs, and then your normal turn.",
+          "rules": [
+            "500.7"
+          ],
+          "replaces": "instant_speed_combat"
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Killed in answer",
+          "explanation": "The extra turn doesn't need him any more. With the ability on the stack removal comes too late.",
+          "rules": [
+            "113.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The copy is a second turn",
+          "explanation": "Echo copies the ability for {1}. Each of the two adds a turn.",
+          "rules": [
+            "707.10",
+            "500.7"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Pit Automaton",
+            "score": 84,
+            "reason": "{C}{C} for abilities: half of the cheap power-up, a blocker until then.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Villainous Hideout",
+            "score": 84,
+            "reason": "Any color for a Villain and his ability. Later {3}: he connives.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Guidelight Optimizer",
+            "score": 80,
+            "reason": "{U} that may pay for abilities, from turn 2 on.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Secluded Courtyard",
+            "score": 72,
+            "reason": "Choose Villain: blue mana for him and for the power-up.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 82,
+            "reason": "{U}: he survives until the big turn.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Chase Inspiration",
+            "score": 80,
+            "reason": "The same card with another name: copies five to eight.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Echo, Perceptive Prodigy",
+            "score": 90,
+            "reason": "{1}: the power-up is copied. Two extra turns.",
+            "rules": [
+              "707.10",
+              "500.7"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Splash Portal",
+            "score": 88,
+            "reason": "{U} and {3}{U}: he returns at once, and there is one more turn.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Test of Priorities",
+            "score": 82,
+            "reason": "It saves him, and he returns in the end step. Leave {3}{U} open.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Wiccan, Rising Magician",
+            "score": 80,
+            "reason": "Each noncreature spell blinks him. In each normal end step {3}{U} is an extra turn.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "S.H.I.E.L.D. Flying Car",
+            "score": 78,
+            "reason": "Flash: he escapes removal and returns in the end step with a new power-up.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Skyskipper Duo",
+            "score": 72,
+            "reason": "A common that blinks him. He returns in the end step.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Cargo Ship",
+            "title": "Its mana can't pay for the power-up",
+            "reason": "The {C} is for artifact spells and abilities of artifact sources. Kang is no artifact.",
+            "rules": [
+              "106.6"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-kid-loki": {
+      "name": "Kid Loki",
+      "oracleHash": "980a7daa",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "One mana, and a +1/+1 counter in each turn in which you draw a second card, theirs as well. The creatures that got a counter from you this turn have hexproof. He needs an engine for cards and a way past blockers.",
+        "archetypeLanes": [
+          {
+            "laneId": "counters_scale",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Kid Loki."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Super Intelligence on him: from now on the draw step is your second card."
+          },
+          {
+            "step": "Turn 3 and later",
+            "play": "A counter each turn. Attack while he is bigger than their creatures."
+          },
+          {
+            "step": "In their turn",
+            "play": "Deduce, or Unstable Experiment: a second counter in the round."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Only for counters of this turn. It protects him, too."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Once in each turn, yours and theirs."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Both turns count",
+          "explanation": "\"Each turn\" includes theirs. An instant that draws two cards is a counter in their turn.",
+          "rules": [
+            "121.2",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "He may come between the cards",
+          "explanation": "He needs to be there only as you draw the second card. The first one may be earlier.",
+          "rules": [
+            "603.2",
+            "121.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hexproof looks back",
+          "explanation": "Counters that you put on a creature this turn count, even if Kid Loki came after that.",
+          "rules": [
+            "611.3a",
+            "702.11b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "It ends with the turn",
+          "explanation": "A counter from your own turn doesn't protect in theirs. For that you need a counter in their turn.",
+          "rules": [
+            "611.3a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Into your hand is no draw",
+          "explanation": "A spell that puts a card into your hand without the word \"draw\" doesn't count.",
+          "rules": [
+            "121.5"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In answer to removal",
+          "explanation": "Put a counter on the creature in answer to their spell. It has hexproof, and the spell has no legal target.",
+          "rules": [
+            "608.2b",
+            "702.11b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Hero and Villain at once",
+          "explanation": "He counts for both. But a Villain is never worthy, not even if it is a Hero as well.",
+          "rules": [
+            "700.16"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Super Intelligence",
+            "score": 92,
+            "reason": "{U}: a card in your upkeep, the draw step after it: a counter in each of your turns.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Leader, Super-Genius",
+            "score": 86,
+            "reason": "Two cards and a counter in each of your combats.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unstable Experiment",
+            "score": 86,
+            "reason": "An instant with two cards: his counter, and one more on a creature that gets hexproof.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deduce",
+            "score": 80,
+            "reason": "A card now, a Clue for {2}: two cards in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Doc Ock's Henchmen",
+            "score": 78,
+            "reason": "They connive in each attack: the second card, and hexproof for them.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Flying Octobot",
+            "score": 78,
+            "reason": "Kid Loki is a Villain for {U}: a counter on the Octobot.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Lad, Diverging Destiny",
+            "score": 78,
+            "reason": "His card is the second one in your turn, for no mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mechan Navigator",
+            "score": 76,
+            "reason": "Each time it becomes tapped it draws and discards.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Wingspan Stride",
+            "score": 80,
+            "reason": "{U}: +1/+1 and flying for good.",
+            "direction": "fixes_me",
+            "flaw": "chump_blocked_no_evasion"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 78,
+            "reason": "{U}: he survives the first turns.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Erudite Wizard",
+            "score": 86,
+            "reason": "The same trigger. With Kid Loki it has hexproof as soon as it grows.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Lakeshore Apothecary",
+            "score": 84,
+            "reason": "The same trigger for two mana, with vigilance.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mischievous Mystic",
+            "score": 82,
+            "reason": "The same second card is a flying Faerie.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Atlantean Cavalry",
+            "score": 80,
+            "reason": "The same trigger on a 3/2 with vigilance.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Sleight of Hand",
+            "title": "It isn't a draw",
+            "reason": "It puts a card into your hand. The word \"draw\" is missing, so the second card doesn't count.",
+            "rules": [
+              "121.5"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-leader-super-genius": {
+      "name": "Leader, Super-Genius",
+      "oracleHash": "dcf772a3",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "In each of your combats a creature connives, and he adds a card: draw two, discard one, usually a +1/+1 counter. All that for no mana, from the turn he enters. A 1/3 for four that has to survive.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "discard_engine",
+            "seat": "hero"
+          },
+          {
+            "laneId": "counters_scale",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 1 to 3",
+            "play": "Cheap creatures that like a second card or a discard."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Leader before combat: he works in the same turn."
+          },
+          {
+            "step": "Each combat after that",
+            "play": "Two cards, one discard. Discard a nonland card if the counter matters."
+          },
+          {
+            "step": "Later",
+            "play": "More creatures that connive: each time one card more."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "He replaces every connive of your creatures, not only his own."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "No mana, no {T}. The target may be Leader himself."
+        }
+      ],
+      "bottlenecks": {
+        "survivalRisks": [
+          {
+            "flag": "no_innate_protection",
+            "severity": 2,
+            "note": "Each of your combats needs him alive, and any removal stops him."
+          }
+        ]
+      },
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "At once on turn 4",
+          "explanation": "He enters before combat, and the trigger comes at the beginning of that combat.",
+          "rules": [
+            "507.1",
+            "603.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Two cards, one discard",
+          "explanation": "First the extra card, then the whole connive: draw, discard, and a counter for a nonland card.",
+          "rules": [
+            "614.6",
+            "701.50a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Only once for each connive",
+          "explanation": "His effect can't replace the connive that it leaves behind. There is no loop.",
+          "rules": [
+            "614.5"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Without a target nothing",
+          "explanation": "If the creature is gone as the trigger resolves, nobody connives and you draw nothing.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Draw and discard is no connive",
+          "explanation": "A loot effect gets no extra card. The word must be \"connives\".",
+          "rules": [
+            "701.50a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A land costs the counter",
+          "explanation": "Discard a spare land and you keep the better card, but there is no counter.",
+          "rules": [
+            "701.50a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The second card each turn",
+          "explanation": "In each of your combats you draw at least two cards. Payoffs for the second card always work.",
+          "rules": [
+            "121.2"
+          ]
+        }
+      ],
+      "signals": {
+        "offers": [
+          {
+            "kind": "draw",
+            "src": 2,
+            "window": "combat",
+            "repeat": "repeatable",
+            "n": 2
+          },
+          {
+            "kind": "counters",
+            "src": 2,
+            "window": "combat",
+            "repeat": "repeatable",
+            "n": 1,
+            "counter": "+1/+1",
+            "on": "target_own",
+            "on_event": "combat_begin"
+          },
+          {
+            "kind": "draw",
+            "src": 1,
+            "n": 1,
+            "remove": true
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "discarding",
+              "weight": 2
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Data, New Life",
+            "score": 86,
+            "reason": "A counter for each card: at least three in each of your turns.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scrounging Skyray",
+            "score": 86,
+            "reason": "One counter for each discard, on a flier for two mana.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unstable Experiment",
+            "score": 86,
+            "reason": "{1}{U}, an instant: three cards, one discard, a counter.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Doc Ock's Henchmen",
+            "score": 84,
+            "reason": "Flash, and they connive in each attack: two more cards, one more discard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kid Loki",
+            "score": 84,
+            "reason": "A counter in each turn, and hexproof for whoever connives.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 82,
+            "reason": "A flying Faerie in each of your turns.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Villainous Hideout",
+            "score": 80,
+            "reason": "A land that lets him connive in each turn for {3}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Erudite Wizard",
+            "score": 78,
+            "reason": "A counter in each of your turns.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "A.I.M. Scientists",
+            "score": 76,
+            "reason": "They connive on arrival. Early they are a land for {2}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mechanical Mobster",
+            "score": 76,
+            "reason": "One more connive on arrival, and it exiles a card from a graveyard.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Relentless X-ATM092",
+            "score": 74,
+            "reason": "A fine discard: it returns from the graveyard for {8}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 78,
+            "reason": "{U}: he survives, and the next combat brings two cards again.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Echo, Perceptive Prodigy",
+            "score": 86,
+            "reason": "{1}: the trigger twice. Four cards, two discards, two counters.",
+            "rules": [
+              "707.10c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Loki, God of Mischief",
+            "score": 84,
+            "reason": "Leader's trigger has a target: one more card from Loki in each combat.",
+            "rules": [
+              "115.1"
+            ],
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Silvergill Peddler",
+            "title": "It draws and discards, but it doesn't connive",
+            "reason": "Leader replaces only a connive. The Peddler's card stays at one.",
+            "rules": [
+              "701.50a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-loki-god-of-mischief": {
+      "name": "Loki, God of Mischief",
+      "oracleHash": "8ae38cc1",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A card in each turn, theirs as well, the first time that an ability of yours targets a player or permanent. An equip for {1} is enough. Spells don't count. A 2/1 for two that dies to everything.",
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Well-Worn Spatula, or Trusty Boomerang."
+          },
+          {
+            "step": "Turn 2",
+            "play": "Loki."
+          },
+          {
+            "step": "Turn 3 and later",
+            "play": "Equip for {1}: a card. Even if the creature wears the Equipment already."
+          },
+          {
+            "step": "In their turn",
+            "play": "An instant ability with a target, like Trusty Boomerang: a second card."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Yours or theirs, creature, land or player. Once in each turn, so spread your abilities over both turns."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "Spells don't count",
+          "explanation": "He wants an ability. A trick or an Aura that you cast targets as a spell: no card.",
+          "rules": [
+            "113.1",
+            "115.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Equip is an ability",
+          "explanation": "Each turn a card for the cheapest equip cost. The target may be the creature that wears it already: nothing moves, you still draw.",
+          "rules": [
+            "702.6a",
+            "701.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Theirs is a new turn",
+          "explanation": "Once each turn means once in their turn, too. Keep an ability at instant speed for it.",
+          "rules": [
+            "117.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The card comes first",
+          "explanation": "His trigger resolves before the ability that set it off, and also if that ability is countered.",
+          "rules": [
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not in the graveyard",
+          "explanation": "A card in a graveyard is no permanent. An ability that targets one gives no card.",
+          "rules": [
+            "110.1",
+            "115.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Up to one",
+          "explanation": "If an ability says \"up to one target\", choose one. Without a target there is no card.",
+          "rules": [
+            "115.6"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Yourself as the target",
+          "explanation": "An ability with \"target player\" may target you, and that is a card.",
+          "rules": [
+            "115.1"
+          ]
+        }
+      ],
+      "signals": {
+        "wants": [
+          {
+            "kind": "targeted_by_you",
+            "src": 1,
+            "remove": true
+          }
+        ],
+        "squad": {
+          "threat": true,
+          "engines": [
+            {
+              "id": "targeting_your_own",
+              "remove": true
+            }
+          ]
+        }
+      },
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Leader, Super-Genius",
+            "score": 86,
+            "reason": "In each of your combats a target creature connives: a card from Loki on top.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Living Brain, Mechanical Marvel",
+            "score": 86,
+            "reason": "In each of your combats it targets an artifact of yours: a card for no mana.",
+            "rules": [
+              "603.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "North Pole Patrol",
+            "score": 84,
+            "reason": "{T}: untap another permanent, in either turn: a card, and your land is untapped.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Trusty Boomerang",
+            "score": 84,
+            "reason": "{1} in their turn: tap their attacker and draw. In your turn {1} and {1}: cast it, equip it, draw again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Nanoform Sentinel",
+            "score": 82,
+            "reason": "It attacks, untaps a land of yours, and Loki draws.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Villainous Hideout",
+            "score": 82,
+            "reason": "A land: {3}, and Loki connives. That targets him, so he draws as well.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Glimmerlight",
+            "score": 80,
+            "reason": "It brings a body along, and equip {1} is the trigger.",
+            "rules": [
+              "702.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Tricorder",
+            "score": 80,
+            "reason": "One mana, equip {1}, and it surveils.",
+            "rules": [
+              "702.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Well-Worn Spatula",
+            "score": 80,
+            "reason": "Equip {1}: a card each turn. 2 life as it enters.",
+            "rules": [
+              "702.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Rogue's Passage",
+            "score": 78,
+            "reason": "{4}: he can't be blocked, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spring Splasher",
+            "score": 76,
+            "reason": "Each attack targets a blocker of theirs.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 80,
+            "reason": "{U}: he survives. As a spell it draws no card.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 80,
+            "reason": "Hexproof, and equip {1} is his trigger.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Pym Particles",
+            "title": "A spell, not an ability",
+            "reason": "It targets Loki as you cast it, but only abilities count. It draws its own card and nothing more.",
+            "rules": [
+              "113.1",
+              "115.1"
+            ]
+          },
+          {
+            "name": "Shipwreck Dowser",
+            "title": "A target in the graveyard",
+            "reason": "Its ability targets a card in your graveyard. That is neither a player nor a permanent.",
+            "rules": [
+              "110.1"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-mister-fantastic-reed-richards": {
+      "name": "Mister Fantastic, Reed Richards",
+      "oracleHash": "580243a1",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A card each time tokens enter under your control, with no limit for each turn. Clues, Maps and Treasures count as well as creatures. A cheap source of tokens in each turn is a second draw step. Four mana for a 2/4.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 and 3",
+            "play": "Collector's Vault, or a creature that brings a token."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Mister Fantastic. He blocks well with 4 toughness and reach."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Deduce: a card, a Clue, a card for the Clue, and later the Clue itself."
+          },
+          {
+            "step": "Each turn",
+            "play": "One source at least: the Vault, a Mine Cart, a Faerie."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "He holds the ground and the air until the cards decide."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "One card for each event, not for each token. \"May\": with a small library say no."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Every token counts",
+          "explanation": "Clue, Map, Treasure, Food, Role: the text says tokens, not creatures.",
+          "rules": [
+            "111.1",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Three at once is one card",
+          "explanation": "Tokens that enter at the same moment are one trigger. Better two sources with one token each.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "No limit in a turn",
+          "explanation": "He triggers for each event in both turns. An instant with a token draws in their turn.",
+          "rules": [
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only tokens under your control",
+          "explanation": "A Clue or Treasure that a spell gives to your opponent doesn't count.",
+          "rules": [
+            "111.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "He sees tokens that arrive with him",
+          "explanation": "A token that is a copy of him sees all tokens that enter at the same time. That is a card, too.",
+          "rules": [
+            "603.6a",
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The second card each turn",
+          "explanation": "His card is often your second one in a turn. Mischievous Mystic makes a Faerie for it, and he draws for the Faerie.",
+          "rules": [
+            "121.2"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Killed in answer",
+          "explanation": "Once the token has entered the trigger no longer needs him: you still draw.",
+          "rules": [
+            "113.7a"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Collector's Vault",
+            "score": 92,
+            "reason": "{2} each turn: draw, discard, a Treasure, and his card. The Treasure pays half of it back.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deduce",
+            "score": 88,
+            "reason": "Two cards for two mana, and the Clue is a third one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 86,
+            "reason": "His card is the second one: a Faerie, and the Faerie is one more card.",
+            "rules": [
+              "121.2"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spyglass Siren",
+            "score": 84,
+            "reason": "{U}: a flier, a Map and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "S.H.I.E.L.D. Deployment Drone",
+            "score": 82,
+            "reason": "A flier, a Soldier and a card for three mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Careening Mine Cart",
+            "score": 80,
+            "reason": "A Treasure and a card in each attack. He can crew it himself.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Glimmerburst",
+            "score": 80,
+            "reason": "Three cards and a body for four mana, in their turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mechan Assembler",
+            "score": 80,
+            "reason": "One Robot in each turn in which an artifact enters: one card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Waterwind Scout",
+            "score": 80,
+            "reason": "A flier, a Map and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Magnifying Glass",
+            "score": 78,
+            "reason": "{4}: investigate. A Clue and a card at the end of each of their turns.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Monk's Fist",
+            "score": 76,
+            "reason": "{2}: a Hero token with an Equipment, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 78,
+            "reason": "{U}: the engine survives.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Echo, Perceptive Prodigy",
+            "score": 80,
+            "reason": "{1}: his trigger twice, one more card in each turn.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Namor the Sub-Mariner",
+            "score": 88,
+            "reason": "Each blue noncreature spell is a Merfolk and a card.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Zuko's Exile",
+            "title": "The Clue is not yours",
+            "reason": "The controller of the exiled permanent gets the Clue. You draw only if you exile your own card.",
+            "rules": [
+              "111.2"
             ]
           }
         ]
@@ -2576,6 +5026,663 @@
             "reason": "A deck full of creature spells sets off neither prowess nor Photon.",
             "rules": [
               "702.108a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-ms-marvel-kamala-khan": {
+      "name": "Ms. Marvel, Kamala Khan",
+      "oracleHash": "f84cb9ae",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each spell that targets a creature of yours draws a card and makes her as strong as your hand is big. Tricks for {U} that draw themselves are two cards each. A 1/4 that wants a way past blockers.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "seat": "hero"
+          },
+          {
+            "laneId": "suitup_heroic",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Ms. Marvel. As a 1/4 with reach and vigilance she blocks well."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Pym Particles: two cards, she can't be blocked and hits for about six."
+          },
+          {
+            "step": "In their turn",
+            "play": "A trick as they attack: a card, and she blocks with the power of your hand."
+          },
+          {
+            "step": "Later",
+            "play": "Two or three spells a turn. Each one costs a card and brings one or two."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Attack every turn. She still blocks."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Unread by the program. Keep all your cards: each one is a point of power."
+        },
+        {
+          "abIndex": 4,
+          "strategicRole": "Any creature of yours may be the target."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "The card before the spell",
+          "explanation": "The trigger resolves first, also if they counter the spell. One trigger for each spell, however many targets.",
+          "rules": [
+            "601.2i",
+            "603.3b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The power moves with your hand",
+          "explanation": "It is counted all the time until the end of the turn. A card that you play makes her smaller, a card that you draw bigger.",
+          "rules": [
+            "613.4b",
+            "611.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Bonuses come on top",
+          "explanation": "Counters and +1/+1 effects are added to the size of your hand.",
+          "rules": [
+            "613.4c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "A new base power replaces hers",
+          "explanation": "Water Wings sets 4/4 after her trigger has resolved. The later effect wins: she has 4 power.",
+          "rules": [
+            "613.4b",
+            "613.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Auras count",
+          "explanation": "An Aura spell targets as you cast it. Wingspan Stride comes back for {2}{U} and does it again.",
+          "rules": [
+            "303.4a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Equip and abilities don't count",
+          "explanation": "Only a spell that you cast sets her off.",
+          "rules": [
+            "601.2i",
+            "602.1"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "No discard at the end",
+          "explanation": "You have no maximum hand size, so you skip the discard in your cleanup step.",
+          "rules": [
+            "402.2",
+            "514.1"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Pym Particles",
+            "score": 94,
+            "reason": "{U}: two cards, and she can't be blocked.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Enter the Enigma",
+            "score": 92,
+            "reason": "The common version: two cards, and she can't be blocked.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unstable Experiment",
+            "score": 86,
+            "reason": "An instant: three cards, one discard, and a counter on her.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Magic Damper",
+            "score": 84,
+            "reason": "{U}: a card, hexproof, and +1/+1 on top.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wingspan Stride",
+            "score": 84,
+            "reason": "Flying for good. For {2}{U} it returns, and each new cast is a card.",
+            "rules": [
+              "303.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fleeting Distraction",
+            "score": 82,
+            "reason": "{U}: two cards. Aim it at a creature of yours, and she loses only 1 power.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Combat Tutorial",
+            "score": 80,
+            "reason": "Three cards and a counter. Choose a creature of yours as the target.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mischievous Mystic",
+            "score": 80,
+            "reason": "The second card in a turn is a flying Faerie. She delivers it.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Aquitect's Defenses",
+            "score": 78,
+            "reason": "Flash, hexproof, +1/+2, and a card.",
+            "rules": [
+              "303.4a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Key to the Side-Door",
+            "score": 74,
+            "reason": "{2}: she can't be blocked, if the spell of the turn doesn't do it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 84,
+            "reason": "{U}: hexproof, and the card is back.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Namor the Sub-Mariner",
+            "score": 82,
+            "reason": "The same cheap blue spells: a card from her, a Merfolk from him.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Kid Loki",
+            "score": 78,
+            "reason": "Her cards are his second card in the turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Water Wings",
+            "title": "It overwrites her power",
+            "reason": "Its 4/4 is newer than the effect of her trigger. With six cards in hand it costs her 2 power.",
+            "rules": [
+              "613.4b",
+              "613.7"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-multiversal-incursion": {
+      "name": "Multiversal Incursion",
+      "oracleHash": "f978a810",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "A second copy of each nontoken creature that you control, with all their enters abilities. With four creatures it wins many games. But it costs seven mana, works once, and does nothing on an empty board: tier 1.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "finisher"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 to 6",
+            "play": "Creatures with an enters ability, one each turn."
+          },
+          {
+            "step": "Turn 7",
+            "play": "Three or four copies at once, and all their abilities."
+          },
+          {
+            "step": "The turn after",
+            "play": "Everything attacks. The copies had to wait a turn."
+          },
+          {
+            "step": "Sooner",
+            "play": "Ironheart and five artifacts: it costs {U}{U}."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "No targets. Tokens that you control are not copied."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "All abilities at the same time",
+          "explanation": "The copies enter together. Each of them triggers, and each sees the others arrive.",
+          "rules": [
+            "603.6a",
+            "603.2c"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Double-faced creatures keep both faces",
+          "explanation": "The token has a front and a back and the same face up as the original. It can transform later.",
+          "rules": [
+            "707.8a",
+            "701.27a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Not legendary",
+          "explanation": "The copies stay beside the originals. A copy of such a token isn't legendary either.",
+          "rules": [
+            "707.9",
+            "707.3",
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No counters, no Equipment",
+          "explanation": "A copy has only the printed values. Counters, Auras, Equipment and bonuses are not copied.",
+          "rules": [
+            "707.2"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Power-ups are new",
+          "explanation": "A copy entered this turn and has never used its power-up: it costs less, with the mana you have left.",
+          "rules": [
+            "702.193a",
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Not cast",
+          "explanation": "A creature that asks whether you cast it gets nothing. A creature with X has X = 0.",
+          "rules": [
+            "601.2",
+            "107.3g"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "They wait a turn",
+          "explanation": "The copies can't attack this turn. A sweeper in between costs you both halves.",
+          "rules": [
+            "302.6"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Ironheart, Clever Champion",
+            "score": 86,
+            "reason": "Artifacts pay the {5}.",
+            "rules": [
+              "702.126a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kang the Conqueror",
+            "score": 84,
+            "reason": "The copy has a new power-up for {3}{U}: an extra turn, and all the tokens may attack.",
+            "rules": [
+              "702.193a",
+              "500.7"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spider-Byte, Web Warden",
+            "score": 84,
+            "reason": "One more of their permanents back to hand.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Floodpits Drowner",
+            "score": 82,
+            "reason": "One more creature tapped and stunned.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hydro-Channeler",
+            "score": 82,
+            "reason": "{U} for a sorcery, on turn 2 a blocker. Two of them bring it on turn 5.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mister Fantastic, Reed Richards",
+            "score": 82,
+            "reason": "He and his copy see the tokens arrive: two cards.",
+            "rules": [
+              "603.6a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Namor the Sub-Mariner",
+            "score": 82,
+            "reason": "{U}{U}: two Merfolk first, then a second Namor that counts them all.",
+            "rules": [
+              "603.3b"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Interstellar Effigy",
+            "score": 80,
+            "reason": "One more creature back to hand, and a second 4/3.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Golem",
+            "score": 80,
+            "reason": "One more nonland permanent destroyed.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "S.H.I.E.L.D. Deployment Drone",
+            "score": 80,
+            "reason": "A second Drone, and a Soldier with it.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Attuma, Atlantean Warlord",
+            "score": 78,
+            "reason": "Two lords that improve each other, and two cards for each attack.",
+            "direction": "feeds_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Muse's Encouragement",
+            "title": "Tokens are not copied",
+            "reason": "The 3/3 Elemental is a token. The sorcery copies only nontoken creatures.",
+            "rules": [
+              "111.1"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-namor-the-sub-mariner": {
+      "name": "Namor the Sub-Mariner",
+      "oracleHash": "c8f8596e",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each blue mana symbol in a noncreature spell is a 1/1 Merfolk, and each Merfolk is +1/+0 on his flying body. A counterspell with {U}{U} makes two bodies and stops a card. Three mana, but he has no protection.",
+        "archetypeLanes": [
+          {
+            "laneId": "tokens_wide",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 3",
+            "play": "Namor, a 1/4 flier: he counts himself."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Two cheap spells, or one with {U}{U}: two Merfolk, and he is a 3/4."
+          },
+          {
+            "step": "In their turn",
+            "play": "A counterspell: a card stopped, and two or three bodies."
+          },
+          {
+            "step": "Turn 5 or 6",
+            "play": "Attuma: all Merfolk +1/+1, and a card for the attack."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 2,
+          "strategicRole": "He is a Merfolk himself, so his power is at least 1."
+        },
+        {
+          "abIndex": 3,
+          "strategicRole": "Count the symbols in the upper right corner of the card, nothing else."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "hidden_mode",
+          "title": "Merfolk first, then the spell",
+          "explanation": "The trigger resolves before the spell, and also if they counter it.",
+          "rules": [
+            "601.2i",
+            "603.3b"
+          ],
+          "replaces": "cast_trigger_first"
+        },
+        {
+          "kind": "loophole",
+          "title": "The printed cost counts",
+          "explanation": "With flashback, a discount or for free: the symbols in the mana cost count, not what you paid.",
+          "rules": [
+            "202.1",
+            "118.9c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Kicker and other extras don't",
+          "explanation": "Additional costs are no part of the mana cost. Whoosh! has one blue symbol, kicked or not.",
+          "rules": [
+            "118.8d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Hybrid symbols are blue",
+          "explanation": "A symbol of blue and another color is a blue mana symbol.",
+          "rules": [
+            "107.4e"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "His size counts at once",
+          "explanation": "The Merfolk come before blocks, if you cast an instant after attacks. His power grows in the same moment.",
+          "rules": [
+            "604.3",
+            "509.1a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "New Merfolk wait",
+          "explanation": "They came this turn: no attack and no {T}. But they can pay for convoke at once.",
+          "rules": [
+            "302.6",
+            "702.51a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Creature spells give nothing",
+          "explanation": "Only noncreature spells. An artifact creature is a creature spell, too.",
+          "rules": [
+            "205.2b"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Attuma, Atlantean Warlord",
+            "score": 92,
+            "reason": "All of Namor's tokens are 2/2, and an attack by Merfolk draws a card.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unexpected Assistance",
+            "score": 88,
+            "reason": "{U}{U}: two Merfolk, three cards, and your Merfolk pay for it with convoke.",
+            "rules": [
+              "702.51a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Wild Unraveling",
+            "score": 88,
+            "reason": "{U}{U}: counter a spell, two Merfolk. Blight an older token instead of paying {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mister Fantastic, Reed Richards",
+            "score": 86,
+            "reason": "Each spell brings tokens, and each time he draws.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Sphinx's Approach",
+            "score": 86,
+            "reason": "An instant with {U}{U}: two cards and two Merfolk.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pym Particles",
+            "score": 84,
+            "reason": "{U}: a card, a Merfolk, and Namor can't be blocked.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Refute",
+            "score": 84,
+            "reason": "{U}{U}: a counterspell that replaces a bad card, and two Merfolk.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 82,
+            "reason": "{U}: a card and a Merfolk.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spellgyre",
+            "score": 82,
+            "reason": "{U}{U}: a counterspell or two cards, and two Merfolk.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Charmed Sleep",
+            "score": 80,
+            "reason": "{U}{U}: their best creature sleeps, and you have two bodies.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deeproot Pilgrimage",
+            "score": 76,
+            "reason": "Namor becomes tapped in his attack: one more Merfolk, with hexproof.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 84,
+            "reason": "{U}: he survives, and that is a Merfolk.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Magic Damper",
+            "score": 82,
+            "reason": "{U}: hexproof, +1/+1 and a Merfolk.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ms. Marvel, Kamala Khan",
+            "score": 80,
+            "reason": "The same tricks for {U}: a Merfolk from him, a card from her.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Collector's Vault",
+            "title": "No blue symbol",
+            "reason": "It is a noncreature spell, but its cost is {2}. Namor makes zero Merfolk.",
+            "rules": [
+              "202.1"
             ]
           }
         ]
@@ -3793,6 +6900,706 @@
         ]
       }
     },
+    "MSH-rewrite-history": {
+      "name": "Rewrite History",
+      "oracleHash": "a55cf1c2",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "Four times draw and discard for no mana, then two instants or sorceries back to your hand. With something to tap in both turns that takes two rounds. A lot of value for three mana, but it ends after the fourth counter.",
+        "archetypeLanes": [
+          {
+            "laneId": "reanimator",
+            "remove": true
+          },
+          {
+            "laneId": "spellslinger",
+            "seat": "enabler"
+          },
+          {
+            "laneId": "tap_matters",
+            "seat": "amplifier"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Hydraulic Helper, or another creature that taps for mana."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Rewrite History."
+          },
+          {
+            "step": "Turn 4",
+            "play": "Tap a creature for mana, then attack with another: two triggers."
+          },
+          {
+            "step": "Their turn",
+            "play": "Tap a creature again: a third counter. Discard the spells that you want back."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Both turns count. The counter comes after the discard."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The targets are chosen only after the sacrifice, so the fourth discard may be one of them."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "One attack, one trigger",
+          "explanation": "All attackers become tapped at the same time. Tap creatures at different moments instead.",
+          "rules": [
+            "603.2c",
+            "508.1f"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The fourth discard comes back",
+          "explanation": "Draw, discard, counter, sacrifice, and then you choose the two targets. The card you just discarded is there.",
+          "rules": [
+            "603.12",
+            "122.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Mana creatures work in both turns",
+          "explanation": "A creature that taps for mana becomes tapped, in their turn as well. Each time is a counter.",
+          "rules": [
+            "603.2e",
+            "605.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Teamwork, convoke and crew",
+          "explanation": "Creatures tapped for a cost count. In their turn We Say Thee Nay! is a trigger and stops a spell.",
+          "rules": [
+            "702.194a",
+            "702.51a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Vigilance gives nothing",
+          "explanation": "A creature with vigilance attacks without becoming tapped.",
+          "rules": [
+            "702.20b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They destroy it in answer",
+          "explanation": "Draw and discard still happen. But the last part needs the sacrifice: no sacrifice, no cards back.",
+          "rules": [
+            "113.7a",
+            "603.12"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "A Plan is an enchantment",
+          "explanation": "Plan is an enchantment type. Whatever counts or returns enchantments sees it.",
+          "rules": [
+            "205.3h"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Hydraulic Helper",
+            "score": 86,
+            "reason": "It can't attack, so it taps for {U} in both turns: two counters a round.",
+            "rules": [
+              "603.2e"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hydro-Channeler",
+            "score": 84,
+            "reason": "Mana for the spells that come back, and a trigger each time.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "We Say Thee Nay!",
+            "score": 84,
+            "reason": "Teamwork in their turn is a trigger, and the spell is a fine card to get back.",
+            "rules": [
+              "702.194a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Scrounging Skyray",
+            "score": 82,
+            "reason": "Four discards are four counters on a flier.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Springleaf Drum",
+            "score": 82,
+            "reason": "{T}, tap a creature: any color, and a trigger in both turns.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Unexpected Assistance",
+            "score": 82,
+            "reason": "Convoke is a trigger: four cards deep, and it comes back later.",
+            "rules": [
+              "702.51a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "North Pole Patrol",
+            "score": 80,
+            "reason": "It becomes tapped, and it untaps another creature that can tap again.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Forensic Researcher",
+            "score": 78,
+            "reason": "The same for three mana.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Atlantis Attacks",
+            "score": 76,
+            "reason": "Teamwork 4 is a trigger. Early you discard it, late you have it back.",
+            "rules": [
+              "702.194a"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Careening Mine Cart",
+            "score": 76,
+            "reason": "Crew 1 is a trigger before the attack, and the attack is the next one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kid Loki",
+            "score": 76,
+            "reason": "Its card is often your second one in a turn.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Mechan Navigator",
+            "score": 80,
+            "reason": "It becomes tapped, and both of them draw and discard.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Silvergill Peddler",
+            "score": 78,
+            "reason": "The common version.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Veteran Ice Climber",
+            "title": "It attacks without tapping",
+            "reason": "Vigilance: the creature stays untapped, and there is no counter.",
+            "rules": [
+              "702.20b"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-shuri-wakandan-inventor": {
+      "name": "Shuri, Wakandan Inventor",
+      "oracleHash": "52ddc3ec",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "Each artifact costs {1} less. And for {1} a turn a Clue or a Treasure becomes a second copy of your best artifact until end of turn: a 6/6 out of a token. She needs a good artifact in play and she is only a 2/1.",
+        "archetypeLanes": [
+          {
+            "laneId": "spellslinger",
+            "remove": true
+          },
+          {
+            "laneId": "raid_burn",
+            "remove": true
+          },
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Shuri."
+          },
+          {
+            "step": "Turn 3",
+            "play": "Two or three two-mana artifacts for {1} each."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Iron Giant for {6}. A Clue lies beside it."
+          },
+          {
+            "step": "The turn after",
+            "play": "{1}: the Clue is an Iron Giant until end of turn. 12 power attack."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "Artifact creatures, Equipment and Vehicles as well."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "The first target changes, the second is the model."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The token attacks at once",
+          "explanation": "A Clue that you had since your last turn becomes a creature without waiting. It may attack.",
+          "rules": [
+            "302.6",
+            "707.4"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Nothing enters",
+          "explanation": "Becoming a copy is no arrival. Abilities that say \"enters\" don't trigger.",
+          "rules": [
+            "707.4",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "An Equipment stays attached",
+          "explanation": "A cheap Equipment on a creature becomes a copy of an expensive one. No equip cost is paid.",
+          "rules": [
+            "707.4",
+            "301.5"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Not legendary",
+          "explanation": "The copy has the name but isn't legendary. The legend rule takes neither of them.",
+          "rules": [
+            "707.9",
+            "704.5j"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Both targets must be there",
+          "explanation": "If one of them is gone as the ability resolves, nothing changes.",
+          "rules": [
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only generic mana",
+          "explanation": "The discount doesn't touch {U}. A {U} artifact still costs {U}.",
+          "rules": [
+            "118.7a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "Counters stay",
+          "explanation": "Counters, Auras and damage remain on the artifact that changes. At the end of the turn it is a Clue again.",
+          "rules": [
+            "707.2"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Only in your main phase",
+          "explanation": "It is a sorcery-speed ability with {T}. She needs haste or a turn.",
+          "rules": [
+            "602.5d",
+            "302.6"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Giant",
+            "score": 84,
+            "reason": "The best model: a 6/6 with reach, vigilance and trample from any token.",
+            "rules": [
+              "707.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Collector's Vault",
+            "score": 82,
+            "reason": "It costs {1}. A Treasure in each turn that can become anything.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Doc Ock's Tentacles",
+            "score": 80,
+            "reason": "The model for a cheap Equipment that is already attached: +4/+4.",
+            "rules": [
+              "707.4"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Donatello, Way with Machines",
+            "score": 80,
+            "reason": "More artifacts in each turn: more counters for him.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "A.I.M. Synthoids",
+            "score": 78,
+            "reason": "It costs {1}, and it surveils.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Deduce",
+            "score": 78,
+            "reason": "The Clue is the raw material. If nothing better is there, it is a card.",
+            "rules": [
+              "302.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Relentless X-ATM092",
+            "score": 78,
+            "reason": "A 6/5 that is hard to block, and a second one for {1}.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Monk's Fist",
+            "score": 76,
+            "reason": "It costs {1}: a Hero token with an Equipment that Shuri can turn into a better one.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 82,
+            "reason": "It costs nothing with Shuri. Haste and ward {1}.",
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 80,
+            "reason": "{U}: hexproof and 3 more toughness.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Echo, Perceptive Prodigy",
+            "score": 82,
+            "reason": "{1} more: a second artifact becomes a copy as well.",
+            "rules": [
+              "707.10c"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ironheart, Clever Champion",
+            "score": 86,
+            "reason": "Both make artifacts almost free.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Iron Lad, Diverging Destiny",
+            "score": 82,
+            "reason": "He costs {1}{U}, and he draws your artifacts.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Meteor Golem",
+            "title": "Its ability is used up",
+            "reason": "A token that becomes a copy of it doesn't enter: nothing is destroyed, you only get a 3/3.",
+            "rules": [
+              "707.4",
+              "603.6a"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-stature-size-shifter": {
+      "name": "Stature, Size Shifter",
+      "oracleHash": "fdbd2132",
+      "telemetry": {
+        "ceilingTier": 1,
+        "ceilingReason": "One mana for 1 damage a turn that nobody can block. Late, all your mana after the blocks: X more damage. The power-up works once, and after it she can be blocked. A good one-mana card and no engine: tier 1.",
+        "archetypeLanes": [
+          {
+            "laneId": "skies_tempo",
+            "remove": true
+          },
+          {
+            "laneId": "raid_burn",
+            "seat": "enabler"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 1",
+            "play": "Stature. 1 damage in each turn from now on."
+          },
+          {
+            "step": "Turns 2 to 5",
+            "play": "Payoffs for a creature that deals damage. Leave her power at 1."
+          },
+          {
+            "step": "The last attack",
+            "play": "No blocks are possible. Then {X}{U}{U}: six lands are 5 damage."
+          },
+          {
+            "step": "Late from your hand",
+            "play": "{U}, and {X}{U} in the same turn: a big body, but one that can be blocked."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "It is checked only as blockers are declared."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "At instant speed. It also answers a burn spell."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "Grow after the blocks",
+          "explanation": "She attacks with 1 power, nobody can block her. Then use the power-up: she stays unblocked.",
+          "rules": [
+            "509.1a",
+            "509.1h"
+          ],
+          "replaces": "instant_speed_combat"
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "After that she is a normal creature",
+          "explanation": "The counters stay. From the next attack on they can block her.",
+          "rules": [
+            "122.1a",
+            "509.1b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "{X}{U} in her first turn",
+          "explanation": "In the turn she enters, her {U} comes off the cost.",
+          "rules": [
+            "702.193a",
+            "702.193b"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Good Equipment is bad here",
+          "explanation": "+1/+1 gives her 2 power, and she can be blocked again. She wants payoffs, no bonuses.",
+          "rules": [
+            "611.3a",
+            "509.1b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "An answer to burn",
+          "explanation": "In answer to a Shock the counters save her. But then the power-up is used up.",
+          "rules": [
+            "117.1b",
+            "704.5g"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "The copy has the same X",
+          "explanation": "Echo copies the power-up for {1}: twice X counters.",
+          "rules": [
+            "707.10"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "A blink opens it again",
+          "explanation": "She is a new object with 1 power that nobody can block, and the power-up is back.",
+          "rules": [
+            "400.7",
+            "702.193a"
+          ],
+          "replaces": "once_ever_new_object"
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Enduring Curiosity",
+            "score": 84,
+            "reason": "Flash, and a card in each turn for 1 damage.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pit Automaton",
+            "score": 84,
+            "reason": "{C}{C} for abilities: X is 2 bigger in the last attack.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Bottomless Pool // Locker Room",
+            "score": 82,
+            "reason": "The Locker Room: a card in each turn for her 1 damage. Early the Pool bounces a creature.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Guidelight Optimizer",
+            "score": 80,
+            "reason": "{U} for abilities: one of the two blue mana.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Avengers Tower",
+            "score": 76,
+            "reason": "She is a Hero: blue mana for the power-up.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kid Loki",
+            "score": 74,
+            "reason": "In the turn of her power-up she has hexproof.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mistway Spy",
+            "score": 74,
+            "reason": "Turned face up in your attack: a Clue, because nobody blocks her.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 80,
+            "reason": "{U}: +0/+3 and hexproof. Her power stays at 1.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Chase Inspiration",
+            "score": 78,
+            "reason": "The same card with another name.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Swiftfoot Boots",
+            "score": 76,
+            "reason": "Hexproof for good, without a bonus to her power.",
+            "direction": "fixes_me",
+            "flaw": "dies_to_1dmg_ping"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Echo, Perceptive Prodigy",
+            "score": 82,
+            "reason": "{1}: the power-up twice, with the same X.",
+            "rules": [
+              "707.10"
+            ],
+            "direction": "key_to_me"
+          },
+          {
+            "channel": "loophole_key",
+            "name": "Splash Portal",
+            "score": 76,
+            "reason": "{U}: she is small again, and {X}{U} is a second power-up. It resets her counters.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "key_to_me"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Curious Inquiry",
+            "title": "It costs her the evasion",
+            "reason": "+1/+1 makes her a 2/2, and a 2/2 can be blocked. The Clue never comes.",
+            "rules": [
+              "509.1b"
+            ]
+          }
+        ]
+      }
+    },
     "MSH-super-soldier-serum": {
       "name": "Super-Soldier Serum",
       "oracleHash": "1fd3a816",
@@ -4478,6 +8285,504 @@
             "reason": "It is a legal target after its attack, but \"destroy\" does nothing to it. You gain 2 life.",
             "rules": [
               "702.12b"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-tony-stark": {
+      "name": "Tony Stark // The Invincible Iron Man",
+      "oracleHash": "a8f6c55b",
+      "telemetry": {
+        "ceilingTier": 3,
+        "ceilingReason": "{1} a turn finds the best artifact among four cards. For {4}{U}{R} a 5/5 with flying and haste that puts an artifact from your hand onto the battlefield in each of your combats, for no mana. Seven-mana cards count.",
+        "archetypeLanes": [
+          {
+            "laneId": "artifacts_craft",
+            "seat": "hero"
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turn 2",
+            "play": "Tony Stark. About sixteen artifacts in the deck, a few of them very expensive."
+          },
+          {
+            "step": "Turns 3 to 5",
+            "play": "{1}, tap: an artifact in most turns. Take the expensive ones."
+          },
+          {
+            "step": "Turn 6",
+            "play": "Don't tap him. Transform him before combat, Meteor Sword for nothing: a permanent destroyed, 8 damage in the air."
+          },
+          {
+            "step": "After that",
+            "play": "One expensive artifact each turn, and all your mana for other things."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "An instant ability. Use it at the end of their turn as well, if he doesn't have to block."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "Unread by the program. In your first main phase, so that the combat trigger comes at once."
+        },
+        {
+          "abIndex": 5,
+          "face": "back",
+          "strategicRole": "Each combat of yours. An Equipment attaches itself, whatever its equip cost is."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "loophole",
+          "title": "The first gift comes at once",
+          "explanation": "Transform him in your first main phase. The trigger comes at the beginning of the same turn's combat.",
+          "rules": [
+            "507.1",
+            "701.27c"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Tapped Tony, tapped Iron Man",
+          "explanation": "Haste doesn't untap him. If Tony has looked for a card this turn, Iron Man can't attack.",
+          "rules": [
+            "701.27c",
+            "508.1a"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Any equip cost is nothing",
+          "explanation": "The Equipment attaches as part of the effect. That is no equip ability: Doc Ock's Tentacles for +4/+4.",
+          "rules": [
+            "701.3a",
+            "702.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Put, not cast",
+          "explanation": "\"When you cast\" does nothing, and X is 0. Abilities that say \"enters\" work.",
+          "rules": [
+            "601.2",
+            "107.3g",
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "They see it too late",
+          "explanation": "You choose the artifact as the trigger resolves. Nobody can answer the choice.",
+          "rules": [
+            "608.2h"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "New creatures and Vehicles wait",
+          "explanation": "What arrives at the beginning of combat came this turn. A creature, or a Vehicle that you crew, attacks only from your next turn on.",
+          "rules": [
+            "302.6"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "He is an artifact now",
+          "explanation": "Artifact removal hits Iron Man. His mana value is still 2.",
+          "rules": [
+            "202.3b"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Mjölnir for everybody",
+          "explanation": "\"Equip worthy\" limits only the equip ability. Attached by the trigger it stays, worthy or not.",
+          "rules": [
+            "701.3a",
+            "702.6c"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Sword",
+            "score": 92,
+            "reason": "For nothing: destroy target permanent, and +3/+3 on Iron Man. {7} otherwise.",
+            "rules": [
+              "701.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pinnacle Kill-Ship",
+            "score": 88,
+            "reason": "For nothing: 10 damage to a creature, and a 7/7 to come.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Golem",
+            "score": 84,
+            "reason": "For nothing: destroy a nonland permanent.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Mjölnir, Hammer of Thor",
+            "score": 84,
+            "reason": "4 damage to a blocker, and Iron Man hits for 10.",
+            "rules": [
+              "701.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Doc Ock's Tentacles",
+            "score": 82,
+            "reason": "+4/+4 without the equip cost of {5}. In hand it is never dead: it costs {1}.",
+            "rules": [
+              "701.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Fireshrieker",
+            "score": 80,
+            "reason": "It attaches at once: 10 damage in the air.",
+            "rules": [
+              "701.3a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Iron Giant",
+            "score": 80,
+            "reason": "A 6/6 with reach, vigilance and trample for nothing.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Interstellar Effigy",
+            "score": 76,
+            "reason": "A blocker back to their hand before you attack, and a 4/3.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Avengers Tower",
+            "score": 82,
+            "reason": "Red or blue for the transformation: Tony is a Hero.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Guidelight Optimizer",
+            "score": 82,
+            "reason": "{U} for artifacts and for abilities: it pays for Tony's search and for his transformation.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Pit Automaton",
+            "score": 80,
+            "reason": "{C}{C} for abilities, and an artifact that Tony finds.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Hydraulic Helper",
+            "score": 78,
+            "reason": "Its {U} can't pay for a nonartifact spell. For abilities it can.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "fixes_me",
+            "flaw": "mana_sink_3plus_tax"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Lavaspur Boots",
+            "score": 78,
+            "reason": "Haste for Tony's search, ward {1} for both sides, and an artifact.",
+            "direction": "fixes_me",
+            "flaw": "summoning_sick_tap_delay"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Shuri, Wakandan Inventor",
+            "score": 82,
+            "reason": "What Tony finds costs {1} less.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ironheart, Clever Champion",
+            "score": 78,
+            "reason": "The same artifacts. The noncreature ones pay for each other.",
+            "direction": "co_pilot"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Iron Lad, Diverging Destiny",
+            "score": 74,
+            "reason": "The same count of artifacts gives him a card each turn.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Cargo Ship",
+            "title": "Its mana can't pay for Tony",
+            "reason": "The {C} is for artifact spells and abilities of artifact sources. Tony is a Human creature. Only Iron Man is an artifact.",
+            "rules": [
+              "106.6"
+            ]
+          }
+        ]
+      }
+    },
+    "MSH-wiccan-rising-magician": {
+      "name": "Wiccan, Rising Magician",
+      "oracleHash": "d0619d3a",
+      "telemetry": {
+        "ceilingTier": 2,
+        "ceilingReason": "A 4/4 flier for five. Each noncreature spell removes a blocker or attacker for the turn, or uses an enters ability of yours again. With spells for {U} that is one or two each turn. Five mana, no protection.",
+        "archetypeLanes": [
+          {
+            "laneId": "ramp_stompy",
+            "remove": true
+          },
+          {
+            "laneId": "reanimator",
+            "remove": true
+          }
+        ],
+        "turnPlan": [
+          {
+            "step": "Turns 2 to 4",
+            "play": "Creatures and artifacts with an enters ability."
+          },
+          {
+            "step": "Turn 5",
+            "play": "Wiccan. If possible turn 6 with {U} open."
+          },
+          {
+            "step": "In your turn",
+            "play": "A spell before combat: their best blocker is gone until the end step."
+          },
+          {
+            "step": "In their turn",
+            "play": "An instant as they attack, or your own permanent for its enters ability."
+          }
+        ]
+      },
+      "clauses": [
+        {
+          "abIndex": 1,
+          "strategicRole": "He attacks over most of the blockers that stay."
+        },
+        {
+          "abIndex": 2,
+          "strategicRole": "No \"up to\": if there is a legal target, you must choose one."
+        }
+      ],
+      "techAndTraps": [
+        {
+          "kind": "nonbo_trap",
+          "title": "You must choose something",
+          "explanation": "If your opponent has no nontoken permanent besides lands, you have to exile one of your own.",
+          "rules": [
+            "603.3d"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "Cast it in the end step",
+          "explanation": "The end step has begun, so the card returns only at the next one. It is gone for a full turn.",
+          "rules": [
+            "513.2",
+            "603.7"
+          ]
+        },
+        {
+          "kind": "loophole",
+          "title": "In answer to removal",
+          "explanation": "Cast any noncreature spell and exile your own creature. Their spell has lost its target.",
+          "rules": [
+            "400.7",
+            "608.2b"
+          ]
+        },
+        {
+          "kind": "hidden_mode",
+          "title": "The blink before the spell",
+          "explanation": "The trigger resolves first, also if the spell is countered. A copy of a spell doesn't count.",
+          "rules": [
+            "601.2i",
+            "603.3b",
+            "707.10"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Their enters abilities as well",
+          "explanation": "What you exile comes back under its owner's control, and its enters ability triggers for them.",
+          "rules": [
+            "603.6a"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "Counters and Auras are gone",
+          "explanation": "The card returns without counters. Auras go to the graveyard, Equipment stays behind.",
+          "rules": [
+            "400.7",
+            "704.5m",
+            "704.5n"
+          ]
+        },
+        {
+          "kind": "nonbo_trap",
+          "title": "No tokens",
+          "explanation": "He can't exile a token. Decks with tokens keep their blockers.",
+          "rules": [
+            "115.2"
+          ]
+        }
+      ],
+      "partners": {
+        "pin": [
+          {
+            "channel": "fuel_timing",
+            "name": "Floodpits Drowner",
+            "score": 86,
+            "reason": "Each blink taps and stuns another creature.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Pym Particles",
+            "score": 86,
+            "reason": "One blocker gone, one creature unblockable, and a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Kang the Conqueror",
+            "score": 84,
+            "reason": "He returns in the end step: {3}{U}, and you take an extra turn.",
+            "rules": [
+              "400.7",
+              "702.193a"
+            ],
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Spider-Byte, Web Warden",
+            "score": 84,
+            "reason": "Each blink returns one of their permanents.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Meteor Golem",
+            "score": 82,
+            "reason": "Each blink destroys a nonland permanent.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Opt",
+            "score": 82,
+            "reason": "{U}, an instant that replaces itself: a blink in either turn.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Boomerang Basics",
+            "score": 80,
+            "reason": "{U}: a blink, a bounce, and a card if it was yours.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Futurist Forge",
+            "score": 80,
+            "reason": "A trigger as you cast it. After that each blink of the Forge is a card.",
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Interstellar Effigy",
+            "score": 80,
+            "reason": "Each blink returns a creature to their hand.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "S.H.I.E.L.D. Deployment Drone",
+            "score": 78,
+            "reason": "Each blink is one more Soldier.",
+            "direction": "i_feed_it"
+          },
+          {
+            "channel": "fuel_timing",
+            "name": "Hydro-Channeler",
+            "score": 76,
+            "reason": "It can't pay for Wiccan himself. After that it gives {U} for one spell in each turn.",
+            "rules": [
+              "106.6"
+            ],
+            "direction": "feeds_me"
+          },
+          {
+            "channel": "bottleneck_rescue",
+            "name": "Dive Down",
+            "score": 84,
+            "reason": "{U}: he survives, and that is a blink.",
+            "direction": "fixes_me",
+            "flaw": "no_innate_protection"
+          },
+          {
+            "channel": "shared_fuel_squad",
+            "name": "Ms. Marvel, Kamala Khan",
+            "score": 80,
+            "reason": "The same tricks for {U}: a card from her, a blink from him.",
+            "direction": "co_pilot"
+          }
+        ],
+        "avoid": [
+          {
+            "name": "Frozen in Ice",
+            "title": "Your Aura falls off",
+            "reason": "If Wiccan has to exile the creature under it, the Aura is gone and the creature comes back.",
+            "rules": [
+              "704.5m",
+              "400.7"
             ]
           }
         ]
